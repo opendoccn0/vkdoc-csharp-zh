@@ -1,0 +1,1803 @@
+- '# Metro 揭秘
+
+
+  使用 XAML 和 C# 构建 Windows 8 应用
+
+
+  亚当·弗里曼
+
+
+  [www.it-ebooks.info](http://www.it-ebooks.info/)
+
+
+  ![cover.jpeg](img/cover.jpeg)
+
+
+  ![Image 1](img/index-1_1.jpg)
+
+
+  ![Image 2](img/index-2_1.png)
+
+
+  ## 内容一览
+
+
+  - 关于作者 xiii
+
+  - 关于技术审稿人 xv
+
+  - 致谢 xvii
+
+  - 第 1 章：入门 1
+
+  - 第 2 章：数据、绑定与页面 17
+
+  - 第 3 章：应用栏、浮出控件与导航 35
+
+  - 第 4 章：布局与磁贴 53
+
+  - 第 5 章：应用生命周期与合约 71
+
+  - 索引 87
+
+
+  ---
+
+
+  ## 第 1 章
+
+
+  ## 入门
+
+
+  Metro 应用是 Microsoft Windows 8 的一项重要新增功能，为桌面、平板和智能手机提供统一、一致的编程和交互模型奠定了基础。Metro 应用的用户体验与以往各代
+  Windows 应用程序截然不同：Metro 风格应用采用全屏模式，崇尚简单、直接、无干扰的易用性风格。
+
+
+  Metro 应用代表了对之前版本 Windows 的彻底革新。这里有全新的 API、全新的交互控件，以及截然不同的应用生命周期管理方法。
+
+
+  开发者可以使用多种语言来开发 Metro 应用，包括 JavaScript、Visual Basic、C++，以及本书的主题——C#。Windows 8 立足于开发者熟悉的领域，使开发者能够利用现有的
+  C# 和 XAML 经验来构建丰富的 Metro 应用，并集成到更广泛的 Windows 平台中。本书将为你快速进入 Metro 世界提供必要的基础；读完之后，你将理解如何使用定义核心
+  Metro 体验的控件和功能。
+
+
+  **注意** Microsoft 使用的术语是 *Metro 风格* 和 *Metro 风格应用*。我本人无法适应这些别扭的术语，因此我将直接使用 *Metro*
+  和 *Metro 应用*。需要时请你在脑中自行补充 *风格* 二字。
+
+
+  ### 关于本书
+
+
+  本书面向有经验的 C# 开发者，帮助他们利用消费者预览测试版快速上手为 Windows 8 创建 Metro 应用程序。我会解释你需要掌握的概念和技巧，以便在
+  Windows 8 最终版本发布之前，快速提升你的 Metro 应用开发技术和知识。
+
+
+  ### 阅读本书前需要了解什么？
+
+
+  你需要对 C# 有很好的理解，并且最好也了解 XAML。如果你有过 WPF 或 Silverlight 项目经验，那么你已经具备足够的 XAML 知识来构建 Metro
+  应用。如果你之前没用过 XAML 也不必担心；你可以边学边用，本章后面我也会给你一个简要的概述来帮助你入门。在使用 XAML 时，我会指出其中涉及的主要 XAML
+  概念。
+
+
+  ### 本书需要哪些软件？
+
+
+
+  你需要准备 *Windows 8 消费者预览版* 和 *适用于 Windows 8 的 Visual Studio 11 Express Beta 版*。两者均可从
+  http://preview.windows.com 下载。开发 Metro 应用程序或学习本书示例无需其他任何工具。
+
+
+  [www.it-ebooks.info](http://www.it-ebooks.info/)
+
+
+  '
+- '# 第 1 章 ■ 入门
+
+
+  Windows 8 消费者预览版并非最终产品，存在一定的稳定性问题。将 Windows 8 直接安装在高配置的 PC 上能获得最佳体验，但如果暂不打算切换系统，使用虚拟机也可以。
+
+
+  ### 本书的结构是怎样的？
+
+
+  我重点关注构成 Metro 应用的核心技术和特性。您已经熟悉 C# 的编写，我不会浪费时间重复您已知的内容。本书旨在将您的 C# 和 XAML 开发经验迁移到
+  Metro 世界，这意味着要聚焦于 Metro 应用的独特之处。
+
+
+  我采用较为灵活的方式混合讨论各个主题。除了每章的主线内容，您还会找到一些必要的背景说明，解释某些功能为何重要以及为何要实现它们。
+
+
+  读完本书，您将理解如何构建一个能正确集成到 Windows 8 中的 Metro 应用，并提供与其他语言（如 C++ 或 JavaScript）编写的 Metro
+  应用一致的用户体验。
+
+
+  本书是一本入门指南，帮助您开始 Windows 8 的 Metro 编程。它不是一本全面的教程；因此，我重点聚焦于那些构成 Metro 应用主要构建块的主题。很多信息无法容纳在这本薄薄的书中。如果您确实希望更全面地了解
+  Metro 开发，Apress 将会出版 Jesse Liberty 的 *Pro Windows 8 Development with XAML and C#*（基于
+  Windows 8 最终版本）。如果您想使用更偏 Web 的技术构建 Metro 应用，Apress 还会出版我的 *Pro Windows 8 Development
+  with HTML5 and JavaScript*。
+
+
+  以下章节概要介绍了全书内容。
+
+
+  ### 第 1 章：入门
+
+
+  即本章。除了介绍本书之外，我将演示如何为贯穿全书的 Metro 示例应用创建 Visual Studio 项目。我会简要介绍 XAML，带您浏览 Metro 开发项目中的重要文件，展示如何在
+  Visual Studio 模拟器中运行 Metro 应用，并解释如何使用调试器。
+
+
+  ### 第 2 章：数据、绑定与页面
+
+
+  数据是任何 Metro 应用的核心，在本章中我将演示如何定义视图模型，以及如何使用 Metro 数据绑定将数据引入应用布局。这些技术对于构建易于扩展、测试和维护的
+  Metro 应用至关重要。在此过程中，我还会展示如何使用*页面*将应用拆解为可管理的 XAML 和 C# 代码块。
+
+
+  ### 第 3 章：应用栏、浮出控件和导航栏
+
+
+  有一些用户界面控件是所有 Metro 应用通用的，无论使用何种语言创建。在本章中，我将演示如何创建和配置应用栏、浮出控件和导航栏——这些是最重要的通用控件；它们共同构成了与用户交互的主干。
+
+
+  ### 第 4 章：布局与磁贴
+
+
+  Metro 应用的功能会扩展到 Windows 8 开始菜单，后者提供了多种向用户展示附加信息的方式。在本章中，我将演示如何创建和更新动态开始磁贴，以及如何为这些磁贴应用徽章。
+
+
+  [www.it-ebooks.info](http://www.it-ebooks.info/)
+
+
+  ![图片 3](img/index-6_1.png)
+
+
+  第 1 章 ■ 入门
+
+
+  我还将展示如何处理 Metro *贴靠* 和 *填充* 布局，这两种布局允许 Windows 8 用户并排使用两个 Metro 应用。您可以仅使用 C# 代码或代码与
+  XAML 混合的方式来适配这些布局。两种方法我都会介绍。
+
+
+
+
+  '
+- "# 第 5 章：应用生命周期与合约\n\nWindows 对 Metro 应用采用了一种非常具体的生命周期模型。在本章中，我将解释该模型的工作原理，向你展示如何接收和响应大部分生命周期事件，并解释如何管理挂起与运行中应用之间的状态转换。我将演示如何创建和管理异步任务，以及当应用被挂起时如何将它们置于控制之下。最后，我将展示如何支持\
+  \ Metro *合约*，让你的应用能够无缝融入更广泛的 Windows 8 体验。\n\n### 关于示例 Metro 应用的更多信息\n\n本书的示例应用是一个简单的购物清单管理器，名为\
+  \ *MetroGrocer*。作为一个独立应用，MetroGrocer 相当乏味，但它却是演示最重要 Metro 特性的完美平台。在图 1-1 中，你可以看到本书结束时该应用的外观。\n\
+  \n**图 1-1.** 示例应用\n\n这是一本关于编程而非设计的书。MetroGrocer 并不美观，我甚至没有实现它的全部功能。它纯粹是演示编码技术的载体。如果你想学习设计，那你拿错了书。但如果你想进行一些重量级的\
+  \ Metro 编程，那你就来对地方了。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第\
+  \ 1 章：入门指南\n\n### 这本书里代码很多吗？\n\n是的。实际上代码非常多，如果不做删节，我无法全部容纳。因此，当我引入新主题或进行大量更改时，我会展示完整的\
+  \ C# 或 XAML 文件。而当我只做小改动或想强调几行关键的代码或标记时，我会展示代码片段并高亮重要的更改。你可以在摘自第 5 章的清单 1-1 中看到这种形式。\n\
+  \n**清单 1-1.** 代码片段\n\n```csharp\nprotected override void OnLaunched(LaunchActivatedEventArgs\
+  \ args) {\n    if (args.PreviousExecutionState == ApplicationExecutionState.Terminated)\
+  \ {\n        //TODO: Load state from previously suspended application\n    }\n \
+  \   // Create a Frame to act navigation context and navigate to the first page\n\
+  \    var rootFrame = new Frame();\n    rootFrame.Navigate(typeof(Pages.MainPage));\n\
+  \    // Place the frame in the current Window and ensure that it is active\n   \
+  \ Window.Current.Content = rootFrame;\n    Window.Current.Activate();\n}\n```\n\n\
+  这些片段让我能在书中塞入更多代码，但也让你在 Visual Studio 中跟随示例操作变得更加困难。如果你确实想跟随示例，最好的方法是从 Apress.com\
+  \ 下载本书的源代码。代码可免费获取，并包含书中每一章的完整 Visual Studio 项目。\n\n### 启动与运行\n\n在本节中，我将为示例应用创建项目，并向你展示\
+  \ Visual Studio 生成的每个项目元素。我将逐步分解这个过程，以便你能跟随操作。如果你愿意，也可以从 Apress.com 下载现成的项目。\n\n\
+  #### 创建项目\n\n要创建示例项目，请启动 Visual Studio 并选择 **文件 ➤ 新建项目**。在“新建项目”对话框中，从屏幕左侧的“模板”部分选择\
+  \ Visual C#，然后从可用的项目模板中选择“空白应用”，如图 1-2 所示。\n\n将项目名称设置为 `MetroGrocer`，然后单击 **确定**\
+  \ 按钮创建项目。Visual Studio 将创建并填充该项目。\n\n**T** ■ **ip** Visual Studio 包含一些用于 C# Metro\
+  \ 应用的基本模板。我不喜欢它们，我认为它们在 XAML 和 C# 代码之间取得了一种奇怪的平衡。因此，我将使用“空白应用”模板，该模板只创建包含 Metro\
+  \ 开发最基本要素的项目。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图 4](img/index-8_1.png)\n\
+  \n**图 1-2.** 创建示例项目\n\n图 1-3 显示了 Visual Studio 解决方案资源管理器中展示的新项目内容。在接下来的小节中，我将描述项目中最重要的文件。\n\
+  \n**T** ■ **ip** 如果这些文件的用途或内容不是一目了然，不必担心。在构建示例应用的过程中，我会解释你需要知道的一切。在这个阶段，我只是想让你感受一下\
+  \ Visual Studio Metro 项目是如何组合在一起的，以及哪些是重要的文件。\n\n**T** ■ **ip** Metro 应用使用精简版的 .NET\
+  \ Framework 库。你可以通过双击解决方案资源管理器中“引用”部分的“适用于 Metro 风格应用的 .NET”项来查看哪些命名空间可用。\n\n####\
+  \ 探索 App.xaml 文件\n\n`App.xaml` 文件及其代码隐藏文件 `App.xaml.cs` 用于启动 Metro 应用。XAML 文件的主要用途是将\
+  \ Common 文件夹中的 `StandardStyles.xaml` 关联到应用，如清单 1-2 所示。\n\n**清单 1-2.** App.xaml 文件\n\
+  \n```xml\n<Application\n    x:Class=\"MetroGrocer.App\"\n    xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"\
+  \n    xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">\n    <Application.Resources>\n\
+  \        <ResourceDictionary>\n            <ResourceDictionary.MergedDictionaries>\n\
+  \                <ResourceDictionary Source=\"Common/StandardStyles.xaml\"/>\n \
+  \           </ResourceDictionary.MergedDictionaries>\n        </ResourceDictionary>\n\
+  \    </Application.Resources>\n</Application>\n```\n\n稍后我将讨论 `StandardStyles.xaml`\
+  \ 文件，并且在本章后面，我将更新 `App.xaml` 以引用我自己的资源字典。代码隐藏文件要有趣得多，如清单 1-3 所示。\n\n**清单 1-3.**\
+  \ App.xaml.cs 文件\n\n```csharp\nusing Windows.ApplicationModel;\nusing Windows.ApplicationModel.Activation;\n\
+  using Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\nnamespace MetroGrocer\
+  \ {\n    sealed partial class App : Application {\n        public App() {\n    \
+  \        this.InitializeComponent();\n            this.Suspending += OnSuspending;\n\
+  \        }\n\n        protected override void OnLaunched(LaunchActivatedEventArgs\
+  \ args) {\n            if (args.PreviousExecutionState == ApplicationExecutionState.Terminated)\
+  \ {\n                //TODO: Load state from previously suspended application\n\
+  \            }\n\n            // Create a Frame to act navigation context and navigate\
+  \ to the first page\n            var rootFrame = new Frame();\n            rootFrame.Navigate(typeof(BlankPage));\n\
+  \n            // Place the frame in the current Window and ensure that it is active\n\
+  \            Window.Current.Content = rootFrame;\n            Window.Current.Activate();\n\
+  \        }\n\n        void OnSuspending(object sender, SuspendingEventArgs e) {\n\
+  \            //TODO: Save application state and stop any background activity\n \
+  \       }\n    }\n}\n```\n\nMetro 应用有一个非常具体的生命周期模型，该模型通过 `App.xaml.cs` 文件进行传达。理解并接受这个模型至关重要，我将在第\
+  \ 5 章中解释它。目前，你只需要知道：当应用启动时会调用 `OnLaunched` 方法，并且会加载 `BlankPage` 类的一个新实例并将其用作应用的主界面。\n\
+  \n**T** ■ **ip** 为简洁起见，我删除了这些文件中的大部分注释，并移除了该类中未使用的命名空间引用。\n\n#### 探索 BlankPage.xaml\
+  \ 文件\n\n*页面* 是 Metro 应用的基本构建块。当你使用“空白应用”模板创建项目时，Visual Studio 会创建一个空白页面，并毫不客气地将其命名为\
+  \ `BlankPage.xaml`。清单 1-4 显示了 `BlankPage.xaml` 文件的内容，其中只包含足够显示……嗯，一个空白页面的 XAML。\n\
+  \n**清单 1-4.** BlankPage.xaml 文件的内容\n\n```xml\n<Page\n    x:Class=\"MetroGrocer.BlankPage\"\
+  \n    xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"\n    xmlns:x=\"\
+  http://schemas.microsoft.com/winfx/2006/xaml\"\n    mc:Ignorable=\"d\">\n    <Grid\
+  \ Background=\"{StaticResource ApplicationPageBackgroundBrush}\">\n    </Grid>\n\
+  </Page>\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图 5](img/index-9_1.png)\n\
+  \n**图 1-3.** 使用“空白应用”模板创建的 Visual Studio 项目的内容\n\n\n\n"
+- "# 第 1 章 ■ 入门指南\n\n如果您之前使用过 XAML，就会认出 `Grid` 控件。Metro UI 控件的工作方式通常与 WPF 或 Silverlight\
+  \ 中的控件相同，但数量更少，并且一些高级布局和数据绑定功能不可用。我将在第 2 章开始构建示例项目时创建更有用的页面布局。如果您有 XAML 经验，`BlankPage.xaml`\
+  \ 的代码隐藏文件也会让您感到熟悉，如清单 1-5 所示。\n\n**T**\n\n■ **ip** 暂时不必担心 XAML 和代码隐藏文件；我将在本章后面快速概述它们。\n\
+  \n***清单 1-5.*** `BlankPage.xaml.cs` 文件的内容\n\n```csharp\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Navigation;\n\nnamespace MetroGrocer {\n    public sealed\
+  \ partial class BlankPage : Page {\n        public BlankPage() {\n            this.InitializeComponent();\n\
+  \        }\n\n        protected override void OnNavigatedTo(NavigationEventArgs\
+  \ e) {\n        }\n    }\n}\n```\n\n#### 探索 StandardStyles.xaml 文件\n\n`Common` 文件夹包含\
+  \ Visual Studio 项目模板使用的文件。我在此文件夹中唯一关心的文件是 `StandardStyles.xaml`，它是 `App.xaml` 文件中引用的资源字典文件（如清单\
+  \ 1-2 所示）。`StandardStyles.xaml` 文件包含一些样式和模板，使创建具有与更广泛 Metro 外观和感觉一致的应用变得更加容易。我不会列出完整文件，因为它内容很多，但清单\
+  \ 1-6 展示了一个与文本相关的样式示例。\n\n***清单 1-6.*** `StandardStyles.xaml` 文件中的样式\n\n```xml\n\
+  …\n<Style x:Key=\"HeaderTextStyle\" TargetType=\"TextBlock\"\n       BasedOn=\"\
+  {StaticResource BaselineTextStyle}\">\n    <Setter Property=\"FontSize\" Value=\"\
+  56\"/>\n    <Setter Property=\"FontWeight\" Value=\"Light\"/>\n    <Setter Property=\"\
+  LineHeight\" Value=\"40\"/>\n    <Setter Property=\"RenderTransform\">\n       \
+  \ <Setter.Value>\n            <TranslateTransform X=\"-2\" Y=\"8\"/>\n        </Setter.Value>\n\
+  \    </Setter>\n</Style>\n…\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n第 1 章 ■ 入门指南\n\n■ **注意** 不要编辑 `Common` 文件夹中的文件。我将在第 2 章后面向您展示如何创建和引用自定义资源字典。\n\
+  \n#### 探索 Package.appxmanifest 文件\n\n最后值得一提的文件是应用程序清单，称为 `Package.appxmanifest`。这是一个\
+  \ XML 文件，向 Windows 运行时提供有关您的 Metro 应用的信息。您可以将其作为原始 XML 编辑，但 Visual Studio 提供了一个不错的基于属性的编辑器来代替。我将在后面的章节中回到这个文件来配置一些应用程序设置。\n\
+  \n### 极其简短的 XAML 概述\n\n如果您之前没有使用过 XAML，请不要担心。创建 Metro 应用的学习曲线会更陡峭，但您的优势在于不会期望 Metro\
+  \ 中不可用的其他 XAML 应用程序类型的特性。\n\nXAML 的核心是以声明方式（而不是通过代码）创建用户界面。因此，如果我想向项目中添加几个按钮控件，我会在\
+  \ XAML 文件中添加一些标记，如清单 1-7 所示。\n\n***清单 1-7.*** 向 XAML 文档添加控件\n\n```xml\n<Page\n \
+  \   x:Class=\"MetroGrocer.BlankPage\"\n    mc:Ignorable=\"d\">\n    <Grid Background=\"\
+  {StaticResource ApplicationPageBackgroundBrush}\">\n        <StackPanel HorizontalAlignment=\"\
+  Center\" VerticalAlignment=\"Center\">\n            <Button x:Name=\"FirstButton\"\
+  \ HorizontalAlignment=\"Center\"\n                    Click=\"ButtonClick\">Click\
+  \ Me!</Button>\n            <Button Style=\"{StaticResource TextButtonStyle}\"\n\
+  \                    HorizontalAlignment=\"Center\"\n                    Click=\"\
+  ButtonClick\">Or Click Me!</Button>\n        </StackPanel>\n    </Grid>\n</Page>\n\
+  ```\n\nXAML 元素中的标签名称指定将添加到布局中的控件。我向项目添加了一个 `StackPanel` 和两个 `Button` 控件。`StackPanel`\
+  \ 是一个简单的容器，有助于为布局增加结构；它将其子控件沿水平或垂直线（*堆叠*）定位。`Button` 控件正如您所期望的那样：一个在用户单击时发出事件的按钮。\n\
+  \nXML 的层次结构被转换为 UI 控件的层次结构。通过将 `Button` 元素放置在 `StackPanel` 内部，我指定了 `StackPanel`\
+  \ 负责 `Button` 元素的布局。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![Image\
+  \ 6](img/index-13_1.png)\n\n第 1 章 ■ 入门指南\n\n### 使用 Visual Studio 设计界面\n\n您可以在 Metro\
+  \ 项目中完全用 C# 完成所有工作，而根本不使用 XAML。但是有一些令人信服的理由来采用 XAML。主要优势在于 Visual Studio 中对 XAML\
+  \ 的设计支持相当不错，并且在大多数情况下会实时显示对 XAML 文件所做的更改的效果。如图 1-4 所示，Visual Studio 在其 XAML 设计界面上反映了添加\
+  \ `StackPanel` 和 `Button` 元素的效果。这与运行应用程序不同，但它是一个大致忠实的呈现；这对于在 C# 中创建的界面是不可用的。\n\n\
+  ***图 1-4.** Visual Studio 在其设计界面上反映 XAML 文件的内容*\n\n尽管 XAML 往往很冗长，但 Visual Studio\
+  \ 做了很多工作来简化其创建和编辑；它有一些出色的自动完成功能，可以为标签名称、属性和值提供建议。您也可以通过将控件从工具箱直接拖到设计界面上，然后使用“属性”窗口进行配置来设计界面。如果这两种方法都不适合您，Visual\
+  \ Studio 附带的 Blend 测试版（作为 Visual Studio 安装的一部分已安装在您的计算机上）支持为 Metro 应用创建 XAML。我倾向于直接在代码编辑器中编写\
+  \ XAML，但话说回来，我是一个守旧的老派程序员，从未真正信任过可视化的设计工具，尽管它们近年已经变得相当不错。您可能不那么守旧，您应该尝试不同风格的 UI\
+  \ 开发，看看哪种适合您。就本书而言，我将直接向您展示对 XAML 的更改。\n\n### 在 XAML 中配置控件\n\n通过在相应的 XAML 元素上设置属性来配置\
+  \ Metro UI 控件。例如，我希望 `StackPanel` 将其子控件居中。为此，我为 `HorizontalAlignment` 和 `VerticalAlignment`\
+  \ 属性设置值，如下所示：\n\n`<StackPanel HorizontalAlignment=\"Center\" VerticalAlignment=\"\
+  Center\">`\n\n#### 应用样式\n\n属性也用于将样式应用于 UI 控件。例如，我应用了 Microsoft 在 `StandardStyles.xaml`\
+  \ 文件中定义的 `TextButtonStyle`：\n\n`<Button Style=\"{StaticResource TextButtonStyle}\"\
+  \ HorizontalAlignment=\"Center\" Click=\"ButtonClick\">Or Click Me!</Button>`\n\n\
+  在 XAML 中有不同的定义和引用样式的方法。我使用了 `StaticResource` 来指定我想要的样式，但也有选项可以从各种来源获取样式信息。在本书中，我将尽量保持简单，尽可能坚持基础，重点关注\
+  \ Metro 应用特有的特性。\n\n#### 指定事件处理程序\n\n要为事件指定处理方法，只需使用与所需事件对应的元素属性，如下所示：\n\n`<Button\
+  \ x:Name=\"FirstButton\" HorizontalAlignment=\"Center\" Click=\"ButtonClick\">Click\
+  \ Me!</Button>`\n\n我已指定单击事件（当用户单击按钮时触发）将由 `ButtonClick` 方法处理。当您应用事件属性时，Visual Studio\
+  \ 会为您提供创建事件处理程序方法的选项；我将在下一节向您展示这种关系的另一面。\n\n### 在代码中配置控件\n\n\n"
+- "# 这依赖于一些巧妙的编译器技巧和一种名为*分部类*的 C#特性。XAML 文件中的标记会被转换并与代码隐藏文件合并，从而生成一个单一的.NET 类。起初这看起来有点奇怪，但它确实提供了一种良好的混合模型：你可以在\
+  \ XAML 中定义和配置控件，也可以在代码隐藏的 C#类中定义和配置，或者两者兼用。\n\n演示这种关系最简单的方法就是向你展示我为 XAML 文件中`Button`元素指定的事件处理程序的实现。清单\
+  \ 1-8 展示了`BlankPage.xaml.cs`文件，它是`BlankPage.xaml`的代码隐藏文件。\n\n#### 清单 1-8. BlankPage.xaml.cs\
+  \ 文件\n\n```\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\nusing Windows.UI.Xaml.Navigation;\n\
+  \nnamespace MetroGrocer {\n    public sealed partial class BlankPage : Page {\n\
+  \        public BlankPage() {\n            this.InitializeComponent();\n       \
+  \ }\n\n        protected override void OnNavigatedTo(NavigationEventArgs e) {\n\
+  \        }\n\n        private void ButtonClick(object sender, RoutedEventArgs e)\
+  \ {\n            System.Diagnostics.Debug.WriteLine(\"Button Clicked: \"\n     \
+  \           + ((Button)e.OriginalSource).Content);\n        }\n    }\n}\n```\n\n\
+  我可以在 XAML 文件中不加任何限定地引用`ButtonClick`方法，因为从 XAML 文件生成的代码会与代码隐藏文件中的 C#代码合并，从而生成一个单一的类。\n\
+  \n其结果是，当应用布局中的某个`Button`元素被点击时，我的 C# `ButtonClick`方法就会被调用。\n\n**提示：** Metro 应用没有可用的控制台，因此如果你想输出消息来帮助弄清楚应用中发生了什么，请使用静态方法`System.Diagnostics.Debug.WriteLine`。这些消息会显示在\
+  \ Visual Studio 的“输出”窗口中，但前提是你必须从“调试”菜单中选择“开始调试”来启动应用。\n\n这种关系是双向的。注意 XAML 文件中的某些元素有一个`x:Name`属性，如下所示：\n\
+  \n```\n<Button x:Name=\"FirstButton\" HorizontalAlignment=\"Center\"\n        Click=\"\
+  ButtonClick\">Click Me!</Button>\n```\n\n当你为该属性指定一个值时，编译器会创建一个变量，该变量的值就是从 XAML 元素创建的\
+  \ UI 控件。这意味着你可以用 C#代码来补充对控件的 XAML 配置，或者以编程方式更改元素的配置。在清单 1-9 中，我在`ButtonClick`方法中更改了名为`FirstButton`的按钮的配置。\n\
+  \n#### 清单 1-9. 在事件响应代码中配置控件\n\n```\nprivate void ButtonClick(object sender, RoutedEventArgs\
+  \ e) {\n    FirstButton.Content = \"Pressed\";\n    FirstButton.FontSize = 50;\n\
+  \    System.Diagnostics.Debug.WriteLine(\"Button Clicked: \"\n        + ((Button)e.OriginalSource).Content);\n\
+  }\n```\n\n我无需以任何方式限定控件名称。在这个例子中，我更改了按钮的内容和字体大小。由于这些新语句位于`Click`事件处理函数中，点击任一按钮都会导致`FirstButton`的配置发生变化。目前关于\
+  \ XAML 你需要了解的就这些。\n\n总结一下：\n\n- XAML 会被转换为代码，并与代码隐藏文件的内容合并，形成一个单一的.NET 类。\n- 你可以在\
+  \ XAML 中或在代码中配置 UI 控件。\n- 使用 XAML 可以让你使用 Visual Studio 的设计工具，这些工具相当不错。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n![图片 7](img/index-16_1.png)\n\n第 1 章 ■ 入门指南\n\n起初 XAML 可能会让你觉得冗长且难以阅读，但你很快就会习惯它。我发现使用\
+  \ XAML 比仅使用 C#代码要容易得多，尽管我承认自己花了不少时间使用 XAML 才得出这个结论。\n\n### 运行和调试 Metro 应用\n\n现在我们有了一个非常简单的\
+  \ Metro 应用，是时候关注如何运行和调试 Metro 应用了。Visual Studio 提供了三种运行 Metro 应用的方式：在本地计算机上、在模拟器上，或者在远程计算机上。\n\
+  \n本地机器的问题在于，开发用 PC 很少按照用户设备的方式配置。除非你的应用面向的是拥有类似规格平台的人群，否则在本地机器上测试无法让你获得应用实际行为的代表性视图。\n\
+  \n在远程机器上测试是最佳方法，但前提是你拥有一系列不同能力的机器来进行测试，而目前这很困难，因为可用的 Windows 8 机器非常少（尽管我有一台小型戴尔笔记本电脑，它能够顺畅运行\
+  \ Windows 8 消费者预览版，并让我调试触摸屏问题）。\n\n**T**\n\n■ **ip** 你需要在每个想要测试应用的远程机器上，从 http://preview.windows.com\
+  \ 下载并安装 *Visual Studio 11 Beta 远程工具*。\n\n最佳的折衷方案是使用 Visual Studio *模拟器*，它能够真实呈现\
+  \ Metro 体验，并允许你更改所模拟设备的能力，包括更改屏幕尺寸、模拟触摸事件以及生成合成地理位置数据。要选择模拟器，请找到 Visual Studio 工具栏上当前显示“本地计算机”的按钮，点击其右侧的小向下箭头。从弹出菜单中选择“模拟器”，如图\
+  \ 1-5 所示。\n\n***Figure 1-5.*** 选择 Visual Studio 模拟器以测试 Metro 应用*\n\n在模拟器中运行 Metro\
+  \ 应用\n\n要启动示例应用，请点击工具栏按钮（此时按钮上会显示“模拟器”），或者从“调试”菜单中选择“开始调试”。Visual Studio 将启动模拟器，并生成和部署\
+  \ Metro 应用，如图 1-6 所示。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![Image\
+  \ 8](img/index-17_1.jpg)\n\n![Image 9](img/index-17_2.jpg)\n\n## 第 1 章 入门\n\n***Figure\
+  \ 1-6.*** 使用 Visual Studio 模拟器*\n\n你可以使用模拟器右侧的按钮来更改屏幕尺寸和方向、在鼠标和触摸输入之间切换，以及合成地理位置数据。目前示例应用还非常简单，所以没有太多可看的。\n\
+  \n点击应用布局上的任意一个按钮，触发事件处理函数，并改变按钮的配置。图 1-7 显示了结果。\n\n***Figure 1-7.*** 点击示例应用中任意按钮的结果*\n\
+  \n你还会在输出窗口中看到类似如下的消息：`Button Clicked: Pressed`\n\n由于 Metro 应用正在调试器中运行，任何异常都会导致调试器中断，让你能够像在常规\
+  \ C# 项目中一样单步执行代码。你可以通过在源代码中设置断点来强制调试器中断；除了使用模拟器之外，运行和调试 Metro 应用使用的是标准的 Visual Studio\
+  \ 功能。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n**T**\n\n■ **ip** 模拟器的工作原理是在你的开发机器上创建另一个会话。这意味着你可能会在两个地方都有桌面软件，并且可能导致模拟器从你的\
+  \ Metro 应用切换到桌面。\n\n如果发生这种情况，你可以重新启动调试器以重新加载你的 Metro 应用，或者使用模拟器导航回应用本身。\n\n### 总结\n\
+  \n在本章中，我提供了本书的概述，并介绍了使用 XAML 和 C# 编写的 Metro 应用的基础知识。我对 XAML 进行了非常基础的概述，并向你展示了如何应用它来创建一个简单的示例应用。在下一章中，我将开始构建应用，添加主要的结构组件，首先从视图模型开始。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 2 章\n\n### 数据、绑定与页面\n\
+  \n在本章中，我将展示如何定义和使用构成 Metro 应用核心的数据。为此，我将大致遵循 *视图模型* 模式，该模式能够将数据与应用中负责显示数据和响应用户交互的部分清晰地分离开来。\n\
+  \n```markdown\n你可能已经熟悉来自模型-视图-控制器（MVC）和模型-视图-视图控制器（MVVC）等设计模式中的视图模型。我在这本书中不打算深入探讨这些模式的细节。\n\
+  \n关于 MVC 和 MVVC 有很多优质资料，从维基百科开始，它有一些均衡而深刻的描述。\n\n我发现使用视图模型的好处是巨大的，即使是最简单的 Metro\
+  \ 项目也值得考虑，我建议你认真考虑走同样的路。我不是模式狂热者，我坚信要采用那些能解决实际问题的模式和技术部分，并使它们适应特定项目。为此，你会发现我对视图模型的使用方式持有相当开放的态度。\n\
+  \n本章聚焦于 Metro 应用幕后的管道设施，创建一个基础，以便我在此基础上演示不同的 Metro 特性。我会慢慢开始，定义一个简单的视图模型，并演示使用数据绑定将数据从视图模型带入应用程序显示的不同技术。\n\
+  \n然后我会展示如何将应用拆分成多个页面，并将这些页面放入主布局中，根据 Metro 应用的状态切换显示哪些页面。表 2-1 提供了本章的摘要。\n\n**表\
+  \ 2-1. 章节目录摘要**\n\n| **问题** | **解决方案** | **示例代码** |\n| --- | --- | --- |\n| 创建一个可观察的类。\
+  \ | 实现 `INotifyPropertyChanged` 接口。 |  |\n| 创建一个可观察的集合。 | 使用 `ObservableCollection`\
+  \ 类。 |  |\n| 更改 Metro 应用启动时加载的页面。 | 更改 `App.xaml.cs` 中 `OnLaunched` 方法里指定的类型。 |\
+  \  |\n| 设置数据绑定的源值。 | 使用 `DataContext` 属性。 |  |\n| 创建可复用的样式和模板。 | 创建资源字典。 | 5, 6\
+  \ |\n| 将 UI 控件绑定到视图模型。 | 使用 `Binding` 关键字。 |  |\n| 在应用布局中添加另一个页面。 | 在主布局中添加一个 `Frame`，并使用\
+  \ `Navigate` 方法指定要显示的页面。 | 8, 10 |\n| 动态地将页面插入到应用布局中。 | 使用 `Frame.Navigate` 方法，可以选择向嵌入的页面传递一个上下文对象。\
+  \ |  |\n\n[www.it-ebooks.info](http://www.it-ebooks.info)\n\n# 第 2 章 ■ 数据、绑定与页面\n\
+  \n**注意** ■ 如果你正在使用 Apress.com 下载的源代码示例，并且跟随前一章的示例操作，则需要`卸载`前一章中的 Metro 示例应用。在模拟器中右键单击\
+  \ `Metrogrocer` 开始菜单磁贴，然后选择 `Uninstall`。如果你运行的应用是从不同的项目路径安装的，Visual Studio 会报错。随着你从一章进入下一章，必须执行卸载操作。\n\
+  \n### 添加视图模型\n\n一个优秀的 Metro 应用的核心是*视图模型*，使用它可以让我将应用程序数据与呈现给用户的方式分离开来。视图模型是创建易于长期增强和维护的应用的重要基础。人们很容易将某个\
+  \ UI 控件中包含的数据视为权威数据，但你很快就会发现，弄清楚数据在哪里以及如何更新会变得难以管理。\n\n首先，我在 Visual Studio 项目中新建了一个名为\
+  \ `Data` 的文件夹，并创建了两个新的类文件。第一个文件定义了 `GroceryItem` 类，它代表购物清单上的单个条目。你可以在示例代码 2-1 中看到\
+  \ `GroceryItem.cs` 的内容。\n\n***示例代码 2-1.*** `GroceryItem` 类\n\n```csharp\nusing System.ComponentModel;\n\
+  \nnamespace MetroGrocer.Data {\n\n    public class GroceryItem : INotifyPropertyChanged\
+  \ {\n\n        private string name, store;\n        private int quantity;\n\n  \
+  \      public string Name {\n            get { return name; }\n            set {\
+  \ name = value; NotifyPropertyChanged(\"Name\"); }\n        }\n\n        public\
+  \ int Quantity {\n            get { return quantity; }\n            set { quantity\
+  \ = value; NotifyPropertyChanged(\"Quantity\"); }\n        }\n\n        public string\
+  \ Store {\n            get { return store; }\n            set { store = value; NotifyPropertyChanged(\"\
+  Store\"); }\n        }\n\n        public event PropertyChangedEventHandler PropertyChanged;\n\
+  ```\n\n\n# 第 2 章 ■ 数据、绑定与页面\n\n```csharp\nprivate void NotifyPropertyChanged(string\
+  \ propName) {\n    if (PropertyChanged != null) {\n        PropertyChanged(this,\
+  \ new PropertyChangedEventArgs(propName));\n    }\n}\n}\n}\n```\n\n这个类定义了待购物品的名称、数量以及应从哪家商店购买的属性。该类唯一值得注意的一点是它是*可观察的*。Metro\
+  \ UI 控件的优点之一是它们支持数据绑定，这意味着当它们所显示的可观察数据发生变化时，控件会自动更新。\n\n通过实现 `System.ComponentModel.INotifyPropertyChanged`\
+  \ 接口可以使类成为可观察的，并在任何可观察属性被修改时触发该接口指定的 `PropertyChangedEventHandler`。\n\n我在 `Data`\
+  \ 命名空间中添加的另一个类是 `ViewModel`，它位于 `ViewModel.cs` 文件中。这个类包含用户数据和应用程序状态，清单 2-2 展示了该类的定义。\n\
+  \n#### 清单 2-2. ViewModel 类\n\n```csharp\nusing System.Collections.Generic;\nusing\
+  \ System.Collections.ObjectModel;\nusing System.ComponentModel;\n\nnamespace MetroGrocer.Data\
+  \ {\n    public class ViewModel : INotifyPropertyChanged {\n        private ObservableCollection<GroceryItem>\
+  \ groceryList;\n        private List<string> storeList;\n        private int selectedItemIndex;\n\
+  \        private string homeZipCode;\n\n        public ViewModel() {\n         \
+  \   groceryList = new ObservableCollection<GroceryItem>();\n            storeList\
+  \ = new List<string>();\n            selectedItemIndex = -1;\n            homeZipCode\
+  \ = \"NY 10118\";\n        }\n\n        public string HomeZipCode {\n          \
+  \  get { return homeZipCode; }\n            set { homeZipCode = value; NotifyPropertyChanged(\"\
+  HomeZipCode\"); }\n        }\n\n        public int SelectedItemIndex {\n       \
+  \     get { return selectedItemIndex; }\n            set {\n                selectedItemIndex\
+  \ = value; NotifyPropertyChanged(\"SelectedItemIndex\");\n            }\n      \
+  \  }\n\n        public ObservableCollection<GroceryItem> GroceryList {\n       \
+  \     get {\n                return groceryList;\n            }\n        }\n\n \
+  \       public List<string> StoreList {\n            get {\n                return\
+  \ storeList;\n            }\n        }\n\n        public event PropertyChangedEventHandler\
+  \ PropertyChanged;\n\n        private void NotifyPropertyChanged(string propName)\
+  \ {\n            if (PropertyChanged != null) {\n                PropertyChanged(this,\
+  \ new PropertyChangedEventArgs(propName));\n            }\n        }\n    }\n}\n\
+  ```\n\n这个简单视图模型中最关键的部分是表示购物清单的 `GroceryItem` 对象集合。我希望该清单是可观察的，这样对清单所做的更改就会自动更新到应用程序的用户界面中。\n\
+  \n为此，我使用了 `System.Collections.ObjectModel` 命名空间中的 `ObservableCollection`。这个类实现了集合的基本功能，并能在列表项被添加、删除或替换时发出事件。\n\
+  \n`ObservableCollection` 类在其所包含的某个对象的数据值被修改时不会发出事件，但通过创建可观察的 `GroceryList` 对象的可观察集合，我确保了*任何*对购物清单的更改都会导致用户界面的更新。\n\
+  \n`ViewModel` 类也实现了 `INotifyPropertyChanged`，因为视图模型中有两个可观察属性。第一个是 `HomeZipCode`，属于用户数据，我将在第\
+  \ 3 章中使用它来演示如何创建 *flyouts*。第二个可观察属性是 `SelectedItemIndex`，它是应用程序状态的一部分，用于记录用户当前选中了购物清单中的哪一项（如果有的话）。\n\
+  \n这是一个非常简单的视图模型，正如我所说，我在项目中对于视图模型的结构持比较宽松的看法。尽管如此，它包含了演示如何使用数据绑定来自动更新 Metro UI 控件所需的所有要素。\n\
+  \n### 添加主页面\n\n既然已经定义了视图模型，就可以开始构建用户界面了。第一步是添加应用程序的主页面。我理解 Visual Studio 为什么会生成一个名为\
+  \ `BlankPage` 的页面，但一旦选择了模板，这个名称就不再有实际意义，所以我的第一步是添加一个名称更合理的页面。\n\n\n**提示：** 我不会再使用\
+  \ `BlankPage.xaml` 了，你可以把它从项目中删除。\n\n我喜欢使用结构清晰的项目布局，所以在项目中添加了一个名为 `Pages` 的新文件夹。然后通过右键单击\
+  \ `Pages` 文件夹，从弹出菜单中选择“添加 ➤ 新建项”，并选择“空白页”模板，添加了一个名为 `ListPage.xaml` 的新页面。Visual\
+  \ Studio 会创建 XAML 文件及其代码隐藏文件 `ListPage.xaml.cs`。\n\n**提示：** 如果你是 XAML 应用开发的新手，需要理解一点：通常你不会按照我描述示例应用时的操作顺序来工作。相反，XAML\
+  \ 方式支持更迭代的风格——你可以先用 XAML 声明一些控件，再添加一些代码来支持它们，也许还会定义一些样式以减少标记中的重复。这比我在书中呈现的流程要自然得多，但很难在书里完整捕捉到基于\
+  \ XAML 的开发那种来回迭代的特性。\n\n我希望将 `ListPage.xaml` 设置为 Metro 应用启动时加载的页面，这需要更新 `App.xaml.cs`，如清单\
+  \ 2-3 所示。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 2 章 ■ 数据、绑定与页面\n\
+  \n**清单 2-3.** 更新 `App.xaml.cs` 以使用 `ListPage`\n\n```csharp\nusing Windows.ApplicationModel;\n\
+  using Windows.ApplicationModel.Activation;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  \nnamespace MetroGrocer {\n    sealed partial class App : Application {\n      \
+  \  public App() {\n            this.InitializeComponent();\n            this.Suspending\
+  \ += OnSuspending;\n        }\n\n        protected override void OnLaunched(LaunchActivatedEventArgs\
+  \ args) {\n            if (args.PreviousExecutionState == ApplicationExecutionState.Terminated)\
+  \ {\n                //TODO: 从之前挂起的应用程序加载状态\n            }\n\n            // 创建一个\
+  \ Frame 作为导航上下文，并导航到第一个页面\n            var rootFrame = new Frame();\n          \
+  \  rootFrame.Navigate(typeof(Pages.ListPage));\n\n            // 将框架放入当前窗口，并确保它处于活动状态\n\
+  \            Window.Current.Content = rootFrame;\n            Window.Current.Activate();\n\
+  \        }\n\n        void OnSuspending(object sender, SuspendingEventArgs e) {\n\
+  \            //TODO: 保存应用程序状态并停止任何后台活动\n        }\n    }\n}\n```\n\n暂时不用担心这个类的其余部分。我将在第\
+  \ 5 章解释如何响应 Metro 应用的生命周期时再回过头来讨论它。\n\n#### 编写代码\n\n要解释我是如何创建示例应用的，最简单的方式是按照与通常项目创建顺序相反的顺序来呈现内容。为此，我将从\
+  \ `ListPage.xaml.cs` 代码隐藏文件开始。该文件的内容，以及我对 Visual Studio 默认内容的添加部分，如清单 2-4 所示。\n\n\
+  **清单 2-4.** `ListPage.xaml.cs` 文件\n\n```csharp\nusing MetroGrocer.Data;\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Navigation;\n\nnamespace MetroGrocer.Pages {\n    public sealed\
+  \ partial class ListPage : Page {\n        ViewModel viewModel;\n\n        public\
+  \ ListPage() {\n            viewModel = new ViewModel();\n            viewModel.StoreList.Add(\"\
+  Whole Foods\");\n            viewModel.StoreList.Add(\"Kroger\");\n            viewModel.StoreList.Add(\"\
+  Costco\");\n            viewModel.StoreList.Add(\"Walmart\");\n            viewModel.GroceryList.Add(new\
+  \ GroceryItem { Name = \"Apples\",\n                Quantity = 4, Store = \"Whole\
+  \ Foods\" });\n            viewModel.GroceryList.Add(new GroceryItem { Name = \"\
+  Hotdogs\",\n                Quantity = 12, Store = \"Costco\" });\n            viewModel.GroceryList.Add(new\
+  \ GroceryItem { Name = \"Soda\",\n                Quantity = 2, Store = \"Costco\"\
+  \ });\n            viewModel.GroceryList.Add(new GroceryItem { Name = \"Eggs\",\n\
+  \                Quantity = 12, Store = \"Kroger\" });\n\n            this.InitializeComponent();\n\
+  \            this.DataContext = viewModel;\n        }\n\n        protected override\
+  \ void OnNavigatedTo(NavigationEventArgs e) {\n        }\n\n        private void\
+  \ ListSelectionChanged(object sender, SelectionChangedEventArgs e) {\n         \
+  \   viewModel.SelectedItemIndex = groceryList.SelectedIndex;\n        }\n    }\n\
+  }\n```\n\n**注意：** 如果此时编译应用，你会收到一个错误，因为我引用了一个尚未添加的 `groceryList` 控件。你应该等到“运行应用程序”一节，届时所有内容才会就位。\n\
+  \n`ListPage` 类的构造函数创建了一个新的 `ViewModel` 对象，并用一些示例数据填充它。该类中最有趣的语句是：\n\n`this.DataContext\
+  \ = viewModel;`\n\nMetro UI 控件的核心是对 *数据绑定* 的支持，通过它我可以将视图模型中的内容显示到 UI 控件中。为此，我必须指定数据的源。`DataContext`\
+  \ 属性指定了 UI 控件及其所有子控件绑定数据的源。我可以使用 `this` 关键字为整个布局设置 `DataContext`，因为 `ListPage` 类由代码隐藏内容与\
+  \ XAML 内容合并而成，这意味着 `this` 引用的是包含所有 XAML 声明控件的 `Page` 对象。\n\n我做的最后一项添加是定义一个方法，用于处理\
+  \ `ListView` 控件的 `SelectionChanged` 事件。`ListView` 控件将用于显示购物清单中的条目。在定义 XAML 时，我会进行安排，使得当用户选择其中某个条目时调用此方法。该方法根据\
+  \ `ListView` 控件的 `SelectedIndex` 属性设置视图模型中的 `SelectedItemIndex` 属性。由于 `SelectedItemIndex`\
+  \ 属性是可观察的，当用户进行选择时，我的应用程序的其他部分可以收到通知。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 2 章 ■ 数据、绑定与页面\n\n### 添加资源字典\n\n在第 1 章中，我解释了 Visual Studio 创建的 `StandardStyles.xaml`\
+  \ 文件定义了一些 Metro 应用中使用的 XAML 样式和模板。定义这样的样式是个好主意，因为它意味着你可以在一个地方应用更改，而不必逐一追踪所有直接应用到\
+  \ UI 控件的颜色或字体设置。我的示例项目需要一些标准样式和模板。为此，我创建了一个名为 `Resources` 的新文件夹，并使用资源字典项模板创建了一个名为\
+  \ `GrocerResourceDictionary.xaml` 的新文件。该文件的内容如清单 2-5 所示。\n\n**提示：** 正如我在第 1 章中解释的，Microsoft\
+  \ 禁止向 `StandardStyles.xaml` 添加样式。你必须创建自己的资源字典。\n\n**清单 2-5.** 定义资源字典\n\n```xml\n\
+  <ResourceDictionary\n    xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\"\
+  \n    xmlns:x=\"http://schemas.microsoft.com/winfx/2006/xaml\">\n\n    <ResourceDictionary.MergedDictionaries>\n\
+  \        <ResourceDictionary Source=\"/Common/StandardStyles.xaml\" />\n    </ResourceDictionary.MergedDictionaries>\n\
+  \n    <SolidColorBrush x:Key=\"AppBackgroundColor\" Color=\"#3E790A\"/>\n\n    <Style\
+  \ x:Key=\"GroceryListItem\" TargetType=\"TextBlock\"\n           BasedOn=\"{StaticResource\
+  \ BasicTextStyle}\" >\n        <Setter Property=\"FontSize\" Value=\"45\"/>\n  \
+  \      <Setter Property=\"FontWeight\" Value=\"Light\"/>\n        <Setter Property=\"\
+  Margin\" Value=\"10, 0\"/>\n        <Setter Property=\"VerticalAlignment\" Value=\"\
+  Center\"/>\n    </Style>\n\n    <DataTemplate x:Key=\"GroceryListItemTemplate\"\
+  >\n        <StackPanel Orientation=\"Horizontal\">\n            <TextBlock Text=\"\
+  {Binding Quantity}\"\n                       Style=\"{StaticResource GroceryListItem}\"\
+  \ Width=\"50\"/>\n            <TextBlock Text=\"{Binding Name}\"\n             \
+  \          Style=\"{StaticResource GroceryListItem}\" Width=\"200\"/>\n        \
+  \    <TextBlock Text=\"{Binding Store}\"\n                       Style=\"{StaticResource\
+  \ GroceryListItem}\" Width=\"300\"/>\n        </StackPanel>\n    </DataTemplate>\n\
+  </ResourceDictionary>\n```\n\n本书中我不打算深入讨论样式和模板的细节，但我会解释我在这个文件中做了什么，因为它将为后面的清单提供一些背景。最简单的声明是这个：\n\
+  \n```xml\n<SolidColorBrush x:Key=\"AppBackgroundColor\" Color=\"#3E790A\"/>\n```\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 2 章 ■ 数据、绑定与页面\n\nMetro\
+  \ 应用的默认配色方案是黑底白字，我不太喜欢。要改变这一点，第一步是定义一种不同的颜色——这正是此元素的作用，它将一种绿色色调与键 `AppBackgroundColor`\
+  \ 关联起来。稍后创建 XAML 布局时，你会看到我通过这个键来应用此颜色。\n\n下一个声明是针对样式的，它由多个属性的值组成：\n\n```xml\n…\n\
+  <Style x:Key=\"GroceryListItem\" TargetType=\"TextBlock\"\nBasedOn=\"{StaticResource\
+  \ BasicTextStyle}\" >\n  <Setter Property=\"FontSize\" Value=\"45\"/>\n  <Setter\
+  \ Property=\"FontWeight\" Value=\"Light\"/>\n  <Setter Property=\"Margin\" Value=\"\
+  10, 0\"/>\n  <Setter Property=\"VerticalAlignment\" Value=\"Center\"/>\n</Style>\n\
+  …\n```\n\n这个名为 `GroceryListItem` 的样式定义了多个属性的值：`FontSize`、`FontWeight` 等。但请注意，我在声明样式时使用了\
+  \ `BasedOn` 属性。这让我能够继承另一个样式中定义的所有值。在这里，我继承了微软在 `StandardStyles.xaml` 文件中定义的 `BasicTextStyle`\
+  \ 样式。在像这样派生新样式之前，我必须先将其他资源字典文件引入作用域，具体做法是使用以下声明：\n\n```xml\n<ResourceDictionary.MergedDictionaries>\n\
+  \  <ResourceDictionary Source=\"/Common/StandardStyles.xaml\" />\n</ResourceDictionary.MergedDictionaries>\n\
+  ```\n\n你可以按这种方式导入任意数量的文件，但导入必须在根据这些文件的内容派生样式之前完成。\n\n最后一个声明是数据模板，通过它可以定义一个元素层级，用于表示数据源中的每一项。你可能已经猜到，我的数据源将是视图模型中的杂货项集合。集合中的每一项将由一个包含三个\
+  \ `TextBlock` 控件的 `StackPanel` 来表示。请注意以粗体标记的两个属性：\n\n```xml\n…\n<DataTemplate x:Key=\"\
+  GroceryListItemTemplate\">\n  <StackPanel Orientation=\"Horizontal\">\n    <TextBlock\
+  \ Text=\"{Binding Quantity}\"\n               Style=\"{StaticResource GroceryListItem}\"\
+  \ Width=\"50\"/>\n    <TextBlock Text=\"{Binding Name}\"\n               Style=\"\
+  {StaticResource GroceryListItem}\" Width=\"200\"/>\n    <TextBlock Text=\"{Binding\
+  \ Store}\"\n               Style=\"{StaticResource GroceryListItem}\" Width=\"300\"\
+  />\n  </StackPanel>\n</DataTemplate>\n…\n```\n\n`Text` 属性的值很重要。`Binding` 关键字告诉运行时，我希望\
+  \ `Text` 属性的值从该控件的 `DataContext` 中获取。在前一节中，我已将视图模型指定为此数据源；而指定 `Quantity` 则是告诉运行时，我要使用模板所展示对象的\
+  \ `Quantity` 属性。通过在代码隐藏文件中设置 `DataContext` 属性，我指明了宏观层面（“将我的视图模型用作绑定数据源”），而 `Binding`\
+  \ 关键字则让我能够指定细粒度的信息（“显示这个特定属性的值”）。等我处理主 XAML 文件时，就能将两者连接起来，从而使运行时知道应该使用视图模型的哪一部分来获取各个属性的值。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 2 章 ■ 数据、绑定与页面\n\n我标记的另一个属性没那么有趣，但仍然有用。对于\
+  \ `Style` 属性，我指定要使用一个名为 GroceryListItem 的 `StaticResource`。`StaticResource` 关键字告诉运行时，我正在寻找的资源已经被定义过了。我用的是刚才定义的\
+  \ `GroceryListItem` 样式。这样做的好处是，我可以在一个地方更改三个 `TextBlock` 控件的外观，并且可以轻松地为想要具有相似外观的控件派生新样式。最后一步是将自定义资源字典添加到\
+  \ `App.xaml` 中，使其在应用程序中可用，如清单 2-6 所示。\n\n#### 清单 2-6. 将自定义资源字典添加到 `App.xaml` 文件\n\
+  \n```xml\n<Application\n  x:Class=\"MetroGrocer.App\"\n>\n  <Application.Resources>\n\
+  \    <ResourceDictionary>\n      <ResourceDictionary.MergedDictionaries>\n```\n\n\
+  \n```xml\n<ResourceDictionary Source=\"Common/StandardStyles.xaml\" />\n<ResourceDictionary\
+  \ Source=\"Resources/GrocerResourceDictionary.xaml\" />\n</ResourceDictionary.MergedDictionaries>\n\
+  </ResourceDictionary>\n</Application.Resources>\n</Application>\n```\n\n**注意**\n\
+  \n■\n\n后续章节中，我不会展示资源字典里创建的所有样式，除非新增的样式与我所讲解的功能相关。你可以从本书附带的源代码（可在 Apress.com 获取）中获得完整的样式列表。\n\
+  \n### 编写 XAML\n\n现在我已经准备好了代码隐藏文件和资源字典，接下来可以着手编写 XAML 来声明构成应用布局的控件了。清单 2-7 展示了 `ListView.xaml`\
+  \ 文件的内容。\n\n**清单 2-7.** `ListView.xaml` 文件\n\n```xml\n<Page\n    x:Class=\"MetroGrocer.Pages.ListPage\"\
+  \n    mc:Ignorable=\"d\">\n    <Grid Background=\"{StaticResource AppBackgroundColor}\"\
+  >\n        <Grid.RowDefinitions>\n            <RowDefinition/>\n            <RowDefinition/>\n\
+  \        </Grid.RowDefinitions>\n        <Grid.ColumnDefinitions>\n            <ColumnDefinition/>\n\
+  \            <ColumnDefinition/>\n        </Grid.ColumnDefinitions>\n        <StackPanel\
+  \ Grid.RowSpan=\"2\">\n            <TextBlock Style=\"{StaticResource HeaderTextStyle}\"\
+  \ Margin=\"10\"\n                       Text=\"Grocery List\"/>\n            <ListView\
+  \ x:Name=\"groceryList\" Grid.RowSpan=\"2\"\n                      ItemsSource=\"\
+  {Binding GroceryList}\"\n                      ItemTemplate=\"{StaticResource GroceryListItemTemplate}\"\
+  \n                      SelectionChanged=\"ListSelectionChanged\" />\n        </StackPanel>\n\
+  \        <StackPanel Orientation=\"Vertical\" Grid.Column=\"1\">\n            <TextBlock\
+  \ Style=\"{StaticResource HeaderTextStyle}\" Margin=\"10\"\n                   \
+  \    Text=\"Item Detail\"/>\n        </StackPanel>\n        <StackPanel Orientation=\"\
+  Vertical\" Grid.Column=\"1\" Grid.Row=\"1\">\n            <TextBlock Style=\"{StaticResource\
+  \ HeaderTextStyle}\" Margin=\"10\"\n                       Text=\"Store Detail\"\
+  />\n        </StackPanel>\n    </Grid>\n</Page>\n```\n\n可以看到，我将 `Grid` 控件的 `Background`\
+  \ 属性设置为了资源字典中指定的颜色。此外，我配置了 Visual Studio 定义的 `Grid` 控件，利用 `Grid.RowDefinitions`\
+  \ 和 `Grid.ColumnDefinitions` 元素将其划分为两个等宽的列，每列又包含两个等高的行。\n\n对于布局的左侧，我添加了一个 `StackPanel`，并设置它跨两行、占据左半部分布局：\n\
+  \n```xml\n<StackPanel Grid.RowSpan=\"2\">\n```\n\n这个 `StackPanel` 包含一个用于显示标题的 `TextBlock`\
+  \ 和一个稍后会讲到的 `ListView`。对于屏幕右侧，我添加了两个 `StackPanel`，每个行中各一个。我使用 `Grid.Row` 和 `Grid.Column`\
+  \ 属性指定了每个面板所属的行和列。这些属性使用从零开始的索引，没有设置这些属性的控件会被放在第一行第一列。图 2-1 展示了布局在 Visual Studio\
+  \ 设计图面上的样子。\n\n设计图面无法显示动态生成的内容，这就是图中看不到视图模型数据的原因。动态内容将显示在 `ListView` 控件中。顾名思义，`ListView`\
+  \ 以列表形式显示一组项。下面三个 XAML 属性规定了具体实现方式：\n\n```xml\n<ListView x:Name=\"groceryList\"\
+  \ Grid.RowSpan=\"2\"\n          ItemsSource=\"{Binding GroceryList}\"\n        \
+  \  ItemTemplate=\"{StaticResource GroceryListItemTemplate}\"\n          SelectionChanged=\"\
+  ListSelectionChanged\" />\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n第 2 章 ■ 数据、绑定和页面\n\n![图 10](img/index-29_1.png)\n\n**图 2-1.** Visual Studio 设计图面上显示的\
+  \ XAML 布局的静态部分\n\n我利用这些属性来弥合宏观层面的 `DataContext` 属性与模板中微观属性之间的差距。`ItemsSource` 属性告知\
+  \ `ListView` 控件应该从何处获取它需要显示的项集合。值为 `GroceryList` 的 `Binding` 关键字告知 `ListView`：它应该显示我在代码隐藏文件中设置的\
+  \ `DataContext` 对象的 `GroceryList` 属性的内容。\n\n\n\n# 第 2 章 ■ 数据、绑定与页面\n\n`ItemTemplate`\
+  \ 属性告诉 `ListView` 应该如何显示来自 `ItemSource` 的每个项。`StaticResource` 关键字和 `GroceryListItemTemplate`\
+  \ 值表示将使用我在资源字典中指定的数据模板，这意味着 `ViewModel.GroceryList` 集合中的每一项都会生成一个新的 `StackPanel`，其中包含三个\
+  \ `TextBlock` 元素。\n\n最后一个属性将我曾在代码隐藏文件中定义的事件处理程序方法与 `ListView` 控件触发的 `SelectionChanged`\
+  \ 事件关联起来。\n\n**T**\n\n■ **提示** 你可以使用 Visual Studio 的属性窗口或查阅 Microsoft API 文档来获取控件定义的事件列表。创建带有正确参数的处理程序方法最简单的方法是让\
+  \ XAML 编辑器在自动完成过程中为你生成它们。\n\n### 运行应用程序\n\nVisual Studio 设计图面只能显示布局中静态的部分。查看动态内容的唯一方法是运行应用程序。因此，要查看\
+  \ XAML 和 C# 如何协同工作，请从 Visual Studio 的 `Debug` 菜单中选择 `Start Debugging`。Visual Studio\
+  \ 将生成项目并将应用程序推送到模拟器。你可以在图 2-2 中看到结果。\n\n你可以看到数据绑定如何将视图模型中的项添加到 `ListView` 控件，以及我如何在资源字典中定义的模板被用于格式化这些项。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图 11](img/index-30_1.jpg)\n\
+  \n***图 2-2.** 在模拟器中运行示例应用程序*\n\nMetro UI 控件具有许多内置行为。例如，当鼠标移动到项上时，它们会以较浅的色调显示（你可以在图\
+  \ 2-2 中看到），而当用户单击选择某个项时，则会以不同的色调显示。控件使用的所有样式都可以更改，但为了简单起见，我将坚持使用默认设置。\n\n### 将其他页面插入布局\n\
+  \n你不必将所有控件和代码都放在一个 XAML 文件及其代码隐藏文件中。为了使项目更易于管理，你可以创建多个页面，并在应用程序中将它们组合在一起。作为一个简单的演示，我在项目的\
+  \ `Pages` 文件夹中创建了一个名为 `NoItemSelected.xaml` 的新页面。清单 2-8 显示了此文件的内容。\n\n***清单 2-8.***\
+  \ NoItemSelected.xaml 文件\n\n```xml\n<Page\n  x:Class=\"MetroGrocer.Pages.NoItemSelected\"\
+  \n  mc:Ignorable=\"d\">\n  <Grid Background=\"{StaticResource AppBackgroundColor}\"\
+  \ Margin=\"10\">\n    <TextBlock Style=\"{StaticResource HeaderTextStyle}\"\n  \
+  \             FontSize=\"30\" Text=\"No Item Selected\"/>\n  </Grid>\n</Page>\n\
+  ```\n\nf\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图 12](img/index-31_1.png)\n\
+  \n这是一个非常简单的页面——简单到你通常不需要创建这样的页面，因为它只显示一些静态文本。但它有助于演示一个重要的 Metro 应用程序功能，允许我将应用程序分解为可管理的部分。将页面添加到主应用程序布局的关键是\
+  \ `Frame` 控件，我已将其添加到 `ListView.xaml` 布局中，如清单 2-9 所示。\n\n***清单 2-9.*** 将 Frame 控件添加到主应用程序布局\n\
+  \n```xml\n<StackPanel Orientation=\"Vertical\" Grid.Column=\"1\">\n  <TextBlock\
+  \ Style=\"{StaticResource HeaderTextStyle}\" Margin=\"10\"\n             Text=\"\
+  Item Detail\"/>\n  <Frame x:Name=\"ItemDetailFrame\"/>\n</StackPanel>\n```\n\n`Frame`\
+  \ 是 `Page` 的占位符，我在代码隐藏文件中使用 `Navigate` 方法告诉 `Frame` 要显示哪个页面，如清单 2-10 所示。\n\n***清单\
+  \ 2-10.*** 指定 Frame 显示的页面\n\n```csharp\nusing MetroGrocer.Data;\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Navigation;\n\nnamespace MetroGrocer.Pages {\n    public sealed\
+  \ partial class ListPage : Page {\n        ViewModel viewModel;\n\n        public\
+  \ ListPage() {\n            viewModel = new ViewModel();\n            // … 为简洁起见，测试数据已移除\n\
+  \            this.InitializeComponent();\n            this.DataContext = viewModel;\n\
+  \            ItemDetailFrame.Navigate(typeof(NoItemSelected));\n        }\n    }\n\
+  }\n```\n\n\n\n```csharp\nprotected override void OnNavigatedTo(NavigationEventArgs\
+  \ e) {\n\n}\n\nprivate void ListSelectionChanged(object sender, SelectionChangedEventArgs\
+  \ e) {\n\nviewModel.SelectedItemIndex = groceryList.SelectedIndex;\n\n***Figure\
+  \ 2-3.** Inserting another page into the layout*\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \nCHAPTER 2 ■ DATA, BinDing, AnD PAgEs\n\n}\n\n}\n}\n```\n\n`Navigate` 方法的参数是一个\
+  \ `System.Type`，表示要加载的 `Page` 类，而获取 `System.Type` 最简单的方式是使用 `typeof` 关键字。`Navigate`\
+  \ 方法会实例化 `Page` 对象（请记住，XAML 和代码隐藏文件组合在一起会创建 `Page` 的一个子类），然后将结果插入到布局中，如图 2-3 所示。\n\
+  \n### 动态插入页面到布局中\n\n你也可以使用 `Frame`，根据应用的状态动态地将不同的页面插入到布局中。\n\n为了演示这一点，我在 `Pages`\
+  \ 文件夹中创建了一个名为 `ItemDetail.xaml` 的新 `Page`，其内容如清单 2-11 所示。（该文件依赖于我的自定义字典中的样式；你可以在本章的源代码下载中看到我是如何定义它们的。）\n\
+  \n***清单 2-11.*** ItemDetail.xaml 页面\n\n```xml\n<Page\n  x:Class=\"MetroGrocer.Pages.ItemDetail\"\
+  \n  mc:Ignorable=\"d\">\n  <Grid Background=\"{StaticResource AppBackgroundColor}\"\
+  >\n    <Grid.RowDefinitions>\n      <RowDefinition Height=\"Auto\" />\n      <RowDefinition\
+  \ Height=\"Auto\"/>\n      <RowDefinition Height=\"Auto\"/>\n    </Grid.RowDefinitions>\n\
+  \    <Grid.ColumnDefinitions>\n      <ColumnDefinition Width=\"Auto\"/>\n      <ColumnDefinition\
+  \ Width=\"*\"/>\n    </Grid.ColumnDefinitions>\n    <TextBlock Text=\"Name:\" Style=\"\
+  {StaticResource ItemDetailText}\" />\n    <TextBlock Text=\"Quantity:\" Style=\"\
+  {StaticResource ItemDetailText}\"\n               Grid.Row=\"1\"/>\n    <TextBlock\
+  \ Text=\"Store:\" Style=\"{StaticResource ItemDetailText}\"\n               Grid.Row=\"\
+  2\"/>\n    <TextBox x:Name=\"ItemDetailName\"\n             Style=\"{StaticResource\
+  \ ItemDetailTextBox}\"\n             TextChanged=\"HandleItemChange\"\n        \
+  \     Grid.Column=\"1\"/>\n    <TextBox x:Name=\"ItemDetailQuantity\"\n        \
+  \     Style=\"{StaticResource ItemDetailTextBox}\"\n             TextChanged=\"\
+  HandleItemChange\"\n             Grid.Row=\"1\" Grid.Column=\"1\"/>\n    <ComboBox\
+  \ x:Name=\"ItemDetailStore\"\n              Style=\"{StaticResource ItemDetailStore}\"\
+  \n              Grid.Column=\"1\" Grid.Row=\"2\"\n              ItemsSource=\"{Binding\
+  \ StoreList}\"\n              SelectionChanged=\"HandleItemChange\"\n          \
+  \    DisplayMemberPath=\"\" />\n  </Grid>\n</Page>\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n第 2 章 ■ 数据、绑定和页面\n\n这个 `Page` 的布局基于一个网格，包含文本标签和输入控件，允许用户编辑杂货清单中某个条目的详细信息，稍后我将在代码隐藏文件中设置这些详细信息。\n\
+  \n**提示** 我使用一个 `ComboBox` 控件向用户呈现商店列表，该列表直接从视图模型中填充。我将 `ItemSource` 属性设置为控件绑定到视图模型中的\
+  \ `StoreList` 属性，但 `ComboBox` 控件需要告知它从正在处理的对象集合中显示哪个属性。由于我的商店列表只是一个字符串数组，我必须通过将\
+  \ `DisplayMemberPath` 属性设置为空字符串来解决这个问题。\n\n### 在页面之间切换\n\n现在我有了两个页面，我可以根据应用状态的变化在它们之间切换。当用户尚未从\
+  \ `ListView` 中选择条目时，我将显示 `NoItemSelected` 页面；当用户做出选择时，则显示 `ItemDetail` 页面。清单 2-12\
+  \ 展示了 `ListPage.xaml.cs` 文件中为实现这一功能而添加的内容。\n\n***清单 2-12.*** 根据应用状态显示页面\n\n```csharp\n\
+  …\npublic ListPage() {\n    viewModel = new ViewModel();\n    // …test data removed\
+  \ for brevity\n    this.InitializeComponent();\n    this.DataContext = viewModel;\n\
+  \    ItemDetailFrame.Navigate(typeof(NoItemSelected));\n    viewModel.PropertyChanged\
+  \ += (sender, args) => {\n        if (args.PropertyName == \"SelectedItemIndex\"\
+  ) {\n            if (viewModel.SelectedItemIndex == -1) {\n                ItemDetailFrame.Navigate(typeof(NoItemSelected));\n\
+  \            } else {\n                ItemDetailFrame.Navigate(typeof(ItemDetail),\
+  \ viewModel);\n            }\n        }\n    };\n}\n…\n```\n\n\n# 我仍然默认显示 `NoItemSelected`\
+  \ 页面，因为这反映了我应用的初始状态。当应用首次启动时，用户尚未进行任何选择。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 2 章 ■ 数据、绑定与页面\n\n额外添加的代码为视图模型定义的 `PropertyChanged` 事件注册了一个处理程序。该事件同样被 XAML\
+  \ 控件的数据绑定功能使用，通过直接注册处理程序，我能够在代码隐藏文件中响应视图模型中的属性变化。处理该事件时接收到的事件参数会通过 `PropertyName`\
+  \ 属性告知我哪个属性发生了变化。如果 `SelectedItemIndex` 属性发生了变化，我就使用 `Frame.Navigate` 方法来显示 `NoItemSelected`\
+  \ 或 `ItemDetail` 页面。\n\n注意，在显示 `ItemDetail` 页面时，我将视图模型对象作为参数传递给了 `Navigate` 方法：\n\
+  \n`ItemDetailFrame.Navigate(typeof(ItemDetail), viewModel);`\n\n该参数是将上下文传递给所显示页面的途径。下一节将展示如何使用这个对象。\n\
+  \n### 实现嵌入式页面\n\n当然，仅为 `ItemDetail` 页面定义 XAML 是不够的。我还需要编写代码来显示所选项目的详细信息，并允许用户进行修改。**清单\
+  \ 2-13** 展示了实现此功能的 `ItemDetail.xaml.cs` 代码隐藏文件。\n\n***清单 2-13.*** `ItemDetail.xaml.cs`\
+  \ 代码隐藏文件\n\n```\nusing System;\nusing MetroGrocer.Data;\nusing Windows.UI.Xaml;\n\
+  using Windows.UI.Xaml.Controls;\nusing Windows.UI.Xaml.Navigation;\n\nnamespace\
+  \ MetroGrocer.Pages {\n    public sealed partial class ItemDetail : Page {\n   \
+  \     private ViewModel viewModel;\n\n        public ItemDetail() {\n          \
+  \  this.InitializeComponent();\n        }\n\n        protected override void OnNavigatedTo(NavigationEventArgs\
+  \ e) {\n            viewModel = e.Parameter as ViewModel;\n            this.DataContext\
+  \ = viewModel;\n            viewModel.PropertyChanged += (sender, eventArgs) =>\
+  \ {\n                if (eventArgs.PropertyName == \"SelectedItemIndex\") {\n  \
+  \                  if (viewModel.SelectedItemIndex == -1) {\n                  \
+  \      SetItemDetail(null);\n                    } else {\n                    \
+  \    SetItemDetail(viewModel.GroceryList[viewModel.SelectedItemIndex]);\n      \
+  \              }\n                }\n            };\n            SetItemDetail(viewModel.GroceryList[viewModel.SelectedItemIndex]);\n\
+  \        }\n\n        private void SetItemDetail(GroceryItem item) {\n         \
+  \   ItemDetailName.Text = (item == null) ? \"\" : item.Name;\n            ItemDetailQuantity.Text\
+  \ = (item == null) ? \"\" : item.Quantity.ToString();\n            if (item != null)\
+  \ {\n                ItemDetailStore.SelectedItem = item.Store;\n            } else\
+  \ {\n                ItemDetailStore.SelectedIndex = -1;\n            }\n      \
+  \  }\n\n        private void HandleItemChange(object sender, RoutedEventArgs e)\
+  \ {\n            if (viewModel.SelectedItemIndex > -1) {\n                GroceryItem\
+  \ selectedItem = viewModel.GroceryList[viewModel.SelectedItemIndex];\n         \
+  \       if (sender == ItemDetailName) {\n                    selectedItem.Name =\
+  \ ItemDetailName.Text;\n                } else if (sender == ItemDetailQuantity)\
+  \ {\n                    int intVal;\n                    bool parsed = Int32.TryParse(ItemDetailQuantity.Text,\
+  \ out intVal);\n                    if (parsed) {\n                        selectedItem.Quantity\
+  \ = intVal;\n                    }\n                } else if (sender == ItemDetailStore)\
+  \ {\n                    string store = (String)((ComboBox)sender).SelectedItem;\n\
+  \                    if (store != null) {\n                        viewModel.GroceryList[viewModel.SelectedItemIndex].Store\
+  \ = store;\n                    }\n                }\n            }\n        }\n\
+  \    }\n}\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图片 13](img/index-35_1.png)\n\
+  \n*图 2-4. 显示 `ItemDetail` 页面*\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n`SetItemDetail` 方法设置 UI 控件的内容以显示所选购物清单项目的详细信息，而 `HandleItemChange` 方法在用户更改某个控件的内容时更新该项目。\n\
+  \n此清单中值得注意的部分是 `OnNavigatedTo` 方法（以粗体标记）。当显示 `ItemDetail` 页面时会调用此方法，而我传递给 `Frame.Navigate`\
+  \ 方法的对象可通过事件参数的 `Parameter` 属性获得。图 2-4 展示了布局中的 `ItemDetail` 页面。\n\n\n# 通过以这种方式传递视图模型对象，我能够确保所有页面都使用相同的数据，同时还能将应用拆分为可管理的部分。\n\
+  \n### 小结\n\n在本章中，我演示了如何在 Metro 应用中创建视图模型并使其可观察，从而利用数据绑定让应用的布局与视图模型数据保持同步。这是构建健壮且易于维护的\
+  \ Metro 应用的关键技术。我还展示了如何通过创建页面将应用分解为可管理的块，以及如何使用 `Frame` 将这些页面作为主布局的一部分来显示。在下一章中，我将介绍如何创建\
+  \ Metro 应用中最重要的一些控件：`AppBar`、`NavBar` 和浮出控件。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n# 第 3 章：应用栏、浮出控件与导航\n\n在本章中，我将演示如何创建和使用 Metro 用户体验中必不可少的用户交互组件。应用栏（`AppBar`）和导航栏（`NavBar`）让用户能够与内容和功能进行交互，并在应用内进行导航。我还会介绍如何创建浮出控件，这些弹出窗口通常用于响应用户与\
+  \ `AppBar` 的交互，以收集用户输入。表 3-1 提供了本章摘要。\n\n> **注意：** 如果你正在使用从 Apress.com 下载的源代码跟随示例操作，则需要卸载上一章中的示例\
+  \ Metro 应用。在模拟器中右键单击 MetroGrocer 开始菜单磁贴，然后选择“卸载”。如果运行的应用是从不同的项目路径安装的，Visual Studio\
+  \ 会报错。随着章节推进，你必须先卸载旧版本。\n\n*表 3-1：本章摘要*\n\n| 问题 | 解决方案 | 代码清单 |\n|------|----------|----------|\n\
+  | 添加 `AppBar`。 | 在 XAML 的 `Page.BottomAppBar` 属性中声明一个 `AppBar` 控件。 | |\n| 向 `AppBar`\
+  \ 添加按钮。 | 使用 `Button` 控件，可应用预定义样式或自定义样式。 | 2 至 5 |\n| 添加浮出控件。 | 声明一个 `Popup` 控件，并将\
+  \ `IsLightDismissEnabled` 属性设置为 True。 | 6, 7 |\n| 显示浮出控件。 | 将 `Popup` 定位到触发其显示的\
+  \ `AppBar` 按钮附近。 | 8 至 10 |\n| 轻松获取浮出控件的视图模型。 | 使用 `DataContext` 属性。 | 11 至 14 |\n\
+  | 添加 `NavBar`。 | 创建一个包装器 `Page`，在其 XAML 的 `Page.TopAppBar` 属性中声明一个 `AppBar` 元素。\
+  \ | 15, 17 |\n| 在应用内导航。 | 在包装器 `Page` 中添加一个 `Frame` 控件，并在点击 `NavBar` 按钮时使用 `Navigate()`\
+  \ 方法显示其他 `Page` 控件。 | 16, 18 |\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n### 添加应用栏\n\n当用户执行向上滑动手势或使用鼠标右键单击时，`AppBar` 会出现在屏幕底部。Metro UI 的设计理念似乎是主布局中尽量少放控件，而将与应用当前显示布局相关但非即时可用的功能交互交给\
+  \ `AppBar` 来实现。在本节中，我将演示如何定义和填充 `AppBar`。\n\n> **提示：** 屏幕顶部还有一个类似的控件，称为导航栏（`NavBar`），用于在\
+  \ Metro 应用的不同部分之间导航。我将在本章稍后介绍如何创建和使用 `NavBar`。\n\n#### 声明 AppBar\n\n创建 `AppBar`\
+  \ 最简单的方法是在 XAML 文件中声明它。清单 3-1 显示了示例项目中 `ListPage.xaml` 文件新增的内容。\n\n***清单 3-1.***\
+  \ 定义 AppBar\n\n```xml\n<Page\n    x:Class=\"MetroGrocer.Pages.ListPage\"\n    mc:Ignorable=\"\
+  d\">\n    <Grid Background=\"{StaticResource AppBackgroundColor}\">\n        <Grid.RowDefinitions>\n\
+  \            <RowDefinition/>\n            <RowDefinition/>\n        </Grid.RowDefinitions>\n\
+  \        <Grid.ColumnDefinitions>\n            <ColumnDefinition/>\n           \
+  \ <ColumnDefinition/>\n        </Grid.ColumnDefinitions>\n        <StackPanel Grid.RowSpan=\"\
+  2\">\n```\n\n\n\n```xml\n<TextBlock Style=\"{StaticResource HeaderTextStyle}\" Margin=\"\
+  10\"\n           Text=\"购物清单\"/>\n\n<ListView x:Name=\"groceryList\" Grid.RowSpan=\"\
+  2\"\n          ItemsSource=\"{Binding GroceryList}\"\n          ItemTemplate=\"\
+  {StaticResource GroceryListItemTemplate}\"\n          SelectionChanged=\"ListSelectionChanged\"\
+  \ />\n\n</StackPanel>\n\n<StackPanel Orientation=\"Vertical\" Grid.Column=\"1\"\
+  >\n    <TextBlock Style=\"{StaticResource HeaderTextStyle}\" Margin=\"10\"\n   \
+  \            Text=\"商品详情\"/>\n\n    [www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n    第 3 章 ■ 应用栏、布局和导航\n\n    <Frame x:Name=\"ItemDetailFrame\"/>\n</StackPanel>\n\
+  \n<StackPanel Orientation=\"Vertical\" Grid.Column=\"1\" Grid.Row=\"1\">\n    <TextBlock\
+  \ Style=\"{StaticResource HeaderTextStyle}\" Margin=\"10\"\n               Text=\"\
+  商店详情\"/>\n</StackPanel>\n\n</Grid>\n\n<Page.BottomAppBar>\n    <AppBar>\n      \
+  \  <Grid>\n            <Grid.ColumnDefinitions>\n                <ColumnDefinition\
+  \ />\n                <ColumnDefinition />\n            </Grid.ColumnDefinitions>\n\
+  \            <StackPanel Orientation=\"Horizontal\" Grid.Column=\"0\"\n        \
+  \                HorizontalAlignment=\"Left\">\n                <Button x:Name=\"\
+  AppBarDoneButton\"\n                        Style=\"{StaticResource DoneAppBarButtonStyle}\"\
+  \n                        IsEnabled=\"false\"\n                        Click=\"\
+  AppBarButtonClick\"/>\n            </StackPanel>\n            <StackPanel Orientation=\"\
+  Horizontal\" Grid.Column=\"1\"\n                        HorizontalAlignment=\"Right\"\
+  >\n                <Button x:Name=\"AppBarAddButton\"\n                        Style=\"\
+  {StaticResource AddAppBarButtonStyle}\"\n                        AutomationProperties.Name=\"\
+  新建项\"\n                        Click=\"AppBarButtonClick\"/>\n                <Button\
+  \ x:Name=\"AppBarStoresButton\"\n                        Style=\"{StaticResource\
+  \ StoresAppBarButton}\"\n                        Click=\"AppBarButtonClick\"/>\n\
+  \                <Button x:Name=\"AppBarZipButton\"\n                        Style=\"\
+  {StaticResource HomeAppBarButtonStyle}\"\n                        AutomationProperties.Name=\"\
+  邮政编码\"\n                        Click=\"AppBarButtonClick\"/>\n            </StackPanel>\n\
+  \        </Grid>\n    </AppBar>\n</Page.BottomAppBar>\n\n</Page>\n```\n\n要创建 `AppBar`，我必须在\
+  \ `Page.BottomAppBar` 属性内声明一个 `AppBar` 控件，如清单所示。这会产生创建 `AppBar` 及其内容并将其分配给包含页面的\
+  \ `BottomAppBar` 属性的效果。\n\n**提示** 你可以通过在 `Page.TopAppBar` 属性内声明 `AppBar` 控件来创建导航栏。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n第 3 章 ■ 应用栏、布局和导航\n\n`AppBar`\
+  \ 包含按钮，其惯例是将与当前选定项相关的按钮显示在 `AppBar` 的左侧，将应用级按钮显示在右侧。（话虽如此，Windows 8 消费者预览版的用户体验指南尚不完整，因此在最终版本发布前可能会有所变化。）为遵循此惯例，我在\
+  \ `AppBar` 控件中添加了一个 `Grid`。该 `Grid` 有一行两列，每列包含一个 `StackPanel`。向 `AppBar` 添加按钮有两种方式：你可以从\
+  \ `StandardStyles.xaml` 中已定义的那些按钮中选择并进行适配，也可以创建自己的按钮。清单中同时使用了这两种方式，我将在以下章节中进行说明。\n\
+  \n#### 适配预定义的应用栏按钮\n\n`StandardStyles.xaml` 文件中的大部分内容都是用于 `AppBar` 中 `Button` 控件的样式，如清单\
+  \ 3-2 所示。\n\n***清单 3-2.*** 添加应用栏按钮的样式\n\n```xml\n…\n<Style x:Key=\"AddAppBarButtonStyle\"\
+  \ TargetType=\"Button\"\n       BasedOn=\"{StaticResource AppBarButtonStyle}\">\n\
+  \    <Setter Property=\"AutomationProperties.AutomationId\" Value=\"AddAppBarButton\"\
+  />\n    <Setter Property=\"AutomationProperties.Name\" Value=\"Add\"/>\n    <Setter\
+  \ Property=\"Content\" Value=\"&#xE109;\"/>\n</Style>\n…\n```\n\n所有预定义的 `Button`\
+  \ 样式都派生自 `AppBarButtonStyle`，后者定义了 `AppBar` 按钮的基本特征。在下一节创建自己的按钮时，我将使用此样式。\n\n**提示**\
+  \ `StandardStyles.xaml` 中定义了 29 种应用栏按钮样式，不过 XAML 团队的一位微软项目经理提供了一个非官方的替换文件，其中定义了\
+  \ 150 种不同的样式。扩展后的文件可从 [`timheuer.com/blog/archive/2012/03/05/visualizing-appbar-command-styles-windows-8.aspx`](http://timheuer.com/blog/archive/2012/03/05/visualizing-appbar-command-styles-windows-8.aspx)\
+  \ 获取。\n\n\n\n#### 两个按钮属性\n\n区分单个按钮的两个属性是 `AutomationProperties.Name` 和 `Content`。`AutomationProperties.Name`\
+  \ 属性指定按钮下方显示的文本，而 `Context` 属性指定将要使用的图标。该属性的值是 Segoe UI Symbol 字体中的一个字符代码。\n\n你可以使用\
+  \ Windows 8 中附带的字符映射表工具查看此字体定义的图标；值 `E109` 对应一个加号。\n\n清单中显示的样式不太符合我的需求。我喜欢这个图标，但想更改文本。为了根据我的需求调整按钮，我直接使用预定义样式并覆盖我想要更改的部分，如清单\
+  \ 3-3 所示。\n\n清单 3-3. 调整预定义的应用程序栏按钮\n\n```xml\n<Button x:Name=\"AppBarAddButton\"\
+  \n        Style=\"{StaticResource AddAppBarButtonStyle}\"\n        AutomationProperties.Name=\"\
+  New Item\"\n        Click=\"AppBarButtonClick\"/>\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info)\n\
+  \n![图 14](img/index-41_1.png)\n\n## 第 3 章 ■ 应用栏、布局和导航\n\n#### 创建自定义应用程序栏按钮样式\n\n\
+  另一种方法是为你的应用程序栏按钮定义自己的样式。清单 3-4 显示了为此目的我添加到资源字典中的样式。\n\n清单 3-4. 定义自定义应用程序栏按钮样式\n\n\
+  ```xml\n<Style x:Key=\"StoresAppBarButton\" TargetType=\"Button\"\n       BasedOn=\"\
+  {StaticResource AppBarButtonStyle}\">\n    <Setter Property=\"AutomationProperties.Name\"\
+  \ Value=\"Stores\"/>\n    <Setter Property=\"Content\" Value=\"&#xE14D;\"/>\n</Style>\n\
+  ```\n\n我将此样式基于 `AppBarButtonStyle`，因此获得了 `AppBar` 按钮的基本外观和感觉，并为 `AutomationProperties.Name`\
+  \ 和 `Content` 属性设置了值。你可以进一步重新定义底层样式的一些核心特性，但可能会偏离用户期望的标准 Metro 外观和体验。你可以在图 3-1 中看到添加\
+  \ `AppBar` 及其 `Button` 控件的结果。如果你想亲自查看 `AppBar`，请启动示例应用，并从屏幕顶部或底部滑动，或使用鼠标右键单击。\n\n\
+  图 3-1. 向示例 Metro 应用添加应用程序栏\n\n#### 实现应用程序栏按钮操作\n\n目前 `AppBar` 上的 `Button` 控件没有任何作用。为了解决这个问题，我将实现\
+  \ `Done` 按钮，你会在图 3-1 中注意到该按钮处于禁用状态。\n\n当用户从杂货项列表中做出选择时，我将激活此 `Button`。当用户单击该按钮时，我将从列表中移除当前选中的项，从而让用户标记他们已购买某个项。清单\
+  \ 3-5 显示了对 `ListView.xaml.cs` 代码隐藏文件的更改。\n\n清单 3-5. 实现 Done 应用程序栏按钮\n\n```csharp\n\
+  using MetroGrocer.Data;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Navigation;\n\nnamespace MetroGrocer.Pages {\n    public sealed\
+  \ partial class ListPage : Page {\n        ViewModel viewModel;\n\n        public\
+  \ ListPage() {\n            viewModel = new ViewModel();\n            // …test data\
+  \ removed for brevity\n            this.InitializeComponent();\n            this.DataContext\
+  \ = viewModel;\n            ItemDetailFrame.Navigate(typeof(NoItemSelected));\n\
+  \            viewModel.PropertyChanged += (sender, args) => {\n                if\
+  \ (args.PropertyName == \"SelectedItemIndex\") {\n                    if (viewModel.SelectedItemIndex\
+  \ == -1) {\n                        ItemDetailFrame.Navigate(typeof(NoItemSelected));\n\
+  \                        AppBarDoneButton.IsEnabled = false;\n                 \
+  \   } else {\n                        ItemDetailFrame.Navigate(typeof(ItemDetail),\
+  \ viewModel);\n                        AppBarDoneButton.IsEnabled = true;\n    \
+  \                }\n                }\n            };\n        }\n\n        protected\
+  \ override void OnNavigatedTo(NavigationEventArgs e) {\n        }\n\n        private\
+  \ void ListSelectionChanged(object sender, SelectionChangedEventArgs e) {\n    \
+  \        viewModel.SelectedItemIndex = groceryList.SelectedIndex;\n        }\n\n\
+  \        private void AppBarButtonClick(object sender, RoutedEventArgs e) {\n  \
+  \          if (e.OriginalSource == AppBarDoneButton\n                && viewModel.SelectedItemIndex\
+  \ > -1) {\n                viewModel.GroceryList.RemoveAt(viewModel.SelectedItemIndex);\n\
+  \                viewModel.SelectedItemIndex = -1;\n            }\n        }\n \
+  \   }\n}\n```\n\n\n\n本清单中有两点需要注意。第一点：对于简单任务，为`AppBar`上的`Button`实现操作只需响应`Click`事件即可。\n\
+  \n第二点：你可以开始看到视图模型在代码中带来的好处。在`AppBarButtonClick`方法中，我的代码无需将`Frame`的内容切换到`NoItemSelected`页面，也无需在某个项目完成时禁用`Done`按钮。我只需更新视图模型，应用程序的其余部分就会自适应这些变化，向用户呈现正确的布局和整体体验。\n\
+  \n### 创建浮出控件\n\n`Done`应用栏按钮关联了一个简单操作，可以直接在与`Click`事件关联的事件处理程序代码中执行。然而，大多数应用栏按钮需要某种额外的用户交互，这通过`flyout`（浮出控件）来实现。\n\
+  \n`flyout`是一个弹出窗口，显示在被点击的应用栏按钮附近，当用户点击或触摸屏幕其他位置时会自动关闭。对于 JavaScript Metro 应用，有一个`Flyout`控件，但要在\
+  \ XAML 和 C#中实现同样的效果，则需要使用`Popup`控件并编写一些精心定位的代码。我希望微软能在 Windows 8 最终版本中恢复 C#和 JavaScript\
+  \ 之间的对等性，并加入 XAML 的`Flyout`控件，因为正确定位`Popup`所需的代码相当繁琐，你很快就会看到。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n# 第 3 章 ■ 应用栏、浮出控件与导航\n\n#### 创建用户控件\n\nXAML 文件可能会迅速变得冗长且难以管理。我喜欢将我的浮出控件定义为`user\
+  \ controls`（用户控件），它们类似于 XAML 元素的片段和代码隐藏文件。（这里我略过了一些 XAML 细节，但当你阅读本章本节内容时就会明白我的意思。）我在示例项目中创建了一个名为`Flyouts`的文件夹，并使用`UserControl`模板创建了一个名为`HomeZipCodeFlyout.xaml`的新项，其内容见代码清单\
+  \ 3-6。\n\n代码清单 3-6. HomeZipCodeFlyout.xaml 文件\n\n```xml\n<UserControl\n    x:Class=\"\
+  MetroGrocer.Flyouts.HomeZipCodeFlyout\"\n    mc:Ignorable=\"d\"\n    d:DesignHeight=\"\
+  130\"\n    d:DesignWidth=\"350\">\n    <Popup x:Name=\"HomeZipCodePopup\"\n    \
+  \       IsLightDismissEnabled=\"True\" Width=\"350\" Height=\"130\" >\n        <StackPanel\
+  \ Background=\"Black\">\n            <Border Background=\"#85C54C\" BorderThickness=\"\
+  4\">\n                <StackPanel>\n                    <StackPanel Orientation=\"\
+  Horizontal\" Margin=\"10\">\n                        <TextBlock Style=\"{StaticResource\
+  \ PopupTextStyle}\"\n                                   Text=\"Home Zip Code:\"\
+  \ VerticalAlignment=\"Center\"\n                                   Margin=\"0,0,10,0\"\
+  \ />\n                        <TextBox Height=\"40\" Width=\"150\" FontSize=\"20\"\
+  \n                                 Text=\"{Binding Path=HomeZipCode, Mode=TwoWay}\"\
+  \ />\n                    </StackPanel>\n                    <Button Click=\"OKButtonClick\"\
+  \ HorizontalAlignment=\"Center\"\n                            Margin=\"10\">OK</Button>\n\
+  \                </StackPanel>\n            </Border>\n        </StackPanel>\n \
+  \   </Popup>\n</UserControl>\n```\n\n正如文件名所示，该浮出控件允许用户更改视图模型中`HomeZipCode`属性的值。在示例中，该属性除了提供一些有用的示例机会外，不做任何实际功能。\n\
+  \n用户控件的使用类似于模板。在`UserControl`元素内，你可以定义代表要创建的控件的 XAML 元素。创建浮出控件时必须使用`Popup`控件，但放入`Popup`中的内容由你决定。在代码清单中，我的布局包含一个用于收集用户新值的`TextBox`、一个让用户表示已输入新值的`Button`，以及一些提供上下文和结构的周边元素。\n\
+  \n对于`Popup`元素，有三个必须设置的重要属性，我在代码清单中用粗体标出了每一个。`IsLightDismissEnabled`属性指定当用户在`Popup`外部点击或触摸任何位置时是否关闭弹出窗口；当使用`Popup`作为浮出控件时，必须将此属性设置为`True`，因为这是`flyout`用户体验的重要组成部分。\n\
+  \n\n\n## [www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 3 章 ■ 应用栏、浮动窗和导航\n\
+  \n必须设置 `Width` 和 `Height` 属性，确保 `Popup` 的大小刚好能容纳其内容。\n\n在定位 `Popup` 时需要为这些属性提供明确的值，我稍后会演示。\n\
+  \n**注意**\n\n如果使用我提供的定位代码（稍后说明）来管理浮动窗，则*必须*提供明确且准确的 `Width` 和 `Height` 值。省略这些值或提供不准确的尺寸将导致浮动窗定位错误。\n\
+  \n#### 编写用户控件代码\n\n用户控件虽然只呈现 XAML 片段，但仍包含代码隐藏文件。代码清单 3-7 展示了 `HomeZipCodeFlyout.xaml.cs`\
+  \ 文件的内容。\n\n***代码清单 3-7.*** HomeZipCodeFlyout.xaml.cs 文件\n\n```csharp\nusing Windows.UI.Xaml;\n\
+  using Windows.UI.Xaml.Controls;\n\nnamespace MetroGrocer.Flyouts {\n    public sealed\
+  \ partial class HomeZipCodeFlyout : UserControl {\n        public HomeZipCodeFlyout()\
+  \ {\n            this.InitializeComponent();\n        }\n\n        public void Show(Page\
+  \ page, AppBar appbar, Button button) {\n            HomeZipCodePopup.IsOpen = true;\n\
+  \            FlyoutHelper.ShowRelativeToAppBar(HomeZipCodePopup, page, appbar, button);\n\
+  \        }\n\n        private void OKButtonClick(object sender, RoutedEventArgs\
+  \ e) {\n            HomeZipCodePopup.IsOpen = false;\n        }\n    }\n}\n```\n\
+  \n对于浮动窗，我需要解决的主要问题是 `Popup` 的定位。响应 `AppBar` 按钮点击而显示的浮动窗，其惯例是将 `Popup` 显示在所点击 `Button`\
+  \ 元素的正上方。\n\n#### 定位 Popup 控件\n\nMetro 控件并未提供简单的方法来计算布局中元素的相对位置，因此需要一些间接技巧。代码清单\
+  \ 3-8 展示了 `FlyoutHelper` 类的内容，其中定义了静态方法 `ShowRelativeToAppBar`，我已将该类添加到 `Flyouts`\
+  \ 文件夹中。该方法负责将 `Popup` 相对于 `AppBar` 按钮进行正确定位，但为此需要传入 `Popup` 控件、包含 `AppBar` 的 `Page`、`AppBar`\
+  \ 控件本身以及被点击的 `Button`。这并非理想方案，但这是我目前找到的唯一可靠的浮动窗定位方法。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 3 章 ■ 应用栏、浮动窗和导航\n\n***代码清单 3-8.*** 相对于应用栏按钮定位弹出窗口\n\n```csharp\nusing System;\n\
+  using Windows.Foundation;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Controls.Primitives;\n\nnamespace MetroGrocer.Flyouts {\n\
+  \    public class FlyoutHelper {\n        public static void ShowRelativeToAppBar(Popup\
+  \ popup, Page page,\n            AppBar appbar, Button button) {\n\n           \
+  \ Func<UIElement, UIElement, Point> getOffset =\n                delegate(UIElement\
+  \ control1, UIElement control2) {\n                    return control1.TransformToVisual(control2)\n\
+  \                        .TransformPoint(new Point(0, 0));\n                };\n\
+  \n            Point popupOffset = getOffset(popup, page);\n            Point buttonOffset\
+  \ = getOffset(button, page);\n\n            popup.HorizontalOffset = buttonOffset.X\
+  \ - popupOffset.X\n                - (popup.ActualWidth / 2) + (button.ActualWidth\
+  \ / 2);\n\n            popup.VerticalOffset = getOffset(appbar, page).Y\n      \
+  \          - popupOffset.Y - popup.ActualHeight;\n\n            if (popupOffset.X\
+  \ + popup.HorizontalOffset\n                + popup.ActualWidth > page.ActualWidth)\
+  \ {\n                popup.HorizontalOffset = page.ActualWidth\n               \
+  \     - popupOffset.X - popup.ActualWidth;\n            } else if (popup.HorizontalOffset\
+  \ + popupOffset.X < 0) {\n                popup.HorizontalOffset = -popupOffset.X;\n\
+  \            }\n        }\n    }\n}\n```\n\n这段代码将 `Popup` 定位在关联的 `AppBar` 按钮正上方，如果这样会导致\
+  \ `Popup` 超出屏幕左边缘或右边缘，则会重新调整位置。我不打算深入讲解这段代码的具体逻辑，因为它很复杂，而且我希望在 Windows 8 最终版本发布时不再需要这些代码。\n\
+  \n建议你直接原样使用这段代码，只有在遇到问题时才去深入研究。如果确实出现问题，最可能的原因是你没有为 `Popup` 设置 `Width` 和 `Height`\
+  \ 属性。\n\n#### 显示和隐藏 Popup 控件\n\n\n我的 `HomeZipCodeFlyout` 类负责的另一项功能是显示和隐藏 `Popup`。我的弹出窗口的工作方式中运用了一些巧妙的手法，以此来简化代码。回顾一下清单\
+  \ 3-6 中的 XAML，你会看到我为数据绑定指定了一个 `Mode`，如下所示：\n\n```xml\n…\n\n<TextBox Height=\"40\"\
+  \ Width=\"150\" Text=\"{Binding Path=HomeZipCode, Mode=TwoWay}\" />\n\n…\n```\n\n\
+  [www.it-ebooks.info](http://www.it-ebooks.info/)\n\n第 3 章 ■ 应用栏、弹出窗口和导航\n\n数据绑定默认是单向的，这意味着视图模型中的更改会更新控件。我指定了双向绑定，这表示用户输入到\
+  \ `TextBox` 控件中的值也将用于更新相应的视图模型属性。\n\n**T**\n\n■ **ip** 注意，我不必设置 `DataContext` 就能让绑定生效。用户控件将被添加到主\
+  \ XAML 布局中，这意味着它会从顶级 `Page` 对象继承 `DataContext` 的值。\n\n这样一来，我只需隐藏 `Popup` 即可处理“确定”按钮的点击事件；无需担心从\
+  \ `TextBox` 获取值并显式更新视图模型。这种方法的缺点是，在弹出窗口关闭之前，视图模型可能会被多次更新，如果你在应用的其他地方监听了受影响的属性变化，这可能会引发问题。但对于\
+  \ `HomeZipCode` 属性来说这不成问题，而且我想向你展示这种技巧，它是一种处理用户输入的非常简洁的方式。\n\n#### 将弹出窗口添加到应用程序\n\
+  \n我费心创建用户控件的原因是希望主布局的 XAML 尽可能保持专注。不过，我仍然需要将用户控件添加到 XAML 中，你可以在清单 3-9 中看到我是如何做到的。\n\
+  \n***清单 3-9.*** 向主布局 XAML 中添加弹出窗口控件\n\n```xml\n<Page\n    x:Class=\"MetroGrocer.Pages.ListPage\"\
+  \n    mc:Ignorable=\"d\">\n\n    <Grid Background=\"{StaticResource AppBackgroundColor}\"\
+  >\n        <Grid.RowDefinitions>\n            <RowDefinition/>\n            <RowDefinition/>\n\
+  \        </Grid.RowDefinitions>\n        <Grid.ColumnDefinitions>\n            <ColumnDefinition/>\n\
+  \            <ColumnDefinition/>\n        </Grid.ColumnDefinitions>\n\n        <StackPanel\
+  \ Grid.RowSpan=\"2\">\n            // …contents removed for brevity\n        </StackPanel>\n\
+  \n        <StackPanel Orientation=\"Vertical\" Grid.Column=\"1\">\n            //\
+  \ …contents removed for brevity\n        </StackPanel>\n\n        [www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n        CHAPTER 3 ■ APPbARS, flYoUTS, And nAVIGATIon\n\n        <StackPanel Orientation=\"\
+  Vertical\" Grid.Column=\"1\" Grid.Row=\"1\">\n            // …contents removed for\
+  \ brevity\n        </StackPanel>\n\n        <flyouts:HomeZipCodeFlyout x:Name=\"\
+  HomeZipFlyout\"/>\n    </Grid>\n\n    <Page.BottomAppBar>\n        // …contents\
+  \ removed for brevity\n    </Page.BottomAppBar>\n</Page>\n```\n\n我需要定义一个新的 XAML\
+  \ 命名空间，以便在 Flyouts 文件夹中使用该用户控件，因此我在 XAML 中添加了下面这行代码：\n\n重要的部分是我在 `xmlns` 之后指定的名称，本例中是\
+  \ `flyouts`。声明用户控件时必须使用相同的名称，如下所示：\n\n`<flyouts:HomeZipCodeFlyout x:Name=\"HomeZipFlyout\"\
+  />`\n\n请注意，弹出窗口的声明位于 `Grid` *内部*；尽管它不会立即显示，但弹出窗口用户控件必须声明为主应用程序布局的一部分，而且 `Page` 控件只能包含常规的子元素（这就是为什么\
+  \ `AppBar` 控件必须声明在 `Page.BottomAppBar` 属性内部）。\n\n#### 显示弹出窗口\n\n剩下的工作就是将我的弹出窗口连接起来，使其在用户单击\
+  \ `AppBar` 按钮时显示。清单 3-10 展示了添加到 `ListPage.xaml.cs` 文件中的代码，以实现这一功能。\n\n***清单 3-10.***\
+  \ 响应应用栏按钮点击显示弹出窗口\n\n```csharp\n…\n\nprivate void AppBarButtonClick(object sender,\
+  \ RoutedEventArgs e) {\n    if (e.OriginalSource == AppBarDoneButton\n        &&\
+  \ viewModel.SelectedItemIndex > -1) {\n        viewModel.GroceryList.RemoveAt(viewModel.SelectedItemIndex);\n\
+  \        viewModel.SelectedItemIndex = -1;\n    } else if (e.OriginalSource == AppBarZipButton)\
+  \ {\n```\n\n\n```\nHomeZipFlyout.Show(this, this.BottomAppBar, (Button)e.OriginalSource);\n\
+  }\n}\n```\n\n…\n\n我调用了我在用户控件中定义的 `Show` 方法，传入了正确放置 `Popup` 所需的一组控件。结果如图 3-2 所示。\n\
+  \n### 创建更复杂的弹出窗\n\n现在我已经演示了基础知识，我可以构建一个允许用户向购物清单添加新项的弹出窗。这个弹出窗的不同之处在于，它不能依赖双向绑定技巧来处理视图模型。这并非特别复杂的技术；我只是想向你展示两种方法，以便你选择适合自己项目的那一种。我向你展示的弹出窗示例越多，你在创建自己的弹出窗时就会觉得越容易。\n\
+  \nw\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图片 15](img/index-48_1.png)\n\
+  \n第 3 章 ■ 应用栏、弹出窗和导航\n\n***图 3-2.** 在与它相关的应用栏按钮旁显示弹出窗* 首先，我使用 `UserControl` 模板在\
+  \ `Flyouts` 项目文件夹中创建了 `AddItemFlyout.xaml` 文件。\n\n然后，我遵循相同的基本方法，将内容布局在 `Popup` 中，如清单\
+  \ 3-11 所示。\n\n***清单 3-11.*** AddItem 弹出窗的 XAML\n\n```xaml\n<UserControl\n    x:Class=\"\
+  MetroGrocer.Flyouts.AddItemFlyout\"\n    mc:Ignorable=\"d\"\n    d:DesignHeight=\"\
+  265\"\n    d:DesignWidth=\"435\">\n    <Popup x:Name=\"AddItemPopup\" IsLightDismissEnabled=\"\
+  True\" Width=\"435\" Height=\"265\" >\n        <StackPanel Background=\"Black\"\
+  >\n            <Border Background=\"#85C54C\" BorderThickness=\"4\">\n         \
+  \       <Grid Margin=\"10\">\n                    <Grid.RowDefinitions>\n      \
+  \                  <RowDefinition/>\n                        <RowDefinition/>\n\
+  \                        <RowDefinition/>\n                        <RowDefinition/>\n\
+  \                    </Grid.RowDefinitions>\n                    <Grid.ColumnDefinitions>\n\
+  \                        <ColumnDefinition Width=\"Auto\"/>\n                  \
+  \      <ColumnDefinition Width=\"300\"/>\n                    </Grid.ColumnDefinitions>\n\
+  \                    <TextBlock Text=\"Name:\" Style=\"{StaticResource AddItemText}\"\
+  \ />\n                    <TextBlock Text=\"Quantity:\" Grid.Row=\"1\"\n       \
+  \                        Style=\"{StaticResource AddItemText}\" />\n           \
+  \         <TextBlock Text=\"Store:\" Grid.Row=\"2\"\n                          \
+  \     Style=\"{StaticResource AddItemText}\" />\n                    <TextBox x:Name=\"\
+  ItemName\" Grid.Column=\"1\"\n                             Style=\"{StaticResource\
+  \ AddItemTextBox}\" />\n                    <TextBox x:Name=\"ItemQuantity\" Grid.Row=\"\
+  1\" Grid.Column=\"1\"\n                             Style=\"{StaticResource AddItemTextBox}\"\
+  \ />\n                    <ComboBox x:Name=\"ItemStore\" Grid.Column=\"1\" Grid.Row=\"\
+  2\"\n                              Style=\"{StaticResource AddItemStore}\"\n   \
+  \                           ItemsSource=\"{Binding StoreList}\"\n              \
+  \                DisplayMemberPath=\"\" />\n                    <StackPanel Orientation=\"\
+  Horizontal\" Grid.Row=\"3\"\n                                HorizontalAlignment=\"\
+  Center\"\n                                Grid.ColumnSpan=\"2\">\n             \
+  \           <Button Click=\"AddButtonClick\">Add Item</Button>\n               \
+  \     </StackPanel>\n                </Grid>\n            </Border>\n        </StackPanel>\n\
+  \    </Popup>\n</UserControl>\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n第 3 章 ■ 应用栏、弹出窗和导航\n\n`Popup` 的布局与我在第 2 章中创建的 `ItemDetail` 页面的布局非常相似。可以将 `Frame`\
+  \ 控件（以及 `Page` 页面）嵌入到用于弹出窗的 `Popup` 中，但调整样式和更改代码隐藏行为所需的工作量往往使得直接复制元素更具吸引力。\n\n对于简单的项目，我很乐意这样做，尽管我隐隐觉得日后某个时候我会重新审视这个项目，消除重复并正确地实现它。\n\
+  \n#### 编写代码\n\n我希望你关注的这个弹出窗的部分在于代码中，如清单 3-12 所示。\n\n***清单 3-12.*** AddItemFlyout.xaml.cs\
+  \ 文件\n\n```csharp\nusing System;\nusing MetroGrocer.Data;\nusing Windows.UI.Xaml;\n\
+  using Windows.UI.Xaml.Controls;\n\nnamespace MetroGrocer.Flyouts {\n    public sealed\
+  \ partial class AddItemFlyout : UserControl {\n        public AddItemFlyout() {\n\
+  \            this.InitializeComponent();\n        }\n        public void Show(Page\
+  \ page, AppBar appbar, Button button) {\n            AddItemPopup.IsOpen = true;\n\
+  \            FlyoutHelper.ShowRelativeToAppBar(AddItemPopup, page, appbar, button);\n\
+  \        }\n        private void AddButtonClick(object sender, RoutedEventArgs e)\
+  \ {\n            ((ViewModel)DataContext).GroceryList.Add(new GroceryItem {\n  \
+  \              Name = ItemName.Text,\n                Quantity = Int32.Parse(ItemQuantity.Text),\n\
+  \                Store = ItemStore.SelectedItem.ToString()\n            });\n  \
+  \          AddItemPopup.IsOpen = false;\n        }\n    }\n}\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n第 3 章 ■ 应用栏、弹出窗和导航\n\n\n\n#### 将弹出窗口添加到应用程序\n\n我需要获取视图模型对象，以便向其中添加新项。有多种方法可以实现，但最简单的方法是读取\
+  \ `DataContext` 属性的值，如清单所示。这里需要小心，因为我假设该属性的值就是我的 `ViewModel` 对象——该对象是在 `ListPage`\
+  \ 类的构造函数中（位于 `ListPage.xaml.cs` 文件中）设置的。正如我之前提到的，`DataContext` 属性是可继承的，这意味着为 `Page`\
+  \ 对象设置的对象可以从我的 `UserControl` 中检索到，但前提是布局层次结构中的中间控件没有被赋予其他对象作为其 `DataContext` 属性值。\n\
+  \n一旦获得了 `ViewModel` 对象，向 `GroceryList` 集合中添加一个新的 `GroceryItem` 就很简单了。由于该集合是可观察的，添加操作将自动反映在应用程序的其他部分。\n\
+  \n#### 将弹出窗口添加到应用程序\n\n剩下的工作就是将我的新弹出窗口添加到 `ListPage` 布局和代码中，我采用的模式与前一个弹出窗口相同。清单\
+  \ 3-13 显示了在 XAML 中声明该弹出窗口的内容。\n\n***清单 3-13.*** 在 XAML 中声明添加项弹出窗口\n\n```xml\n…\n\
+  <flyouts:HomeZipCodeFlyout x:Name=\"HomeZipFlyout\"/>\n<flyouts:AddItemFlyout x:Name=\"\
+  AddItemFlyout\"/>\n…\n```\n\n清单 3-14 显示了在 `ListPage` 类的 `AppBarButtonClick` 方法中新增的代码，用于在单击添加项应用栏按钮时显示弹出窗口。\n\
+  \n***清单 3-14.*** 响应应用栏按钮显示弹出窗口\n\n```csharp\n…\nprivate void AppBarButtonClick(object\
+  \ sender, RoutedEventArgs e) {\n    if (e.OriginalSource == AppBarDoneButton\n \
+  \       && viewModel.SelectedItemIndex > -1) {\n        viewModel.GroceryList.RemoveAt(viewModel.SelectedItemIndex);\n\
+  \        viewModel.SelectedItemIndex = -1;\n    } else if (e.OriginalSource == AppBarZipButton)\
+  \ {\n        HomeZipFlyout.Show(this, this.BottomAppBar, (Button)e.OriginalSource);\n\
+  \    } else if (e.OriginalSource == AppBarAddButton) {\n        AddItemFlyout.Show(this,\
+  \ this.BottomAppBar, (Button)e.OriginalSource);\n    }\n}\n…\n```\n\n图 3-3 展示了弹出窗口的外观。与应用栏关联的弹出窗口控件采用“*轻触关闭*”样式，这意味着一次只会显示一个弹出窗口。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图 16](img/index-51_1.jpg)\n\
+  \n第 3 章 ■ 应用栏、弹出窗口和导航\n\n***图 3-3.*** 添加项弹出窗口\n\n### 在 Metro 应用程序内导航\n\n如果您的应用程序包含不同的功能区块，则需要提供一个导航栏，以便用户可以在这些区块之间轻松切换。提供一致导航的最简单方法是重构\
+  \ Metro 应用程序，将各个功能区放在一个包装页面的 `Frame` 控件中。\n\n#### 创建包装页面\n\n我在 `Pages` 文件夹中创建了 `MainPage.xaml`\
+  \ 文件作为包装页面。清单 3-15 显示了这个文件的内容（我是使用“空白页”模板创建的）。\n\n***清单 3-15.*** MainPage.xaml 文件\n\
+  \n```xml\n<Page\n    x:Class=\"MetroGrocer.Pages.MainPage\"\n    mc:Ignorable=\"\
+  d\">\n    <Page.TopAppBar>\n        <AppBar>\n            <StackPanel Orientation=\"\
+  Horizontal\" HorizontalAlignment=\"Center\">\n                <ToggleButton x:Name=\"\
+  ListViewButton\"\n                              Style=\"{StaticResource ToggleAppBarButtonStyle}\"\
+  \n                              AutomationProperties.Name=\"List View\" IsChecked=\"\
+  True\"\n                              Content=\"&#xE14C;\" Click=\"NavBarButtonPress\"\
+  />\n                <ToggleButton x:Name=\"DetailViewButton\"\n                \
+  \              Style=\"{StaticResource ToggleAppBarButtonStyle}\"\n            \
+  \                  AutomationProperties.Name=\"Detail View\"\n                 \
+  \             Content=\"&#xE1A3;\" Click=\"NavBarButtonPress\"/>\n            </StackPanel>\n\
+  \        </AppBar>\n    </Page.TopAppBar>\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n第 3 章 ■ 应用栏、弹出窗口和导航\n\n    <Grid Background=\"{StaticResource ApplicationPageBackgroundBrush}\"\
+  >\n        <Frame x:Name=\"MainFrame\" />\n    </Grid>\n</Page>\n```\n\n要添加导航栏，我在\
+  \ `Page.TopAppBar` 属性中声明一个 `AppBar` 控件。导航栏的机制与（底部）应用栏相同，但我使用了 `ToggleButton` 控件，因为我想显示应用程序所支持的两种视图中当前激活的是哪一个。\n\
+  \n\n\n除了`NavBar`之外，`MainPage`的布局还包含一个`Frame`，我将用它来显示不同的应用程序视图。\n\n**提示** 在 Windows\
+  \ 8 消费者预览版中，放置在应用栏上的`ToggleButton`控件没有内置样式。\n\n为了达到本节中展示的效果，我使用了 Tim Heuer 定义的 `ToggleAppBarButtonStyle`，并将其添加到了\
+  \ `GrocerResourceDictionary.xaml` 文件中。样式代码过长不便列出，但你可以访问 <http://timheuer.com/blog/archive/2012/03/19/creating-a-metro-style-toggle-button-for-appbar>\
+  \ 查看 Tim 的描述，或者在本随书源码下载中自行查看。\n\n支持此布局的代码非常简单，如清单 3-16 所示。当任一 `ToggleButton` 控件被点击时，我通过导航到相应的\
+  \ `Page` 并更改按钮的 `IsChecked` 属性来响应。我还在此类中创建了 `ViewModel` 对象，以确保整个应用程序中只有一个实例。该对象通过\
+  \ `Frame.Navigate` 方法传递给各个页面。\n\n***清单 3-16.*** MainPage.xaml.cs\n\n```\nusing System;\n\
+  using MetroGrocer.Data;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Controls.Primitives;\nusing Windows.UI.Xaml.Navigation;\n\n\
+  namespace MetroGrocer.Pages {\n    public sealed partial class MainPage : Page {\n\
+  \        private ViewModel viewModel;\n\n        public MainPage() {\n         \
+  \   this.InitializeComponent();\n            viewModel = new ViewModel();\n    \
+  \        // …test data removed for brevity\n            this.DataContext = viewModel;\n\
+  \            MainFrame.Navigate(typeof(ListPage), viewModel);\n        }\n\n   \
+  \     protected override void OnNavigatedTo(NavigationEventArgs e) {\n        }\n\
+  \n        private void NavBarButtonPress(object sender, RoutedEventArgs e) {\n \
+  \           Boolean isListView = (ToggleButton)sender == ListViewButton;\n     \
+  \       MainFrame.Navigate(isListView ? typeof(ListPage) : typeof(DetailPage), viewModel);\n\
+  \            ListViewButton.IsChecked = isListView;\n            DetailViewButton.IsChecked\
+  \ = !isListView;\n        }\n    }\n}\n```\n\n在构造函数中，我导航到了应用程序的默认视图，即我之前示例中一直在使用的\
+  \ `ListPage`。\n\n**提示** `ListPage` 已进行了重构，现在视图模型是从 `OnNavigatedTo` 方法的参数中获取的。这里不列出这些更改，因为它们非常简单，但你可以在随书源码下载中查看修改后的类，该源码可从\
+  \ Apress.com 获取。\n\n如清单 3-17 所示，我需要更新 `App.xaml.cs` 文件，将我的包装视图放入其中。\n\n***清单 3-17.***\
+  \ 将 MainPage 设为示例应用程序的默认页面\n\n```\nprotected override void OnLaunched(LaunchActivatedEventArgs\
+  \ args) {\n    if (args.PreviousExecutionState == ApplicationExecutionState.Terminated)\
+  \ {\n        //TODO: Load state from previously suspended application\n    }\n\n\
+  \    // Create a Frame to act navigation context and navigate to the first page\n\
+  \    var rootFrame = new Frame();\n    rootFrame.Navigate(typeof(Pages.MainPage));\n\
+  \n    // Place the frame in the current Window and ensure that it is active\n  \
+  \  Window.Current.Content = rootFrame;\n    Window.Current.Activate();\n}\n```\n\
+  \n创建另一个视图\n\n为了完成此示例，我需要向示例应用程序中添加另一个 `Page`。我在 `Pages` 项目文件夹中创建了一个名为 `DetailPage.xaml`\
+  \ 的占位文件，其布局如清单 3-18 所示。\n\n***清单 3-18.*** DetailPage 布局\n\n```\n<Page\n    x:Class=\"\
+  MetroGrocer.Pages.DetailPage\"\n    mc:Ignorable=\"d\">\n\n    <Grid Background=\"\
+  {StaticResource ApplicationPageBackgroundBrush}\">\n        <StackPanel VerticalAlignment=\"\
+  Center\" HorizontalAlignment=\"Center\">\n            <TextBlock Style=\"{StaticResource\
+  \ HeaderTextStyle}\" Text=\"Detail View\"/>\n        </StackPanel>\n    </Grid>\n\
+  </Page>\n```\n\n此页面不包含任何功能，它仅用于向你展示如何在 Metro 应用程序中处理导航。\n\n测试导航\n\n\n# 剩下的工作就是测试导航了。如果你启动示例应用并调出\
+  \ `AppBar`，你会看到 `NavBar` 也会自动出现，如图 3-4 所示。\n\n*图 3-4. 随页面特定的 AppBar 一同显示的（全局）NavBar*\n\
+  \n这是一个很棒的特性：页面特定的 `AppBar` 与应用级别的导航控件无缝集成。你可以通过在包装页面中声明 `AppBar` 来为整个应用实现单个 `AppBar`。如果这样做，你需要负责根据需要向\
+  \ `AppBar` 添加或移除按钮。\n\n### 小结\n\n在本章中，我演示了如何创建 `AppBar`、`NavBar` 和弹出菜单，它们共同构成了 Metro\
+  \ 用户体验的关键部分。实现这些交互对于让应用与更广泛的用户体验保持一致非常重要，我建议你花点时间确保你展示的控件始终与用户看到的内容和视图相关。在下一章中，我将介绍一些让你的应用能够集成到\
+  \ Windows 中的特性：*磁贴*和*徽章*。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n\
+  # 第 4 章\n\n## 布局与磁贴\n\n在本章中，我将介绍两个让 Metro 应用能够融入 Windows 8 所呈现的更广泛用户体验的特性。第一个特性是\
+  \ Metro 应用可以被*贴靠*和*填充*，从而让两个应用并排显示。我将展示当你的应用被置于其中一种布局时如何进行适配，以及当你的交互操作不符合布局约束时如何改变布局。\n\
+  \n第二个特性是 Metro *磁贴*模型。磁贴是 Windows 8 取代“开始”菜单的核心。最简单的情况下，它们是用于启动应用的静态按钮，但稍加处理，它们就能向用户提供应用状态的宝贵快照，让用户无需运行应用本身就能一览概貌。在本章中，我将展示如何通过应用更新以及使用相关特性*徽章*来创建动态磁贴。表\
+  \ 4-1 提供了本章的摘要。\n\n**注意** ■\n\n如果你按照示例操作并使用从 Apress.com 下载的源代码，则需要*卸载*前一章中的示例 Metro\
+  \ 应用。在模拟器中右键单击“开始”菜单上的 `MetroGrocer` 磁贴，然后选择“卸载”。如果你运行的应用是从不同的项目路径安装的，Visual Studio\
+  \ 将报告错误。当你从一章进入下一章时，必须卸载旧应用。\n\n*表 4-1. 章节摘要*\n\n| 问题 | 解决方案 | 清单 |\n| --- | ---\
+  \ | --- |\n| 当应用被置于贴靠或填充布局时，适配其布局。 | 通过修改控件的布局来处理 `ViewStateChanged` 事件。 | 1, 2\
+  \ |\n| 使用 XAML 声明布局更改所需的适配。 | 使用 `VisualStateManager`。 | 3, 4 |\n| 退出贴靠视图。 | 使用\
+  \ `TryUnsnap` 方法。 | 5, 6 |\n| 为应用创建动态磁贴。 | 修改 XML 模板的内容，并使用 `Windows.UI.Notifications`\
+  \ 命名空间中的类。 | 7, 8 |\n| 更新方形磁贴和宽磁贴。 | 为两个模板准备更新并将它们合并。 | |\n| 为磁贴应用徽章。 | 填充并应用 XML\
+  \ 徽章模板。 | 10, 11 |\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n第 4 章\
+  \ ■ 布局与磁贴\n\n### 支持 Metro 布局\n\n到目前为止，我的应用一直假设它可以完全独占显示屏。但是，Metro 应用可以按数量排列，从而被*贴靠*或*填充*。贴靠的应用占据屏幕左侧或右侧的一个\
+  \ 320 像素宽的窄条。填充的应用与贴靠的应用并排显示，占据除那 320 像素窄条之外的整个屏幕。为了演示不同的布局，我向 `DetailPage.xaml`\
+  \ 文件添加了一些内容，如清单 4-1 所示。\n\n*清单 4-1. 向 DetailPage.xaml 文件添加内容*\n\n```\n<Page\n  \
+  \  x:Class=\"MetroGrocer.Pages.DetailPage\"\n    mc:Ignorable=\"d\">\n```\n\n```xml\n\
+  <Grid x:Name=\"GridLayout\" Background=\"#71C524\">\n    <Grid.RowDefinitions>\n\
+  \        <RowDefinition/>\n        <RowDefinition/>\n    </Grid.RowDefinitions>\n\
+  \    <Grid.ColumnDefinitions>\n        <ColumnDefinition/>\n        <ColumnDefinition/>\n\
+  \    </Grid.ColumnDefinitions>\n    <StackPanel x:Name=\"TopLeft\" Background=\"\
+  #3E790A\">\n        <TextBlock x:Name=\"TopLeftText\"\n                   Style=\"\
+  {StaticResource DetailViewLabelStyle}\"\n                   Text=\"Top-Left\"/>\n\
+  \    </StackPanel>\n    <StackPanel x:Name=\"TopRight\" Background=\"#70a524\" Grid.Column=\"\
+  1\" Grid.Row=\"0\">\n        <TextBlock x:Name=\"TopRightText\"\n              \
+  \     Style=\"{StaticResource DetailViewLabelStyle}\"\n                   Text=\"\
+  Top-Right\"/>\n    </StackPanel>\n    <StackPanel x:Name=\"BottomLeft\" Background=\"\
+  #1E3905\" Grid.Row=\"1\">\n        <TextBlock x:Name=\"BottomLeftText\"\n      \
+  \             Style=\"{StaticResource DetailViewLabelStyle}\" Text=\"Bottom-Left\"\
+  />\n    </StackPanel>\n    <StackPanel x:Name=\"BottomRight\" Background=\"#45860B\"\
+  \ Grid.Column=\"1\"\n                Grid.Row=\"1\">\n        <TextBlock x:Name=\"\
+  BottomRightText\"\n                   Style=\"{StaticResource DetailViewLabelStyle}\"\
+  \n                   Text=\"Bottom-Right\"/>\n    </StackPanel>\n</Grid>\n</Page>\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![图像 18](img/index-57_1.png)\n\
+  \n"
+- "# 第 4 章 ■ 布局与磁贴\n\n该布局创建了一个简单的彩色网格。您可以在图 4-1 的填充视图和 snapped 视图中看到此布局。另一个应用程序是一个简单的占位符，用于报告其布局，您可以从\
+  \ Apress.com 的源代码下载中找到它。\n\n***图 4-1.*** 在填充视图和 snapped 视图中显示的示例应用程序\n\n**注意** ■\
+  \ 应用程序只能在横屏视图下进行 snapped 操作，并且 Windows 8 Consumer Preview 仅在显示器的水平分辨率达到 1366 像素或更高时才支持\
+  \ snapped。如果您想体验 snapped 功能，必须确保在模拟器中选择了正确的方向和分辨率。\n\n为给 snapped 应用程序腾出 320 像素的空间，并不会对大多数应用程序造成太大干扰。问题出现在您的应用程序从填充视图切换到\
+  \ snapped 视图时（如图右侧所示）。显然，应用程序需要适应新布局，在接下来的章节中，我将向您展示可用于实现这一点的不同机制。\n\n**提**  \n\
+  ■ **示** 您可以通过按 Win+.（Windows 键和句点键）来切换应用程序的不同布局。\n\n每次按下这些键，应用程序都会循环进入一个新布局。\n\n\
+  #### 在代码中响应布局变化\n\n布局系统的核心是 `Windows.UI.ViewManagement.ApplicationView` 类触发的 `ViewStateChanged`\
+  \ 事件。通过处理该事件，您可以通过重新配置应用程序来响应布局变化。清单 4-2 展示了 `DetailView` 页面的代码，并添加了处理该事件的代码。\n\n\
+  ***清单 4-2.*** 在 DetailView 代码隐藏类中控制布局\n\n```csharp\nusing Windows.UI.ViewManagement;\n\
+  using Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\nnamespace MetroGrocer.Pages\
+  \ {\n    public sealed partial class DetailPage : Page {\n        public DetailPage()\
+  \ {\n            this.InitializeComponent();\n            ApplicationView.GetForCurrentView().ViewStateChanged\n\
+  \                += (sender, args) => {\n                    HandleViewStateChange(args.ViewState);\n\
+  \                };\n        }\n\n        private void HandleViewStateChange(ApplicationViewState\
+  \ viewState) {\n            if (viewState == ApplicationViewState.Snapped) {\n \
+  \               GridLayout.ColumnDefinitions[0].Width\n                    = GridLengthHelper.FromPixels(0);\n\
+  \            } else {\n                GridLayout.ColumnDefinitions[0].Width\n \
+  \                   = GridLengthHelper.FromValueAndType(1, GridUnitType.Star);\n\
+  \            }\n        }\n    }\n}\n```\n\n该事件的处理程序接收一个 `ApplicationViewStateChangedEventArgs`\
+  \ 对象，其 `ViewState` 属性返回 `ApplicationViewState` 枚举中的一个值，用于描述当前布局。该枚举的值为 `Snapped`、`Filled`、`FullScreenPortrait`\
+  \ 和 `FullScreenLandscape`；后两个值允许您在应用程序全屏显示时区分横屏和竖屏模式。\n\n`HandleViewStateChange`\
+  \ 方法查看布局类型并进行适配。如果应用程序以 snapped 视图显示，则将网格中第一列的宽度设置为零。当应用程序恢复到全屏布局时，应用程序状态不会自动重置，因此您还必须定义代码来处理其他事件状态；在本例中，对于除\
+  \ snapped 之外的任何其他布局，我会重置列的宽度。（操作列的语法有些别扭，但您明白意思就行。）您可以在图 4-2 中看到 snapped 视图中的变化。\n\
+  \n***图 4-2.*** 适应 snapped 视图的限制\n\n我没有将所有内容都挤进一个小窗口，而是仅显示了应用程序的部分内容。显示简化功能是应对 snapped\
+  \ 应用程序可访问的相对较小屏幕空间的最合理方式。您会惊讶于这个空间能容纳多少内容，但它毕竟无法与全屏访问相提并论。\n\n**提示** 作为调整当前布局的替代方案，您可以显示一个完全不同的页面。有关如何使用\
+  \ `Frame` 控件实现此操作的详细信息，请参见第 2 章和第 3 章中的示例。\n\n#### 在 XAML 中响应布局变化\n\n您可以使用 XAML\
+  \ 来规划您想要对应用程序进行的更改。用于此目的的 XAML 语法冗长、难以阅读且更难使用——以至于我建议您坚持使用代码方法。\n\n**注意** ■ VisualStateManager\
+  \ 功能（此 XAML 所使用的）是标准的 WPF 和 Silverlight 功能。它有很多特性，我无法在本书中全面介绍。我的建议是使用基于代码的方法，但如果您是真正的\
+  \ XAML 爱好者，可以查看 WPF 或 Silverlight 文档以了解可使用的元素的更多详细信息。\n\n***清单 4-3.*** 在 XAML 中定义布局变化\n\
+  \n```xml\n<Page\n    x:Class=\"MetroGrocer.Pages.DetailPage\"\n    mc:Ignorable=\"\
+  d\">\n    <Grid x:Name=\"GridLayout\" Background=\"#71C524\">\n        <VisualStateManager.VisualStateGroups>\n\
+  \            <VisualStateGroup x:Name=\"OrientationStates\">\n                <VisualState\
+  \ x:Name=\"Snapped\">\n                    <Storyboard>\n                      \
+  \  <ObjectAnimationUsingKeyFrames\n                            Storyboard.TargetProperty=\"\
+  Grid.ColumnDefinitions[0].Width\"\n                            Storyboard.TargetName=\"\
+  GridLayout\">\n                            <DiscreteObjectKeyFrame KeyTime=\"0\"\
+  >\n                                <DiscreteObjectKeyFrame.Value>\n            \
+  \                        <GridLength>0</GridLength>\n                          \
+  \      </DiscreteObjectKeyFrame.Value>\n                            </DiscreteObjectKeyFrame>\n\
+  \                        </ObjectAnimationUsingKeyFrames>\n                    </Storyboard>\n\
+  \                </VisualState>\n                <VisualState x:Name=\"Others\"\
+  >\n                    <Storyboard>\n                        <ObjectAnimationUsingKeyFrames\n\
+  \                            Storyboard.TargetProperty=\"Grid.ColumnDefinitions[0].Width\"\
+  \n                            Storyboard.TargetName=\"GridLayout\">\n          \
+  \                  <DiscreteObjectKeyFrame KeyTime=\"0\">\n                    \
+  \            <DiscreteObjectKeyFrame.Value>\n                                  \
+  \  <GridLength>*</GridLength>\n                                </DiscreteObjectKeyFrame.Value>\n\
+  \                            </DiscreteObjectKeyFrame>\n                       \
+  \ </ObjectAnimationUsingKeyFrames>\n                    </Storyboard>\n        \
+  \        </VisualState>\n            </VisualStateGroup>\n        </VisualStateManager.VisualStateGroups>\n\
+  \        <Grid.RowDefinitions>\n            <RowDefinition/>\n            <RowDefinition/>\n\
+  \        </Grid.RowDefinitions>\n        <Grid.ColumnDefinitions>\n            <ColumnDefinition/>\n\
+  \            <ColumnDefinition/>\n        </Grid.ColumnDefinitions>\n        <!--\
+  \ …为简洁起见，StackPanel 元素已省略… -->\n    </Grid>\n</Page>\n```\n\n在此清单中，我声明了两个 `VisualState`\
+  \ 元素。第一个名为 `Snapped`，将第一列的宽度设置为零像素；这是应用程序处于 snapped 状态时我将进入的状态。第二个名为 `Others`，它恢复列的宽度；这是应用程序未处于\
+  \ snapped 状态时我将进入的状态。您能明白我所说的冗长是什么意思了吧：我用 31 行 XAML 替换了 8 行代码。\n\n我仍然需要处理 `ViewStateChanged`\
+  \ 事件，以便能够进入我定义的 XAML 状态。清单 4-4 显示了对代码隐藏文件所需的更改。\n\n\n```markdown\n##### 代码清单 4-4.\
+  \ 响应 ViewStateChanged 事件调用 VisualStateManager\n\n```csharp\nusing Windows.UI.ViewManagement;\n\
+  using Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\nnamespace MetroGrocer.Pages\
+  \ {\n    public sealed partial class DetailPage : Page {\n        public DetailPage()\
+  \ {\n            this.InitializeComponent();\n            ApplicationView.GetForCurrentView().ViewStateChanged\n\
+  \                += (sender, args) => {\n                    string stateName =\
+  \ args.ViewState ==\n                        ApplicationViewState.Snapped ? \"Snapped\"\
+  \ : \"Others\";\n                    VisualStateManager.GoToState(this, stateName,\
+  \ false);\n                };\n        }\n    }\n}\n```\n\n我调用静态的 `VisualStateManager.GoToState`\
+  \ 方法，在我在 XAML 中定义的状态之间切换。  \n该方法的参数包括当前的 `Page` 对象、要进入的状态名称，以及是否应显示中间状态。最后一个参数应为\
+  \ `true`，因为 Windows 提供了布局转换动画。\n\n#### 退出贴靠视图\n\n如果你在贴靠视图中向用户提供简化的功能，当用户以某种方式与应用程序交互时，你可能希望恢复到更宽的布局。为了演示这一点，我在\
+  \ `DetailPage` 的布局中添加了一个 `Button`，如代码清单 4-5 所示。\n\n##### 代码清单 4-5. 向布局中添加按钮\n\n\
+  ```xml\n<StackPanel x:Name=\"TopRight\" Background=\"#70a524\" Grid.Column=\"1\"\
+  \n            Grid.Row=\"0\">\n    <TextBlock x:Name=\"TopRightText\"\n        \
+  \       Style=\"{StaticResource DetailViewLabelStyle}\"\n               Text=\"\
+  Top-Right\"/>\n    <Button Click=\"HandleButtonClick\">Unsnap</Button>\n</StackPanel>\n\
+  ```\n\n代码清单 4-6 展示了 `Click` 事件的处理程序，其中使用 `TryUnsnap` 方法来取消贴靠应用程序。\n\n##### 代码清单\
+  \ 4-6. 取消贴靠应用程序\n\n```csharp\nusing Windows.UI.ViewManagement;\nusing Windows.UI.Xaml;\n\
+  using Windows.UI.Xaml.Controls;\n\nnamespace MetroGrocer.Pages {\n    public sealed\
+  \ partial class DetailPage : Page {\n        public DetailPage() {\n           \
+  \ this.InitializeComponent();\n            ApplicationView.GetForCurrentView().ViewStateChanged\n\
+  \                += (sender, args) => {\n                    string stateName =\
+  \ args.ViewState ==\n                        ApplicationViewState.Snapped ? \"Snapped\"\
+  \ : \"Others\";\n                    VisualStateManager.GoToState(this, stateName,\
+  \ false);\n                };\n        }\n\n        private void HandleButtonClick(object\
+  \ sender, RoutedEventArgs e) {\n            Windows.UI.ViewManagement.ApplicationView.TryUnsnap();\n\
+  \        }\n    }\n}\n```\n\n`TryUnsnap` 方法会改变布局，但仅当应用程序具备相应上下文时才能生效；也就是说，你只能响应用户交互来改变布局，而不能自动响应某些后台活动。\n\
+  \n> **提示** 在 Windows 8 消费者预览版中，我这样取消贴靠应用程序时得到的结果不一致。有时应用程序会移至填充视图，有时则会移至全屏布局。\n\n\
+  ### 使用磁贴和徽章\n\n磁贴是应用程序在“开始”菜单上的表现形式。最简单的磁贴是用于启动应用的静态图标。不过，稍加努力，你就可以利用磁贴向用户展示应用状态的有用摘要，并吸引他们关注可能想进行的活动。\n\
+  \n在接下来的小节中，我将演示如何通过示例 Metro 应用的磁贴来呈现信息。创建动态磁贴时，有两个可能相互矛盾的目标：你要么鼓励用户运行你的应用，要么劝阻他们不要运行。如果你试图吸引用户，那么你的磁贴就成了你所提供的体验、见解或内容的广告。这适用于娱乐应用或呈现新闻等外部内容的应用。\n\
+  \n劝阻用户运行应用看似奇怪，但却能显著提升用户体验。以效率类应用为例。我不愿去想自己浪费了多少小时等待日历或待办应用加载，只为了查看下一个预约在哪里或最紧急的任务是什么。通过在应用磁贴中显示用户所需的信息，你可以减少用户在使用应用时的摩擦和挫折感，创造更愉悦、更即时的体验。\n\
+  \n这两个目标都需要深思熟虑。Metro 的整体体验是扁平、简洁且低调的。如果你将磁贴用作广告，Metro 的柔和特性使得创建醒目的磁贴变得容易。然而，如果做得太过分，你会创造出不协调、刺眼的东西，与其说吸引人，不如说碍眼。\n\
+  \n如果你的目标是减少用户需要运行应用的次数，那么你需要在正确的时间呈现正确的信息。这需要深入理解是什么促使你的用户采用你的应用，并具备定制所呈现数据的能力。适应性至关重要；例如，在周六早上向我显示任务列表中最紧急的工作任务是没有意义的。每次你向用户呈现错误信息，都会迫使他们运行应用来获取真正需要的东西。\n\
+  \n> **提示** 应用只有在运行时才能更新其磁贴。在第 5 章中，我将详细介绍 Metro 应用的生命周期，你将了解到当用户切换到另一个应用时，Metro\
+  \ 应用会进入挂起状态。这意味着你无法在后台提供更新。Windows 8 支持推送模式，你可以从云端发送 XML 更新，但这项服务不适用于消费者预览版。\n\n\
+  #### 改进静态磁贴\n\n改善应用程序在“开始”菜单中外观的最简单方法是更改用于应用磁贴的图像。即使你不使用任何其他磁贴功能，也应自定义应用的图像。\n\n\
+  为此，你需要一组三个特定尺寸的图像：`30x30` 像素、`150x150` 像素和 `310x150` 像素。这些图像应包含你想要显示的徽标或文本，但除此以外应为透明。我为示例应用使用了条形码主题，创建了名为\
+  \ `tile30.png`、`tile150.png` 和 `tile310.png` 的图像，并将它们放在 Visual Studio 项目的 `Assets`\
+  \ 文件夹中。\n\n要应用新图像，请从解决方案资源管理器中打开 `package.appxmanifest` 文件。在“应用程序 UI”选项卡上有一个“磁贴”部分，其中包含设置徽标、宽徽标和小徽标的选项。有提示说明每个选项所需的尺寸。你还需要设置用于磁贴的背景颜色；我将其设置为我应用背景所用的相同颜色（十六进制\
+  \ RGB 值 `#3E790A`）。\n\n> **提示** 务必在清单中设置背景颜色，而不是在图像中包含背景。当你更新磁贴时（我将在下一节演示），图像会被动态信息替换，动态信息会显示在清单中指定颜色的背景上。\n\
+  \n你可能需要从开始屏幕卸载你的 Metro 应用，磁贴图像才能生效。下次从 Visual Studio 启动应用时，你应该会看到新的静态磁贴；你可以通过选择磁贴并从应用栏中选择“放大”或“缩小”按钮，在标准视图和宽视图之间切换。图\
+  \ 4-3 展示了示例应用的方形和宽形磁贴格式。\n\n**图 4-3.** 更新后的静态宽磁贴\n```\n\n\n```markdown\n请注意，单词 `Grocer`\
+  \ 显示在磁贴底部。我在“应用程序 UI”选项卡中将该文本指定为“短名称”选项的值，并选择了“显示名称”中的“所有徽标”选项，以便它同时应用于常规磁贴和宽磁贴。\n\
+  \n`T`\n\n■ `ip` 您还可以替换应用程序加载时向用户显示的启动屏幕。“应用程序 UI”选项卡底部有一个“启动屏幕”部分，您可以在其中指定图像及其显示时应使用的背景颜色。用于启动屏幕的图像必须为\
+  \ 630 像素 × 300 像素。\n\n#### 创建动态磁贴\n\n动态磁贴向用户提供有关应用程序的信息。对于我的示例应用程序，我将显示杂货列表中的前几个项目。这不是最有用的功能，但它确实能让我演示动态磁贴功能。\n\
+  \n磁贴更新基于预配置的模板，这些模板混合了图形和文本，并针对标准磁贴或宽磁贴设计。您必须做的第一件事是选择所需的模板。最简单的方法是查看 `Windows.UI.Notifications.TileTemplateType`\
+  \ 枚举的 API 文档，该文档位于 http://goo.gl/kBL7O（我在本章中使用短 URL，因为 Microsoft URL 又长又难读）。模板系统基于\
+  \ XML 片段，您可以在文档中看到所选模板的 XML 结构。我选择了 `TileSquareText03` 模板。它用于方形磁贴，包含四行非换行文本，没有任何图像。您可以在清单\
+  \ 4-7 中看到表示该磁贴的 XML 片段。\n\n***清单 4-7.*** `TileSquareText03` 磁贴模板的 XML 片段\n\n```xml\n\
+  <tile>\n  <visual lang=\"en-US\">\n    <binding template=\"TileSquareText03\">\n\
+  \      <text id=\"1\">Text Field 1</text>\n      <text id=\"2\">Text Field 2</text>\n\
+  \      <text id=\"3\">Text Field 3</text>\n      <text id=\"4\">Text Field 4</text>\n\
+  \    </binding>\n  </visual>\n</tile>\n```\n\n其思想是用应用程序中的信息填充文本元素，并将结果传递给 Metro\
+  \ 磁贴通知系统。我想在 `MainPage` 类中设置磁贴更新，但这意味着要重构我的应用程序，使得 `ViewModel` 对象在该类中创建，而不是在 `ListPage`\
+  \ 类中。清单 4-8 显示了为支持视图模型和更新磁贴而对 `MainPage` 类所需的更改。\n\n***清单 4-8.*** 重构 `MainPage`\
+  \ 类\n\n```csharp\nusing System;\nusing MetroGrocer.Data;\nusing Windows.Data.Xml.Dom;\n\
+  using Windows.UI.Notifications;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  using Windows.UI.Xaml.Controls.Primitives;\nusing Windows.UI.Xaml.Navigation;\n\n\
+  namespace MetroGrocer.Pages {\n    public sealed partial class MainPage : Page {\n\
+  \        private ViewModel viewModel;\n\n        public MainPage() {\n         \
+  \   this.InitializeComponent();\n            viewModel = new ViewModel();\n    \
+  \        // …test data removed for brevity\n            this.DataContext = viewModel;\n\
+  \            MainFrame.Navigate(typeof(ListPage), viewModel);\n            viewModel.GroceryList.CollectionChanged\
+  \ += (sender, args) => {\n                UpdateTile();\n            };\n      \
+  \      UpdateTile();\n        }\n\n        private void UpdateTile() {\n       \
+  \     XmlDocument tileXml = TileUpdateManager.\n                GetTemplateContent(TileTemplateType.TileSquareText03);\n\
+  \            XmlNodeList textNodes =\n                tileXml.GetElementsByTagName(\"\
+  text\");\n            for (int i = 0; i < textNodes.Length &&\n                i\
+  \ < viewModel.GroceryList.Count; i++) {\n                textNodes[i].InnerText\
+  \ = viewModel.GroceryList[i].Name;\n            }\n            for (int i = 0; i\
+  \ < 5; i++) {\n                TileUpdateManager.CreateTileUpdaterForApplication()\n\
+  \                    .Update(new TileNotification(tileXml));\n            }\n  \
+  \      }\n\n        protected override void OnNavigatedTo(NavigationEventArgs e)\
+  \ {\n        }\n\n        private void NavBarButtonPress(object sender, RoutedEventArgs\
+  \ e) {\n            Boolean isListView = (ToggleButton)sender == ListViewButton;\n\
+  \            MainFrame.Navigate(isListView ? typeof(ListPage)\n                :\
+  \ typeof(DetailPage), viewModel);\n            ListViewButton.IsChecked = isListView;\n\
+  \            DetailViewButton.IsChecked = !isListView;\n        }\n    }\n}\n```\n\
+  ```\n\n## 寥寥数行代码中包含诸多内容，因此我将在后续章节中逐一拆解。\n\n##### 填充 XML 模板\n\n为了获取模板的 XML 片段，我调用了\
+  \ `TileUpdateManager.GetTemplateContent` 方法，并通过 `TileTemplateType` 枚举指定所需的模板。这将返回一个\
+  \ `Windows.Data.Xml.Dom.XmlDocument` 对象，我可以对其应用标准 DOM 方法来设置模板中文本元素的值。嗯，也不完全是——该\
+  \ `XmlDocument` 对象实现的 `GetElementById` 方法不起作用，所以我必须使用 `GetElementsByTagName` 方法来获取包含\
+  \ XML 中所有文本元素的数组：\n\n…\n\n```\nXmlNodeList textNodes = tileXml.GetElementsByTagName(\"\
+  text\");\n```\n\n…\n\n文本节点按照它们在 XML 片段中定义的顺序返回，这意味着我可以遍历它们，并将每个元素的 `innerText` 属性设置为我的购物清单中的一项：\n\
+  \n…\n\n```\nfor (int i = 0; i < textNodes.Length && i < viewModel.GroceryList.Count;\
+  \ i++)\n{\n    textNodes[i].InnerText = viewModel.GroceryList[i].Name;\n}\n```\n\
+  \n…\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n第 4 章 ■ 布局与磁贴\n\n**提**\n\
+  \n■ **示** XML 模板定义的四个文本元素中，只有三个会显示在“开始”菜单上给用户看到。最后一个元素会被应用程序名称或图标遮挡。许多磁贴模板都是如此。\n\
+  \n##### 应用磁贴更新\n\n设置好 XML 文档的内容后，我便用它来创建应用程序磁贴的更新。我需要从 XML 创建一个 `TileNotification`\
+  \ 对象，然后将其传递给 `TileUpdater` 对象的 `Update` 方法，该对象由静态方法 `TileUpdateManager.CreateTileUpdaterForApplication`\
+  \ 返回：\n\n…\n\n```\nfor (int i = 0; i < 5; i++) {\n    TileUpdateManager.CreateTileUpdaterForApplication()\n\
+  \        .Update(new TileNotification(tileXml));\n}\n```\n\n…\n\n在消费者预览版中，并非所有磁贴更新都能正确处理，因此我使用\
+  \ `for` 循环重复执行通知。五次似乎是保证更新能显示在“开始”菜单上的最小重复次数。\n\n##### 调用磁贴更新方法\n\n我在两种情况下调用 `UpdateTile`\
+  \ 方法。第一种是直接在构造函数中调用，这可以确保应用程序启动时磁贴反映视图模型中的当前数据。第二种情况是集合内容发生变化时：\n\n…\n\n```\nviewModel.GroceryList.CollectionChanged\
+  \ += (sender, args) => {\n    UpdateTile();\n};\n```\n\n…\n\n当购物清单集合中添加、替换或移除项时，会触发\
+  \ `CollectionChanged` 事件。但修改单个 `GroceryList` 对象的属性时，*不会*触发该事件；要实现这一点，需要为集合中的每个对象添加处理程序。这里没有特定于\
+  \ Metro 的技巧可以展示，因此本章仅关注集合的变化。\n\n##### 测试磁贴更新\n\n在测试动态磁贴之前，需要完成几个准备步骤。首先，Visual\
+  \ Studio 模拟器不支持磁贴更新，这意味着我必须直接在开发机上测试。为此，我需要将 Visual Studio 的部署目标更改为“本地计算机”，如图 4-4\
+  \ 所示。\n\n第二步是从“开始”菜单卸载我的示例应用程序（通过应用栏选择“卸载”）。在消费者预览版中，似乎存在某种“粘性”：之前依赖静态磁贴的应用程序无法正确处理更新。\n\
+  \n完成这两个步骤后，我就可以从 Visual Studio 的“调试”菜单中选择“开始调试”来启动应用程序。应用程序启动后，我就可以修改购物清单，此时“开始”磁贴上将显示前三个项目的精要摘要，如图\
+  \ 4-5 所示。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![Image 21](img/index-67_1.png)\n\
+  \n![Image 22](img/index-67_2.png)\n\n第 4 章 ■ 布局与磁贴\n\n***图 4-4.** 选择本地计算机进行调试*\n\
+  \n\n##### 图 4-5. 更新应用磁贴\n\n刚开始让更新后的磁贴显示出来可能比较困难。以下是一些我发现有助于解决此问题的方法：\n\n- 关闭模拟器\n\
+  - 重启 Visual Studio\n- 从“开始”菜单卸载另一个（不相关的）Metro 应用\n- 使用“开始”菜单搜索 MetroGrocer 应用\n\
+  - 在“开始”菜单中移动一些其他磁贴的位置\n- 重启系统\n\n最初让磁贴显示出来可能会令人沮丧，但只要它出现了，之后一切都会按预期工作，并且应用的后续更新很少会让磁贴再次消失。\n\
+  \n#### 更新宽磁贴\n\n如果你希望能够更新应用的方形磁贴*或*宽磁贴，那么我在前一节中展示的技术非常有用。但是，除非你对数据的展示有非常特殊的需求，否则你应该同时为方形磁贴和宽磁贴提供更新，因为你不知道用户会选择哪一种。\n\
+  \n要同时更新两种尺寸的磁贴，你需要合并两个 XML 模板，创建一个包含两种更新的单一片段。在本节中，我将合并 `TileSquareText03` 和 `TileWideBlockAndText01`\
+  \ 模板。宽模板有几个额外的字段，我将用它们来显示用户需要访问多少家商店才能买齐购物清单上的所有商品。清单 4-9 展示了我想要实现的结果——一个遵循单一模板格式但合并了两个\
+  \ binding 元素的片段。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 4 章\
+  \ ■ 布局与磁贴\n\n##### 清单 4-9. 组合单个 XML 片段\n\n```xml\n<tile>\n<visual lang=\"en-US\"\
+  >\n<binding template=\"TileSquareText03\">\n<text id=\"1\">Apples</text>\n<text\
+  \ id=\"2\">Hotdogs</text>\n<text id=\"3\">Soda</text>\n<text id=\"4\"></text>\n\
+  </binding>\n<binding template=\"TileWideBlockAndText01\">\n<text id=\"1\">Apples\
+  \ (Whole Foods)</text>\n<text id=\"2\">Hotdogs (Costco)</text>\n<text id=\"3\">Soda\
+  \ (Costco)</text>\n<text id=\"4\"></text>\n<text id=\"5\">2</text>\n<text id=\"\
+  6\">Stores</text>\n</binding>\n</visual>\n</tile>\n```\n\n目前没有便捷的 API 来组合模板。我采用的方法是：先利用\
+  \ XML 处理功能分别填充各个模板，然后在流程的最后将它们合并，如清单 4-10 所示。\n\n##### 清单 4-10. 为方形磁贴和宽磁贴生成单一更新\n\
+  \n```csharp\n…\nprivate void UpdateTile() {\n    int storeCount = 0;\n    List<string>\
+  \ storeNames = new List<string>();\n    for (int i = 0; i < viewModel.GroceryList.Count;\
+  \ i++) {\n        if (!storeNames.Contains(viewModel.GroceryList[i].Store)) {\n\
+  \            storeCount++;\n            storeNames.Add(viewModel.GroceryList[i].Store);\n\
+  \        }\n    }\n    XmlDocument narrowTileXml = TileUpdateManager\n        .GetTemplateContent(TileTemplateType.TileSquareText03);\n\
+  \    XmlDocument wideTileXml = TileUpdateManager\n        .GetTemplateContent(TileTemplateType.TileWideBlockAndText01);\n\
+  \    XmlNodeList narrowTextNodes = narrowTileXml.GetElementsByTagName(\"text\");\n\
+  \    XmlNodeList wideTextNodes = wideTileXml.GetElementsByTagName(\"text\");\n \
+  \   for (int i = 0; i < narrowTextNodes.Length\n        && i < viewModel.GroceryList.Count;\
+  \ i++) {\n        GroceryItem item = viewModel.GroceryList[i];\n        narrowTextNodes[i].InnerText\
+  \ = item.Name;\n        wideTextNodes[i].InnerText = String.Format(\"{0} ({1})\"\
+  , item.Name, item.Store);\n    }\n    [www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \    ![Image 23](img/index-69_1.png)\n    第 4 章 ■ 布局与磁贴\n    wideTextNodes[4].InnerText\
+  \ = storeCount.ToString();\n    wideTextNodes[5].InnerText = \"Stores\";\n    var\
+  \ wideBindingElement = wideTileXml.GetElementsByTagName(\"binding\")[0];\n    var\
+  \ importedNode = narrowTileXml.ImportNode(wideBindingElement, true);\n    narrowTileXml.GetElementsByTagName(\"\
+  visual\")[0].AppendChild(importedNode);\n    for (int i = 0; i < 5; i++) {\n   \
+  \     TileUpdateManager.CreateTileUpdaterForApplication()\n            .Update(new\
+  \ TileNotification(narrowTileXml));\n    }\n}\n…\n```\n\n宽格式的磁贴让我有机会在每一行向用户展示更多信息。在本例中，除了需要访问的商店总数之外，我还加入了每件商品应该从哪家商店购买的信息。\n\
+  \n\n#### 组合模板\n\n组合模板并非难以掌握的过程，但在尝试合并两个 XML 片段时需要格外小心。我以方形磁贴的模板为基础进行组合更新。当从宽型模板添加绑定元素时，我首先需要将其导入到方形\
+  \ XML 文档中，如下所示：`var importedNode = narrowTileXml.ImportNode(wideBindingElement,\
+  \ true);`\n\n`ImportNode` 方法会在方形文档的上下文中创建宽型绑定元素的一个新副本。该方法的参数分别是：要导入的元素，以及一个 `bool`\
+  \ 值，表示是否同时导入子节点（显然我需要导入子节点）。创建这个新元素后，我使用 `AppendChild` 方法将其插入到方形 XML 中：`narrowTileXml.GetElementsByTagName(\"\
+  visual\")[0].AppendChild(importedNode);` 最终得到的就是我在清单 4-9 中展示的组合文档。图 4-6 展示了两种尺寸磁贴的外观。（你可以通过选中磁贴并使用“开始”菜单应用栏，在方形和宽型版本之间切换。）\n\
+  \n**图 4-6.** 更新一个宽型磁贴\n\n### 应用徽章\n\nMetro 在磁贴中集成了许多功能，包括对*徽章*的支持——徽章是磁贴上的小图标或数字覆盖层。这些覆盖层属于“磁贴作为广告”的类别，因为在绝大多数情况下，数字展示除了吸引用户启动应用之外并无其他作用。\n\
+  \n**提示** 尽管我演示的是磁贴与徽章一起使用，但你也可以直接将徽章应用到静态磁贴上。\n\n为了演示徽章，我将基于购物清单中的条目数量来展示一个简单的指示器。清单\
+  \ 4-11 展示了 `MainPage` 类中新增的内容。\n\n**清单 4-11.** 添加对磁贴徽章的支持\n\n```csharp\nusing System;\n\
+  using MetroGrocer.Data;\nusing Windows.Data.Xml.Dom;\nusing Windows.UI.Notifications;\n\
+  using Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\nusing Windows.UI.Xaml.Controls.Primitives;\n\
+  using Windows.UI.Xaml.Navigation;\nusing System.Collections.Generic;\n\nnamespace\
+  \ MetroGrocer.Pages {\n    public sealed partial class MainPage : Page {\n     \
+  \   private ViewModel viewModel;\n\n        public MainPage() {\n            this.InitializeComponent();\n\
+  \            viewModel = new ViewModel();\n            // …为简洁起见，删除了测试数据…\n    \
+  \        this.DataContext = viewModel;\n            MainFrame.Navigate(typeof(ListPage),\
+  \ viewModel);\n            viewModel.GroceryList.CollectionChanged += (sender, args)\
+  \ => {\n                UpdateTile();\n                UpdateBadge();\n        \
+  \    };\n            UpdateTile();\n            UpdateBadge();\n        }\n\n  \
+  \      private void UpdateBadge() {\n            int itemCount = viewModel.GroceryList.Count;\n\
+  \            BadgeTemplateType templateType = itemCount > 3\n                ? BadgeTemplateType.BadgeGlyph\
+  \ : BadgeTemplateType.BadgeNumber;\n            XmlDocument badgeXml = BadgeUpdateManager.GetTemplateContent(templateType);\n\
+  \            ((XmlElement)badgeXml.GetElementsByTagName(\"badge\")[0]).SetAttribute(\"\
+  value\", (itemCount > 3) ? \"alert\" : itemCount.ToString());\n            for (int\
+  \ i = 0; i < 5; i++) {\n                BadgeUpdateManager.CreateBadgeUpdaterForApplication()\n\
+  \                    .Update(new BadgeNotification(badgeXml));\n            }\n\
+  \        }\n\n        private void UpdateTile() {\n            // …为简洁起见，删除了代码…\n\
+  \        }\n\n        protected override void OnNavigatedTo(NavigationEventArgs\
+  \ e) {\n        }\n\n        private void NavBarButtonPress(object sender, RoutedEventArgs\
+  \ e) {\n            Boolean isListView = (ToggleButton)sender == ListViewButton;\n\
+  \            MainFrame.Navigate(isListView ? typeof(ListPage)\n                :\
+  \ typeof(DetailPage), viewModel);\n            ListViewButton.IsChecked = isListView;\n\
+  \            DetailViewButton.IsChecked = !isListView;\n        }\n    }\n}\n```\n\
+  \n徽章的工作方式与磁贴通知类似。获取一个 XML 模板，填充内容，然后通过“开始”菜单向用户展示一些信息。有两种类型的徽章模板可用。\n\n第一种是数字模板，会显示\
+  \ 1 到 99 之间的数字；第二种是字形模板，会显示一个来自 Windows 预定义有限集合的小图像。\n\n\n"
+- "# 在消费者预览版中，数字和字形模板是相同的，如清单 4-12 所示，并且比我用于磁贴的模板简单得多。\n\n***清单 4-12.*** 数字和图像徽章模板\n\
+  \n```\n<badge value=\"\"/>\n```\n\n目标是将 `value` 属性设置为数值或字形的名称。如果购物清单上有三个或更少的商品，我会显示一个数字徽章。如果商品超过三个，则使用一个图标来提示用户应对其购物义务的范围保持关注。\n\
+  \n创建徽章的过程始于选择模板。两种模板类型是 `Windows.UI.Notifications.BadgeTemplateType`：对于数字徽章，使用 `BadgeNumber`\
+  \ 模板；对于图标，使用 `BadgeGlyph` 模板。你可以在两种情况下使用相同的模板，因为它们在消费者预览版中返回相同的 XML。这在后续版本中可能会改变，因此即使内容相同，谨慎选择正确的模板也是明智之举。\n\
+  \n下一步是在 XML 中找到 `value` 属性，并为其分配一个数值或图标的名称。徽章的数值范围非常具体：从 1 到 99。如果设置的值小于 1，徽章将完全不显示。任何大于\
+  \ 99 的值都会导致徽章显示为 99。\n\n图标列表同样有严格规定。你不能使用自己的图标，必须从 Windows 支持的 10 个图标中选择。你可以在 `http://goo.gl/YoYee`\
+  \ 查看图标列表。在本例中，我选择了警报图标，它看起来像一个星号。填充 XML 后，创建一个新的 `BadgeNotification` 对象并用它来发布更新。与磁贴一样，我发现并非所有徽章更新都能被处理，因此我重复更新五次以确保成功：\n\
+  \n```\nfor (int i = 0; i < 5; i++) {\n\n    BadgeUpdateManager.CreateBadgeUpdaterForApplication()\n\
+  \        .Update(new BadgeNotification(badgeXml));\n\n}\n```\n\n剩下的就是确保我的徽章更新被创建。为此，我更改了购物清单事件的事件处理程序，使磁贴和徽章同时更新。你可以在图\
+  \ 4-7 中看到四种不同的徽章/磁贴配置：宽磁贴和方形磁贴，分别带有数字和图标徽章。\n\n[`www.it-ebooks.info`](http://www.it-ebooks.info/)\n\
+  \n![Image 24](img/index-72_1.png)\n\n第 4 章 ■ 布局与磁贴\n\n***图 4-7.*** 在磁贴上显示徽章\n\n\
+  ### 总结\n\n在本章中，我展示了如何适应 Metro 的贴靠和填充布局，以及如何使用磁贴为用户提供运行应用的诱因或他们所需的数据以避免运行。这些功能对于交付一个融入更广泛\
+  \ Metro 体验的应用至关重要。\n\n你可能认为贴靠布局中的可用空间过于有限，无法提供任何实质性功能，但经过仔细考虑，可以聚焦于你所提供服务的关键部分并省略其他一切。如果所有方法都失败，你可以呈现一个仅包含信息的应用摘要，并显式地退出该布局。\n\
+  \n充分利用磁贴和徽章也需要仔细考虑。经过深思熟虑的徽章可以显著提升应用的吸引力或实用性，而考虑不周的磁贴则会令人厌烦或完全无用。\n\n[`www.it-ebooks.info`](http://www.it-ebooks.info/)\n\
+  \n## 第 5 章：应用生命周期和协定\n\n在本书的最后一章中，我将展示如何通过响应关键的 Windows 事件来控制 Metro 应用的生命周期。我将展示如何修复\
+  \ Visual Studio 添加到项目中的代码，如何正确处理应用的挂起和恢复，以及如何实现将你的应用绑定到 Windows 8 提供的更广泛用户体验中的协定。在此过程中，我将演示地理定位功能的使用，并向你展示如何设置和管理定期异步任务。表\
+  \ 5-1 提供了本章的摘要。\n\n***表 5-1.*** 章节摘要\n\n\n\n"
+- '# 问题
+
+
+  '
+- '# 解决方案
+
+
+  '
+- "# 清单\n\n确保应用能够接收生命周期事件。处理 `Application` 类中定义的 `Suspending` 和 `Resuming` 事件。\n\n\
+  确保应用挂起时后台任务能被干净地终止。请求延迟（deferral），并利用由此获得的五秒宽限期为挂起做准备。\n\n实现约定（contract）。在代码中添加功能实现，并重写\
+  \ `Application` 方法，以便在约定被调用时接收生命周期事件。\n\n**警告**\n\n- 如果你正跟随示例并使用从 Apress.com 下载的源代码，则需要*卸载*前一章的\
+  \ Metro 示例应用。右键单击模拟器中“开始”菜单上的 `MetroGrocer` 磁贴，然后选择 `Uninstall`。如果运行的应用已从不同的项目路径安装过，Visual\
+  \ Studio 会报错。随着章节推进，你必须执行卸载操作。\n\n### 处理 Metro 应用程序生命周期\n\n在第 1 章中，我展示了 Visual Studio\
+  \ 放入 `App.xaml.cs` 文件中的骨架代码，这些代码帮助我快速启动示例项目。这段代码处理 Metro 应用程序*生命周期事件*，确保我能对操作系统发送的信号做出恰当响应。Metro\
+  \ 应用的生命周期包含三个关键阶段。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n第 5 章\
+  \ ■ 应用生命周期与约定\n\n第一阶段是*激活*，在应用程序启动时发生。Metro 运行时会加载并处理你的内容，并在一切就绪时发出信号。例如，正是在激活阶段，我为示例应用生成了动态内容。\n\
+  \n用户通常不会显式关闭 Metro 应用；他们只是切换到另一个应用，让 Windows 自行处理后续事宜。这就是 Metro UI 上没有关闭按钮或菜单栏的原因。不再需要的\
+  \ Metro 应用会进入第二阶段，即*挂起*状态。挂起期间，应用代码不会执行，也无法与用户交互。\n\n如果用户切回一个已挂起的应用，就会进入第三阶段：应用被*恢复*。应用重新显示给用户，并恢复代码执行。挂起的应用并不总是被恢复；例如，如果设备内存不足，Windows\
+  \ 可能会直接终止某个挂起的应用。\n\n#### 修正 Visual Studio 事件代码\n\n遗憾的是，Visual Studio 添加到项目中的用于处理生命周期事件的代码并不能正常工作。\n\
+  \n它能很愉快地处理激活和挂起，但无法在应用恢复时通知应用程序。好在解决方法非常简单，你可以参见清单 5-1 中对 `App.xaml.cs` 所做的更改。\n\
+  \n***清单 5-1.*** 处理生命周期通知事件\n\n```csharp\nusing MetroGrocer.Data;\nusing Windows.ApplicationModel;\n\
+  using Windows.ApplicationModel.Activation;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  \nnamespace MetroGrocer {\n    sealed partial class App : Application {\n      \
+  \  private ViewModel viewModel;\n\n        public App() {\n            this.InitializeComponent();\n\
+  \            viewModel = new ViewModel();\n            // *…为简洁起见，测试数据已移除…*\n  \
+  \          this.Suspending += OnSuspending;\n            this.Resuming += OnResuming;\n\
+  \        }\n\n        protected override void OnLaunched(LaunchActivatedEventArgs\
+  \ args) {\n            // 创建一个 Frame 作为导航上下文，并导航到第一个页面\n            var rootFrame\
+  \ = new Frame();\n            rootFrame.Navigate(typeof(Pages.MainPage), viewModel);\n\
+  \n            // 将 Frame 放入当前 Window 并确保其激活\n            Window.Current.Content\
+  \ = rootFrame;\n            Window.Current.Activate();\n        }\n\n        private\
+  \ void OnResuming(object sender, object e) {\n            viewModel.GroceryList[1].Name\
+  \ = \"Resume\";\n        }\n\n        void OnSuspending(object sender, SuspendingEventArgs\
+  \ e) {\n            viewModel.GroceryList[0].Name = \"Suspend\";\n        }\n  \
+  \  }\n}\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![Image 25](img/index-75_1.png)\n\
+  \n第 5 章 ■ 应用生命周期与约定\n\n你注意到的第一个变化是，我已将视图模型从 `MainPage` 类移到了这里。\n\n我一直在逐步移动视图模型，以展示它在\
+  \ Metro 应用中的核心作用。在本节中，我将用它来绕过调试器的一个限制；但稍后在本章演示 Metro *约定*时，你会看到有些活动没有视图模型是无法执行的，而视图模型对象的自然位置就在应用的正中心。\n\
+  \n**提示** 我已对 `MainPage` 类做了相应的更新；具体更改请参阅源代码下载。这些更改遵循了之前章节中使用的相同模式。我还注释掉了更新应用磁贴的语句，以便在模拟器中测试生命周期事件。\n\
+  \n第二个变化是我直接注册了 `Suspending` 和 `Resuming` 事件；Visual Studio 在创建类时已经包含了 `Suspending`\
+  \ 事件的处理程序，但我必须添加 `Resuming` 处理程序才能收到事件通知。我还移除了 `OnLaunched` 方法中尝试（但失败）判断应用何时被恢复的代码。\n\
+  \n我的 Metro 应用目前没有执行任何会受到应用挂起和恢复影响的任务，但我希望向你展示如何测试这些事件。为此，我通过更改视图模型中 `GroceryList`\
+  \ 集合里前两项的 `Name` 属性来响应 `Suspending` 和 `Resuming` 事件，以标记这些事件已被接收。\n\n#### 模拟生命周期事件\n\
+  \n模拟生命周期事件最简单的方法是使用 Visual Studio。当你用调试器启动应用时，Visual Studio 会在工具栏上添加几个按钮，允许你向应用发送生命周期事件。没有与这些按钮对应的菜单项；我在图\
+  \ 5-1 中高亮显示了它们，因为在单色调的 Visual Studio 界面中它们很难被注意到。\n\n如果你按下按钮挂起然后恢复应用，就会看到视图模型数据的变化，如图\
+  \ 5-2 所示。（只有在你恢复应用后才能看到变化；应用一旦被挂起，就不会处理任何 UI 更新。）\n\n***图 5-1.** Visual Studio 中用于向应用发送生命周期事件的按钮*\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n![Image 26](img/index-76_1.png)\n\
+  \n第 5 章 ■ 应用生命周期与约定\n\n***图 5-2.** 指示生命周期事件已被接收*\n\n#### 测试生命周期事件\n\n模拟生命周期事件的问题在于，结果与事件自然发生时并不完全相同。为了自然触发事件，你需要在不带调试器的情况下启动应用，这就是为什么通过视图模型来标记事件已被接收如此有用。制造出发送这些事件的环境需要一些具体的操作，下面我将逐步描述。\n\
+  \n##### 激活应用程序\n\n要触发激活事件，请从 Visual Studio 的 `Debug` 菜单中选择 `Start Without Debugging`\
+  \ 来启动应用程序。你也可以从“开始”菜单启动应用（无论是在模拟器中还是本地机器上）；关键点在于不要使用调试器启动应用。\n\n##### 挂起应用程序\n\n\
+  挂起应用程序最简单的方法是按下 `Win+D` 切换到桌面。打开任务管理器，右键单击你的 Metro 应用项，从弹出菜单中选择 `Go to Details`。任务管理器将切换到“详细信息”选项卡，并选中负责运行应用的\
+  \ `WWAHost.exe` 进程。几秒钟后，“状态”列中显示的值会从 `Running` 变为 `Suspended`，这表明 Windows 已挂起该应用。应用将收到\
+  \ `Suspending` 事件（但要等到应用恢复后才能看到相应迹象）。\n\n##### 恢复应用程序\n\n\n以下是根据要求翻译的中文内容：\n\n\n\
+  #### 切换回应用程序\n\n切换回应用程序会使其恢复运行。你会看到视图模型中的项目显示事件已被接收。\n\n恢复后的应用程序状态与挂起时完全相同。你的布局、数据、事件处理程序以及其他所有内容都将保持原样。\n\
+  \n应用程序可能已被挂起很长时间，尤其是当设备进入低功耗状态（如休眠）时。你正在通信的任何服务器都会关闭网络连接（因此应该在收到 `Suspending` 事件时显式关闭它们），并且在应用程序恢复时需要重新打开。同时，你可能还需要刷新已过时的数据，这包括位置数据，因为设备可能在应用挂起期间移动了。\n\
+  \n**提示：** Windows 允许用户通过按 `Alt+F4` 来终止 Metro 应用。我不确定这一特性是否会保留到 Windows 8 的最终版本，但你可能需要为你的应用考虑这一点。Windows\
+  \ 不会提供有用的警告事件让你有机会整理数据和操作，而是直接终止应用程序进程。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 5 章 ■ 应用生命周期与合约\n\n### 添加后台活动\n\n既然我已经确认应用可以获取并响应 `Resuming` 和 `Suspending`\
+  \ 事件，就可以添加一些需要周期性后台任务的功能了。在这个示例中，我将使用地理位置服务来报告当前设备位置。首先，我在 `Data` 项目文件夹中创建了一个名为\
+  \ `Location.cs` 的新类文件。该文件的内容如清单 5-2 所示。\n\n**清单 5-2. Location.cs 文件**\n\n```csharp\n\
+  using System;\nusing System.Net.Http;\nusing System.Threading.Tasks;\nusing Windows.Data.Json;\n\
+  using Windows.Devices.Geolocation;\n\nnamespace MetroGrocer.Data {\n    class Location\
+  \ {\n        public static async Task<string> TrackLocation() {\n            Geolocator\
+  \ geoloc = new Geolocator();\n            Geoposition position = await geoloc.GetGeopositionAsync();\n\
+  \            HttpClient httpClient = new HttpClient();\n            httpClient.BaseAddress\
+  \ = new Uri(\"http://nominatim.openstreetmap.org\");\n            HttpResponseMessage\
+  \ httpResult = await httpClient.GetAsync(\n                String.Format(\"reverse?format=json&lat={0}&lon={1}\"\
+  ,\n                position.Coordinate.Latitude, position.Coordinate.Longitude));\n\
+  \            JsonObject jsonObject = JsonObject\n                .Parse(await httpResult.Content.ReadAsStringAsync());\n\
+  \            return jsonObject.GetNamedObject(\"address\")\n                .GetNamedString(\"\
+  road\") + DateTime.Now.ToString(\"' ('HH:mm:ss')'\");\n        }\n    }\n}\n```\n\
+  \n这个类使用 Windows 8 的地理位置功能获取设备位置。该功能通过 `Windows.Devices.Geolocation` 命名空间中的 `Geolocator`\
+  \ 类公开，`GetGeopositionAsync` 方法会获取位置的一个快照（与之相对的是通过事件提供位置更新，这是 `Geolocator` 类支持的另一种方法）。\n\
+  \n**注意**\n\n新的 C# `await` 关键字表示我已进入并行/异步编程领域。这是一个高级示例，使用任务并行库（TPL）来创建和管理后台任务。在这本简短的书里，我不会深入讨论\
+  \ TPL 和 .NET 并行编程的细节。如果你需要更多信息，建议参考我的《Pro .NET 4 Parallel Programming in C#》一书，其中提供了完整细节。`await`\
+  \ 关键字是 C# 4.5 中新增的，意思是“等待此异步任务完成”。\n\n获取设备位置后，我会向一个反向地理编码服务发出 HTTP 请求，从而将地理定位服务返回的纬度和经度信息转换为街道地址。地理编码服务返回一个\
+  \ JSON 字符串，我将其解析为 C# 对象，以便读取街道信息。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 5 章 ■ 应用生命周期与合约\n\n`TrackLocation` 方法返回一个字符串，其中包含设备所在街道的名称和指示位置更新时间的时间戳。\n\
+  \n**提示：** 我使用 OpenStreetMap 地理编码服务是因为它不需要唯一的账户令牌。这样你就可以直接运行示例，而无需创建 Google Maps\
+  \ 或 Bing Maps 账户。\n\n#### 扩展视图模型\n\n我将扩展视图模型，使其能够跟踪 `TrackLocation` 方法生成的位置数据，这样就可以使用数据绑定将数据显示给用户。清单\
+  \ 5-3 显示了我对 `ViewModel` 类所做的添加。\n\n**清单 5-3. 更新视图模型以捕获位置数据**\n\n```csharp\nusing\
+  \ System.Collections.Generic;\nusing System.Collections.ObjectModel;\nusing System.ComponentModel;\n\
+  \nnamespace MetroGrocer.Data {\n    public class ViewModel : INotifyPropertyChanged\
+  \ {\n        private ObservableCollection<GroceryItem> groceryList;\n        private\
+  \ List<string> storeList;\n        private int selectedItemIndex;\n        private\
+  \ string homeZipCode;\n        private string location;\n\n        public ViewModel()\
+  \ {\n            groceryList = new ObservableCollection<GroceryItem>();\n      \
+  \      storeList = new List<string>();\n            selectedItemIndex = -1;\n  \
+  \          homeZipCode = \"NY 10118\";\n            location = \"Unknown\";\n  \
+  \      }\n\n        public string Location {\n            get { return location;\
+  \ }\n            set { location = value; NotifyPropertyChanged(\"Location\"); }\n\
+  \        }\n\n        // *……为简洁起见，省略了其他属性……*\n\n        public event PropertyChangedEventHandler\
+  \ PropertyChanged;\n\n        private void NotifyPropertyChanged(string propName)\
+  \ {\n            if (PropertyChanged != null) {\n                PropertyChanged(this,\
+  \ new PropertyChangedEventArgs(propName));\n            }\n        }\n    }\n}\n\
+  ```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 5 章 ■ 应用生命周期与合约\n\
+  \n#### 显示位置数据\n\n我更新了 `MainPage.xaml` 文件，添加了用于向用户显示位置数据的控件。数据绑定确保使用来自视图模型的当前信息，这意味着无需更改代码隐藏文件。清单\
+  \ 5-4 显示了新增的控件。\n\n**清单 5-4. 在 XAML 文件中添加控件以显示位置数据**\n\n```xml\n<Page\n    x:Class=\"\
+  MetroGrocer.Pages.MainPage\"\n    mc:Ignorable=\"d\">\n    <Page.TopAppBar>\n  \
+  \      <AppBar>\n            <StackPanel Orientation=\"Horizontal\" HorizontalAlignment=\"\
+  Center\">\n                <ToggleButton x:Name=\"ListViewButton\"\n           \
+  \                   Style=\"{StaticResource ToggleAppBarButtonStyle}\"\n       \
+  \                       AutomationProperties.Name=\"List View\" IsChecked=\"True\"\
+  \n                              Content=\"&#xE14C;\" Click=\"NavBarButtonPress\"\
+  />\n                <ToggleButton x:Name=\"DetailViewButton\"\n                \
+  \              Style=\"{StaticResource ToggleAppBarButtonStyle}\"\n            \
+  \                  AutomationProperties.Name=\"Detail View\"\n                 \
+  \             Content=\"&#xE1A3;\" Click=\"NavBarButtonPress\"/>\n            </StackPanel>\n\
+  \        </AppBar>\n    </Page.TopAppBar>\n    <Grid Background=\"{StaticResource\
+  \ AppBackgroundColor}\">\n        <Grid.RowDefinitions>\n            <RowDefinition\
+  \ Height=\"Auto\"/>\n            <RowDefinition Height=\"*\"/>\n        </Grid.RowDefinitions>\n\
+  \        <StackPanel Orientation=\"Horizontal\" HorizontalAlignment=\"Center\" >\n\
+  \            <TextBlock FontSize=\"30\" Text=\"Your location is:\" Margin=\"0,0,10,0\"\
+  \ />\n            <TextBlock FontSize=\"30\" Text=\"{Binding Path=Location}\" />\n\
+  \        </StackPanel>\n        <Frame x:Name=\"MainFrame\" Grid.Row=\"1\"/>\n \
+  \   </Grid>\n</Page>\n```\n\n#### 声明应用功能\n\n应用必须在其清单中声明需要访问位置服务。在运行更新后的应用之前，请打开\
+  \ `package.appxmanifest`，切换到 **功能** 选项卡，确保 `Location` 功能已勾选，然后保存文件。你的应用还需要 `Internet\
+  \ (Client)` 功能，但 Visual Studio 创建项目时默认会声明此项。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 5 章 ■ 应用生命周期与合约\n\n#### 控制后台任务\n\n有了所有这些基础代码，我现在可以着手管理后台任务，并将其与 Metro 生命周期事件集成——毕竟这才是本示例的重点。清单\
+  \ 5-5 显示了我对 `App.xaml.cs` 文件所做的更改。\n\n**注意**\n\n\n\n再次强调，这是一个高级示例。如果你不熟悉用于并行编程的.NET\
+  \ 模型，请跳到下一节，我将在那里演示如何在 Metro 应用中实现 Windows 协定。\n\n***清单 5-5.*** 更新 Background Task\
+  \ 的 App.xaml.cs 文件\n\n```\nusing System.Threading;\nusing System.Threading.Tasks;\n\
+  using MetroGrocer.Data;\nusing Windows.ApplicationModel;\nusing Windows.ApplicationModel.Activation;\n\
+  using Windows.UI.Core;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  \nnamespace MetroGrocer {\n    sealed partial class App : Application {\n      \
+  \  private ViewModel viewModel;\n        private Task locationTask;\n        private\
+  \ CancellationTokenSource locationTokenSource;\n        private Frame rootFrame;\n\
+  \n        public App() {\n            this.InitializeComponent();\n            viewModel\
+  \ = new ViewModel();\n            // *…test data removed for brevity…*\n       \
+  \     this.Suspending += OnSuspending;\n            this.Resuming += OnResuming;\n\
+  \            StartLocationTracking();\n        }\n\n        protected override void\
+  \ OnLaunched(LaunchActivatedEventArgs args) {\n            // Create a Frame to\
+  \ act navigation context and navigate to the first page rootFrame = new Frame();\n\
+  \            rootFrame.Navigate(typeof(Pages.MainPage), viewModel);\n          \
+  \  // Place the frame in the current Window and ensure that it is active\n     \
+  \       Window.Current.Content = rootFrame;\n            Window.Current.Activate();\n\
+  \        }\n\n        private void OnResuming(object sender, object e) {\n     \
+  \       viewModel.Location = \"Unknown\";\n            [www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \            CHAPTER 5 ■ APP LIfE CYCLE And ConTRACTS\n            StartLocationTracking();\n\
+  \        }\n\n        void OnSuspending(object sender, SuspendingEventArgs e) {\n\
+  \            StopLocationTracking();\n            SuspendingDeferral deferral =\
+  \ e.SuspendingOperation.GetDeferral();\n            locationTask.Wait();\n     \
+  \       deferral.Complete();\n        }\n\n        private void StartLocationTracking()\
+  \ {\n            locationTokenSource = new CancellationTokenSource();\n        \
+  \    CancellationToken token = locationTokenSource.Token;\n            locationTask\
+  \ = new Task(async () => {\n                while (!token.IsCancellationRequested)\
+  \ {\n                    string locationMsg = await Location.TrackLocation();\n\
+  \                    rootFrame.Dispatcher.Invoke(CoreDispatcherPriority.Normal,\n\
+  \                        (sender, context) => {\n                            viewModel.Location\
+  \ = locationMsg;\n                        }, this, locationMsg);\n             \
+  \       token.WaitHandle.WaitOne(5000);\n                }\n            });\n  \
+  \          locationTask.Start();\n        }\n\n        private void StopLocationTracking()\
+  \ {\n            locationTokenSource.Cancel();\n        }\n    }\n}\n```\n\n对这个类的修改代表了两种不同的活动。第一种是作为后台任务追踪用户的位置；这一修改包含在`StartLocationTracking`和`StopLocationTracking`方法中。\n\
+  \n我希望你将这两个方法视为黑盒，因为我无法深入探讨我所依赖的 TPL（任务并行库）概念和特性；重要的是，`StartLocationTracking`方法启动一个后台活动，每五秒报告一次位置，而`StopLocationTracking`方法则取消该任务。\n\
+  \n我*真正*想讨论的是如何将这个后台任务与生命周期事件集成。\n\n响应应用程序启动或`Resuming`事件很简单；我只需调用`StartLocationTracking`方法。\n\
+  \n对于`Suspending`事件，我希望确保在应用程序挂起之前后台任务已经完成。如果不采取这一步，那么在应用程序恢复时，我可能会显示过时的数据，或者因尝试读取一个在我应用程序挂起期间已被服务器关闭的网络请求而导致错误。\n\
+  \n为了解决这个问题，`SuspendingEventArgs.SuspendingOperation.GetDeferral`方法告诉 Windows 运行时，我还没准备好让应用程序挂起，还需要一点时间。这给了我一个短暂的时间窗口来等待任务完成。`GetDeferral`方法返回一个`SuspendingDeferral`对象，当我准备好让应用程序挂起时，我会调用它的`Complete`方法。\n\
+  \n请求延迟会多给五秒钟来准备挂起。这听起来可能不多，但考虑到 Windows 可能面临很大的压力来让出你的应用程序以释放系统资源，这已经相当慷慨了。\n\n\
+  [www.it-ebooks.info](http://www.it-ebooks.info/)\n\n\n![Image 27](img/index-82_1.png)\n\
+  \n## 第 5 章 ■ 应用生命周期与协定\n\n■ **注意** 在消费者预览版中，Windows 会终止未在五秒宽限期内调用`deferral`对象上的`Complete`方法的\
+  \ Metro 应用。我猜想最终发布版之前这一行为会有所改变，但值得密切关注。\n\n#### 调度 UI 更新\n\n清单 5-5 中另一个值得注意的方面是：\n\
+  \n…\n\n```\nrootFrame.Dispatcher.Invoke(CoreDispatcherPriority.Normal,\n(sender,\
+  \ context) => {\n    viewModel.Location = locationMsg;\n}, this, locationMsg);\n\
+  ```\n\n…\n\nMetro 只允许从指定线程更新 UI 控件；该线程是用于实例化我的应用程序的线程。如果我从后台任务更新视图模型，则更新所引发的事件最终会导致错误的线程试图更新数据绑定并向用户显示位置。这将引发一个异常，并报告类似下面的详细消息：\n\
+  \n应用程序调用了为另一个线程封送处理的接口\n\n我需要确保使用 `Dispatcher` 将更新推送到正确的线程。然而，我的 `App` 类所派生的 `Application`\
+  \ 类中没有可用的 `Dispatcher`。为了解决这个问题，我使用了在类构造函数中创建的 `Frame` 控件中的 `Dispatcher`，这就是为什么我将\
+  \ `rootFrame` 从局部变量改为实例变量。\n\n#### 测试后台任务\n\n剩下的工作就是测试后台任务是否与生命周期事件正确交互。最简单的方法是使用模拟器，它支持模拟位置数据。\n\
+  \n首先在模拟器中定义一个位置（模拟器窗口右侧的按钮之一会打开“设置位置”对话框，你可以在其中输入位置）。\n\n指定位置后，启动应用程序，注意不要使用调试器。几秒钟后，你会看到位置信息显示在应用程序窗口的顶部，如图\
+  \ 5-3 所示。\n\n***图 5-3.*** 向用户显示位置信息*\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 第 5 章 ■ 应用生命周期与协定\n\n**T**\n\n■ **ip** 在这个例子中，我使用了帝国大厦的坐标。如果你想做同样的事，请使用“设置位置”对话框指定\
+  \ `latitude` 值为 40.748，`longitude` 值为 -73.98。\n\n切换到桌面并使用任务管理器监视应用程序，直到它被挂起。在应用程序挂起期间，使用模拟器的“设置位置”对话框更改位置。\n\
+  \n恢复示例应用程序。`Resuming` 事件会重新启动后台任务，确保显示最新数据。\n\n**T**\n\n■ **ip** 你可能需要授予模拟器和应用程序访问位置数据的权限。有一个自动化过程会检查所需设置，并提示你对系统配置进行必要的更改。\n\
+  \n### 实现协定\n\n挂起和恢复并不是唯一的生命周期事件。还有其他事件，它们被 Windows 用作*协定*系统的一部分，使你的应用能够与操作系统的其余部分更紧密地集成。在本节中，我将演示*搜索*协定，它告诉\
+  \ Windows 我的 Metro 应用愿意并且能够使用平台范围的搜索功能。\n\n### 声明对协定的支持\n\n实现协定的第一步是更新清单。打开 `package.appxmanifest`\
+  \ 文件并切换到“声明”选项卡。如果打开“可用声明”菜单，你会看到可以声明支持的协定列表。选择“搜索”并单击“添加”按钮。搜索协定将出现在“支持的声明”列表中。忽略协定的属性；这些属性允许你将搜索协定下的义务委托给另一个应用，我不会这样做。\n\
+  \n#### 实现搜索功能\n\n## 搜索协定的目的是将操作系统搜索系统与应用程序内的某种搜索功能连接起来。在我的示例应用中，我将通过遍历购物清单中的条目并选择第一个包含用户搜索字符串的条目来处理搜索请求。\n\
+  \n这并非最复杂的搜索实现，但它能让我专注于协定本身，而不会因为编写大量处理搜索的新代码而陷入困境。我在 `ViewModel` 类中添加了一个名为 `SearchAndSelect`\
+  \ 的方法，如列表 5-6 所示。\n\n**列表 5-6. 向视图模型添加搜索支持**\n\n```csharp\nusing System.Collections.Generic;\n\
+  using System.Collections.ObjectModel;\nusing System.ComponentModel;\n\nnamespace\
+  \ MetroGrocer.Data {\n\npublic class ViewModel : INotifyPropertyChanged {\n\nprivate\
+  \ ObservableCollection<GroceryItem> groceryList;\nprivate List<string> storeList;\n\
+  private int selectedItemIndex;\nprivate string homeZipCode;\nprivate string location;\n\
+  \npublic ViewModel() {\ngroceryList = new ObservableCollection<GroceryItem>();\n\
+  storeList = new List<string>();\nselectedItemIndex = -1;\nhomeZipCode = \"NY 10118\"\
+  ;\nlocation = \"Unknown\";\n}\n\npublic void SearchAndSelect(string searchTerm)\
+  \ {\nint selIndex = -1;\nfor (int i = 0; i < GroceryList.Count; i++) {\nif (GroceryList[i].Name.ToLower().Contains(searchTerm.ToLower()))\
+  \ {\nselIndex = i;\nbreak;\n}\n}\nSelectedItemIndex = selIndex;\n}\n\n// *…为简洁起见省略了属性…*\n\
+  \npublic event PropertyChangedEventHandler PropertyChanged;\n\nprivate void NotifyPropertyChanged(string\
+  \ propName) {\nif (PropertyChanged != null) {\nPropertyChanged(this, new PropertyChangedEventArgs(propName));\n\
+  }\n}\n\n}\n}\n```\n\n该方法将接收用户搜索的字符串。它会遍历购物清单中的条目，并将选中项设置为找到的第一个匹配条目，如果没有匹配项则设为 `-1`。由于\
+  \ `SelectedItemIndex` 属性是可观察的，搜索某个条目会将其选中并在应用布局中显示其详细信息。\n\n我希望 `ListPage` 中的 `ListView`\
+  \ 控件能够选中匹配的条目，因此我对 `ListPage.xaml.cs` 代码隐藏类做了一个小修改，如列表 5-7 所示。\n\n**列表 5-7. 确保正确显示选中项**\n\
+  \n```csharp\n…\nprotected override void OnNavigatedTo(NavigationEventArgs e) {\n\
+  viewModel = (ViewModel)e.Parameter;\nItemDetailFrame.Navigate(typeof(NoItemSelected));\n\
+  viewModel.PropertyChanged += (sender, args) => {\nif (args.PropertyName == \"SelectedItemIndex\"\
+  ) {\ngroceryList.SelectedIndex = viewModel.SelectedItemIndex;\nif (viewModel.SelectedItemIndex\
+  \ == -1) {\nItemDetailFrame.Navigate(typeof(NoItemSelected));\nAppBarDoneButton.IsEnabled\
+  \ = false;\n} else {\nItemDetailFrame.Navigate(typeof(ItemDetail), viewModel);\n\
+  AppBarDoneButton.IsEnabled = true;\n}\n}\n};\n}\n…\n```\n\n#### 响应搜索生命周期事件\n\n`Application`\
+  \ 类通过为每个协定提供可重写的方法，使实现协定变得非常容易。列表 5-8 展示了 `OnSearchActivated` 方法的实现，当用户使用搜索功能定向到我的应用时会调用该方法。\n\
+  \n**列表 5-8. 响应搜索**\n\n```csharp\nusing System.Threading;\nusing System.Threading.Tasks;\n\
+  using MetroGrocer.Data;\nusing Windows.ApplicationModel;\nusing Windows.ApplicationModel.Activation;\n\
+  using Windows.UI.Core;\nusing Windows.UI.Xaml;\nusing Windows.UI.Xaml.Controls;\n\
+  \nnamespace MetroGrocer {\nsealed partial class App : Application {\nprivate ViewModel\
+  \ viewModel;\nprivate Task locationTask;\nprivate CancellationTokenSource locationTokenSource;\n\
+  private Frame rootFrame;\n\npublic App() {\nthis.InitializeComponent();\nviewModel\
+  \ = new ViewModel();\n// *…为简洁起见省略了测试数据…*\nthis.Suspending += OnSuspending;\nthis.Resuming\
+  \ += OnResuming;\nStartLocationTracking();\n}\n\nprotected override void OnLaunched(LaunchActivatedEventArgs\
+  \ args) {\n```\n\n```csharp\n// Create a Frame to act navigation context and navigate\
+  \ to the first page rootFrame = new Frame();\n\nrootFrame.Navigate(typeof(Pages.MainPage),\
+  \ viewModel);\n\n// Place the frame in the current Window and ensure that it is\
+  \ active\n\nWindow.Current.Content = rootFrame;\n\nWindow.Current.Activate();\n\n\
+  }\n\nprotected override void OnSearchActivated(SearchActivatedEventArgs args) {\n\
+  \nviewModel.SearchAndSelect(args.QueryText);\n\n}\n```\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n![Image 28](img/index-86_1.png)\n\n## 第 5 章 ■ 应用生命周期与合约\n\n```csharp\n//…other\
+  \ methods removed for brevity\n\n}\n```\n\n这就是满足搜索合约义务所需的全部工作；通过重写 `OnSearchActivated`\
+  \ 方法，我让 Windows 能够代表用户搜索我的应用。\n\n#### 测试搜索合约\n\n要测试该合约，请启动示例应用。无论是否使用调试器启动都无关紧要。\n\
+  \n调出超级按钮栏并选择搜索图标。示例应用将被自动选为搜索目标。要开始搜索，只需开始键入。\n\n当您单击文本框右侧的搜索按钮时，Windows 将调用搜索合约并将查询字符串传递给示例应用。您需要搜索能够匹配的内容，因此键入\
+  \ `hot`（这样您的搜索就能匹配食品杂货清单中的热狗项），然后单击按钮。您将看到类似于图 5-4 的内容。\n\n***图 5-4. 通过合约搜索应用***\n\
+  \n我非常喜欢合约这种方式。这是搜索合约的一个非常简单的实现，但您可以看到仅用几行代码就能轻松集成到 Windows 中。您可以远超我在此所做的，并完全自定义应用处理和响应搜索的方式。\n\
+  \n### 总结\n\n在本章中，我向您展示了如何使用生命周期事件来响应 Windows 管理 Metro 应用的方式。我描述了关键事件，并展示了如何响应它们以确保您的应用正确接收和处理这些事件。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n## 第 5 章 ■ 应用生命周期与合约\n\n当应用被挂起时，必须特别小心地干净地结束后台任务，我向您展示了如何通过请求挂起延迟来控制这一过程，从而多争取几秒钟时间，以最大程度地降低应用恢复时出现潜在错误或过期数据的风险。\n\
+  \n最后，我向您展示了生命周期事件如何让您履行将 Metro 应用绑定到更广泛的 Windows 平台的合约，以及满足这些合约所规定义务是多么容易。我展示了搜索合约，但还有其他几个合约，我建议您花时间充分探索它们。\n\
+  \n您实现的合约越多，您的应用与 Windows 其余部分以及其他集成的 Metro 应用的集成度就越高。\n\n在本书中，我旨在向您展示能够快速启动 Metro\
+  \ 应用开发的核心系统功能。\n\n我向您展示了如何使用数据绑定，如何使用主要的结构控件，如何处理贴靠和填充布局，如何自定义应用的磁贴，以及在本章中如何控制应用程序生命周期。以这些技能为基础，您将能够创建丰富且有表现力的\
+  \ Metro 应用，并在 Windows 8 最终版本发布时抢占先机。\n\n祝您在 Metro 开发项目中一切顺利。\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n## 索引\n\nn **A**\n\n轻触关闭样式, 48\n\n`ViewModel` 对象, 48\n\n应用栏 (AppBar), 35\n\nXAML\
+  \ 声明, 48\n\n外观, 36\n\n主布局 XAML, 44–45\n\n按钮控件, 39–40\n\n弹出窗口控件, 41\n\n按钮与约定, 38\n\
+  \n## 索引\n\n`positioning`, 42–43\n\n`custom AppBar button styles`, 39\n\n`showing\
+  \ and hiding`, 43–44\n\n定义, 36\n\n`Width and Height attributes`, 42\n\n`predefined\
+  \ Button styles`, 38\n\n`Show` method, 45\n\n`XAML file declara`tion, 36–37\n\n\
+  `user controls`, 41–42\n\n`code-behind files`, 42\n\nn `B`\n\n`HomeZipCodeFlyout`\
+  \ 文件, 41\n\n`Badges`, 67\n\n`adding support`, 68\n\nn `L`\n\n`batch/tile configurations`,\
+  \ 69–70\n\n`Layouts`, 53\n\n`numeric and glyph template`, 69\n\n`changes in XAML`,\
+  \ 57–59\n\n`DetailPage.xaml` 文件, 54\n\nn `C`\n\n`DetailView Code-Behind class`,\
+  \ 55–56\n\n`HandleViewStateChange` method, 56\n\n`Contracts`, 71, 81\n\n`snapped\
+  \ and fille`d, 54–55\n\n`declare support`, 81\n\n`TryUnsnap` method, 59–60\n\n`OnSearchActivated`\
+  \ method, 83–84\n\n`VisualState elements`, 58\n\n`search feature`, 81–83\n\n`Life\
+  \ cycle events`, 71\n\n`testing`, 84\n\n`activate`, 72, 74\n\n`App capabilities`,\
+  \ 77\n\nn `D, E`\n\n`background task`, 78\n\n`App.xaml.cs` 文件, 78–79\n\n`Data binding`,\
+  \ 17. *参见* `View model`\n\n`GetDeferral` method, 79\n\n`DataContext` property, 22\n\
+  \n`StartLocationTracking` 和\n\n`data template`, 24\n\n`StopLocationTracking` 方法,\
+  \ 79\n\n`Metro UI controls`, 19, 22\n\n`testing`, 80–81\n\n`PropertyChanged` event,\
+  \ 32\n\n`UI update`, 80\n\n`geolocation service`, 75\n\nn `F, G, H, I, J, K`\n\n\
+  `display location data`, 77\n\n`Location.cs` 文件, 75\n\n`Flyouts`, 35, 40\n\n`view\
+  \ model exten`tion, 76\n\n`complex flyout`, 45\n\n`Windows 8 geolocation feature`,\
+  \ 75\n\n`AppBar butt`on, 48\n\n`handling notifica`tion, 72–73\n\n`DataContext` property,\
+  \ 47–48\n\n`restore`, 72, 74\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n■ 索引\n\n`simula`tion, 73–74\n\n`ItemSource` attribute, 27\n\n`susp`end, 72, 74\n\
+  \n`ItemTemplate` attribute, 27\n\n`testing`, 74\n\n`StackP`anel, 26\n\n`Resource\
+  \ Dictionar`y, 23–25\n\nn `M`\n\n`App.xaml` 文件, 25\n\n`AppBackgroundColor` property,\
+  \ 24\n\n`Metro apps`, 1\n\n定义, 23\n\n`code fragments`, 4\n\n`GroceryListItem`, 24\n\
+  \n数据绑定（参见 `Data binding`）\n\n`styles and templates`, 23\n\n`MetroGrocer`, 3\n\n\
+  `SelectionChanged` event, 22\n\n`App.xaml` 文件, 5–7\n\n`BlankPage.xaml` 文件, 7–8\n\
+  \nn `T, U`\n\n`Package.appxmanifest` 文件, 9\n\n`project crea`tion, 4–5\n\n`Tiles`,\
+  \ 53\n\n`StandardStyles.xaml` 文件, 8–9\n\n`goals`, 60\n\n`needs`, 1\n\n`live tiles`,\
+  \ 61–63\n\n`run and debug`, 13–14\n\n`features`, 61\n\n在 `Simulator` 中, 13–15\n\n\
+  `XML template`, 63\n\n`software`, 1\n\n`static tiles`, 60–61\n\n`techniques and\
+  \ features`, 2\n\n`updates`, 61\n\n`XAML over`view, 9\n\n`CollectionChanged` event,\
+  \ 64\n\n`configure controls in code`, 11–13\n\n`testing`, 64–65\n\n`StackPanel`\
+  \ 和 `Button` 控件, 9\n\n`TileNotification` object, 64\n\n`UI controls`, 10\n\n`wide\
+  \ tiles`, 65–67\n\n`Visual Studio design surface`, 10\n\nn `V, W, X, Y, Z`\n\nn\
+  \ `N, O`\n\n`View model`\n\n`Navigation Bar (NavB`ar), 35\n\n`benefits`, 17\n\n\
+  `DetailPage layout`, 51–52\n\n`GroceryItem` class, 18\n\n`page-specific AppBar`,\
+  \ 52\n\n`HomeZipCode`, 20\n\n`testing`, 52\n\n`INotifyPropertyChange`d, 20\n\n`wrapper`,\
+  \ 49–51\n\n布局\n\n`dynamically insert pages`, 30–31\n\nn `P, Q, R, S`\n\n`embedded\
+  \ page implementa`tion, 32–34\n\n`inserting other pages`, 28–30\n\n`Pages`, 17\n\
+  \n`switching between pages`, 31–32\n\n`DataContext` property, 22\n\n`Metro UI controls`,\
+  \ 19\n\n`ListPage`.xaml, 20\n\n`ObservableCollection` class, 20\n\n`code-behind\
+  \ file`, 21–22\n\n页面（参见 `Pages`）\n\n`update App.xaml.cs`, 21\n\n`run the app`, 27–28\n\
+  \n`ListView.xaml` 文件, 25–27\n\n`SelectedItemIndex`, 20\n\n`Binding` keyword, 27\n\
+  \n`user data and application state`, 19–20\n\n`Grid contr`ol, 26\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\
+  \n**Metro 揭秘：使用 XAML 和 C# 构建 Windows 8 应用**\n\n版权所有 © 2012 亚当·弗里曼\n\n本作品受版权保护。出版者保留所有权利，无论是全部或部分材料，特别是翻译、重印、重新使用插图、朗诵、广播、微胶卷复制或以任何其他实体方式复制，以及信息存储和检索、电子改编、计算机软件，或现在已知或今后开发的类似或不同方法。免除法律保留的是与评论或学术分析相关的简短摘录，或专门为输入和执行到计算机系统而提供的材料，仅供作品购买者独家使用。只有在出版者所在地版权法的当前版本规定下，才允许复制本出版物或其部分，并且使用许可必须始终从\
+  \ Springer 获得。许可可通过版权清算中心的 RightsLink 获得。违反者将根据相应版权法追究责任。\n\n平装本 ISBN-13：978-1-4302-4491-2\
+  \  \n电子版 ISBN-13：978-1-4302-4492-9\n\n\n本书中可能出现商标名称、标识及图像。我们未在每次出现时标注商标符号，仅以编辑方式使用这些名称、标识和图像，以维护商标所有者的权益，且无意侵犯其商标权。\n\
+  \n本出版物中使用的商品名称、商标、服务标志及类似术语（即使未明确标识）不应被解释为对其是否受所有权保护的任何意见表达。\n\n尽管本书中的建议和信息在出版时被认为是真实和准确的，但作者、编辑及出版商对可能存在的任何错误或遗漏不承担任何法律责任。出版商对本文件所含内容不作任何明示或暗示的保证。\n\
+  \n总裁兼出版人：Paul Manning\n\n首席编辑：Ewan Buckingham\n\n技术审阅：Fabio Claudio Ferracchiati\n\
+  \n编辑委员会：Steve Anglin, Ewan Buckingham, Gary Cornell, Louise Corrigan, Morgan Ertel,\
+  \ Jonathan Gennick, Jonathan Hassell, Robert Hutchinson, Michelle Lowman, James\
+  \ Markham, Matthew Moodie, Jeff Olson, Jeffrey Pepper, Douglas Pundick, Ben Renow-Clarke,\
+  \ Dominic Shakeshaft, Gwenan Spearing, Matt Wade, Tom Welsh\n\n协调编辑：Jennifer L.\
+  \ Blackwell\n\n文字编辑：Kim Wimpsett\n\n排版：Spi Global\n\n索引编制：Spi Global\n\n插图：Spi Global\n\
+  \n封面设计：Anna Ishchenko\n\n本书的图书贸易发行由 Springer Science+Business Media New York 负责，地址：233\
+  \ Spring Street, 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问\
+  \ www.springeronline.com。\n\n有关翻译的信息，请发送电子邮件至 rights@apress.com，或访问 www.apress.com。\n\
+  \nApress 及 friends of ED 图书可批量购买用于学术、企业或推广用途。大多数图书也提供电子版及许可证。更多信息请参考我们的批量销售–电子书许可网页：www.apress.com/bulk-sales。\n\
+  \n本书作者引用的任何源代码或其他补充材料，读者可在 www.apress.com 获取。有关如何查找本书源代码的详细信息，请访问 www.apress.com/source-code。\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n*谨以此献给我亲爱的妻子 Jacqui Griffyth*\n\
+  \n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n**目录**\n\n关于作者 ...............................................................................................................xiii\n\
+  \n关于技术审阅 ...........................................................................................................xv\n\
+  \n致谢 .....................................................................................................................xvii\n\
+  \n■第 1 章：入门 ...........................................................................................................1\n\
+  \n关于本书 ..........................................................................................................................\
+  \ 1\n\n阅读本书前需要了解什么？ ........................................................................................................\
+  \ 1\n\n阅读本书需要什么软件？ ................................................................................................................\
+  \ 1\n\n本书的结构是怎样的？ ........................................................................................................................\
+  \ 2\n\n更多关于示例 Metro 应用程序 .................................................................................................................\
+  \ 3\n\n本书代码多吗？ ....................................................................................................................................\
+  \ 4\n\n启动与运行 .......................................................................................................................\
+  \ 4\n\n创建项目 .............................................................................................................................................\
+  \ 4\n\n探索`App.xaml`文件 .............................................................................................................................\
+  \ 5\n\n探索`BlankPage.xaml`文件 ....................................................................................................................\
+  \ 7\n\n探索`StandardStyles.xaml`文件 .............................................................................................................\
+  \ 8\n\n探索`Package.appxmanifest`文件 .........................................................................................................\
+  \ 9\n\n极其简短的 XAML 概述 ........................................................................................................\
+  \ 9\n\n使用 Visual Studio 设计图面 ...............................................................................................................\
+  \ 10\n\n在 XAML 中配置控件 ..........................................................................................................................\
+  \ 10\n\n在代码中配置控件 ...........................................................................................................................\
+  \ 11\n\nvii\n\n[www.it-ebooks.info](http://www.it-ebooks.info/)\n\n■ 目录\n\n运行和调试\
+  \ Metro 应用程序 ........................................................................................................\
+  \ 13\n\n在模拟器中运行 Metro 应用程序 .........................................................................................................\
+  \ 13\n\n小结 ....................................................................................................................................\
+  \ 15\n\n第 2 章：数据、\n\n■\n\n绑定与页面 .........................................................................17\n\
+  \n添加视图模型 ....................................................................................................................\
+  \ 18\n\n添加主页面 ......................................................................................................................\
+  \ 20\n\n编写代码 ............................................................................................................................................\
+  \ 21\n\n添加资源字典 .................................................................................................................................\
+  \ 23\n\n编写 XAML .........................................................................................................................................\
+  \ 25\n\n运行应用程序 ...................................................................................................................\
+  \ 27\n\n将其他页面插入布局 ..................................................................................................................\
+  \ 28\n\n动态将页面插入布局 ...............................................................................................................\
+  \ 30\n\n\n\n### 在页面之间切换 ...........................................................\
+  \ 31\n\n### 实现嵌入页面 .............................................................................................................\
+  \ 32\n\n### 小结 ..............................................................................................................................\
+  \ 34\n\n"
+- '# 第 3 章：应用栏、弹出窗口和导航 ............................................................35
+
+
+  ## 添加应用栏 .................................................................................................................
+  36
+
+
+  ## 声明应用栏 ...................................................................................................................................
+  36
+
+
+  ## 适配预定义应用栏按钮 ..........................................................................................................
+  38
+
+
+  ## 创建自定义应用栏按钮样式 .......................................................................................................
+  39
+
+
+  ## 实现应用栏按钮操作 ..........................................................................................................
+  39
+
+
+  ## 创建弹出窗口 ...................................................................................................................
+  40
+
+
+  ## 创建用户控件 ............................................................................................................................
+  41
+
+
+  ## 编写用户控件代码 .....................................................................................................................
+  42
+
+
+  ## 将弹出窗口添加到应用程序 ............................................................................................................
+  44
+
+
+  ## 创建更复杂的弹出窗口 ..................................................................................................................
+  45
+
+
+  ## 在 Metro 应用内导航 .............................................................................................
+  49
+
+
+  ### 创建包装器 ...................................................................................................................................
+  49
+
+
+  ### 创建另一个视图 ...............................................................................................................................
+  51
+
+
+  ### 测试导航 .................................................................................................................................
+  52
+
+
+  ## 小结 ..............................................................................................................................
+  52
+
+
+  '
+- '# 第 4 章：布局和磁贴 .....................................................................................53
+
+
+  ## 支持 Metro 布局 ....................................................................................................
+  54
+
+
+  ### 在代码中响应布局变化 ......................................................................................................
+  55
+
+
+  ### 在 XAML 中响应布局变化 .....................................................................................................
+  57
+
+
+  ### 退出贴靠视图 ..............................................................................................................
+  59
+
+
+  ## 使用磁贴和徽章 ........................................................................................................
+  60
+
+
+  ### 改进静态磁贴 ..................................................................................................................................
+  60
+
+
+  ### 创建动态磁贴 .......................................................................................................................................
+  61
+
+
+  ### 更新宽磁贴 .....................................................................................................................................
+  65
+
+
+  ## 应用徽章 ...................................................................................................................
+  67
+
+
+  ## 小结 ..............................................................................................................................
+  70
+
+
+  '
+- '# 第 5 章：应用生命周期和合约 .....................................................................71
+
+
+  ## 处理 Metro 应用生命周期 ......................................................................
+  71
+
+
+  ### 更正 Visual Studio 事件代码 .....................................................................................................
+  72
+
+
+  ### 模拟生命周期事件 .................................................................................................................
+  73
+
+
+  ### 测试生命周期事件 ......................................................................................................................
+  74
+
+
+  ## 添加后台活动 ..............................................................................................
+  75
+
+
+  ### 扩展视图模型 ...........................................................................................................................
+  76
+
+
+  ### 显示位置数据 .......................................................................................................................
+  77
+
+
+  ### 声明应用功能 .....................................................................................................................
+  77
+
+
+  ### 控制后台任务 .................................................................................................................
+  78
+
+
+  ## 实现合约 ......................................................................................................
+  81
+
+
+  ### 声明对合约的支持 ..............................................................................................................
+  81
+
+
+  ### 实现搜索功能 ...............................................................................................................
+  81
+
+
+  ### 响应搜索生命周期事件 .................................................................................................
+  83
+
+
+
+  ## 关于作者
+
+
+  **Adam Freeman** 是一位经验丰富的 IT 专业人士，曾在多家公司担任高级职务，最近担任一家全球银行的首席技术官和首席运营官。现已退休，他将时间花在写作和跑步上。
+
+
+  ## 关于技术审稿人
+
+
+  **Fabio Claudio Ferracchiati** 是一名使用微软技术的高级顾问和高级分析师/开发人员。
+
+
+  他就职于 Brain Force (http://www.brainforce.com) 的意大利分公司 (http://www.brainforce.it)。
+
+
+  他是.NET 方向的微软认证解决方案开发人员、微软认证应用程序开发人员、微软认证专家，同时也是一位多产的作者和技术审稿人。在过去的十年里，他为意大利和国际杂志撰写文章，并合著了十多本关于各种计算机主题的书籍。
+
+
+  ## 致谢
+
+
+  我要感谢 Apress 的每一位为本书付印付出巨大努力的人。特别感谢 Jennifer Blackwell 让我保持进度，以及 Ewan Buckingham
+  委托并编辑了本次修订版。我还要感谢我的技术审稿人 Fabio，他的努力使本书比原本好得多。
+
+
+  ——Adam Freeman
+
+
+  '
+- "# 文档大纲\n\n- 9781430244912_FM\n- `9781430244912_Ch01`\n    - 第 1 章：入门\n        -\
+  \ 关于本书\n            - 阅读本书前需要了解什么？\n            - 阅读本书需要什么软件？\n            - 本书的结构是怎样的？\n\
+  \                - 第 1 章：入门\n                - 第 2 章：数据、绑定与页面\n                -\
+  \ 第 3 章：`AppBar`s、`Flyout`s 与 `NavBar`s\n                - 第 4 章：布局与磁贴\n       \
+  \         - 第 5 章：应用生命周期与协定\n            - 更多关于示例 Metro 应用的信息\n            - 本书代码量大吗？\n\
+  \        - 启动与运行\n            - 创建项目\n            - 探索 `App.xaml` 文件\n         \
+  \   - 探索 `BlankPage.xaml` 文件\n            - 探索 `StandardStyles.xaml` 文件\n      \
+  \      - 探索 `Package.appxmanifest` 文件\n        - 极其简短的 XAML 概述\n            - 使用\
+  \ Visual Studio 设计图面\n            - 在 XAML 中配置控件\n                - 应用样式\n     \
+  \           - 指定事件处理程序\n            - 在代码中配置控件\n        - 运行和调试 Metro 应用\n     \
+  \       - 在模拟器中运行 Metro 应用\n        - 小结\n- `9781430244912_Ch02`\n    - 第 2 章：数据、绑定与页面\n\
+  \        - 添加 `ViewModel`\n        - 添加主页面\n            - 编写代码\n            - 添加\
+  \ `ResourceDictionary`\n            - 编写 XAML\n        - 运行应用\n        - 将其他页面插入布局\n\
+  \        - 动态插入页面到布局\n            - 页面间切换\n            - 实现嵌入页面\n        - 小结\n\
+  - `9781430244912_Ch03`\n    - 第 3 章：`AppBar`s、`Flyout`s 与导航\n        - 添加 `AppBar`\n\
+  \            - 声明 `AppBar`\n            - 适配预定义的 `AppBar` 按钮\n            - 创建自定义\
+  \ `AppBar` 按钮样式\n            - 实现 `AppBar` 按钮动作\n        - 创建 `Flyout`\n       \
+  \     - 创建 `UserControl`\n            - 编写 `UserControl` 代码\n                - 定位\
+  \ `Popup` 控件\n                - 显示和隐藏 `Popup` 控件\n            - 将 `Flyout` 添加到应用\n\
+  \                - 显示 `Flyout`\n            - 创建更复杂的 `Flyout`\n                -\
+  \ 编写代码\n                - 将 `Flyout` 添加到应用\n        - 在 Metro 应用内导航\n          \
+  \  - 创建 `Wrapper`\n            - 创建另一个视图\n            - 测试导航\n        - 小结\n- `9781430244912_Ch04`\n\
+  \    - 第 4 章：布局与磁贴\n        - 支持 Metro 布局\n            - 在代码中响应布局变化\n          \
+  \  - 在 XAML 中响应布局变化\n            - 脱离 snapped 视图\n        - 使用 `Tile`s 和 `Badge`s\n\
+  \            - 改进静态磁贴\n            - 创建动态磁贴\n                - 填充 XML 模板\n     \
+  \           - 应用磁贴更新\n                - 调用磁贴更新方法\n                - 测试磁贴更新\n   \
+  \         - 更新宽磁贴\n        - 应用徽章\n        - 小结\n- `9781430244912_Ch05`\n    - 第\
+  \ 5 章：应用生命周期与协定\n        - 处理 Metro 应用生命周期\n            - 修正 Visual Studio 事件代码\n\
+  \            - 模拟生命周期事件\n            - 测试生命周期事件\n                - 激活应用\n      \
+  \          - 挂起应用\n                - 恢复应用\n        - 添加后台活动\n            - 扩展 `ViewModel`\n\
+  \            - 显示位置数据\n\n\n-   **声明应用功能**\n    -   **控制后台任务**\n        -   **调度\
+  \ UI 更新**\n        -   **测试后台任务**\n    -   **实现协定**\n        -   **声明对协定的支持**\n\
+  \        -   **实现搜索功能**\n        -   **响应搜索生命周期事件**\n        -   **测试搜索协定**\n  \
+  \  -   **小结**\n-   `9781430244912_Index`\n-   `Binder1.pdf`\n    -   `9781430244912_Ch01`\n\
+  \        -   第 1 章：入门\n            -   关于本书\n                -   阅读本书前需要了解什么？\n\
+  \                -   阅读本书需要什么软件？\n                -   本书的结构是怎样的？\n             \
+  \       -   第 1 章：入门\n                    -   第 2 章：数据、绑定和页面\n                 \
+  \   -   第 3 章：应用栏、弹出框和导航栏\n                    -   第 4 章：布局和磁贴\n               \
+  \     -   第 5 章：应用生命周期和协定\n                -   关于示例 Metro 应用的更多信息\n            \
+  \    -   本书中代码多吗？\n            -   启动与运行\n                -   创建项目\n           \
+  \     -   探索 `App.xaml` 文件\n                -   探索 `BlankPage.xaml` 文件\n       \
+  \         -   探索 `StandardStyles.xaml` 文件\n                -   探索 `Package.appxmanifest`\
+  \ 文件\n            -   极其简短的 `XAML` 概述\n                -   使用 Visual Studio 设计图面\n\
+  \                -   在 `XAML` 中配置控件\n                    -   应用样式\n            \
+  \        -   指定事件处理程序\n                -   在代码中配置控件\n            -   运行和调试 Metro\
+  \ 应用\n                -   在模拟器中运行 Metro 应用\n            -   小结\n    -   `9781430244912_Ch02`\n\
+  \        -   第 2 章：数据、绑定和页面\n            -   添加视图模型\n            -   添加主页面\n   \
+  \             -   编写代码\n                -   添加资源字典\n                -   编写 `XAML`\n\
+  \            -   运行应用程序\n            -   向布局中插入其他页面\n            -   动态向布局中插入页面\n\
+  \                -   在页面间切换\n                -   实现嵌入页面\n            -   小结\n  \
+  \  -   `9781430244912_Ch03`\n        -   第 3 章：应用栏、弹出框和导航\n            -   添加 `AppBar`\n\
+  \                -   声明 `AppBar`\n                -   适配预定义的 `AppBar` 按钮\n     \
+  \           -   创建自定义 `AppBar` 按钮样式\n                -   实现 `AppBar` 按钮操作\n    \
+  \        -   创建 `Flyouts`\n                -   创建用户控件\n                -   编写用户控件代码\n\
+  \                    -   定位 `Popup` 控件\n                    -   显示和隐藏 `Popup` 控件\n\
+  \                -   将 `Flyout` 添加到应用程序\n                    -   显示 `Flyout`\n \
+  \               -   创建更复杂的 `Flyout`\n                    -   编写代码\n            \
+  \        -   将 `Flyout` 添加到应用程序\n            -   在 Metro 应用内导航\n               \
+  \ -   创建包装器\n                -   创建另一个视图\n                -   测试导航\n           \
+  \ -   小结\n    -   `9781430244912_Ch04`\n        -   第 4 章：布局和磁贴\n            - \
+  \  支持 Metro 布局\n                -   在代码中响应布局更改\n                -   在 `XAML` 中响应布局更改\n\
+  \                -   退出 snapped 视图\n            -   使用磁贴和徽章\n                - \
+  \  改进静态磁贴\n                -   创建动态磁贴\n                    -   填充 XML 模板\n     \
+  \               -   应用磁贴更新\n                    -   调用磁贴更新方法\n                 \
+  \   -   测试磁贴更新\n                -   更新宽磁贴\n            -   应用徽章\n            - \
+  \  小结\n    -   `9781430244912_Ch05`\n        -   第 5 章：应用生命周期和协定\n            -\
+  \   处理 Metro 应用程序生命周期\n                -   更正 Visual Studio 事件代码\n             \
+  \   -   模拟生命周期事件\n                -   测试生命周期事件\n                    -   激活应用程序\n\
+  \                    -   挂起应用程序\n                    -   恢复应用程序\n            - \
+  \  添加后台活动\n                -   扩展视图模型\n                -   显示位置数据\n            \
+  \    -   声明应用功能\n                -   控制后台任务\n                    -   调度 UI 更新\n\
+  \                    -   测试后台任务\n            -   实现协定\n                -   声明对协定的支持\n\
+  \                -   实现搜索功能\n\n\n\n*   响应搜索生命周期事件\n    *   测试搜索契约\n    *   总结\n"
