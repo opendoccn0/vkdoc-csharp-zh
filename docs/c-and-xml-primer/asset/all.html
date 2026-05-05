@@ -1,0 +1,5355 @@
+<p><img src="A978-1-4842-2595-0_CoverFigure.jpg"/></p>
+<p></p>
+
+<img src="A978-1-4842-2595-0_CoverFigure.jpg" alt="A978-1-4842-2595-0_CoverFigure.jpg"/>
+
+<p></p>
+
+
+
+Jonathan Hartwell
+
+
+C# and XML Primer
+
+
+
+<p>
+<img src="A432799_1_En_BookFrontmatter_Figa_HTML.png" alt="A432799_1_En_BookFrontmatter_Figa_HTML.png"/>
+</p>
+
+
+
+
+
+
+
+
+
+Any source code or other supplementary material referenced by the author
+in this book is available to readers on GitHub via the book's product
+page, located at <a href="http://www.apress.com/9781484225943">
+<code>www.apress.com/9781484225943</code>
+</a> . For more detailed information, please visit <a href="http://www.apress.com/source-code"> <code>http://www.apress.com/source-code</code>
+</a> .
+
+
+
+ ISBN 978-1-4842-2594-3e-ISBN 978-1-4842-2595-0
+
+
+DOI 10.1007/978-1-4842-2595-0
+
+
+Library of Congress Control Number: 2017933281
+
+
+© Jonathan Hartwell 2017
+
+
+This work is subject to copyright. All rights are reserved by the
+Publisher, whether the whole or part of the material is concerned,
+specifically the rights of translation, reprinting, reuse of
+illustrations, recitation, broadcasting, reproduction on microfilms or
+in any other physical way, and transmission or information storage and
+retrieval, electronic adaptation, computer software, or by similar or
+dissimilar methodology now known or hereafter developed.
+
+
+Trademarked names, logos, and images may appear in this book. Rather
+than use a trademark symbol with every occurrence of a trademarked name,
+logo, or image we use the names, logos, and images only in an editorial
+fashion and to the benefit of the trademark owner, with no intention of
+infringement of the trademark. The use in this publication of trade
+names, trademarks, service marks, and similar terms, even if they are
+not identified as such, is not to be taken as an expression of opinion
+as to whether or not they are subject to proprietary rights.
+
+
+While the advice and information in this book are believed to be true
+and accurate at the date of publication, neither the authors nor the
+editors nor the publisher can accept any legal responsibility for any
+errors or omissions that may be made. The publisher makes no warranty,
+express or implied, with respect to the material contained herein.
+
+
+Printed on acid-free paper
+
+
+Distributed to the book trade worldwide by Springer Science+Business
+Media New York, 233 Spring Street, 6th Floor, New York, NY 10013. Phone
+1-800-SPRINGER, fax (201) 348-4505, e-mail orders-ny@springer-sbm.com,
+or visit www.springeronline.com. Apress Media, LLC is a California LLC
+and the sole member (owner) is Springer Science + Business Media Finance
+Inc (SSBM Finance Inc). SSBM Finance Inc is a Delaware corporation.
+
+
+
+
+To my loving wife, Ashley, for all of
+the support that she has given. And to Andy Weiss for introducing me to
+the world of XML with C#.
+
+
+
+
+Introduction
+
+
+<p>
+XML was first created in 1996 and is still in use today, both in legacy
+and new systems. Having been in circulation for over 20 years, there is
+no shortage of applications that use XML. Those applications will need
+to be maintained so knowledge of handling XML with C# is vital.
+</p>
+<p>
+When you have finished this book, you are going to be able to modify,
+read, and write XML using C# and the .NET framework. To accommodate for
+legacy systems, the book discusses how to handle XML using .NET 2.0
+through .NET 4.5. The book presents concepts in small pieces and then
+puts them together at the end in order to give a full view of how to
+handle XML in the real world.
+</p>
+<p>
+The only prerequisite for this book is a basic knowledge of C#. There
+are extension methods that are used from LINQ but knowledge of LINQ is
+not required, as the classes that are needed will be covered. No
+knowledge of XML is assumed; however, if you do know XML, you will be
+able to skip a chapter.
+</p>
+
+
+
+
+
+Contents
+
+
+
+
+
+ <a href="#A432799_1_En_1_Chapter.html">Chapter 1:​
+Introduction to XML</a> 1
+
+
+
+ <a href="#A432799_1_En_1_Chapter.html#Sec1">What Is
+XML?​</a> 1
+
+
+
+
+ <a href="#A432799_1_En_1_Chapter.html#Sec2">XPath</a> 2
+
+
+
+
+ <a href="#A432799_1_En_1_Chapter.html#Sec3">XSLT—Extensible Stylesheet Language</a>
+3
+
+
+
+
+ <a href="#A432799_1_En_1_Chapter.html#Sec4">Wrapping Up</a> 5
+
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html">Chapter 2:​
+Reading XML</a> 7
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec1">Using
+XmlDocument</a> 7
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec2">Searching with XPath</a> 8
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec3">Search
+Using Attributes</a> 11
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec4">Handling Namespaces</a> 13
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec5">Using
+XPathDocument</a> 15
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec6">Reading
+with XmlReader</a> 15
+
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec7">Using
+LINQ to XML</a> 18
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec8">Document vs.​ Document.​Root:​ Getting to the Root
+Document</a> 19
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec9">Searching for Attributes</a>
+19
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec10">Transforming Results</a> 20
+
+
+
+
+ <a href="#A432799_1_En_2_Chapter.html#Sec11">Using
+XPath with XDocument</a> 21
+
+
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html">Chapter 3:​
+Modifying XML</a> 23
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec1">Using
+XmlDocument</a> 24
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec2">Modifying Attributes</a> 24
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec3">Modifying Elements</a> 25
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec4">Adding
+Attributes</a> 26
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec5">Adding
+Elements</a> 27
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec6">Merging
+Documents</a> 30
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec7">Removing Attributes</a> 32
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec8">Removing Elements</a> 33
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec9">Saving
+Our Changes</a> 34
+
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec10">LINQ
+to XML</a> 35
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec11">Modifying Attributes</a> 35
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec12">Modifying Elements</a> 37
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec13">Adding
+Attributes</a> 38
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec14">Adding
+Elements</a> 39
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec15">Merging Documents</a> 40
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec16">Removing Attributes</a> 42
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec17">Removing Elements</a> 43
+
+
+
+
+ <a href="#A432799_1_En_3_Chapter.html#Sec18">Saving
+Our Changes</a> 44
+
+
+
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html">Chapter 4:​
+Serialization</a> 45
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html#Sec1">Creating a Model</a> 45
+
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html#Sec2">Writing
+to File</a> 45
+
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html#Sec3">Composition</a> 51
+
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html#Sec4">Inheritance</a> 55
+
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html#Sec5">SOAP</a> 58
+
+
+
+
+ <a href="#A432799_1_En_4_Chapter.html#Sec6">Deserializing</a> 65
+
+
+
+
+
+ <a href="#A432799_1_En_5_Chapter.html">Chapter 5:​
+Real Life Examples</a> 67
+
+
+
+ <a href="#A432799_1_En_5_Chapter.html#Sec1">RSS
+Feed Application</a> 67
+
+
+
+
+ <a href="#A432799_1_En_5_Chapter.html#Sec2">Weather
+Application</a> 73
+
+
+
+
+ <a href="#A432799_1_En_5_Chapter.html#Sec3">A Basic
+XML Serializer</a> 77
+
+
+
+
+Index85
+
+
+
+
+
+
+Contents at a Glance
+
+
+
+
+About the Authorxi
+
+
+ 
+
+
+About the Technical Reviewerxiii
+
+
+ 
+
+
+Introductionxv
+
+
+ 
+
+
+ <a href="#A432799_1_En_1_Chapter.html">Chapter 1:​
+Introduction to XML</a> 1
+
+
+ 
+
+
+ <a href="#A432799_1_En_2_Chapter.html">Chapter 2:​
+Reading XML</a> 7
+
+
+ 
+
+
+ <a href="#A432799_1_En_3_Chapter.html">Chapter 3:​
+Modifying XML</a> 23
+
+
+ 
+
+
+ <a href="#A432799_1_En_4_Chapter.html">Chapter 4:​
+Serialization</a> 45
+
+
+ 
+
+
+ <a href="#A432799_1_En_5_Chapter.html">Chapter 5:​
+Real Life Examples</a> 67
+
+
+ 
+
+
+Index85
+
+
+ 
+
+
+
+
+
+
+About the Author and About the Technical Reviewer
+
+
+
+
+
+
+About the Author
+
+
+
+
+
+
+
+About the Technical Reviewer
+
+
+
+
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">1. Introduction to XML</h1>
+
+
+<!--End Abstract-->
+
+<p>
+This chapter will cover the basics of XML and XPath. If you are already
+familiar with these topics, feel free to start at Chapter <a href="#A432799_1_En_2_Chapter.html">2</a>. Let’s begin with a simple
+question that does not have such a simple answer.
+</p>
+
+<h2 class="Heading">What Is XML?</h2>
+<p>
+XML is short for Extensible Markup Language, which
+describes a document. XML consists of many parts that have no definable
+structure other than the structure you give to it. XML can be whatever
+you want or whatever somebody else wants. So let’s dive into the basics.
+Note that this is not a comprehensive coverage of XML but gives just the
+basics that are needed to read, write, and modify XML.
+</p>
+<p>
+There are two main parts to an XML document: elements and attributes .
+Elements, also sometimes referred to as nodes, are the backbone of XML
+and are what is used to describe the structure. The interesting part of
+elements, however, is that they can be whatever you want them to be. To
+demonstrate let’s give an example using this book:
+</p>
+<p>
+
+</p>
+<pre>
+
+C# And XML: A Primer
+432799_1_EnJon Hartwell
+</pre>
+<p>
+It is quite clear as to what this data is conveying; there is a book
+with a title and an author. There are an opening element and closing
+element as well, which are necessary to have well-formed XML. All
+elements are going to be wrapped with <code>&lt;</code> and <code>&gt;</code>. The closing
+element will be the name of the opening element with a <code>/</code> before it. It is
+also possible to put the slash at the end of the element if there will
+be no children or values. That’s all well and good, but what is the top
+line doing with the question marks? That is the XML declaration and is
+necessary for certain parsers to be able to identify when a document is
+XML.
+</p>
+<p>
+After elements the second most common part of XML is the attribute. The
+attribute goes on an element and can help describe that element. An
+attribute will help describe an element by giving it extra context. We
+could turn our book into a single element with attributes.
+</p>
+<p>
+
+</p>
+<pre>
+</pre>
+<p>
+So when should you use attributes and when should you use elements?
+Well, that is largely up to you, but convention usually says that when
+you have descriptive information, it should go as an attribute.
+Conversely, information that is part of the data should be an element.
+In the above examples it makes more sense for us to put the title and
+author as attributes than it does as children, or elements. This is
+because those two pieces of information are directly tied to the book.
+If we were to add chapters to the example, then it would make sense for
+those chapters to be child elements of the book element.
+</p>
+
+
+<h2 class="Heading">XPath</h2>
+<p>
+XPath is a query language that was designed for parsing XML. It can be
+extremely useful to know XPath while working with C# and XML as many of
+the classes that are used in handling XML also allow the use of XPath.
+There are many path expressions in Xpath, but there is power in even
+just a few of those expressions.
+</p>
+<p>
+The first expression that will be covered is the most basic part of XML,
+the element name. If you have an XML document that looks like the one
+below, all that would be needed to get the entire library, which is the
+<code>library</code>
+element, would be to use the XPath expression <code>library</code>. That would
+get not only the <code>library</code> element but
+also all descendents, or elements, below the current element. If you are
+already on a specific node, typically from other XPath queries, then you
+can use the period as the current node.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+</pre>
+<p>
+Another important element is the slash, <code>/</code>. This expression
+will get the children of the element that appears before the slash. If
+you want to get the <code>books</code> element from
+the above example, then you could use the slash expression and the
+element name of library and construct a query that looks like <code>library/books</code>. This
+query will get all elements named <code>books</code> that are
+children of <code>library</code>. It is
+important to note that the slash will only get children, which are on
+first level below the element, rather than descendents, which are all
+elements below an element.
+</p>
+<p>
+Perhaps you just want to get a list of all the books that are in this
+library; that’s where the double slash, <code>//</code>, comes in. The
+double slash will get all descendents of the target element. For
+instance, if we create a query <code>//</code> <code>book</code> , it will get
+the sole book that is in our XML document without having to include the
+<code>library</code> or
+<code>books</code> elements.
+This can be a convenience, but it can also have unintended consequences.
+Since this is a recursive search, if there are <code>book</code> elements
+elsewhere in the document you will pick those up too. In our library
+example this may not be a problem, but what about the following XML:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+</pre>
+<p>
+If you use the XPath <code>//player</code>, it will
+give you players from both teams, which may be desirable if you are
+looking for all the players in the league, but it would not be what you
+want if you were looking for the players only on the Tigers. In general,
+it is best to go as deep as you can before performing a recursive
+search. If we wanted to get the players that are only on the Tigers,
+then we would have to use the attribute name as well as the elements
+<code>baseballLeague</code>
+and <code>team</code>.
+Remember we want to go as deep as we can before performing any
+filtering. From there we can filter based on the attribute name. The
+resulting XPath would look like <code>baseballLeague/team[@name=’Tigers’]</code>.
+</p>
+
+
+<h2 class="Heading">XSLT —Extensible Stylesheet Language</h2>
+<p>
+The final XML topic that we will cover is XSLT. XSLT is a bit different
+from XPath and straight XML as it combines both XML and XPath. An XSLT
+file is an XML document that transforms an XML document using XPath.
+Using XSLT, you can turn XML into anything you want. You could create a
+programming language out of XML and have XSLT turn it into C# or even
+machine code.
+</p>
+<p>
+An XSLT stylesheet starts with an XML declaration and then a namespace
+declaration. The namespace declaration is a bit different from what we
+see in a traditional XML file as it is in an <code>xsl:stylesheet</code>
+element:
+</p>
+<p>
+
+</p>
+<pre/>
+<p>
+XSLT uses templates to match XPath queries to specific XML elements
+within the XSLT XML file. Templates can create a pattern to match and
+when the pattern is seen in the XML file, it will execute the XML inside
+the template.
+</p>
+<p>
+XSLT has many of the same functionalities as many programming languages
+such as variables, functions, <code>if</code> statements, and
+<code>switch</code>
+statements. To give an idea of what an XSLT stylesheet looks like, we
+can use a mini library XML example and transform it so that it will
+print out the title followed by a dash and then the author:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+The Great Gatsby
+432799_1_EnF. Scott Fitzgerald
+
+</pre>
+<p>
+In order to transform the XML, we need the following stylesheet:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+ - 
+
+</pre>
+<p>
+This small example of XSLT can be just as confusing as a larger example,
+so let’s walk through this example. First, the XML declaration is always
+needed when creating an XSLT stylesheet. The declaration is followed by
+the the introduction of the XSL namespace. The <code>xmlns:xsl</code> is
+required; however, the other <code>xmlns</code> is not. There
+can be good reason to include extra namespaces that may not necessarily
+be used. In this example, we aren’t using XHTML so we don’t need to have
+that namespace included. If we were to add elements of XHTML, then that
+namespace would be required because it gives documentation as to what
+elements should be there and what structure is there. Think of it as an
+interface in C#. It doesn’t tell you how to implement what is there, but
+it does tell you what has to be implemented.
+</p>
+<p>
+To start the actual logic of the stylesheet, there needs to be a
+template. You can think of a template as a method in C#. The template
+matches on a specific element and will act on that element. You can see
+we have two different templates, one for <code>library</code> and one for
+<code>book</code>. There
+will always need to be a template that matches the root element of your
+XML file; otherwise, nothing else would be able to be run.
+</p>
+<p>
+The final two elements of this example are the <code>xsl:apply-templates</code>
+and <code>xsl:value-of</code>. The
+element <code>xsl:apply-templates</code>
+will iterate off of the current element, in this case <code>library</code>, and will
+then try to match the correct template to that element. In our example,
+it will match <code>book</code> to the <code>book</code> template. In
+that template, you will see where we do the work that we wanted to do:
+write the title and author separated by a dash. We use the <code>select</code> attribute on
+the <code>xsl:value-of</code> to pick
+the element we want to output. Then if the <code>select</code> attribute is
+set to an element, it will get the child element of the current node. If
+it is set to an attribute, then it will get the attribute of the current
+node.
+</p>
+
+
+<h2 class="Heading">Wrapping Up</h2>
+<p>
+In this chapter, we presented an overview of XML, diving briefly into
+XPath and XSLT. There are more aspects in the XML family, such as
+Xquery, which is a programming language to query XML, as well as more
+in-depth topics of XPath and XSLT. If you were able to follow and
+understand this chapter, then you are ready to move on to the next
+chapter on how to read XML with C#.
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">2. Reading XML</h1>
+
+
+<!--End Abstract-->
+
+<p>
+Reading XML is the cornerstone of handling XML in any application. If
+your application is unable to read XML, then you won’t be able to do
+much. There are several ways to read XML, and this chapter will give you
+an insight into what methods are available to you.
+</p>
+
+<h2 class="Heading">Using XmlDocument</h2>
+<p>
+The <code>XmlDocument</code>
+class was the first way to handle reading and writing XML using the .NET
+Framework with C# and is included in the <code>System.Xml</code> namespace.
+With <code>XmlDocument</code> you can
+not only read XML but also manipulate and write XML, which will be
+covered in later chapters.
+</p>
+<p>
+To start we will need to have an XML document to demostrate with. The
+following example is a small database of books and movies in our
+imaginary library:
+</p>
+<p>
+Library.xml
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+432799_1_EnHarper Lee
+
+
+Price and Prejudice
+432799_1_EnJane Austen
+
+
+The Great Gatsby
+432799_1_EnF. Scott Fitzgerald
+
+
+1984
+432799_1_EnGeorge Orwell
+
+
+
+
+King Kong
+1933
+
+
+King Kong
+2005
+
+
+To Kill A Mockingbird
+1962
+
+
+The Green Mile
+1999
+
+
+</pre>
+<p>
+To be able to do anything with this XML document, we first need to load
+the XML into an <code>XmlDocument</code> instance.
+There are two ways to do this: by file and by string.
+</p>
+<p>
+Loading XML from a File
+</p>
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+document.Load("library.xml");</pre>
+<p>
+Loading XML from a String
+</p>
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+string xml = "test";
+document.LoadXml(xml);</pre>
+<p>
+Once we have a file loaded, we can begin reading from the contents,
+which can be done in multiple ways.
+</p>
+
+<h3 class="Heading">Searching with XPath</h3>
+<p>
+Think of using XPath as having random read access to the XML document.
+It can be used to retrieve a single node or a collection of nodes. When
+wanting to select multiple nodes, it requires the use of the <code>SelectNodes</code> method .
+Going back to the <code>library.xml</code> example,
+we can use <code>SelectNodes</code> to return
+all the books. To get at the books, however, the proper XPath query is
+needed.
+</p>
+<p>
+Starting at the top level, there is the <code>library</code> node, so the
+XPath must start with <code>library</code>. From there,
+the <code>books</code> child
+node contains all of the books that are in the library, which means that
+the <code>books</code> node
+is going to be appended to the XPath to give us <code>library/books</code>. That
+XPath alone will give the <code>books</code> node, including
+all of the children, but that is one step above what we want to get at
+so we append <code>book</code> to the XPath
+query to finally give us the query <code>library/books/book</code>.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+document.Load("library.xml");
+XmlNodeList books = document.SelectNodes("library/books/book");
+foreach (XmlNode book in books)
+{
+richTextBox1.AppendText(book.OuterXml + Environment.NewLine);
+}</pre>
+<p>
+The above code creates an instance of the <code>XmlDocument</code> and loads
+the <code>library.xml</code>
+file into <code>XmlDocument</code> instance,
+<code>document</code>. Once
+the XML is loaded into the document, <code>SelectNodes</code> is used
+since we are looking for multiple <code>book</code> nodes instead of
+a specific one. If there was only one <code>book</code> node in the
+document, then it would return the single element in the <code>XmlNodeList</code>. The
+property <code>OuterXml</code> is used to
+get the XML of the current node. There are other properties that get
+various XML elements from an <code>XmlNode</code>, which will
+be covered later in this chapter. This example is writing to a <code>RichTextBox</code> that is
+in a Windows form application, which is included in the downloadable
+source and gives us the XML content of each book printed on a new line,
+as shown in Figure <a href="#A432799_1_En_2_Chapter.html#Fig1">2-1</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig1_HTML.jpg" alt="A432799_1_En_2_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-1.</p>
+
+Output from XML Viewer application based on the code above
+
+
+
+
+<p>
+With the code above, you can modify the XPath query to get an XML list
+of any of the nodes. For instance, if we want to get a list of the
+movies that are available, then we modify the XPath to <code>library/movies/movie</code>.
+That would give us the following (see Figure <a href="#A432799_1_En_2_Chapter.html#Fig2">2-2</a>):
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig2_HTML.jpg" alt="A432799_1_En_2_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-2.</p>
+
+The XML Viewer results of selecting all movie nodes
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+document.Load("library.xml");
+XmlNodeList movies = document.SelectNodes("library/movies/movie");
+foreach (XmlNode movie in movies)
+{
+richTextBox1.AppendText(movie.OuterXml +     Environment.NewLine);
+}</pre>
+<p>
+If you know that you are only looking for a single element, then you can
+use the <code>SelectSingleNode</code>
+method. This method takes an XPath expression and returns a single <code>XmlNode</code>. This method
+will always return a single node as long as a node is returned, no
+matter what the query. If we have the code below execute using our <code>library.xml</code> file, we
+will get a single book that looks like Figure <a href="#A432799_1_En_2_Chapter.html#Fig3">2-3</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig3_HTML.jpg" alt="A432799_1_En_2_Fig3_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-3.</p>
+
+Single book output produced by SelectSingleNode
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+document.Load("library.xml");
+XmlNode book = document.SelectSingleNode("//book");
+richTextBox1.AppendText(book.InnerXml);</pre>
+<p>
+You’ll notice that the output above returns the first book that is under
+the <code>books</code>
+element. <code>SelectSingleNode</code> will
+take whatever element it sees first and return that for the given XPath
+expression. There are ways to get a specific node though using a query
+such as the following:
+</p>
+<p>
+
+</p>
+<pre>XmlNode book = document.SelectSingleNode("/library/books/book[title = ’The Great Gatsby’]");</pre>
+<p>
+The query will return the same <code>book</code> element that we
+saw above, but in this example it is using a filter to find the book
+that has the title To Kill a
+Mockingbird.
+</p>
+
+
+<h3 class="Heading">Search Using Attributes</h3>
+<p>
+Up until now, there has been a focus solely on searching based on
+elements. There is more that can be searched on than just elements. For
+instance, let’s say somebody asks us to find all books that are checked
+out. It is an easy feat if we just use <code>SelectNodes</code> with
+XPath.
+</p>
+<p>
+Explicitly Finding Movies and Books
+That Are Not Checked Out
+</p>
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+document.Load("library.xml");
+XmlNodeList movies = document.SelectNodes("library/books/book[@checkedout=’yes’] | library/movies/movie[@checkedout=’no’]");</pre>
+<p>
+The above code uses the attribute notation to find both movies and books
+that are not checked out. In order to search for both, it is necessary
+to add a pipe between the two XPath queries. You can think of it like
+the double pipe <code>OR</code> statement in C#.
+This notation is useful when there are many different children of the
+root element and you want to filter it down. If we had CDs in this
+library, we would be able to use the above code to only find books and
+movies and ignore the CDs.
+</p>
+<p>
+The problem with the above code is that it is very verbose, especially
+if there are many children of the node that you are searching under.
+There is an easier way to find this information without having to type
+out every single possibility and that is to use the star operator and
+recursive search in XPath.
+</p>
+<p>
+Using the Recursive Search and
+Star
+</p>
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+document.Load("library.xml");
+XmlNodeList movies = document.SelectNodes("library//*[@checkedout=’no’]");</pre>
+<p>
+The above code contains two different shortcuts. First, there is the
+double slash. This is a way to get all children recursively. For this
+library XML file, this means it would look not only at the books and
+movies elements but also the children of those nodes. This gives us
+access to all elements under the library node. Be careful when using the
+double slash in your XPath queries as it will select all elements regardless of the type of
+element. If any other elements were added to the library element, those
+elements would be included in the results as well.
+</p>
+<p>
+The second shortcut that is in the code above is the star. The star is a
+shortcut that ignores the element type. What that means is that it
+treats an element of <code>book</code> the same as the
+<code>movie</code> element.
+It is extremely useful when you have several different children or
+grandchildren under a single element and want to search all of them. We
+don’t have to use the | operator to combine multiple queries, which
+drastically cuts down on the amount of code that is needed.
+</p>
+<p>
+The previous example used attributes to search, but it is also possible
+to inspect what attributes are on an element by using the <code>Attributes</code> property.
+Attributes will return an <code>XmlAttributeCollection</code>,
+which can be iterated on.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNodeList books = doc.SelectNodes("//book");
+foreach(XmlNode book in books)
+{
+var attributes = book.Attributes;
+foreach(XmlAttribute attr in attributes)
+{
+richTextBox1.AppendText(attr.Value + Environment.NewLine);
+}
+}</pre>
+<p>
+In the code above, there is the standard iteration that has been seen
+when dealing with <code>XmlNodes</code> in the past
+but, alas, there is one difference: the use of <code>Value</code>. Attributes do
+not have <code>InnerText</code> or <code>InnerXml</code> values. When
+trying to get an attribute’s text, you will be scratching your head
+wondering why the attribute you know has a value isn’t showing any
+value. When using the <code>Value</code> attribute, the
+only text that will show is the text that is surrounded by the quotes
+for that attribute. When running the code above, you will get the output
+in Figure <a href="#A432799_1_En_2_Chapter.html#Fig4">2-4</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig4_HTML.jpg" alt="A432799_1_En_2_Fig4_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-4.</p>
+
+The checkedout attribute for all of the books in the library
+
+
+
+
+
+
+<h3 class="Heading">Handling Namespaces</h3>
+<p>
+Up until now, there only has been straight XML with no namespaces
+required. While this may happen when you have full control of the XML,
+chances are that you will encounter namespaces and will need to know how
+to handle them when it comes to using the <code>XmlDocument</code> class.
+Namespaces are useful when it comes to preventing collisions with names
+and so the <code>XmlDocument</code> must take
+that into consideration.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+Harper Lee
+
+
+Price and Prejudice
+Jane Austen
+
+
+The Great Gatsby
+F. Scott Fitzgerald
+
+
+1984
+George Orwell
+
+
+
+
+King Kong
+1933
+
+
+King Kong
+2005
+
+
+To Kill A Mockingbird
+1962
+
+
+The Green Mile
+1999
+
+
+</pre>
+<p>
+As we have added a new namespace to our <code>library.xml</code> example,
+we need to load the namespace into our <code>XmlDocument</code>:
+</p>
+<p>
+Adding a Namespace to the XmlDocument
+before Loading XML
+</p>
+<p>
+
+</p>
+<pre>XmlDocument document = new XmlDocument();
+XmlNamespaceManager namespaceManager = new XmlNamespaceManager(document.NameTable);
+namespaceManager.AddNamespace("network", "http://www.library.com");
+document.Load("library-network.xml");</pre>
+<p>
+In order to add a namespace to an <code>XmlDocument</code>, it is
+necessary to use the name table, which is of type <code>XmlNameTable</code>, from
+the <code>XmlDocument</code>. This is
+the class that handles keeping track of all of the namespaces. Once we
+have that, an <code>XmlNamespaceManager</code>
+needs to be created as that is what will allow us to add or remove
+namespaces. Being able to remove a namespace is just using the <code>RemoveNamespace</code>
+method of <code>XmlNamespaceManager</code>,
+which takes the same arguments as <code>AddNamespace</code>.
+</p>
+
+
+<h3 class="Heading">Using XPathDocument</h3>
+<p>
+The <code>XPathDocument</code> class
+is similar to the <code>XmlDocument</code> class,
+but the difference is that, unlike <code>XmlDocument</code>, <code>XPathDocument</code> is read
+only. It is excellent for reading XML when you have no intention of
+modifying the data. The <code>XPathDocument</code> class
+relies on two separate classes to do the actual querying: <code>XPathNavigator</code> and
+<code>XPathNodeIterator</code>.
+</p>
+<p>
+The <code>XPathNavigator</code> class
+is what is used to actually query the XML. It allows the use of XPath
+queries or generic methods that allow you to get at elements and
+attributes without having to know any XPath.
+</p>
+<p>
+In order to start using the <code>XPathNavigator</code>, there
+are two steps involved. An <code>XPathDocument</code> needs
+to be instantiated and then use that instance to create the <code>XPathNavigator</code>. Once
+the <code>XPathNavigator</code> is
+instantiated, it will open up the ability to query the XML.
+</p>
+<p>
+Create XPathDocument and XPathNavigator
+Instances
+</p>
+<p>
+
+</p>
+<pre>XPathDocument xPathDocument = new XPathDocument("library.xml");
+XPathNavigator navigator = xPathDocument.CreateNavigator();</pre>
+<p>
+The <code>XPathNavigator</code> is
+only the first step into being able to read and query XML. To query the
+document, one must create an <code>XPathNodeIterator</code>.
+The <code>XPathNodeIterator</code>
+will provide access to all the elements under the root element.
+</p>
+<p>
+Iterating on the Children of the Root
+Element
+</p>
+<p>
+
+</p>
+<pre>XPathDocument xpathDocument = new XPathDocument("library.xml");
+XPathNavigator navigator = xpathDocument.CreateNavigator();
+XPathNodeIterator iterator = navigator.SelectChildren(XPathNodeType.Element);
+while (iterator.MoveNext())
+{
+richTextBox1.AppendText(iterator.Current.Value);
+}</pre>
+
+
+<h3 class="Heading">Reading with XmlReader</h3>
+<p>
+<code>XmlReader</code> is
+different from the other XML handling classes that we have used as it is
+stream-based. What that means for us is that it will only operate going
+forward and prevents querying. <code>XmlReader</code> is a good
+option if you are handling large XML files and don’t care about random
+access to the elements in the XML document. Because <code>XmlReader</code> uses
+streams to load the XML document, you can read in files that are too
+large for the <code>XmlDocument. XmlReader</code>s require much more setup than the other classes we’ve
+looked at prior, but because of their ability to handle large data it is
+more than worth it. We can start with a basic example:
+</p>
+<p>
+Creating an XmlReader and Reading the
+Library File
+</p>
+<p>
+
+</p>
+<pre>StreamReader xmlStream = new StreamReader("library.xml");
+using (XmlReader reader = XmlReader.Create(xmlStream))
+{
+while(reader.Read())
+{
+richTextBox1.AppendText(reader.Value + Environment.NewLine);
+}
+}</pre>
+<p>
+The output of this will present a quite different view from what we have
+seen already (Figure <a href="#A432799_1_En_2_Chapter.html#Fig5">2-5</a>).
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig5_HTML.jpg" alt="A432799_1_En_2_Fig5_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-5.</p>
+
+The values of the XML elements from the library.xml that has gone
+through the XmlReader
+
+
+
+
+<p>
+Notice that there is a lot of blank space as well as only the values.
+The reason for that is the way that the <code>XmlReader</code> handles the
+underlying XML stream. Remember it is a forward-only stream. Since we
+used the value property, it is only going to give us the values of
+elements that have one. But why the space? Simple. Each one of those
+spaces represents an element that did not have a value. This is where
+<code>XmlReader</code>
+becomes more complicated than other methods of reading; it doesn’t
+differentiate the type of XML that is being read. The reader does store
+the type information, but we must manually check it. If we want to get
+at the type, we can use the XmlNodeType enumeration. We have only been
+focusing on elements and attributes, so let’s create a reader that will
+handle both.
+</p>
+<p>
+Handling Both Elements and
+Values
+</p>
+<p>
+
+</p>
+<pre>StreamReader xmlStream = new StreamReader("library.xml");
+using (XmlReader reader = XmlReader.Create(xmlStream))
+{
+while(reader.Read())
+{
+switch (reader.NodeType)
+{
+case XmlNodeType.Element:
+richTextBox1.AppendText(reader.Name + Environment.NewLine);
+break;
+case XmlNodeType.Text:
+richTextBox1.AppendText(reader.Value + Environment.NewLine);
+break;
+case XmlNodeType.EndElement:
+richTextBox1.AppendText(reader.Name + Environment.NewLine);
+break;
+default:
+break;
+}
+}
+}</pre>
+<p>
+The element node type is added as well as the <code>EndElement</code> node type.
+There is a good reason that you may want to include both. If you just
+include element, you will get the element name and then the value of
+that element followed by the next element. On the other hand, if you
+include both <code>EndElement</code> and
+element, it will give you Figure <a href="#A432799_1_En_2_Chapter.html#Fig6">2-6</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig6_HTML.jpg" alt="A432799_1_En_2_Fig6_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-6.</p>
+
+Output of the XmlReader once we put checks in for specific type being
+read
+
+
+
+
+<p>
+Remember when I said there was a reason you would want both? That reason
+is when you want to write the XML, you are reading from the <code>XmlReader</code> stream.
+</p>
+
+
+
+<h2 class="Heading">Using LINQ to XML</h2>
+<p>
+<code>XmlDocument</code> was
+introduced in .NET 2.0 and remained the only way to handle XML until
+.NET 3.5 was released. In the .NET 3.5 release, we saw the introduction
+of LINQ (Language Integrated Query) and the advent of LINQ to XML. LINQ
+to XML is now the preferred method of handling XML, so let’s dive in
+using the library XML example from the last section.
+</p>
+<p>
+<code>XDocument</code> is
+LINQ to XML’s equivelent to the <code>XmlDocument</code>. The
+nature of LINQ gives <code>XDocument</code> a whole
+different feel, but don’t worry because you can still fall back on
+XPath. For instance, the following code will instantiate an <code>XDocument</code> as well as
+get the values of every book.
+</p>
+<p>
+
+</p>
+<pre>XDocument doc = new XDocument();
+doc = XDocument.Load("library.xml");
+IEnumerable books = doc.Descendants().Where(x =&gt; x.Name == "book");
+foreach(XElement book in books)
+{
+richTextBox1.AppendText(book.Value + Environment.NewLine);
+}</pre>
+<p>
+This approach gives a much cleaner interface, and it is clear on what is
+happening to those who aren’t well versed in XPath. That being said, the
+<code>Value</code> property
+of the <code>XElement</code>
+book is not as clear as one might think. Instead of giving XML, it
+returns all children and concatenates the values of those children, as
+seen in Figure <a href="#A432799_1_En_2_Chapter.html#Fig7">2-7</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_2_Fig7_HTML.jpg" alt="A432799_1_En_2_Fig7_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-7.</p>
+
+Output from the LINQ to XML query
+
+
+
+
+
+<h3 class="Heading">Document vs. Document.Root : Getting to the Root
+Document</h3>
+<p>
+There are two ways to get at the root element using <code>XDocument</code>: using the
+instantiated <code>XDocument</code> class
+directly or using the <code>Root</code> property on the
+instantiated class. There is a subtle difference and that is the <code>Root</code> property is an
+<code>XElement</code>
+instead of an <code>XDocument</code>. Because of
+that, you are able to use all of the methods that you would normally get
+with <code>XElement</code>
+but by using the root element directly.
+</p>
+<p>
+We used the <code>XDocument</code> in the
+example above because the <code>XDocument</code> allows
+access to the descendants of the root element, which is what we needed
+in order to traverse the XML structure and find the book elements. If we
+had used the <code>Root</code> property, it
+would have allowed us to not only get descendants but to add elements as
+well as get to the attributes of the root element.
+</p>
+
+
+<h3 class="Heading">Searching for Attributes</h3>
+<p>
+We saw how to search using attributes when handling XML with <code>XmlDocument</code> and how
+it required XPath to get at the attributes relatively easily; that same
+task becomes much easier with XML to LINQ. Let’s say we want to find all
+the elements that have a <code>checkedout</code> attribute.
+We can use our LINQ expressions to find all elements that have the <code>checkedout</code> attribute.
+</p>
+<p>
+
+</p>
+<pre>List elementsWithAttributes = document.Descendants().Where(x =&gt; x.HasAttributes &amp;&amp; x.Attribute("checkedout") != null).ToList();</pre>
+<p>
+There is a drawback to using LINQ, which is that it is much more verbose
+than using straight XPath. With <code>XDocument</code> we could
+still use XPath to get the same results. Where LINQ shines is when you
+have more complex queries that may be difficult to read in XPath or
+require more in-depth knowledge of XPath. For instance, we could look
+for all movie and book elements, which we did in the previous chapter by
+using LINQ instead of XPath.
+</p>
+<p>
+
+</p>
+<pre>List booksOrMovies = document.Descendants().Where(x =&gt; x.Name == "movie" || x.Name == "book").ToList();</pre>
+<p>
+Or we could retrieve movies that were released between certain years.
+For instance, let’s look for movies that were released between 1990 and
+2016. That would be an incredibly complex XPath query that would be
+horrible to maintain in the future. On the other hand, by using LINQ and
+XDocument it becomes a simple where clause to filter out the unwanted
+titles. We can do all that in the following code:
+</p>
+<p>
+
+</p>
+<pre>List movies = document.Descendants()
+.Where(x =&gt; x.Name == "year" &amp;&amp; (int.Parse(x.Value) &gt;= 1990 &amp;&amp; int.Parse(x.Value)  x.Parent).ToList();</pre>
+<p>
+Now there are many things in the above code that may need an explanation
+because we have not seen it before or it may not be intuitive. First
+off, we are searching for the year element instead of directly for a
+movie element. This allows us to easily get at the value of that
+element, which is the year the movie was made, instead of having to
+filter down even more based on the movie element’s children. The only
+reason why that method is feasible is because of the <code>Parent</code> property. The
+<code>Parent</code> property
+will return the <code>XElement</code> of the
+parent of the current <code>XElement</code>. In this
+case, the element movie is the parent of the title element, so we can
+get back up to the movie element after we are done filtering. We are
+also doing some parsing of the year into integer type; however, this is
+not recommended in production code as this could throw exceptions. I am
+doing this here for demonstration purposes.
+</p>
+
+
+<h3 class="Heading">Transforming Results</h3>
+<p>
+LINQ to XML allows us to use all of the extension methods that come with
+LINQ, which gives us access to the <code>Select</code> method . This
+method can allow us to transform our results into a different class or
+anonymous class. We have a way to get to the books in our XML library,
+but we haven’t done anything with them yet. That is about to change. We
+are going to capture the information about the books and put them in a
+C# class called <code>Book</code> that is defined
+below.
+</p>
+<p>
+
+</p>
+<pre>class Book
+{
+public string Author { get; set; }
+public string Title { get; set; }
+}
+List books = document.Descendants()
+.Where(x =&gt; x.Name == "book")
+.Select(x =&gt; new Book()
+{ Title = x.Element("title").Value,
+Author = x.Element("author").Value
+}).ToList();</pre>
+<p>
+The above code filters the XML document down to just book elements and
+then transforms the title and author into a new <code>Book</code> class that we
+had defined. Notice that the <code>Element</code> method is
+used instead of <code>Descendants</code> because
+we know that the title and author elements are children of the book
+element, rather than grandchildren, so we don’t need to go any deeper.
+</p>
+
+
+<h3 class="Heading">Using XPath with XDocument</h3>
+<p>
+As mentioned before, it is possible to use XPath with <code>XDocument</code>, though not
+recommended. For instance, we could use XPath to get a list of all
+movies:
+</p>
+<p>
+
+</p>
+<pre>List movies = document.XPathSelectElements("//movie").ToList();</pre>
+<p>
+One thing to note is that this does not return <code>XmlNode</code> like the
+<code>XmlDocument</code>
+does, but instead returns <code>XElement</code>. There is
+also the <code>XPathSelectElement</code>
+method , which is equivalent to the <code>XmlDocument SelectSingleNode</code>. Just like <code>SelectSingleNode</code>, if
+you use an XPath query that will return multiple results, the first
+element is only returned.
+</p>
+<p>
+
+</p>
+<pre>XElement movie = document.XPathSelectElement("//movie");</pre>
+<p>
+In the end, LINQ to XML allows for easy access to querying data from an
+XML document in a more consistent format as well.
+</p>
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">3. Modifying XML</h1>
+
+
+<!--End Abstract-->
+
+<p>
+Reading XML is only one part of handling XML in C#. Once you have an XML
+document loaded, there are times you need to make modifications,
+especially if you plan to write the XML back to file. The following
+steps take you through the process of modifying XML with both <code>XmlDocument</code> as well
+as <code>XDocument</code>.
+We will continue to use the library XML in this chapter and will also
+assume that all the XML has been loaded into an instantiated <code>XmlDocument</code> or <code>XDocument</code> named <code>document</code>. As a
+reminder, following is the library XML:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+Harper Lee
+
+
+Price and Prejudice
+Jane Austen
+
+
+The Great Gatsby
+F. Scott Fitzgerald
+
+
+1984
+George Orwell
+
+
+
+
+King Kong
+1933
+
+
+King Kong
+2005
+
+
+To Kill A Mockingbird
+1962
+
+
+The Green Mile
+1999
+
+
+</pre>
+
+<h2 class="Heading">Using XmlDocument</h2>
+<p>
+Let’s start with <code>XmlDocument</code>.
+</p>
+
+<h3 class="Heading">Modifying Attributes</h3>
+<p>
+Since we are using a library as an example, then the most common
+modification would be to check out or check in a book. Since the library
+XML structure is using checked in or checked out as an attribute, we
+must learn how to modify attributes to ensure the library has a proper
+listing of books. To start, though, we need to ensure we have the right
+book. For this example, a patron of the library is checking out To Kill a Mockingbird. First, we need
+to find the book and then we can modify the attribute. Modifying the
+attribute is no different that just setting a value in a dictionary.
+After all, that is all that the <code>Attributes</code> property
+on <code>XmlNode</code>
+truly is.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode book = doc.SelectSingleNode("//book[title='To Kill a Mockingbird']");
+book.Attributes["checkedout"].Value = "yes";</pre>
+<p>
+The above code will change our attribute from <code>"no"</code> to <code>"yes"</code>, as you can see
+in Figure <a href="#A432799_1_En_3_Chapter.html#Fig1">3-1</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig1_HTML.jpg" alt="A432799_1_En_3_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-1.</p>
+
+Book XML after modifying the checkedout attribute
+
+
+
+
+
+
+<h3 class="Heading">Modifying Elements</h3>
+<p>
+We have already changed the attribute of a book showing that a book has
+been checked out, so let’s take it a step further and change an element.
+Let’s say we have a new edition of a movie that is released in a
+different year than what we already have. We will need to change that
+<code>year</code> element so
+that it will properly reflect what is currently in the library. In this
+example, we will say that there was a ten-year anniversary release of
+the Green Mile that the library
+bought. Because of that, we will need to update the year on that
+specific movie.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode movie = doc.SelectSingleNode("//movie[title='The Green Mile']");
+XmlNode movieYear = movie.SelectSingleNode("year");
+movieYear.InnerText = "2009";</pre>
+<p>
+We first select the <code>movie</code> node and then
+get the <code>year</code>
+element under that <code>movie</code> node. Once we
+have that element, we are free to change the value. Notice that we must
+use the <code>InnerText</code> property
+instead of <code>Value</code>. It is one of
+the many inconsistencies that arise when dealing with <code>XmlDocument</code> and its
+related classes. If you end up writing code that has an element that
+should have a value but doesn’t, check to see if you are using <code>Value</code> instead of
+<code>InnerText</code> .
+When you run the above code, it will give you the output in Figure <a href="#A432799_1_En_3_Chapter.html#Fig2">3-2</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig2_HTML.jpg" alt="A432799_1_En_3_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-2.</p>
+
+The Green Mile tenth-anniversary update to the library
+
+
+
+
+
+
+<h3 class="Heading">Adding Attributes</h3>
+<p>
+In a library people may accidentally damage a movie, especially if it is
+a DVD and easily scratchable. Currently our library doesn’t track that
+kind of damage, so let’s add the ability to track it as an attribute.
+After all, this is a descriptive feature of the movie.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNodeList movies = doc.SelectNodes("//movie");
+foreach(XmlNode movie in movies)
+{
+XmlAttribute attribute = doc.CreateAttribute("damaged");
+attribute.Value = "no";
+movie.Attributes.Append(attribute);
+}</pre>
+<p>
+Now the code that was used to create an attribute is not as
+straightforward as one would expect. After all, we were accessing an
+attribute just like it was part of a dictionary. In order to create an
+attribute, we must use the instance of the <code>XmlDocument</code> class
+that will be using the attribute. In other words, if you are going to
+put the attribute on XML in the document represented by an instance of
+<code>XmlDocument</code>,
+then you need to use that instance to create the attribute via the <code>CreateAttribute</code>
+method . Now that we have an instance of <code>XmlAttribute</code>, we can
+modify the value and then add to the instance of the <code>XmlNode</code> movie. Figure
+<a href="#A432799_1_En_3_Chapter.html#Fig3">3-3</a> displays what
+the movie elements look like after the addition of the attribute.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig3_HTML.jpg" alt="A432799_1_En_3_Fig3_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-3.</p>
+
+The output after adding the damaged attribute
+
+
+
+
+
+
+<h3 class="Heading">Adding Elements</h3>
+<p>
+We have added a <code>damaged</code> attribute to
+the <code>movie</code>
+elements in our library, but that isn’t all we have to do. A library
+will always get more items in its collection, so we should discuss how
+to do that. Let’s say that our library has bought a new book for its
+collection. We can create that book in a similar way to creating the
+attributes previously.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode book = doc.CreateElement("book");
+XmlAttribute checkedOut = doc.CreateAttribute("checkedout");
+XmlAttribute damaged = doc.CreateAttribute("damaged");
+checkedOut.Value = "no";
+damaged.Value = "no";
+book.Attributes.Append(checkedOut);
+book.Attributes.Append(damaged);</pre>
+<p>
+In the code above we see that the <code>CreateElement</code> method
+is called from the instance of <code>XmlDocument</code>. This
+creates an <code>XmlNode</code> that has the
+name <code>"book"</code>.
+Once we have our <code>book</code> element, we will
+need to add the attributes using the same technique we did earlier. The
+output from this code is shown in Figure <a href="#A432799_1_En_3_Chapter.html#Fig4">3-4</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig4_HTML.jpg" alt="A432799_1_En_3_Fig4_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-4.</p>
+
+The output from creating a new book element
+
+
+
+
+<p>
+We have a <code>book</code>
+element , but we don’t have all of the information for this book. We are
+missing a title and author, so let’s add that now, but first we need to
+create the new elements.
+</p>
+<p>
+
+</p>
+<pre>XmlNode title = doc.CreateElement("title");
+title.InnerText = "A Clockwork Orange";
+XmlNode year = doc.CreateElement("year");
+year.InnerText = "1962";
+book.AppendChild(title);
+book.AppendChild(year);</pre>
+<p>
+Using the instance of <code>XmlDocument</code>, <code>"doc"</code>, and <code>XmlNode</code>, <code>"book"</code>, from above,
+we can create the new instances of <code>XmlNodes</code> by using the
+<code>CreateElement</code>
+method , just as we have done before. The new method comes in the form
+of <code>AppendChild</code>.
+The <code>AppendChild</code>
+method will take an <code>XmlNode</code> and add it as
+child of the <code>XmlNode</code> instance that
+is calling the method. Note that the elements will be placed in the
+order that they added in the resulting XML output. The full code example
+is below with the output shown in Figure <a href="#A432799_1_En_3_Chapter.html#Fig5">3-5</a>:
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig5_HTML.jpg" alt="A432799_1_En_3_Fig5_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-5.</p>
+
+The output from adding the attributes as well as children to the book
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode book = doc.CreateElement("book");
+XmlAttribute checkedOut = doc.CreateAttribute("checkedout");
+XmlAttribute damaged = doc.CreateAttribute("damaged");
+checkedOut.Value = "no";
+damaged.Value = "no";
+book.Attributes.Append(checkedOut);
+book.Attributes.Append(damaged);
+XmlNode title = doc.CreateElement("title");
+title.InnerText = "A Clockwork Orange";
+XmlNode year = doc.CreateElement("year");
+year.InnerText = "1962";
+book.AppendChild(title);
+book.AppendChild(year);</pre>
+<p>
+We have one final step before we can say we have added a new book to our
+library and that is actually adding it back to the underlying XML
+library. To do this, we need to get an instance of the <code>books</code> element and
+then we can just use the <code>AppendChild</code> method on
+that instance to add the book. If we use the book instance from prior
+code example, you can see we just need to add two more lines:
+</p>
+<p>
+
+</p>
+<pre>XmlNode books = doc.SelectSingleNode("//books");
+books.AppendChild(book);</pre>
+<p>
+The full code example is below as well as the output in Figure <a href="#A432799_1_En_3_Chapter.html#Fig6">3-6</a>:
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig6_HTML.jpg" alt="A432799_1_En_3_Fig6_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-6.</p>
+
+The final output of the books element after adding A Clockwork Orange to
+our library
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode book = doc.CreateElement("book");
+XmlAttribute checkedOut = doc.CreateAttribute("checkedout");
+XmlAttribute damaged = doc.CreateAttribute("damaged");
+checkedOut.Value = "no";
+damaged.Value = "no";
+book.Attributes.Append(checkedOut);
+book.Attributes.Append(damaged);
+XmlNode title = doc.CreateElement("title");
+title.InnerText = "A Clockwork Orange";
+XmlNode year = doc.CreateElement("year");
+year.InnerText = "1962";
+book.AppendChild(title);
+book.AppendChild(year);
+XmlNode books = doc.SelectSingleNode("//books");
+books.AppendChild(book);</pre>
+
+
+<h3 class="Heading">Merging Documents</h3>
+<p>
+Let’s say that you have two XML documents that now need to be merged
+into one single XML document. You could do it by hand or you could use
+C# and <code>XmlDocument</code> in order
+to merge them.
+</p>
+<p>
+Merging two or more <code>XmlDocument</code>s is not
+as straightforward as selecting a single element and then adding it to
+the other <code>XmlDocument</code>. The
+<code>XmlDocument</code>
+only allows an <code>XmlNode</code> to exist in
+one document, which is why you aren’t able to do a straight copy since
+the reference to the source document still exists. Instead, you must
+import the node into the new document by using <code>ImportNode</code> method.
+This can allow adding deep, which means adding this specific <code>XmlNode</code> and all of
+its children, or shallow, which would only add the <code>XmlNode</code> with no
+children. In the code below, we load the library two times and then take
+the first movie from the source library and add it to the target
+library. You could think of this as two different libraries that are in
+a network together where one movie is checked out in the first library
+and returned in the second . (See Figure <a href="#A432799_1_En_3_Chapter.html#Fig7">3-7</a>.)
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig7_HTML.jpg" alt="A432799_1_En_3_Fig7_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-7.</p>
+
+InnerXML output from the movies element
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument source = new XmlDocument();
+source.Load("library.xml");
+XmlDocument target = new XmlDocument();
+target.Load("library.xml");
+XmlNodeList movies = source.SelectNodes("//movie");
+XmlNode movie = target.ImportNode(movies[0], true);
+target.SelectSingleNode("//movies").AppendChild(movie);</pre>
+<p>
+Notice that in Figure <a href="#A432799_1_En_3_Chapter.html#Fig7">3-7</a> the movie King Kong is present three times. The
+first two are expected, but then the last King Kong at the bottom of the <code>movies</code> element is a
+duplicate of the first King
+Kong. That is the element we added from the source.
+</p>
+<p>
+The previous example copied using a deep copy, but what if we don’t want
+to bring in all child elements? We can use the <code>ImportNode</code> method
+again, but this time pass in a <code>false</code> for the deep
+copy argument instead of <code>true</code>. This time let’s
+select all the movies by using XPath to query on the <code>movies</code> element and
+then move the <code>movies</code> element, with
+no children, over to the target document. (See Figure <a href="#A432799_1_En_3_Chapter.html#Fig8">3-8</a>.)
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig8_HTML.jpg" alt="A432799_1_En_3_Fig8_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-8.</p>
+
+Library version after merging two libraries
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument source = new XmlDocument();
+source.Load("library.xml");
+XmlDocument target = new XmlDocument();
+target.Load("library.xml");
+XmlNode movie = source.SelectSingleNode("//movies");
+XmlNode targetMovie = target.ImportNode(movie, false);
+target.SelectSingleNode("library").AppendChild(targetMovie);</pre>
+<p>
+From the output in Figure <a href="#A432799_1_En_3_Chapter.html#Fig8">3-8</a>, you can see
+that an empty <code>movies</code> element was
+added to the library. There was just a small code change, changing <code>true</code> to <code>false</code>, and it
+drastically altered the way that the XML is copied.
+</p>
+
+
+<h3 class="Heading">Removing Attributes</h3>
+<p>
+Let’s say that our library is getting rid of Pride and Prejudice and pulling it out
+of circulation. The first thing that would need to be done is to remove
+the ability for the book to be checked out. In order for that to happen,
+though, we need to remove the <code>checkedout</code> attribute.
+</p>
+<p>
+When removing an attribute, we need to get the <code>XmlNode</code> instance that
+contains the attribute. In this case, we use XPath to get the <code>book</code> element. From
+there we can get to the attributes by using the <code>Attributes</code> property
+on the <code>XmlNode</code>,
+<code>prideAndPrejudice</code>.
+After that, we get the <code>checkedout</code> attribute
+from the <code>Attributes</code> property.
+Once we have the instance of the <code>XmlAttribute checkedout</code>, we can then go ahead and remove it by using the <code>Remove</code> method from
+the <code>Attributes</code>
+property. The output from this can be seen in Figure <a href="#A432799_1_En_3_Chapter.html#Fig9">3-9</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig9_HTML.jpg" alt="A432799_1_En_3_Fig9_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-9.</p>
+
+The output of Pride and Prejudice book after removing the checkedout
+attribute
+
+
+
+
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode prideAndPrejudice = doc.SelectSingleNode("//book[title='Price and Prejudice']");
+XmlAttribute checkedOut = prideAndPrejudice.Attributes["checkedout"];
+prideAndPrejudice.Attributes.Remove(checkedOut);</pre>
+
+
+<h3 class="Heading">Removing Elements</h3>
+<p>
+After removing the attributes from Pride and Prejudice, we want to remove
+the book entirely. In order to do that, we must remove the <code>XmlNode</code> instance that
+represents this book.
+</p>
+<p>
+
+</p>
+<pre>XmlDocument doc = new XmlDocument();
+doc.Load("library.xml");
+XmlNode books = doc.SelectSingleNode("//books");
+XmlNode prideAndPrejudice = books.SelectSingleNode("//book[title='Price and Prejudice']");
+books.RemoveChild(prideAndPrejudice);</pre>
+<p>
+We first have to get the parent node of the element we want to remove.
+This is because the method to remove an <code>XmlNode</code> will only
+remove children and not any descendent that is further than a child.
+Once we have the <code>books</code> instance of
+<code>XmlNode</code>, we
+then need to search for our Pride and
+Prejudice book <code>XmlNode</code> by using
+XPath. Finally, we can call <code>RemoveChild</code> and pass
+in our instance of <code>prideAndPrejudice</code>.
+When that finishes, our books <code>XmlNode</code> will look
+like Figure <a href="#A432799_1_En_3_Chapter.html#Fig10">3-10</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig10_HTML.jpg" alt="A432799_1_En_3_Fig10_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-10.</p>
+
+Removing the book Pride and Prejudice
+
+
+
+
+
+
+<h3 class="Heading">Saving Our Changes</h3>
+<p>
+Once we have made our modifications, we need to ensure that these
+changes are written to disk. Using an instance of <code>XmlDocument</code>, we can
+just call the <code>Save</code> method and pass
+in the file name. Assuming we have made the changes to the library as
+well as having an instance of <code>XmlDocument</code> named
+<code>doc</code>, we just
+make the one call and we are done.
+</p>
+<p>
+
+</p>
+<pre>doc.Save("library-update.xml");</pre>
+<p>
+Our updated library looks as follows:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+Harper Lee
+
+
+Price and Prejudice
+Jane Austen
+
+
+The Great Gatsby
+F. Scott Fitzgerald
+
+
+1984
+George Orwell
+
+
+A Clockwork Orange
+1962
+
+
+
+
+King Kong
+1933
+
+
+King Kong
+2005
+
+
+To Kill A Mockingbird
+1962
+
+
+The Green Mile
+1999
+
+
+</pre>
+
+
+
+<h2 class="Heading">LINQ to XML</h2>
+<p>
+Now let’s try LINQ to XML.
+</p>
+
+<h3 class="Heading">Modifying Attributes</h3>
+<p>
+By using LINQ to XML, you are also able to modify attributes in a
+similar way to the <code>XmlDocument</code>. First,
+let’s find all books that are currently checked out. (See Figure <a href="#A432799_1_En_3_Chapter.html#Fig11">3-11</a>.)
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig11_HTML.jpg" alt="A432799_1_En_3_Fig11_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-11.</p>
+
+The only book that has been checked out
+
+
+
+
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+IEnumerable checkedOutBooks = library.Descendants()
+.Where(x =&gt; x.Name == "book"
+&amp;&amp; x.Attribute("checkedout").Value == "yes");</pre>
+<p>
+This will give us just one book , The
+Great Gatsby. Now let’s say that for some reason all of the books
+have been returned to the library and there is not a single book out. By
+using LINQ to XML, we are able to not only get all of the books that are
+currently checked out but we can also modify the <code>checkedout</code> attribute
+so that it can show that we have no books checked out. (See Figure <a href="#A432799_1_En_3_Chapter.html#Fig12">3-12</a>.)
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig12_HTML.jpg" alt="A432799_1_En_3_Fig12_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-12.</p>
+
+Showing that the checkedout attribute has changed
+
+
+
+
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+IEnumerable checkedOutBooks = library.Descendants()
+.Where(x =&gt; x.Name == "book" &amp;&amp; x.Attribute("checkedout").Value == "yes");
+foreach (XElement book in checkedOutBooks)
+{
+book.Attribute("checkedout").Value = "no";
+}</pre>
+<p>
+The above example only “checks in” one book since that is the only book
+that was checked out. This code allows us to check in as many books that
+are already checked out since it is pulling all books that are checked
+out and then iterating over them.
+</p>
+
+
+<h3 class="Heading">Modifying Elements</h3>
+<p>
+Just like modifying attributes in LINQ to XML, we are able to modify the
+elements. Modifying elements is similar to modifying the way we just
+modified the attributes. We just cut out the step to filter on the
+attribute. In this example, let’s say that this library got rid of the
+original version of The Green
+Mile and then bought the "Director’s Cut" version. We must update
+the catalog so that we have the latest version. We can use our trusty
+LINQ to XML to modify the <code>title</code> element:
+</p>
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+XElement theGreenMile = library.Descendants()
+.Where(x =&gt; x.Name == "title" &amp;&amp; x.Parent.Name == "movie" &amp;&amp; x.Value == "The Green Mile").FirstOrDefault();
+theGreenMile.Value = "The Green Mile (Director's Cut)";</pre>
+<p>
+Now we have a bit more magic going on in the code above. Notice that the
+<code>Where</code> method
+has three predicates instead of just two. We need to check three things
+in this example: the element name, the element parent name, and the
+element value. The reason we want to find the parent name is because we
+want to ensure that we are only modifying a movie. If we just used the
+prior criteria, we could modify a book as well. The code produces the
+output shown in Figure <a href="#A432799_1_En_3_Chapter.html#Fig13">3-13</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig13_HTML.jpg" alt="A432799_1_En_3_Fig13_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-13.</p>
+
+The output from updating The Green Mile title
+
+
+
+
+
+
+<h3 class="Heading">Adding Attributes</h3>
+<p>
+Remember how we added a damaged attribute to the movies in the previous
+section? Well, let’s add one to the books now using LINQ to XML:
+</p>
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+IEnumerable books = library.Descendants().Where(x =&gt; x.Name == "book");
+foreach(XElement book in books)
+{
+book.Add(new XAttribute("damaged", "no"));
+}</pre>
+<p>
+Notice how easy it is to add an attribute using LINQ to XML. We add a
+new <code>XAttribute</code>
+instance and we can even instantiate it in the method since the
+constructor takes all the information needed for that attribute. You can
+see the output of this in Figure <a href="#A432799_1_En_3_Chapter.html#Fig14">3-14</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig14_HTML.jpg" alt="A432799_1_En_3_Fig14_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-14.</p>
+
+Adding the damaged attribute
+
+
+
+
+
+
+<h3 class="Heading">Adding Elements</h3>
+<p>
+LINQ to XML keeps a very standard way of handling adding data to
+instances of <code>XDocument</code> by using
+the <code>Add</code> method.
+We are going to add another book to the library, but this time we will
+use LINQ to XML:
+</p>
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+XElement books = library.Descendants().Where(x =&gt; x.Name == "books").First();
+XElement book = new XElement("book");
+book.Add(new XElement("title", "The Cat in the Hat"));
+book.Add(new XElement("author", "Dr. Seuss"));
+books.Add(book);</pre>
+<p>
+We will first get the <code>books</code> element since
+we are adding a new book. Then we need to create an instance of <code>XElement</code> for our new
+book and we pass the element name in the constructor. One thing that is
+different from the <code>XmlDocument</code> is that
+in LINQ to XML you are able to instantiate <code>XElement</code>s, as well as
+other classes, on their own without relying on the <code>XmlDocument</code> to create
+them. Once we have our book instantiated, we can go ahead and use the
+<code>Add</code> method to
+add our title and author. Because we only are going to have an element
+name and element value, we can just use the <code>XElement</code> constructor
+to instantiate an <code>XElement</code> class inside
+the <code>Add</code> method.
+It is possible to instantiate the <code>XElement</code> outside of
+the <code>Add</code> method,
+just as we did with the book variable. When all is said and done, we
+will end up with the output in Figure <a href="#A432799_1_En_3_Chapter.html#Fig15">3-15</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig15_HTML.jpg" alt="A432799_1_En_3_Fig15_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-15.</p>
+
+The books element after we added The Cat in the Hat book element
+
+
+
+
+
+
+<h3 class="Heading">Merging Documents</h3>
+<p>
+Microsoft not only made adding elements and attributes easy with LINQ to
+XML, it also made merging documents easy as well. We will revisit our
+example of two libraries and books moving between the two. We have our
+first library, which is what we have seen before and which we will call
+<code>firstLibrary</code>.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+Harper Lee
+
+
+Price and Prejudice
+Jane Austen
+
+
+The Great Gatsby
+F. Scott Fitzgerald
+
+
+1984
+George Orwell
+
+
+
+
+King Kong
+1933
+
+
+King Kong
+2005
+
+
+To Kill A Mockingbird
+1962
+
+
+The Green Mile
+1999
+
+
+</pre>
+<p>
+But then we have the second library , which we will cleverly call <code>secondLibrary</code>.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+Harper Lee
+
+
+Price and Prejudice
+Jane Austen
+
+
+1984
+George Orwell
+
+
+</pre>
+<p>
+We want to move The Great Gatsby
+from <code>firstLibrary</code> to <code>secondLibrary</code>. We do
+this by first selecting the <code>book</code> element for
+The Great Gatsby from <code>firstLibrary</code> and then
+select the <code>books</code> element from
+<code>secondLibrary</code>.
+We can then use the <code>Add</code> method to add
+The Great Gatsby to the <code>secondLibrary</code>. When
+all is said and done, we will see the output in Figure <a href="#A432799_1_En_3_Chapter.html#Fig16">3-16</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig16_HTML.jpg" alt="A432799_1_En_3_Fig16_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-16.</p>
+
+The output from the second library after we add The Great Gatsby
+
+
+
+
+<p>
+
+</p>
+<pre>XDocument firstLibrary = XDocument.Load("library.xml");
+XElement gatsby = firstLibrary.Descendants()
+.Where(x =&gt; x.Name == "title" &amp;&amp; x.Value == "The Great Gatsby")
+.Select(x =&gt; x.Parent).First();
+XDocument secondLibrary = XDocument.Load("library2.xml");
+XElement secondLibraryBooks = secondLibrary.Descendants()
+.Where(x =&gt; x.Name == "books").First();
+secondLibraryBooks.Add(gatsby);</pre>
+
+
+<h3 class="Heading">Removing Attributes</h3>
+<p>
+We have added attributes, but sometimes we want to remove them. For
+instance, if we are taking a book out of circulation in our library, we
+want to ensure that it isn’t marked as checked out in our system. To do
+that, we can remove the attribute. The way to remove an attribute is not
+as straightforward as when we add one. We need to use the <code>Remove</code> method, but it
+isn’t on the <code>XElement</code> instance.
+Instead, it is on the <code>XAttribute</code> instance.
+</p>
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+XElement theGreatGatsby = library.Descendants()
+.Where(x =&gt; x.Name == "title" &amp;&amp; x.Value == "The Great Gatsby")
+.Select(x =&gt; x.Parent).First();
+XAttribute checkedout = theGreatGatsby.Attributes("checkedout").First();
+checkedout.Remove();</pre>
+<p>
+As always, in order to get the attributes, we need to get the <code>book</code> element so we
+search for The Great Gatsby . When we find it, we use the
+<code>Attributes</code>
+method on the <code>XElement</code> instance. If
+we pass in a name, then it will get a <code>IEnumerable</code> of all
+the <code>XAttributes</code>
+with that name. If we don’t pass in a name, it will give us an <code>IEnumerable</code> of all
+the attributes. Since we only want one attribute, we will search for
+<code>checkedout</code> and
+then get the first instance. That will return an instance of <code>XAttribute</code> that
+represents the <code>checkedout</code> attribute.
+It is on this instance that we must call <code>Remove</code>. Once we do
+that, we get the output in Figure <a href="#A432799_1_En_3_Chapter.html#Fig17">3-17</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_3_Fig17_HTML.jpg" alt="A432799_1_En_3_Fig17_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-17.</p>
+
+The Great Gatsby after we remove the checkedout attribute
+
+
+
+
+
+
+<h3 class="Heading">Removing Elements</h3>
+<p>
+To continue our example of pulling The
+Great Gatsby out of circulation in our library, we need to remove
+the book element that represents The
+Great Gatsby from the library.
+</p>
+<p>
+
+</p>
+<pre>XDocument library = XDocument.Load("library.xml");
+XElement theGreatGatsby = library.Descendants()
+.Where(x =&gt; x.Name == "title" &amp;&amp; x.Value == "The Great Gatsby")
+.Select(x =&gt; x.Parent).First();
+theGreatGatsby.Remove();</pre>
+<p>
+The way we remove the instance of the <code>XElement</code> that
+represents The Great Gatsby is
+the same method we used to remove an attribute: <code>Remove</code>. Just like the
+attribute example, we get an instance of the object we want to remove
+(in this case, the <code>XElement</code> instance
+that represents The Great
+Gatsby) and then just call the <code>Remove</code> method. While
+it isn’t as intuitive as adding attributes or elements, being able to
+remove attributes and elements is consistent across all LINQ to XML
+types.
+</p>
+
+
+<h3 class="Heading">Saving Our Changes</h3>
+<p>
+Once we have made all of our changes, we need to save the <code>XDocument</code> instance
+back to an XML file. In order to do that with LINQ to XML, just like
+with the <code>XmlDocument</code>, all we
+need to do to save is call the <code>Save</code> method. After we
+save the changes we made by removing The Great Gatsby, our XML looks like
+the following.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+To Kill a Mockingbird
+Harper Lee
+
+
+Price and Prejudice
+Jane Austen
+
+
+1984
+George Orwell
+
+
+
+
+King Kong
+1933
+
+
+King Kong
+2005
+
+
+To Kill A Mockingbird
+1962
+
+
+The Green Mile
+1999
+
+
+</pre>
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">4. Serialization</h1>
+
+
+<!--End Abstract-->
+
+<p>
+There are times when your program is the only program handling the XML,
+such as a configuration file or some sort of XML datastore. In times
+like those, it can be tedious to use LINQ to XML or the <code>XmlDocument</code> to load,
+manipulate, and save your XML, especially since you know exactly what
+there is. If this is the case, then you can use serialization to save
+and read your XML. As I indicated earlier, this technique is only proper
+if you are the only one using this XML document.
+</p>
+
+<h2 class="Heading">Creating a Model</h2>
+<p>
+Before you are able to serialize your XML, there has to be a model
+first. Serialization is completely attribute based, so you do not need
+to do anything but add the attributes to your class and what you wish to
+serialize. We will continue the library theme that was presented in the
+previous chapters by creating a book model to serialize.
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+public string Title { get; set; }
+public string Author { get; set; }
+public DateTime Year { get; set; }
+}</pre>
+<p>
+Because there is the <code>Serializable</code>
+attribute on this book class that notifies the serializer that this
+class will be serialized when passed in to the XML serializer, you will
+need to include the <code>System.Xml.Serialization</code>
+namespace to use the XmlSerializer.
+</p>
+
+
+<h2 class="Heading">Writing to File</h2>
+<p>
+Setting the serializer to write to file can seem daunting at first.
+After all, you will have to use multiple streams. Once you pass that
+learning bump, it isn't bad at all. It still requires less code than the
+methods we have previously gone over. Following is an example of writing
+our book class to file:
+</p>
+<p>
+
+</p>
+<pre>Book book = new Book()
+{
+Title = "Gone With the Wind",
+Year = 1937,
+Author = "Margaret Mitchell"
+};
+XmlSerializer serializer = new XmlSerializer(typeof(Book), "");
+using (MemoryStream stream = new MemoryStream())
+{
+serializer.Serialize(stream, book);
+using (FileStream fs = new FileStream("book.xml", FileMode.Create))
+{
+stream.WriteTo(fs);
+fs.Flush();
+}
+}</pre>
+<p>
+We first create a new instance of our book model and populate the
+fields. Once we do that, we need to instantiate our <code>XmlSerializer</code> class .
+The constructor I chose to use takes a type and a default namespace.
+Because a type is required as the first argument, we must use the typeof
+construct in C# with the class name of the model we are serializing. We
+then pass in a default namespace that we want to be used. In this
+example, I pass in an empty string as we don't need a namespace. Once we
+have our serializer, we get to the fun part—dealing with streams. In
+this example, we are writing to file, but since this uses streams, you
+could write to any stream that performs any sort of peristance or
+reading. In order to load our MemoryStream, however, we need to populate
+a byte array. We can use the <code>length</code> property in
+order to instantiate our byte array with the exact size of the stream.
+Since we want to write to file, we have to instantiate our FileStream.
+We want to create the file and write to “book.xml”. Once we have our
+instance of FileStream , we are able to write our instance of
+MemoryStream directly into the file stream. After the FileStream
+instance has the contents of the MemoryStream instance, we need to call
+the <code>Flush</code>
+method on our FileStream instance so we can persist the data to a file.
+After the data is flushed, we get a <code>book.xml</code> file that
+looks like the following XML:
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+1937
+</pre>
+<p>
+The XML looks no different than what we would have created using <code>XmlDocument</code> or LINQ
+to XML, yet it took only a few lines of code to do so. You may have
+noticed the namespaces on the <code>Book</code> element. Since
+those are typically the default namespaces, the XmlSerializer will add
+those to the root element. Another thing to note is that the root
+element is the name of our model type.
+</p>
+<p>
+So how does this work under the hood? The XmlSerializer uses reflection
+to get the properties of a given serializable class and then creates
+elements based on those properties. Since this is all handled by
+reflection, there are several attributes that can be used to iterate on
+that will perform various actions. For instance, there is the <code>XmlAttribute</code> class ,
+which is used on a property that should have some sort of attributes.
+There is also an <code>XmlIgnore</code> attribute,
+which can be used to indicate that a specific property should not be
+serialized. In Chapter <a href="#A432799_1_En_5_Chapter.html">5</a>, we will create our own
+XmlSerializer so that we can get a better understanding of exactly how
+it works.
+</p>
+<p>
+I just gave examples of other attributes that can be used in a given
+model. Let's use both of them and see what the output is. We will
+revisit our book model again. This time, let's not serialize the year
+that the book was written and let's also add a propety to the name to
+indicate that a movie has been made based on this book. Our <code>Book</code> class now
+changes to the following model:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+[XmlAttribute(AttributeName = "Movie")]
+public bool IsMovie { get; set; }
+public string Title { get; set; }
+public string Author { get; set; }
+[XmlIgnore]
+public int Year;
+}</pre>
+<p>
+We added a new property, <code>IsMovie</code>, which will
+indicate whether the movie has been made. We also used the <code>XmlAttribute</code>
+attribute to indicate that the <code>IsMovie</code> property will
+be an attribute on the <code>Book</code> element. We use
+the <code>AttributeName</code>
+property on the XmlAttribute constructor to pass in our attribute name.
+Take note that we named our property <code>IsMovie</code>, but we are
+calling it something different in our attribute. It may not make sense
+to call the attribute the same name as our property. Variable names in
+C# can be quite long as they describe what they are for and make it
+easier for the programmer to understand what is happening. However, when
+it comes to XML, being clear but terse is much preferred as it keeps the
+document smaller but still conveys the point. You may have noticed that
+there is a change in the <code>Year</code> member of the
+<code>Book</code> class.
+When we run the serializer on the above code, we end up with the
+following output:
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+</pre>
+<p>
+Everything looks pretty much the same with the exception of the <code>Movie</code> attribute on
+the <code>Book</code>
+element as well as the <code>Year</code> element is
+missing. XML does not have a concept of boolean so when we use a boolean
+as a propety, the output will be either “true“ or “false,” both as
+strings. The serialization process looks exactly the same, too.
+</p>
+<p>
+
+</p>
+<pre>Book book = new Book()
+{
+Title = "Gone With the Wind",
+Year = 1937,
+Author = "Margaret Mitchell",
+IsMovie = true
+};
+XmlSerializer serializer = new XmlSerializer(typeof(Book), "");
+using (MemoryStream stream = new MemoryStream())
+{
+serializer.Serialize(stream, book);
+byte[] buffer = new byte[stream.Length];
+using (FileStream fs = new FileStream("book.xml", FileMode.Create))
+{
+stream.WriteTo(fs);
+fs.Flush();
+}
+}</pre>
+<p>
+There are many more attributes that we can use to modify the output of
+our XML. We have already seen <code>Ignore</code> and <code>X</code> <code>mlAttribute</code> , but
+what if we want our class to have text instead of nested elements? We
+could change our model to include the <code>XmlText</code> attribute ,
+which will make the value of a property the text of the given class
+instead of its own element.
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+[XmlAttribute(AttributeName = "Movie")]
+public bool IsMovie { get; set; }
+public string Title { get; set; }
+[XmlText]
+public string Author { get; set; }
+[XmlIgnore]
+public int Year { get; set; }
+}</pre>
+<p>
+We have put the XML text attribute on our <code>Author</code> property.
+Instead of creating an <code>author</code> element, we
+will get text that we can see in the following output:
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the WindMargaret Mitchell</pre>
+<p>
+We have now see the typical properties such as <code>string</code> and <code>int</code>, but there can be
+other types that we would want to serialize, such as an <code>enumeration</code>.
+</p>
+<p>
+If we add an <code>enum</code> to our project
+as well as add the <code>enum</code> as a property on
+our <code>Book</code> class,
+we serialize that class again and we get pretty much what would be
+expected.
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+[XmlAttribute(AttributeName = "Movie")]
+public bool IsMovie { get; set; }
+public string Title { get; set; }
+[XmlText]
+public string Author { get; set; }
+[XmlIgnore]
+public int Year { get; set; }
+public Color Color { get; set; }
+}
+public enum Color
+{
+Black,
+Red
+}
+
+
+Gone With the WindMargaret MitchellBlack</pre>
+<p>
+So you may be asking yourself why we would need attributes for
+enumerations if we are already getting exactly what would be expected.
+But what if we change the enumeration to a number instead of the text of
+the color?
+</p>
+<p>
+
+</p>
+<pre>public enum Color
+{
+One,
+Two
+}</pre>
+<p>
+Now, this is not a great design as it makes it confusing, but we can
+pretend that this is legacy code that we have to take over. We can take
+a look at the output that this will now produce:
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the WindMargaret MitchellOne</pre>
+<p>
+We see the value of the <code>Color</code> element is now
+<code>One</code>. But what
+does that mean? If we were to change all of the enumeration values that
+could break a lot of code, how do we get a readable XML output without
+causing possible issues? Simple. We use the <code>XmlEnum</code> attribute.
+</p>
+<p>
+
+</p>
+<pre>public enum Color
+{
+[XmlEnum(Name ="Black")]
+One,
+[XmlEnum(Name ="Red")]
+Two
+}</pre>
+<p>
+We have used the <code>XmlEnum</code> attribute and
+given the <code>Name</code>
+property our color value. This will now give us the proper output that
+we were originally expecting:
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the WindMargaret MitchellBlack</pre>
+<p>
+For our <code>Color</code>
+enum, we gave both values an <code>XmlEnum</code> attribute,
+but there is no rule saying that both of our values must have an
+attribute. We could also do something like the following:
+</p>
+<p>
+
+</p>
+<pre>public enum Color
+{
+[XmlEnum(Name ="Black")]
+One,
+Two
+}</pre>
+<p>
+We now have our Color values of <code>One</code> and <code>Two</code> but only have an
+attribute on our <code>One</code> value. It should
+not be a surprise on what our output is, but our <code>Color</code> element is now
+<code>Two</code> when we set
+the <code>Color</code>
+attribute to two:
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the WindMargaret MitchellTwo</pre>
+
+
+<h2 class="Heading">Composition</h2>
+<p>
+Up until now, we have only dealt with one class, <code>Book</code>. In the real
+world, you will have to serialize more than just one class, and some
+classes will have other classes as members and may even have collections
+of types as a member. Remember the previous chapters where we had a
+library? Well, let's revisit this example with serialization.
+</p>
+<p>
+First, let's do a simple example of a library that has only one book:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Library
+{
+public Book Classic;
+}</pre>
+<p>
+We have our <code>library</code> class that
+will also need to have the serializable attribute. We then add our <code>Book</code> class as a
+member. We do need to tweak our code to serialize in order to compensate
+for the change to our model structure.
+</p>
+<p>
+
+</p>
+<pre>Book book = new Book()
+{
+Title = "Gone With the Wind",
+Year = 1937,
+Author = "Margaret Mitchell",
+Color = Color.Two
+};
+Library library = new Library() { Classic = book };
+XmlSerializer serializer = new XmlSerializer(typeof(Library), "");
+using (MemoryStream stream = new MemoryStream())
+{
+serializer.Serialize(stream, library);
+byte[] buffer = new byte[stream.Length];
+using (FileStream fs = new FileStream("library.xml", FileMode.Create))
+{
+stream.WriteTo(fs);
+fs.Flush();
+}
+}</pre>
+<p>
+Our change in this case was to just create an instance of <code>Library</code> and then
+change all of the serialize code that references the <code>Book</code> class as well as
+instance of our <code>Book</code> class to the
+<code>Library</code> class.
+</p>
+<p>
+Now that we have created an instance of our <code>Library</code> class and
+added a book to it, we can use the code above to serialize our library.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+</pre>
+<p>
+If you take a look at the XML that was outputted by our new code, you
+may notice something is a bit off. Instead of the library having a <code>Book</code> element, it has
+a <code>Classic</code>
+element. Remember our output of our <code>Book</code> class
+serialization? All the elements were the name of the property name and
+not the type of the property. This is no different as it will output the
+property name. Have no fear. We can change that. After all, it doesn’t
+make much sense to have an element named <code>Classic</code> in our
+library since not all books are classics. We are able to use another
+attribute, <code>XmlElement</code> .
+</p>
+<p>
+<code>XmlElement</code> is
+an attribute that allows you to change the name of a property that is a
+member of a given class that has the <code>Serializable</code>
+attribute. Our library model now has an extra attribute.
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Library
+{
+[XmlElement(ElementName ="Book")]
+public Book Classic;
+}</pre>
+<p>
+When we serialize this new version of the <code>Library</code> class, we can
+get XML output that is what we expect.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+</pre>
+<p>
+We are also able to make element name modifications to the <code>Library</code> class. Since
+we are declaring <code>Library</code> as a class
+and not a property, we are not able to use the <code>XmlElement</code> attribute.
+However, we are provided with another attribute that allows us to modify
+our <code>Library</code>
+element name: <code>XmlRoot</code> . Since the
+<code>Library</code> class
+is the root of our XML document, using the <code>XmlRoot</code> attribute
+makes sense. It is used similarly to the <code>XmlElement</code> attribute
+where we can pass the <code>ElementName</code> property
+through the constructor. Let's say that we want our Library XML to
+describe a university library. Our model and output will now look like
+the following:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+[XmlRoot(ElementName ="UniversityLibrary")]
+public class Library
+{
+[XmlElement(ElementName ="Book")]
+public Book Classic;
+}
+
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+</pre>
+<p>
+While some classes have a single property that may need to be
+serialized, it doesn’t make sense for a library to have just one book.
+To fix that, we can make a list of books. Our library model now looks
+like the following:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+[XmlRoot(ElementName ="UniversityLibrary")]
+public class Library
+{
+public List Books { get; set; }
+public Library()
+{
+Books = new List();
+}
+}</pre>
+<p>
+Now that we have the list, we are ready to serialize the entire library.
+We don't need to make a single change to how we serialize. We can use
+the code that we originally used to serialize our library. The output
+XML ends up being similar to what we had seen when we were writing our
+XML in the previous chapter.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+
+Pride and Prejudice
+432799_1_EnJane Austen
+Black
+
+
+</pre>
+<p>
+Let's say that we don't want to use the name books. If we had a model
+class that had a list that was named <code>BookList</code>, we wouldn't
+want the top level element named <code>BookList</code>. We also
+cannot use the <code>XmlElement</code> attribute
+on a list because that will apply the <code>XmlElement</code> attribute
+to all items in the list. We would still have “BookList” as the top
+level element, but all of the children would have the name given in the
+<code>XmlElement</code>
+attribute. In order to change the container element name, we have to use
+the <code>XmlArray</code>
+attribute. We can change the <code>Library</code> class so that
+it takes advantage of the <code>XmlArray</code> attribute,
+which would give us the following XML output:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+[XmlRoot(ElementName ="UniversityLibrary")]
+public class Library
+{
+[XmlArray(ElementName = "Classics")]
+public List Books { get; set; }
+public Library()
+{
+Books = new List();
+}
+}
+
+
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+
+Pride and Prejudice
+432799_1_EnJane Austen
+Black
+
+
+</pre>
+
+
+<h2 class="Heading">Inheritance</h2>
+<p>
+Sometimes there are instances where it is appropriate to create a class
+that inherits from another class. That is no problem normally, but it
+can cause issues when trying to serialize XML. We can add a class named
+<code>Classic</code> that
+will inherit from the <code>Book</code> class. Our model
+classes will now look as follows:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+[XmlAttribute(AttributeName = "Movie")]
+public bool IsMovie { get; set; }
+public string Title { get; set; }
+public string Author { get; set; }
+[XmlIgnore]
+public int Year { get; set; }
+public Color Color { get; set; }
+}
+[Serializable]
+[XmlRoot(ElementName = "UniversityLibrary")]
+public class Library
+{
+[XmlArray(ElementName = "Classics")]
+public List Books { get; set; }
+public Library()
+{
+Books = new List();
+}
+}
+public class Classic : Book
+{
+}</pre>
+<p>
+If we do a straight replace with changing one of the <code>Book</code> classes that are
+added the Library instance of the <code>List&lt;Book&gt;</code>, we
+will get an error, <code>System.InvalidOperationException</code>
+, as shown in Figure <a href="#A432799_1_En_4_Chapter.html#Fig1">4-1</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_4_Fig1_HTML.jpg" alt="A432799_1_En_4_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 4-1.</p>
+
+The error ouput of when initially using the Classic class and
+serializing
+
+
+
+
+<p>
+The reason that we get this error is because our <code>Library</code> class does
+not know anything about the <code>Classic</code> class. After
+all, we are only declaring a <code>List of Book</code> type and
+while <code>Classic</code>
+inherits from <code>Book</code>, it isn't a
+<code>Book</code>. In order
+for this to work, we need to go ahead and add the <code>XmlInclude</code> attribute
+on the <code>Library</code>
+class. That attribute requires a type to be passed into the constructor,
+so we will pass in the type of <code>Classic</code>.
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+[XmlRoot(ElementName = "UniversityLibrary")]
+[XmlInclude(typeof(Classic))]
+public class Library
+{
+[XmlArray(ElementName = "Classics")]
+public List Books { get; set; }
+public Library()
+{
+Books = new List();
+}
+}</pre>
+<p>
+Once we add the <code>XmlInclude</code> attribute
+, the program can run and correctly serialize the instance of <code>Library</code> to XML. The
+output is a bit different from what we have seen before.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+
+Pride and Prejudice
+432799_1_EnJane Austen
+Black
+
+
+</pre>
+<p>
+All the content looks the same, but there is an attribute on the <code>Book</code> that has the
+title Pride and Prejudice. There
+is the <code>xsi:type</code>
+attribute that contains the value <code>Classic</code>. This lets
+the serializer know that this type is not just a <code>Book</code> class but
+actually a <code>Classic</code> class. Notice
+that the <code>Year</code>
+property is missing from the <code>Book</code> and the <code>Classic</code> elements. We
+put the <code>XmlIgnore</code> attribute
+on the <code>Year</code>
+property in the <code>Book</code> class and, since
+we inherited the <code>Classic</code> class from
+<code>Book</code>, all of
+the attributes are kept intact for the instances of <code>Classic</code>.
+</p>
+<p>
+Let's say that we now want to track if a <code>Classic</code> book is
+paperback or not. After all, this could potentially affect the cost of
+that book. We will add a <code>Paperback</code> property of
+type <code>bool</code> on
+the <code>Classic</code>
+class.
+</p>
+<p>
+
+</p>
+<pre>public class Classic : Book
+{
+public bool Paperback { get; set; }
+}</pre>
+<p>
+We can then run the program to generate the XML and we can see that
+there is an added element to the <code>Book</code> with <code>Classic</code> attribute
+that is not on the regular <code>Book</code> element.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+Gone With the Wind
+432799_1_EnMargaret Mitchell
+Two
+
+
+Pride and Prejudice
+432799_1_EnJane Austen
+Black
+false
+
+
+</pre>
+
+
+<h2 class="Heading">SOAP</h2>
+<p>
+Once you have the hang of serializing XML with XmlSerializer and
+XmlDeserializer, you can use them to handle SOAP . SOAP stands for Simple Object Access Protocol and is used in Web services
+that use XML as a stream. In order to be able to serialize a class in
+the SOAP format, we have to use a few specialized attributes. Let's
+first look at the new class we are going to use for our SOAP
+serialization:
+</p>
+<p>
+
+</p>
+<pre>[SoapType("SoapBook", "http://www.apress.com")]
+public class SoapBook
+{
+public string Title { get; set; }
+}</pre>
+<p>
+This is a simple class that contains just one property, <code>Title</code>, but we have a
+new attribute on the class. The <code>SoapType</code> attribute
+takes a name and namespace. The name parameter is what the root element
+on the XML document will be called. Using this new class, we can
+generate the SOAP XML using a modified version of the code we have used.
+</p>
+<p>
+
+</p>
+<pre>SoapBook book = new SoapBook()
+{
+Title = "Test"
+};
+XmlTypeMapping mapping = (new SoapReflectionImporter().ImportTypeMapping(typeof(SoapBook)));
+XmlSerializer serializer = new XmlSerializer(mapping);
+using (MemoryStream stream = new MemoryStream())
+{
+serializer.Serialize(stream, book);
+byte[] buffer = new byte[stream.Length];
+using (FileStream fs = new FileStream("soap.xml", FileMode.Create))
+{
+stream.WriteTo(fs);
+fs.Flush();
+}
+}</pre>
+<p>
+There are two things that we need to change in order for us to be able
+to serialize this class in a SOAP format. First, we need to create an
+instance of <code>XmlTypeMapping</code> class.
+To instantiate this class, there is a complex-looking constructor. We
+need to declare a new <code>SoapReflectionImporter</code>
+class and then call the <code>ImportTypeMapping</code>
+method. That method takes a type as a parameter so we need to give the
+method of our new class. We then pass that <code>XmlTypeMapping</code>
+instance, <code>mapping</code>, into the
+XmlSerializer constructor. From then on, we do everything the exact same
+way. This will provide the following XML:
+</p>
+<p>
+
+</p>
+<pre>
+
+Test
+</pre>
+<p>
+This is what a typical SOAP request will look like. There are the
+default namespaces <code>xsi</code> and <code>xsd</code>, but then there
+is our namespace, <code>q1</code>, which is what we
+passed into the <code>SoapType</code> attribute
+constructor. Our classes will have the namespace prefix <code>q1</code> while the <code>xsi</code> prefix will be
+used for the type attribute and the <code>xsd</code> namespace will be
+used to declare types. Our <code>Title</code> element has a
+type of string according to this XML, which is exactly what we passed
+in.
+</p>
+<p>
+There are attributes that are used in the typical XML serialization that
+has a specialized version for SOAP. If we wanted to ignore a property
+for serialization, we would use <code>XmlIgnore</code>, but if we
+use it with SOAP, then it wouldn't have any effect, as demonstrated
+below. We will add a new property to our <code>SoapBook</code> class and
+then put an <code>XmlIgnore</code> on that
+property.
+</p>
+<p>
+
+</p>
+<pre>[SoapType("SoapBook", "http://www.apress.com")]
+public class SoapBook
+{
+public string Title { get; set; }
+[XmlIgnore]
+public int Year { get; set; }
+}</pre>
+<p>
+When we run that through the modified code to handle the SOAP
+serialization, we have the following output:
+</p>
+<p>
+
+</p>
+<pre>
+
+Test
+2016
+</pre>
+<p>
+Notice that the <code>Year</code> property is
+still in the output despite having the <code>XmlIgnore</code> attribute.
+That is because we must use the SOAP version of the ignore, <code>SoapIgnore</code>. Once we
+use that attribute, the <code>Year</code> element will
+drop off the XML output.
+</p>
+<p>
+We are able to make complex SOAP objects, meaning classes that have
+other classes that we created as members, but it completely changes the
+way that we have to write the code to serialize. There are many gotchas
+when trying to use the code we have already written and just adding the
+complex classes we are serializing into the mix. But first, let's take a
+look at the changes we made to our <code>SoapBook</code> class and
+what we have added to the new <code>SoapLibrary</code> class.
+</p>
+<p>
+
+</p>
+<pre>[SoapType("Book", "http://www.apress.com/Book")]
+public class SoapBook
+{
+[SoapElement("Title")]
+public string Title { get; set; }
+[SoapIgnore]
+public int Year { get; set; }
+}
+[SoapType("Library","http://www.apress.com/Library")]
+public class SoapLibrary
+{
+public List Books { get; set; }
+}</pre>
+<p>
+There are a few changes that we made. First, we added the <code>SoapLibrary</code> class
+that has a List of SoapBook as a member. But we also changed the
+namespace for the <code>SoapBook</code> class as
+well to the <code>SoapLibrary</code> class.
+For each class that we create, we must create a new namespace for that
+class. No two classe are able to have the same namespace. Before we get
+to the code, let's take a look at the output, which is not valid XML but
+contains all of the information that will be outputted by the XML
+serializer in our new version of code.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+Pride and Prejudice
+</pre>
+<p>
+You can see why this is not valid XML as there is no root element; all
+of the classes are in their own element that sits at the same level as
+each of the other classes. If you look at the <code>id</code> attribute and the
+<code>href</code>
+attributes, you can see how these items fit together. The first element
+that we see is the <code>Library</code> element,
+which represents the <code>SoapLibrary</code> class.
+The <code>SoapLibrary</code>
+class has a member property that is a List of SoapBooks that is
+represented by the property <code>Books</code>. We can see
+that the child of the <code>Library</code> element is
+the <code>Books</code>
+element. It has an <code>href</code> attribute
+attached to it that is <code>#id2</code>. That <code>href</code> refers to an
+element that has the <code>id</code> attribute <code>id2</code>. In this case,
+that happens to be the <code>Array</code> element that is
+below the <code>Library</code> element. This
+<code>Array</code> element
+has information regarding the <code>Books</code> list. First, it
+has the <code>arrayType</code> attribute,
+which shows the namespace of the <code>Book</code> element as well
+as the number of <code>Book</code> elements that
+appear in this array. There is also the <code>id</code> attribute of <code>id2</code>. We now know that
+the <code>Book</code>
+element that is a child of <code>Library</code> is referenced
+by this specific <code>Array</code> element.
+</p>
+<p>
+If you take a look at the child of the <code>Array</code> element, you
+will see that there is an <code>Item</code> element. This
+element has an <code>href</code> attribute of
+<code>#id3</code>, which
+means it is referencing the element with the <code>id</code> attribute that is
+equal to <code>id3</code>.
+Taking a look at the rest of the XML document, we find that the <code>Book</code> element has the
+<code>id</code> of <code>id3</code>. That means that
+the <code>Item</code>
+element is referring to that book. That book also has a child <code>Title</code> element, which
+contains the actual title of this book. There is a lot of work when we
+try to work our way through this XML document. But that isn't the only
+work that needs to be done.
+</p>
+<p>
+As I mentioned before, there needs to be a different approach in order
+to generate this XML.
+</p>
+<p>
+
+</p>
+<pre>SoapBook book = new SoapBook()
+{
+Title = "Pride and Prejudice",
+Year = 1813
+};
+SoapLibrary lib = new SoapLibrary()
+{
+Books = new List() { book }
+};
+XmlTypeMapping mapping = (new SoapReflectionImporter().ImportTypeMapping(typeof(SoapLibrary)));
+XmlSerializer serializer = new XmlSerializer(mapping);
+using (FileStream fs = new FileStream("soap.xml", FileMode.Create))
+{
+using (XmlWriter writer = XmlWriter.Create(fs))
+{
+writer.WriteStartElement("Root");
+serializer.Serialize(writer, lib);
+writer.WriteEndElement();
+}
+}</pre>
+<p>
+We start by declaring our <code>SoapBook</code> instance
+like we have done in the past. After that, we instantiate our <code>SoapLibrary</code> class and
+add the <code>SoapBook</code> instance to
+the List of SoapBooks. We then create the <code>XmlTypeMapping</code> using
+the type of <code>SoapLibrary</code> and from
+there create our instance of the <code>XmlSerializer</code> class.
+So far, this has been the exact same way that we have handled
+XmlSerialization in the past, but now we get to the part of the code
+that is different.
+</p>
+<p>
+Instead of using an instance of MemoryStream, we are going to create an
+instance of FileStream where we pass in the name of our XML document
+that will be saved to file. We then instantiate an <code>XmlWriter</code> class and
+pass in the FileStream instance that we have already created. We are
+going to write all of the information to the FileStream via the
+XmlWriter. Remember how I mentioned that the output from before was not
+proper XML and that is because it lacked a root? Well, we need to use
+the XmlWriter method <code>WriteStartElement()</code>
+to create an element that we will call <code>Root</code>. Once the
+element is created, we can finally serialize our SOAP objects by calling
+the <code>Serialize</code>
+method on the XmlSerializer. After we are done serializing, we need to
+close our <code>Root</code>
+element by calling <code>WriteEndElement</code> and
+we are done serializing. Because we are handling the streams by using
+statements, we do not need to call save or flush on the FileStream
+instance as that is handled for us. Our XML output is as follows:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+
+Pride and Prejudice
+
+</pre>
+<p>
+We have the same XML that was shown before, but now there is a root
+element that allows us to have proper formatted XML. A few paragraphs
+ago, I said that we had to change the way we handled the XML. Well,
+there is a good reason why. We can get 99% of the way to the proper
+results by using our old method, but we just can't get that 1% to
+finish.
+</p>
+<p>
+
+</p>
+<pre>SoapBook book = new SoapBook()
+{
+Title = "Pride and Prejudice",
+Year = 1813
+};
+SoapLibrary lib = new SoapLibrary()
+{
+Books = new List() { book }
+};
+XmlTypeMapping mapping = (new SoapReflectionImporter().ImportTypeMapping(typeof(SoapLibrary)));
+XmlSerializer serializer = new XmlSerializer(mapping);
+using (MemoryStream stream = new MemoryStream())
+{
+using (XmlWriter writer = XmlWriter.Create(stream))
+{
+writer.WriteStartElement("Root");
+serializer.Serialize(writer, lib);
+writer.WriteEndElement();
+using (FileStream fs = new FileStream("soap.xml", FileMode.Create))
+{
+stream.WriteTo(fs);
+fs.Flush();
+}
+}
+}</pre>
+<p>
+We need a root element , so I just included the <code>XmlWriter</code> instance in
+order to create that element. If we do not do that, then we won't even
+be able to serialize to file as the <code>Serialize</code> method will
+throw an exception. When we run this code, we do get an XML document,
+but it is not valid.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+
+Pride and Prejudice
+</pre>
+<p>
+Can you tell what is missing? I'll give you a hint—check for closing
+tags. That's right. There is an open tag for <code>Root</code>, but it never
+closes. Once we serialize to the instance of XmlWriter, we are unable to
+make any changes to that stream, meaning that we are unable to add a
+closing tag for our <code>Root</code> element.
+</p>
+<p>
+We have only given a relatively simple example of outputing SOAP up
+until now. We have a List of SoapBook types, but we only put one
+instance in that list. Typically, when we have an instance of a list, we
+have more than one item in that list. So let's go over the code again,
+but this time we will put multiple instances of <code>SoapBook</code> in our list.
+</p>
+<p>
+
+</p>
+<pre>SoapBook book = new SoapBook()
+{
+Title = "Pride and Prejudice",
+Year = 1813
+};
+SoapBook book2 = new SoapBook()
+{
+Title = "To Kill a Mockingbird",
+Year = 1960
+};
+SoapLibrary lib = new SoapLibrary()
+{
+Books = new List() { book,book2 }
+};
+XmlTypeMapping mapping = (new SoapReflectionImporter().ImportTypeMapping(typeof(SoapLibrary))
+XmlSerializer serializer = new XmlSerializer(mapping);
+using (FileStream fs = new FileStream("soap.xml", FileMode.Create))
+{
+using (XmlWriter writer = XmlWriter.Create(fs))
+{
+writer.WriteStartElement("Root");
+serializer.Serialize(writer, lib);
+writer.WriteEndElement();
+}
+}</pre>
+<p>
+Now, when we run this program, we will get a more complex XML document.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+
+
+Pride and Prejudice
+
+
+To Kill a Mockingbird
+
+</pre>
+<p>
+We have everything that we had in our output before, but we also added,
+not just one, but three new elements. First, take a look at the <code>Array</code> element. Notice
+how there are now two <code>Item</code> elements as
+children of the <code>Array</code>. The second
+<code>Item</code> points to
+<code>id4</code>, which is
+our second book. The number of <code>Item</code> elements is
+directly proportional to the number of instances of <code>SoapBook</code> that are put
+in the <code>List</code>
+member of our <code>SoapLibrary</code>.
+</p>
+
+
+<h2 class="Heading">Deserializing</h2>
+<p>
+We have spent all our time so far with the serialization of XML, but we
+have not gotten to the deserialization. The deserialization of XML is
+quite easy and is just a single line. For the XML example below, we can
+just call the <code>Deserialize</code> method
+from the <code>XmlSerializer</code>
+instance.
+</p>
+<p>
+
+</p>
+<pre>
+
+Gone With the WindMargaret MitchellTwo
+</pre>
+<p>
+Using the following code, we are able to display the title of this book
+to our XML Viewer window, as shown in Figure <a href="#A432799_1_En_4_Chapter.html#Fig2">4-2</a>.
+
+</p>
+
+<p>
+<img src="A432799_1_En_4_Fig2_HTML.jpg" alt="A432799_1_En_4_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 4-2.</p>
+
+The output of the title from the book that was serialized
+
+
+
+
+<p>
+
+</p>
+<pre>Book book;
+XmlSerializer serializer = new XmlSerializer(typeof(Book));
+using (FileStream fs = new FileStream("book.xml",FileMode.Open))
+{
+book = (Book)serializer.Deserialize(fs);
+}
+richTextBox1.AppendText(book.Title);</pre>
+<p>
+Just like serializing was difficult with the SOAP, we are going to have
+an even harder time deserializing our SOAP message. Luckily, we do not
+have to worry about that here as that would be handled by the Service
+Reference connection that would be handling the SOAP web calls. Because
+of that, we will avoid deserializing the SOAP XML manually since there
+will be more to it than just calling <code>Deserialize</code>. In fact,
+because we had to add the root element to the SOAP request, we would
+have to actually use either <code>XmlDocument</code> or <code>XDocument</code> to actually
+load the XML into memory and handle the deserialization manually.
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">5. Real Life Examples</h1>
+
+
+<!--End Abstract-->
+
+<p>
+This chapter is all about putting the previous chapters into good use.
+There will be two smaller applications that will be written. First is
+going to be an application that will read a RSS feed and then turn that
+feed into a simple HTML table. The other example is going to build on
+what we have learned with the library XML examples by creating an
+XML-based library application.
+</p>
+
+<h2 class="Heading">RSS Feed Application</h2>
+<p>
+RSS, or Real Simple Syndication, is an XML-based format that allows
+people to know when something has been published or changed. This
+example will demonstrate how to use <code>XmlDocument</code> . The
+content creators will post to their RSS feed, which will allow the
+consumer to see when new content has been released. In our example, we
+will be connecting to the <code>USAGov.edu</code>'s RSS
+feed.
+</p>
+<p>
+We will start by creating a class called <code>RssFeed</code> . We add the
+following methods: <code>GetItems</code>, <code>GetItemsByPartialTitle</code>,
+<code>GetItemsByTitle</code>,
+<code>GetUrl</code>, <code>GetItemByTitle</code>, <code>GetTitle</code>, and then
+<code>Save</code>.
+</p>
+<p>
+The <code>GetItems</code>
+and <code>GetTitle</code>
+are two simple methods that are just an XPath query to get all the
+items:
+</p>
+<p>
+
+</p>
+<pre>public XmlNodeList GetItems()
+{
+return document.SelectNodes("rss/channel/item");
+}
+public string GetTitle(XmlNode item)
+{
+XmlNode titleNode = item.SelectSingleNode("./title");
+if (titleNode == null) return string.Empty;
+return titleNode.InnerText;
+}</pre>
+<p>
+Things get complicated when we want to get a partial item. For the
+methods that rely on a partial match, we dive into more complicated
+XPath. By using the <code>contains()</code> XPath
+expression, we are able to check to see if a specific node value
+contains the given value. This works in the same fashion that the <code>Contains()</code> method in
+C# does.
+</p>
+<p>
+
+</p>
+<pre>public XmlNode GetItemByPartialTitle(string partialTitle)
+{
+XmlNode titleNode = document.SelectSingleNode($"//item/title[contains(.,\"{partialTitle}\")]/..");
+return titleNode;
+}
+public XmlNodeList GetItemsByPartialTitle(string partialTitle)
+{
+XmlNodeList titleElements = document.SelectNodes($"//item/title[contains(.,\"{partialTitle}\")]/..");
+return titleElements;
+}</pre>
+<p>
+This method takes a string to match and then searches for a title that
+contains the value that is given. We then go up a level in order to get
+the item.
+</p>
+<p>
+Finally, we have the <code>Save</code> method . This
+method contains more logic than one may think as the <code>XmlDocument</code> itself
+already has a <code>Save</code> method. The
+issue is, as we have seen previously, you are not able to directly copy
+a node from one <code>XmlDocument</code> to
+another. In order to copy the node, we need to create a separate <code>XmlDocument</code> and start
+by giving it a base root element structure with a string.
+</p>
+<p>
+
+</p>
+<pre>public void Save(string fileName)
+{
+XmlDocument saveData = new XmlDocument();
+saveData.LoadXml("");
+XmlNodeList nodes = document.SelectNodes("//item");
+foreach(XmlNode node in nodes)
+{
+XmlNode importedNode = saveData.ImportNode(node, true);
+saveData.DocumentElement.AppendChild(importedNode);
+}
+saveData.Save(fileName);
+}</pre>
+<p>
+This code will get us all we need from the RSS feed, but from there we
+need to transform the XML to HTML, which we will do with XSLT.
+</p>
+<p>
+
+</p>
+<pre>RssFeed feed = new RssFeed("https://www.usa.gov/rss/updates.xml");
+XslCompiledTransform xslt = new XslCompiledTransform();
+feed.Save("test.xml");
+xslt.Load("RssFeedLink.xslt");
+xslt.Transform("test.xml", "output.html");</pre>
+<p>
+The code for the XSLT transformation goes hand-in-hand with our ongoing
+example. We create a new <code>XslCompileTransform</code> ,
+which will perform the transform in memory and then save it to a file,
+and then load the XSLT file, which will be shown later. We save our
+items from the RSS feed using our <code>Save</code> method on the
+feed instance of <code>RssFeed</code> and then call
+the <code>Transform</code>
+method. We pass the in and out paths and at the end we will get
+something that looks like the following:
+
+</p>
+
+<p>
+<img src="A432799_1_En_5_Fig1_HTML.jpg" alt="A432799_1_En_5_Fig1_HTML.jpg"/>
+</p>
+
+
+
+Figure 5-1.
+
+
+
+
+<p>
+The XSLT to create the transform not only uses a few basic XPath queries
+in order to get the information we want, but it also gives a basic idea
+of how to structure and write an XSLT file.
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</pre>
+<p>
+There are four different templates . The first template, going from top
+to bottom, will match on the root element, which is “root” in our case.
+We call the <code>apply-templates</code>
+function on the root. What <code>apply-templates</code> does
+is iterate over the children of the parent node and then applies
+whichever template matches a specific element. In our case, it will
+match the <code>item</code>
+template because the only children of root are items. We create our
+table in the <code>item</code> template and
+then call two more templates: <code>title</code> and <code>link</code>. The <code>title</code> template will
+just extract the title from the <code>title</code> node using
+<code>value-of</code>. The
+<code>link</code> template
+is a bit more complicated as it uses variables in order to create valid
+HTML links. The reason why a variable must be used in this case is
+because the parser is not able to handle the way that the <code>a</code> anchor works in
+HTML combined with the XML. In order to get the value of the link, you
+must use the <code>value-of</code> function.
+This becomes a problem since that would put fully formed XML inside the
+text of the anchor tag, which causes malformed XML .
+</p>
+<p>
+Following is the full code example:
+</p>
+<p>
+The RssFeed Class
+</p>
+<p>
+
+</p>
+<pre>using System;
+using System.Xml;
+namespace RssFeedConverter
+{
+public class RssFeed
+{
+public string Path { get; set; }
+private XmlDocument document;
+public RssFeed(string path)
+{
+Path = path;
+document = new XmlDocument();
+document.Load(Path);
+}
+/// 
+/// Save the document
+/// 
+public void Save(string fileName)
+{
+XmlDocument saveData = new XmlDocument();
+saveData.LoadXml("");
+XmlNodeList nodes = document.SelectNodes("//item");
+foreach(XmlNode node in nodes)
+{
+XmlNode importedNode = saveData.ImportNode(node, true);
+saveData.DocumentElement.AppendChild(importedNode);
+}
+saveData.Save(fileName);
+}
+/// 
+/// Get All Items from the feed
+/// 
+/// 
+public XmlNodeList GetItems()
+{
+return document.SelectNodes("rss/channel/item");
+}
+public XmlNodeList GetItemsByPartialTitle(string partialTitle)
+{
+XmlNodeList titleElements = document.SelectNodes($"//item/title[contains(.,\"{partialTitle}\")]/..");
+return titleElements;
+}
+public XmlNode GetItemByPartialTitle(string partialTitle)
+{
+XmlNode titleNode = document.SelectSingleNode($"//item/title[contains(.,\"{partialTitle}\")]/..");
+return titleNode;
+}
+public Uri GetUrl(XmlNode item)
+{
+XmlNode urlNode = item.SelectSingleNode("./link");
+return new Uri(urlNode.InnerText);
+}
+/// 
+/// Get an item by a title
+/// 
+/// 
+/// 
+public XmlNode GetItemByTitle(string title)
+{
+XmlNode titleElement = document.SelectSingleNode($"//item[title=\"{title}\"]");
+if(titleElement.HasChildNodes)
+{
+XmlNode titleChild = titleElement.FirstChild;
+return titleChild;
+}
+return titleElement;
+}
+/// 
+/// Get the title from a
+/// 
+public string GetTitle(XmlNode item)
+{
+XmlNode titleNode = item.SelectSingleNode("./title");
+if (titleNode == null) return string.Empty;
+return titleNode.InnerText;
+}
+}
+}</pre>
+<p>
+Program.cs: Where the Code Is
+Run
+</p>
+<p>
+
+</p>
+<pre>using System.Xml.Xsl;
+namespace RssFeedConverter
+{
+class Program
+{
+static void Main(string[] args)
+{
+RssFeed feed = new RssFeed("https://www.usa.gov/rss/updates.xml");
+XslCompiledTransform xslt = new XslCompiledTransform();
+feed.Save("test.xml");
+xslt.Load("RssFeedLink.xslt");
+xslt.Transform("test.xml", "output.html");
+}
+}
+}</pre>
+<p>
+The RssFeedLink XSLT Stylesheet
+</p>
+<p>
+
+</p>
+<pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</pre>
+
+
+<h2 class="Heading">Weather Application</h2>
+<p>
+Now let's take a look at a complex weather example for the forecast of a
+specific location. We will use LINQ to XML in order to get at the
+information we need. For this example, we want to get the seven-day
+forecast for high and lows. The XML file that is used in this example is
+large so it will be a separate file that will be on the web site.
+However, the code we need is rather short for the task that we want to
+execute.
+</p>
+<p>
+
+</p>
+<pre>using System.Collections.Generic;
+using System.Linq;
+using System.Xml.Linq;
+namespace Weather
+{
+class Program
+{
+static void Main(string[] args)
+{
+// Load the weather file
+XDocument document = XDocument.Load("weather.xml");
+// create the points that will be used later
+IEnumerable locations = document.Descendants("location")
+.Select(x =&gt; new Point()
+{
+Key = x.Element("location-key").Value,
+Lat = float.Parse(x.Element("point").Attribute("latitude").Value),
+Long = float.Parse(x.Element("point").Attribute("longitude").Value)
+});
+List processedPoints = new List();
+// process each point
+foreach(Point p in locations)
+{
+// filter down to the necessary nodes
+XElement parameters = document.Descendants("parameters")
+.Where(x =&gt; x.Attribute("applicable-location").Value == p.Key).First();
+XElement maximimums = parameters.Descendants("temperature")
+.Where(x =&gt; x.Attribute("type").Value == "maximum" &amp;&amp; x.Name == "temperature").First();
+XElement minimums = parameters.Descendants("temperature")
+.Where(x =&gt; x.Attribute("type").Value == "minimum" &amp;&amp; x.Name == "temperature").First();
+// iterate over all the elements in the maximum temperature element
+foreach(XElement max in maximimums.Descendants("value"))
+{
+p.Highs.Add(int.Parse(max.Value));
+}
+// iterate over all the elements in the minimum temperature element
+// there can be an empty value element so have to take that into account
+foreach (XElement low in minimums.Descendants("value"))
+{
+if (string.IsNullOrEmpty(low.Value)) continue;
+p.Lows.Add(int.Parse(low.Value));
+}
+processedPoints.Add(p);
+}
+// Create a root element called temps
+XElement root = new XElement("temps");
+foreach(Point p in processedPoints)
+{
+// create a base element for each key and make the lat/long children
+// of the key element
+XElement element = new XElement(
+p.Key,
+new XElement("lat", p.Lat),
+new XElement("long", p.Long)
+);
+// create a new temperature element
+XElement temperature = new XElement("temperature");
+XElement highs = new XElement("high");
+foreach(int high in p.Highs)
+{
+XElement highElement = new XElement("value", high);
+highs.Add(highElement);
+}
+XElement lows = new XElement("lows");
+foreach(int low in p.Lows)
+{
+XElement lowElement = new XElement("value", low);
+lows.Add(lowElement);
+}
+temperature.Add(highs);
+temperature.Add(lows);
+element.Add(highs);
+element.Add(lows);
+root.Add(element);
+root.Add(temperature);
+}
+XDocument nw = new XDocument(root);
+nw.Save("temp.xml");
+}
+}
+public class Point
+{
+public float Lat { get; set; }
+public float Long { get; set; }
+public string Key { get; set; }
+public Point()
+{
+Highs = new List();
+Lows = new List();
+}
+public List Highs { get; set; }
+public List Lows { get; set; }
+}
+}</pre>
+<p>
+The above code does all the work and it clocks in at 102 lines. We use
+LINQ to shorten the amount of code necessary in order to get at the
+elements that we want. Let's walk through what this application is
+doing.
+</p>
+<p>
+A class named <code>Point</code> is created that
+stores the key global position in the form of latitude and longitude as
+well as all the highs and lows for the next seven days. We use the <code>Descendents</code> method in
+order to get all of the location elements in the XML document. We are
+able to create a <code>Point</code> instance for
+each location by using the <code>Select</code> LINQ extension
+and creating a <code>Point</code>. Once we have
+the <code>Point</code>s, we
+can start processing on the XML document in order to find more
+information regarding these locations.
+</p>
+<p>
+There is a filter to get the parameter elements from the document, which
+is where the temperature information is stored, and to find the specific
+element where the application-location attribute location is equal to
+the key that we stored in the previous section of code. We then use the
+parameters element to filter down even further to minimums and maximums.
+It is a good idea that we stored the parameter element because it means
+that we don't have to query the document again, which can cause
+performance issues with significanlty large XML files. We then iterate
+over the low and the high values for each and store them in a new
+processed point.
+</p>
+<p>
+The most complex part comes in the form of creating a new document. It
+is relatively easy to create XML documents in LINQ to XML, but it can
+get unruly if you aren't careful in organizing the way that the code is
+written. We create several root elements, the base root which is called
+<code>temps</code> and then
+root elements for each other aspect of the XML we are saving. We then
+will add each root to the parent root until we get all the way up to the
+<code>temps</code> element.
+Once we get to that element, we know that the document is all ready and
+completed, so we can instantiate a new <code>XDocment</code> class with
+the instance of <code>XElement</code> we have
+called "root". After a call to <code>Save</code> on the <code>XDocument</code> instance,
+we have finished processing the XML document and receive the following
+output:
+</p>
+<p>
+
+</p>
+<pre>
+
+
+38.99
+-77.02
+
+72
+79
+82
+82
+76
+65
+65
+
+
+58
+61
+63
+62
+59
+55
+
+
+
+39.7
+-104.8
+
+85
+78
+65
+54
+54
+63
+68
+
+
+50
+53
+44
+40
+34
+35
+40
+
+
+
+47.6
+-122.3
+
+59
+58
+57
+58
+60
+58
+57
+
+
+50
+49
+47
+48
+52
+49
+
+
+</pre>
+
+
+<h2 class="Heading">A Basic XML Serializer</h2>
+<p>
+In Chapter <a href="#A432799_1_En_4_Chapter.html">4</a> we went over the serialization of
+XML, but now we are going to use LINQ to XML to create our own basic
+serializer. This is going to be a naïve implementation that will be
+limited in what it will actually handle. For this application, we will
+be able to handle a single class that can allow for attributes as well
+as ignore properties. We will also be able to serialize and deserialize
+using streams.
+</p>
+<p>
+The first thing that we need to do is create the attibutes that we will
+use to indicate what needs to be serialized. For this we will create
+three attributes: <code>Serializable</code>, <code>Ignore</code>, and <code>XmlAttribute</code>. The
+<code>Serializable</code>
+attribute will be used solely on classes to determine if they are
+eligible for serialization. The <code>Ignore</code> attribute is
+an attribute that can only be used on properties. This attribute will
+suppress any property that is decorated with that property and will not
+serialize that property. Finally, the <code>XmlAttribute</code>
+attribute is going to be used to add an attribute to the property. Let's
+get started by declaring the attributes:
+</p>
+<p>
+
+</p>
+<pre>[AttributeUsage(AttributeTargets.Class)]
+public class SerializableAttribute : Attribute
+{
+}</pre>
+<p>
+This attribute declaration is short, but it does a lot just because it
+is an attribute. First, we use an attribute that is built into .NET
+called <code>AttributeUsage</code> . This
+attribute helps limit the usage of the attribute. We only want the <code>Serializable</code>
+attribute on classes as it is not possible to just serialize a single
+property. This attribute is now ready to be used on any class.
+</p>
+<p>
+Moving on to the <code>XmlAttribute attribute</code> , we need to add a bit more code in order to accomplish
+what we want:
+</p>
+<p>
+
+</p>
+<pre>[AttributeUsage(AttributeTargets.Property)]
+public class XmlAttribute : Attribute
+{
+public string Name { get; set; }
+public string Value { get; set; }
+public XmlAttribute(string name, object value)
+{
+if (value != null)
+{
+Value = value.ToString();
+}
+else
+{
+Value = string.Empty;
+}
+Name = name;
+}
+}</pre>
+<p>
+Again we need to declare the <code>AttributeUsage</code> , but
+this time we only want to target properties. If we wanted to, we could
+allow this attribute to be usable on classes, but for this example we
+are just going to keep it on properties. One difference between this
+attribute and the <code>SerializableAttribute</code>
+is that <code>XmlAttribute</code> is using
+a constructor that takes two arguments. We do this so we can save the
+name of the attribute as well as the value of the attribute.
+</p>
+<p>
+Our last attribute that we need to define is the ignore attribute that
+is aptly named <code>IgnoreAttibute</code> . This
+attribute is similar to the <code>SerializableAttribute</code>
+in that there is no real substance to the class.
+</p>
+<p>
+
+</p>
+<pre>[AttributeUsage(AttributeTargets.Property)]
+public class IgnoreAttribute : Attribute
+{
+}</pre>
+<p>
+The only difference between the <code>IgnoreAttribute</code> and
+the <code>SerializableAttribute</code>
+is the <code>AttributeUsage</code>. It
+only makes sense that we want to decorate properties since, if we wanted
+to ignore a class, we just wouldn't use the <code>SerializableAttribute</code>
+.
+</p>
+<p>
+Now that we have the attributes that we are going to use, we need to
+start implementing our serializer. There are two major functions we need
+this class to do: serialize and deserialize. Under the hood, we are
+going to use LINQ to XML in order to handle the backend XML. We can
+declare the shell of this class below:
+</p>
+<p>
+
+</p>
+<pre>public class XmlSerializer
+{
+private Type type;
+private string defaultNamespace;
+public XmlSerializer(string defaultNamespace)
+{
+type = typeof(T);
+this.defaultNamespace = defaultNamespace;
+}
+public T Deserialize(string filePath)
+{
+}
+public void Serialize(Stream stream, T serializableObject)
+{
+}
+}</pre>
+<p>
+We have two private members, <code>type</code> and <code>defaultNamespace</code>. We
+want to save the type of the model that we are going to serialize as
+well as save a default namespace. We also make this a generic class,
+which saves a lot of typing for those who use this class as there is no
+need to pass in types in every method. However, the downside is that an
+XmlSerializer is tied to a single model type. Our <code>Serialize</code> method
+takes in a stream as well as the object of type T, which is the model
+that is going to be serialized.
+</p>
+<p>
+Let's start implementing the methods on the <code>XmlSerializer</code> class.
+We will start by implementing the <code>Serialize</code> method :
+</p>
+<p>
+
+</p>
+<pre>public void Serialize(Stream stream, T serializableObject)
+{
+// get the type of the passed in class
+Type type = typeof(T);
+// Check to see if the class has the Serializable attribute
+if(type.CustomAttributes.Any(x =&gt; x.AttributeType == typeof(SerializableAttribute)))
+{
+XElement element = new XElement(type.Name);
+// This class has the ability to be serialized since the serializable attribute was on the class
+PropertyInfo[] properties = type.GetProperties();
+// filter out properties that have the ignore on them
+List serializableProperties = properties.Where(x =&gt; x.GetCustomAttribute(typeof(IgnoreAttribute)) == null).ToList();
+foreach (PropertyInfo pi in serializableProperties)
+{
+element.Add(CreateElement(pi, serializableObject));
+}
+byte[] bytes = Encoding.UTF8.GetBytes(element.ToString());
+stream.Write(bytes, 0, bytes.Length);
+}
+}
+private XElement CreateElement(PropertyInfo propertyInfo, T serializableObject)
+{
+XElement element = new XElement(propertyInfo.Name);
+XmlAttribute xmlAttribute = propertyInfo.GetCustomAttribute(typeof(XmlAttribute)) as XmlAttribute;
+if (xmlAttribute != null)
+{
+element.Add(new XAttribute(xmlAttribute.Name, xmlAttribute.Value));
+}
+// create a child element using the property name and get the property value off of the passed in object
+element.Add(new XElement(propertyInfo.Name, type.GetProperty(propertyInfo.Name).GetValue(serializableObject, null).ToString()));
+return element;
+}</pre>
+<p>
+We start by instantiating a <code>Type</code> class that is
+based on the type of the generic parameter. That type is going to be the
+type of the class that may need to be serialized. Since the <code>SerializeAttribute</code> is
+not mandatory, we do need to verify the class has that attribute before
+continuing. We do that by using the <code>Any</code> method that is a
+LINQ extension.
+</p>
+<p>
+
+</p>
+<pre>type.CustomAttributes.Any(x =&gt; x.AttributeType == typeof(SerializableAttribute))</pre>
+<p>
+We need to look through all of the custom attributes in order to check
+to see if this class is indeed decorated by <code>SerializableAttribute</code>.
+We do that by using the Any LINQ extension method that will iterated on
+the CustomAttributes collection and check to see if any of the attribute
+types are of type <code>SerializableAttribute</code>
+. Once it finds a single match, it will stop and return <code>true</code>.
+</p>
+<p>
+Once we verify that this class is decorated by <code>SerializeAttribute</code>,
+we can start creating our XML. We start by creating an element that is
+given the same name as the serialized class. Next, we need to get all of
+the properties of this class. We can do that by using the <code>GetProperties</code> method
+on the <code>Type</code>
+instance. We then need to perform another check, which is to see if any
+of the properties are decorated with the <code>IgnoreAttribute</code>.
+After all, we want to ensure that our attributes behave in the expected
+manner. We filter the attributes using the Where LINQ extension method.
+</p>
+<p>
+
+</p>
+<pre>List serializableProperties = properties.Where(x =&gt; x.GetCustomAttribute(typeof(IgnoreAttribute)) == null).ToList();</pre>
+<p>
+We are able to pull all of the properties that do not have the <code>IgnoreAttribute</code>
+decoration.
+</p>
+<p>
+Now that we have the properties, we need to turn those into XML. We have
+the <code>PropertyInfo</code>
+instances that contain all of the information for each property on the
+class type of our model. In order to make the code more readable, we
+should break out the generation of the XML from a <code>PropertyInfo</code> instance
+into a separate private method. Our private method is named <code>CreateElement</code> because
+all it does is create new elements.
+</p>
+<p>
+
+</p>
+<pre>private XElement CreateElement(PropertyInfo propertyInfo, T serializableObject)
+{
+XElement element = new XElement(propertyInfo.Name);
+XmlAttribute xmlAttribute = propertyInfo.GetCustomAttribute(typeof(XmlAttribute)) as XmlAttribute;
+if (xmlAttribute != null)
+{
+element.Add(new XAttribute(xmlAttribute.Name, xmlAttribute.Value));
+}
+element.Add(new XElement(propertyInfo.Name, type.GetProperty(propertyInfo.Name).GetValue(serializableObject, null).ToString()));
+return element;
+}</pre>
+<p>
+We start by instantiating a new instance of XElement and we give the
+name of that element the name of the property that is stored in the
+<code>PropertyInfo</code>
+instance. We then need to check to see if we need an attribute to this
+element by checking to see if the instance of <code>PropertyInfo</code> has the
+custom attribute <code>XmlAttribute</code>. We
+don't need to iterate over anything because we already have a single
+instance of <code>PropertyInfo</code> so,
+instead of iteration, we can just call the <code>GetCustomAttribute</code>
+method , which takes in a type and returns an instance of <code>System.Attribute</code>.
+Since we know what we should be getting in return, we can see if we can
+cast to an <code>XmlAttribute</code>
+instance. This attribute may not exist on a property, so we need to do a
+null check to make sure that we are only adding attributes to properties
+that have them declared. If we do find an <code>XmlAttribute</code>
+decoration on this property, we then go ahead and add an <code>XAttribute</code> instance
+to our current <code>XElement</code> instance,
+which contains the property we are currently inspecting. We then go
+ahead and create a child XElement that contains the property name as
+well as the value of the property, converted to string. Remember XML
+does not have datatypes so we need to ensure that everything we add to
+the XML is in a string form.
+</p>
+<p>
+Finally, we can convert our XML into a byte array so that we can
+serialize to the stream that was passed in:
+</p>
+<p>
+
+</p>
+<pre>byte[] bytes = Encoding.UTF8.GetBytes(element.ToString());
+stream.Write(bytes, 0, bytes.Length);</pre>
+<p>
+We need to convert our XML element into a byte array so we use the <code>Encoding</code> class that
+is the <code>System.Text</code>
+namespace. There are many different encodings that we can use, but
+seeing as C# has UTF-8 strings, it would make sense to encode our XML as
+UTF-8 instead of ANSI. Now we have a byte array that we can write to our
+stream. Once the XML is written to the stream, the <code>Serialize</code> method is
+done with its processing and gives control back to the calling method.
+</p>
+<p>
+Our <code>Deserialize</code>
+method is much shorter than our <code>Serialize</code> method, but
+it is a more complicated method that dives into reflection quite a bit:
+</p>
+<p>
+
+</p>
+<pre>public T Deserialize(string filePath)
+{
+T loaded = Activator.CreateInstance();
+XDocument doc = XDocument.Load(filePath);
+XElement root = doc.Root;
+if (root.Name == typeof(T).Name)
+{
+foreach(XElement child in root.Elements())
+{
+/// Check to see if this is a class or just a property
+loaded.GetType().GetProperty(child.Name.ToString()).SetValue(loaded, child.Value);
+}
+}
+else
+{
+throw new ArgumentException("The type passed in does not match the XML");
+}
+return loaded;
+}</pre>
+<p>
+In order to add data to any class, we need an instance of that class.
+The <code>Activator</code>
+class has a method called <code>CreateInstance</code> ,
+which does what the name says and creates an instance of the type passed
+in. We need this instance; otherwise, there would be no state persisted.
+</p>
+<p>
+Now that we have an instance that we can save data to, we need to load
+our XML from the file that is passed in. We declare a new <code>XDocument</code> and load
+the XML as we have done before in Chapter <a href="#A432799_1_En_2_Chapter.html">2</a>. We need to get the root element
+so we have something to start with. Because we are deserializing this
+XML into a C# class, we need to ensure that the class that is passed in
+through the generic parameter is the same name as the root element name.
+If it is not the same, then we throw an exception and stop processing;
+otherwise, we need to continue deserialization. We then iterate over the
+elements of the root element and make the same checks as we did with the
+class to ensure that the names match, but this time we look at
+properties instead of class name. Notice that we are using <code>Elements()</code> method
+instead of <code>Descendants()</code> . We do
+this because we only want to go one level deeper, getting only the
+children of the current element while not touching the grandchildren.
+Since we are using properties, it does not matter if there are
+properties missing from the XML as it will not affect properties that
+aren't instantiated properties from the load. If you are using reference
+types as properties on your class, you must make sure to instantiate
+them in the constructor. Otherwise, you risk getting a <code>NullReferenceException</code>
+.
+</p>
+<p>
+Now comes the magic of reflection. We have the default instance of our
+model class, but we need to add data to those properties. However, we
+aren't able to directly call those properties to modify them, so we need
+to pull some reflection tricks out of our sleeves. We need to first get
+the type of our default instance of our model class using the <code>GetType()</code> method. We
+then need to get the property that we are looking to modify by using the
+<code>GetProperty</code>
+method . This method takes a string as its argument and looks up the
+property based on that string. Luckily, we already know the property
+name since it is the name of the element we are currently looking at. We
+now have the <code>PropertyInfo</code> for the
+property we want to modify, so we then need to call the <code>SetValue</code> method .
+This method takes two arguments: the source object and the value to set.
+The source object in this case is the default instance of our model
+class. We then set that value to the string of the element value. As I
+noted before, this is a naïve and simple example, which means we are not
+accounting for cases such as non-string properties or nested XML. Once
+we populate the data, the only thing left to do is to return the
+instance of the model class.
+</p>
+<p>
+We have the serialization and deserialization coded and ready to go, so
+now we just need a model class. Lets create a <code>book</code> class and give
+it a few properties:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+[XmlAttribute("Notes","The first book of seven")]
+public string Title { get; set; }
+public string Author { get; set; }
+public string Year { get; set; }
+}</pre>
+<p>
+We are using two of the three custom attributes in this model: <code>SerializableAttribute</code>
+and <code>XmlAttribute</code> . We
+have three properties: <code>title</code>, <code>author</code>, and <code>year</code>. We want to have
+an attribute on the <code>Title</code> element, which
+we are calling <code>notes</code>. When we run
+the serializer method from the <code>XmlSerializer</code>
+instance, we get the following output:
+</p>
+<p>
+
+</p>
+<pre>
+
+Harry Potter and the Sorcerer's Stone
+
+432799_1_En
+432799_1_EnJK Rowling
+
+
+1997
+
+</pre>
+<p>
+It shouldn't be a surpise what the output is as it should be expect
+based on the <code>Book</code> class model.
+However, what if we want to hide the year property on this book? We can
+do that by just using the <code>IgnoreAttrbute</code> . Our
+new <code>Book</code> class
+becomes the following:
+</p>
+<p>
+
+</p>
+<pre>[Serializable]
+public class Book
+{
+[XmlAttribute("Notes","The first book of seven")]
+public string Title { get; set; }
+public string Author { get; set; }
+[Ignore]
+public string Year { get; set; }
+}</pre>
+<p>
+This yields the following XML:
+</p>
+<p>
+
+</p>
+<pre>
+
+Harry Potter and the Sorcerer's Stone
+
+432799_1_En
+432799_1_EnJK Rowling
+
+</pre>
+<p>
+With some reflection tricks as well as using LINQ to XML, we have
+demostrated a simple way that the serialization of XML in .NET works.
+Now there are always ways to improve this code such as handling nested
+elements (for instance, creating a <code>Library</code> class that
+has multiple <code>Book</code> classes as
+properties). We could also add better exception handling as well, but I
+believe that this example can give a better understanding of what is
+happening under the hood and how the methods we learned before can be
+used as a base level to build upon.
+</p>
+
+
+<p></p>
+
+
+
+
+Index
+
+
+
+
+
+A, B
+
+
+
+
+AppendChild method
+
+
+
+
+Attribute method
+
+
+
+
+
+
+C
+
+
+
+
+CreateAttribute method
+
+
+
+
+CreateElement method
+
+
+
+
+CreateInstance
+
+
+
+
+
+
+D
+
+
+
+
+Descendants()
+
+
+
+
+
+
+E
+
+
+
+
+Element method
+
+
+
+
+Elements() method
+
+
+
+
+Extensible Markup Language (XML)
+
+
+attributes
+
+
+adding
+
+
+modifying
+
+
+removing
+
+
+Document vs. Document.Root
+
+
+elements
+
+
+adding
+
+
+modifying
+
+
+removing
+
+
+handling namespaces
+
+
+library.xml
+
+
+LINQ
+
+
+adding attributes
+
+
+adding elements
+
+
+merging documents
+
+
+modifying attributes
+
+
+modifying elements
+
+
+removing attributes
+
+
+removing elements
+
+
+saving
+
+
+loading
+
+
+merging documents
+
+
+saving
+
+
+transforming results
+
+
+using XPath with XDocument
+
+
+XmlDocument/XDocument
+
+
+XmlReader
+
+
+XPath
+
+
+XPathDocument
+
+
+XSLT
+
+
+
+
+Extensible Stylesheet Language (XSLT)
+
+
+
+
+
+
+F
+
+
+
+
+FileStream
+
+
+
+
+Flush method
+
+
+
+
+
+
+G, H
+
+
+
+
+GetCustomAttribute method
+
+
+
+
+GetProperties method
+
+
+
+
+
+
+I, J, K, L, M
+
+
+
+
+IgnoreAttrbute
+
+
+
+
+ImportNode method
+
+
+
+
+Inheritance
+
+
+
+
+InnerText property
+
+
+
+
+
+
+N, O
+
+
+
+
+NullReferenceException
+
+
+
+
+
+
+P, Q
+
+
+
+
+PropertyInfo
+
+
+
+
+
+
+R
+
+
+
+
+Real Simple Syndication (RSS)
+
+
+apply-templates
+
+
+Contains() method
+
+
+GetItems and GetTitle
+
+
+Point
+
+
+RssFeed
+
+
+Save method
+
+
+temps
+
+
+weather application
+
+
+XML
+
+
+XML document
+
+
+XML serializer
+
+
+AttributeUsage
+
+
+CreateInstance
+
+
+Deserialize method
+
+
+Elements() method
+
+
+GetCustomAttribute method
+
+
+GetProperties method
+
+
+IgnoreAttibute
+
+
+serializable attribute
+
+
+Serialize method
+
+
+SetValue method
+
+
+XmlAttribute
+
+
+XslCompileTransform
+
+
+XSLT
+
+
+
+
+RemoveNamespace method
+
+
+
+
+RichTextBox
+
+
+
+
+
+
+S, T, U, V
+
+
+
+
+Select method
+
+
+
+
+SelectNodes method
+
+
+
+
+Serializableattribute and XmlAttribute
+
+
+
+
+Serialization
+
+
+composition
+
+
+creating, model
+
+
+Deserialize method
+
+
+inheritance
+
+
+SOAP
+
+
+write to file
+
+
+
+
+Serialize method
+
+
+
+
+SetValue method
+
+
+
+
+Simple Object Access Protocol (SOAP)
+
+
+
+
+System.InvalidOperationException
+
+
+
+
+
+
+W
+
+
+
+
+WriteStartElement()
+
+
+
+
+
+
+X, Y, Z
+
+
+
+
+XML
+
+
+SeeExtensible Markup Language
+(XML)
+
+
+
+
+XmlArray
+
+
+
+
+XmlAttribute
+
+
+
+
+XmlAttribute class
+
+
+
+
+XmlElement
+
+
+
+
+XmlEnum
+
+
+
+
+XmlRoot
+
+
+
+
+XmlSerializer class
+
+
+
+
+XmlText attribute
+
+
+
+
+XPath
+
+
+
+
+XPathSelectElement method
+
+
+
+
+XslCompileTransform
+
+
+
+
+XSLT
+
+
+SeeExtensible Stylesheet
+Language (XSLT)
+
+
+
+
+

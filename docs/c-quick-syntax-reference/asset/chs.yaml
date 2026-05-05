@@ -1,0 +1,838 @@
+- "\n![](img/A978-1-4302-6281-7_CoverFigure_HTML.jpg)\n\n![A978-1-4302-6281-7_CoverFigure_HTML.jpg](img/A978-1-4302-6281-7_CoverFigure_HTML.jpg)\
+  \  \n米凯尔·奥尔森  \nC# 快速语法参考  \n10.1007/978-1-4302-6281-7  \n© Apress 2013 米凯尔·奥尔森\
+  \ C# 快速语法参考\n\n![A978-1-4302-6281-7_BookFrontmatter_Figa_HTML.png](img/A978-1-4302-6281-7_BookFrontmatter_Figa_HTML.png)\n\
+  \nISBN 978-1-4302-6280-0  \n电子版 ISBN 978-1-4302-6281-7  \n© Apress 2013 C# 快速语法参考\
+  \  \n总裁与出版人：保罗·曼宁  \n首席编辑：史蒂夫·安格林  \n技术审校：迈克尔·托马斯  \n编辑委员会：史蒂夫·安格林、马克·贝克纳、尤安·白金汉、加里·康奈尔、路易丝·科里根、摩根·埃特尔、乔纳森·根尼克、乔纳森·哈塞尔、罗伯特·哈钦森、米歇尔·洛曼、詹姆斯·马卡姆、马修·穆迪、杰夫·奥尔森、杰弗里·佩珀、道格拉斯·庞迪克、本·雷诺-克拉克、多米尼克·谢克沙夫特、格温南·斯皮林、马特·韦德、汤姆·韦尔什\
+  \  \n协调编辑：凯蒂·沙利文  \n排版：SPi Global  \n索引编制：SPi Global  \n美术：SPi Global  \n封面设计：安娜·伊什琴科\
+  \  \n全球图书贸易发行由 Springer Science+Business Media New York 负责，地址：233 Spring Street,\
+  \ 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：`orders-ny@springer-sbm.com`，或访问\
+  \ [`www.springeronline.com`](http://www.springeronline.com)。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是\
+  \ Springer Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance\
+  \ Inc 是一家特拉华州公司。如需翻译信息，请发送电子邮件至 `rights@apress.com`，或访问 [`www.apress.com`](http://www.apress.com)。Apress\
+  \ 及 friends of ED 的书籍可批量购买用于学术、企业或促销用途。大多数图书也提供电子版和许可证。更多信息，请参阅我们的特殊批量销售–电子书许可网页：[`www.apress.com/bulk-sales`](http://www.apress.com/bulk-sales)。作者在本文中引用的任何源代码或其他补充材料，读者可在\
+  \ [`www.apress.com`](http://www.apress.com) 获取。有关如何找到本书源代码的详细信息，请访问 [`www.apress.com/source-code`](http://www.apress.com/source-code)。\n\
+  \n本作品受版权保护。出版者保留所有权利，无论涉及材料的全部或部分，特别是翻译、重印、重用插图、朗诵、广播、以缩微胶卷或任何其他物理方式复制，以及电子改编、计算机软件或现在已知或以后开发的类似或不同方法的传输或信息存储与检索。法律保留的例外情况包括与评论或学术分析相关的简短摘录，或专门为输入和执行于计算机系统而提供的材料，仅供购买者独家使用。未经出版者所在地现行版权法许可，不得复制本出版物或其部分内容，且使用许可必须始终从\
+  \ Springer 获取。许可可通过 Copyright Clearance Center 的 RightsLink 获得。违反者将根据相应版权法被起诉。本书中可能出现商标名称、标识和图像。我们不会在每次出现商标名称、标识或图像时使用商标符号，而仅以编辑方式使用这些名称、标识和图像，以利于商标所有者，无意侵犯商标。本出版物中使用的商品名称、商标、服务标志和类似术语，即使未标明，也不应被视为对其是否受专有权利保护的表达意见。尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版者均不对可能出现的任何错误或遗漏承担法律责任。出版者不对本书所含材料作任何明示或暗示的保证。\n\
+  \n此为献词。\n\n## 关于作者\n\n米凯尔·奥尔森是一位专业的网络企业家、程序员和作家。他在芬兰一家研发公司工作，专门从事软件开发。业余时间，他撰写书籍并创建网站，总结各种感兴趣的领域。他撰写的书籍专注于以最高效的方式教授其主题，仅解释相关且实用的内容，不进行任何不必要的重复或理论阐述。\n\
+  \n## 关于技术审校\n\n迈克尔·托马斯在软件开发领域拥有超过 20 年的经验，曾担任个人贡献者、团队负责人、项目经理和工程副总裁。迈克尔在移动设备方面拥有超过\
+  \ 10 年的工作经验。他目前专注于医疗领域，利用移动设备加速患者与医疗保健提供者之间的信息传递。\n\n## 引言\n\nC# 编程语言是一种现代的、面向对象的语言，由微软为\
+  \ .NET Framework 创建。C#（发音为“see sharp”）建立在主要编程语言的一些最佳特性之上。它结合了 C++ 的强大功能和 Visual\
+  \ Basic 的简洁性，并从 Java 中借鉴了很多。这使得该语言易于学习和使用，对错误具有鲁棒性，并能够实现快速应用程序开发。与 C++ 相比，所有这些都是在不牺牲太多性能或速度的情况下实现的。\n\
+  \n自 2002 年发布以来的几年里，C# 已成为第三大最流行的编程语言——仅次于 Java 和 C/C++——并且其受欢迎程度持续增长。它是一种通用编程语言，因此可用于创建各种程序。从小型实用程序到计算机游戏、桌面应用程序甚至操作系统，都可以用\
+  \ C# 构建。该语言还可与 ASP.NET 一起用于创建基于 Web 的应用程序。\n\n在 .NET 中进行开发时，程序员在编程语言的选择上有广泛的选择。一些更流行的\
+  \ .NET 语言包括：VB.NET、C++/CLI、F# 和 C#。其中，C# 通常是首选语言。与其他 .NET 语言一样，C# 最初被编译为一种中间语言。这种语言称为通用中间语言\
+  \ (CIL)，并在 .NET Framework 上运行。因此，.NET 程序可以在任何安装了该框架的系统上执行。\n\n.NET Framework 是一个软件框架，包含一个通用执行引擎和一个丰富的类库。它运行在\
+  \ Microsoft Windows 上，因此仅用于编写 Windows 应用程序。然而，也有可用的跨平台移植版本，其中最大的两个是 Mono¹ 和 DotGNU。²\
+  \ 这两个都是开源项目，允许 .NET 应用程序在其他平台上运行，例如 Linux、Mac OS X 和嵌入式系统。\n\n\n\n"
+- "# 目录\n\n第 1 章：Hello World 1  \n选择 IDE 1  \n创建项目 1  \nHello World 2  \nIntelliSense\
+  \ 2  \n\n第 2 章：编译与运行 3  \nVisual Studio 编译 3  \n控制台编译 3  \n注释 4  \n\n第 3 章：变量 5\
+  \  \n数据类型 5  \n声明 6  \n赋值 6  \n整数类型 6  \n浮点类型 7  \n字符类型 8  \n布尔类型 8  \n变量作用域 8 \
+  \ \n\n第 4 章：运算符 9  \n算术运算符 9  \n赋值运算符 9  \n复合赋值运算符 9  \n自增与自减运算符 10  \n比较运算符 10\
+  \  \n逻辑运算符 11  \n位运算符 11  \n运算符优先级 11  \n\n第 5 章：字符串 13  \n字符串拼接 13  \n转义字符 13 \
+  \ \n字符串比较 14  \n字符串成员 14  \nStringBuilder 类 15  \n\n第 6 章：数组 17  \n数组声明 17  \n数组分配\
+  \ 17  \n数组赋值 17  \n数组访问 18  \n矩形数组 18  \n交错数组 18  \n\n第 7 章：条件语句 19  \nIf 语句 19\
+  \  \nSwitch 语句 20  \nGoto 语句 20  \n三元运算符 20  \n\n第 8 章：循环 21  \nWhile 循环 21  \n\
+  Do-while 循环 21  \nFor 循环 21  \nForeach 循环 22  \nBreak 和 Continue 22  \n\n第 9 章：方法\
+  \ 23  \n定义方法 23  \n调用方法 23  \n方法参数 24  \nParams 关键字 24  \n方法重载 25  \n可选参数 25  \n\
+  命名参数 25  \nReturn 语句 26  \n值类型与引用类型 26  \n按值传递 27  \n按引用传递 27  \nRef 关键字 27  \n\
+  Out 关键字 28  \n\n第 10 章：类 29  \n对象创建 29  \n访问对象成员 29  \n构造函数 30  \nThis 关键字 31  \n\
+  构造函数重载 31  \n构造函数链 32  \n初始字段值 32  \n默认构造函数 32  \n对象初始化器 33  \n分部类 33  \n垃圾回收器 34\
+  \  \n析构函数 34  \nNull 关键字 34  \n可空类型 35  \nNull 合并运算符 35  \n默认值 35  \n\n第 11 章：继承\
+  \ 37  \nObject 类 37  \n向下转型与向上转型 38  \nIs 关键字 38  \nAs 关键字 38  \n装箱 39  \n拆箱 39\
+  \  \n\n第 12 章：重定义成员 41  \n隐藏成员 41  \n重写成员 42  \n隐藏与重写 42  \nSealed 关键字 42  \nBase\
+  \ 关键字 43  \n\n第 13 章：访问级别 45  \n私有访问 45  \n受保护访问 46  \n内部访问 46  \n受保护内部访问 46  \n\
+  公共访问 47  \n顶级访问级别 47  \n内部类 47  \n访问级别指南 48  \n\n第 14 章：静态 49  \n访问静态成员 49  \n静态方法\
+  \ 50  \n静态字段 50  \n静态类 50  \n静态构造函数 51  \n扩展方法 51  \n\n第 15 章：属性 53  \n自动实现的属性 54\
+  \  \n属性的优势 54  \n只读与只写属性 55  \n属性访问级别 56  \n\n第 16 章：索引器 57  \n索引器参数 58  \n索引器重载\
+  \ 58  \n\n第 17 章：接口 61  \n接口签名 61  \n接口示例 62  \n功能接口 62  \n类接口 63  \n\n第 18 章：抽象\
+  \ 65  \n抽象成员 65  \n抽象示例 66  \n抽象类与接口 67  \n\n第 19 章：命名空间 69  \n嵌套命名空间 69  \n命名空间访问\
+  \ 70  \nUsing 指令 70  \n\n第 20 章：枚举 73  \n枚举示例 73  \n枚举常量值 73  \n枚举常量类型 74  \n枚举访问级别与作用域\
+  \ 74  \n枚举方法 74  \n\n第 21 章：异常处理 75  \nTry-catch 语句 75  \nCatch 块 76  \nFinally\
+  \ 块 76  \nUsing 语句 77  \n抛出异常 78  \n\n第 22 章：运算符重载 79  \n运算符重载示例 79  \n二元运算符重载 79\
+  \  \n一元运算符重载 80  \n返回类型与参数 80  \n可重载的运算符 81  \nTrue 和 False 运算符重载 81  \n\n第 23 章：自定义转换\
+  \ 83  \n隐式转换方法 83  \n显式转换方法 84  \n\n第 24 章：常量 85  \n局部常量 85  \n常量字段 85  \nReadonly\
+  \ 关键字 86  \n常量指南 86  \n\n第 25 章：预处理器 87  \n预处理器指令语法 87  \n条件编译 – #if 和 #endif 88\
+  \  \n定义符号 88  \n取消定义符号 88  \n条件编译 – #elif 和 #else 88  \n诊断指令 89  \n行指令 89  \n区域指令\
+  \ 89  \n\n第 26 章：委托 91  \n匿名方法 92  \nLambda 表达式 92  \n多播委托 93  \n委托签名 93  \n委托作为参数\
+  \ 94  \n\n第 27 章：事件 97  \n发布者 97  \nEvent 关键字 97  \n事件调用者 98  \n引发事件 98  \n订阅者 99\
+  \  \n事件处理程序 99  \n订阅事件 100  \n\n第 28 章：泛型 101  \n泛型方法 101  \n调用泛型方法 102  \n泛型类型参数\
+  \ 102  \n默认值 103  \n泛型类 103  \n泛型类继承 103  \n泛型接口 104  \n泛型委托 105  \n泛型事件 105  \n\
+  泛型与 Object 105  \n约束 106  \n多重约束 107  \n为何使用约束 107  \n\n第 29 章：结构体 109  \n结构体变量\
+  \ 109  \n结构体构造函数 110  \n结构体字段初始化器 110  \n结构体继承 110  \n结构体指南 111  \n\n第 30 章：异步方法\
+  \ 113  \nAsync 和 Await 113  \n异步返回类型 114  \n自定义异步方法 114  \n\n索引 117  \n\n"
+- "# 内容概览\n\n第 1 章：Hello World 1  \n第 2 章：编译与运行 3  \n第 3 章：变量 5  \n第 4 章：运算符 9  \n\
+  第 5 章：字符串 13  \n第 6 章：数组 17  \n第 7 章：条件语句 19  \n第 8 章：循环 21  \n第 9 章：方法 23  \n第\
+  \ 10 章：类 29  \n第 11 章：继承 37  \n第 12 章：重定义成员 41  \n第 13 章：访问级别 45  \n第 14 章：静态 49\
+  \  \n第 15 章：属性 53  \n第 16 章：索引器 57  \n第 17 章：接口 61  \n第 18 章：抽象 65  \n第 19 章：命名空间\
+  \ 69  \n第 20 章：枚举 73  \n第 21 章：异常处理 75  \n第 22 章：运算符重载 79  \n第 23 章：自定义转换 83  \n\
+  第 24 章：常量 85  \n第 25 章：预处理器 87  \n第 26 章：委托 91  \n第 27 章：事件 97  \n第 28 章：泛型 101\
+  \  \n第 29 章：结构体 109  \n第 30 章：异步方法 113  \n\n索引 117  \n\n## 脚注\n\n1\n\n\n\n"
+- "# 1. Hello World\n\n**摘要**  \n要开始用 C# 编码，你需要一个支持 Microsoft .NET Framework 的集成开发环境（IDE）。最流行的选择是微软自家的\
+  \ Visual Studio。该 IDE 也提供免费的精简版，名为 Visual Studio Express，可从微软官网下载。\n\n## 选择 IDE\n\
+  \n要开始用 C# 编码，你需要一个支持 Microsoft .NET Framework 的集成开发环境（IDE）。最流行的选择是微软自家的 Visual Studio。¹\
+  \ 该 IDE 也提供免费的精简版，名为 Visual Studio Express，可从微软官网下载。²\n\n自 2002 年 C# 1.0 首次发布以来，C#\
+  \ 语言经历了多次更新。在撰写本文时，当前版本是 2012 年发布的 C# 5.0。语言的每个版本都对应一个 Visual Studio 版本，因此要使用 C#\
+  \ 5.0 的功能，你需要 Visual Studio 2012 或 Visual Studio Express 2012。\n\n## 创建项目\n\n安装\
+  \ IDE 后，启动它。然后你需要创建一个新项目，该项目将管理 C# 源文件和其他资源。要显示“新建项目”窗口，请在 Visual Studio 中转到“文件”➤“新建”➤“项目”，或在\
+  \ Visual Studio Express 中转到“文件”➤“新建项目”。在左侧框架中选择“Visual C#”模板类型。然后在右侧框架中选择“控制台应用程序”模板。在窗口底部，你可以根据需要配置项目的名称和位置。完成后单击“确定”，项目向导将创建你的项目。\n\
+  \n现在你已经创建了一个 C# 项目。在“解决方案资源管理器”窗格（“视图”➤“解决方案资源管理器”）中，你可以看到该项目包含一个应已打开的 C# 源文件（`.cs`）。如果没有打开，你可以在解决方案资源管理器中双击该文件以打开它。源文件中包含一些基本代码，可帮助你入门。不过，为了在此阶段保持简单，请将代码简化为以下内容。\n\
+  \n```\nclass MyApp\n{\n  static void Main()\n  {\n  }\n}\n```\n\n该应用程序现在包含一个名为 `MyApp`\
+  \ 的类，其中包含一个空的 `Main` 方法，两者都用花括号分隔。`Main` 方法是程序的入口点，必须采用此格式。由于 C# 区分大小写，因此大小写也很重要。花括号界定属于某个代码实体（如类或方法）的内容，并且必须包含。花括号及其内容被称为代码块，或简称为块。\n\
+  \n## Hello World\n\n正如学习新编程语言时的常见做法，第一个要编写的程序是显示“Hello World”文本字符串的程序。这可以通过在 `Main`\
+  \ 方法的花括号之间添加以下代码行来实现。\n\n```\nSystem.Console.WriteLine(\"Hello World\");\n```\n\n\
+  这行代码使用了 `WriteLine` 方法，该方法接受一个由双引号分隔的字符串参数。该方法位于 `Console` 类中，该类属于 `System` 命名空间。请注意，点运算符（`.`）用于访问命名空间和类的成员。该语句必须以分号结尾，C#\
+  \ 中的所有语句都必须如此。你的代码现在应如下所示。\n\n```\nclass MyApp\n{\n  static void Main()\n  {\n \
+  \   System.Console.WriteLine(\"Hello World\");\n  }\n}\n```\n\n## IntelliSense\n\
+  \n在 Visual Studio 中编写代码时，只要存在多个预定义的选项可供选择，就会弹出一个名为 IntelliSense 的窗口。这个窗口非常有用，可以通过按\
+  \ `Ctrl + Space` 手动调出。它让你能够快速访问程序中可使用的任何代码实体，包括 .NET Framework 的类和方法及其描述。这是一个非常强大的功能，你应该学会充分利用它。\n\
+  \n**脚注**  \n1 [`http://www.microsoft.com/visualstudio`](http://www.microsoft.com/visualstudio)\
+  \  \n2 [`http://www.microsoft.com/express`](http://www.microsoft.com/express)\n\n"
+- "# 2. 编译与运行\n\n**摘要**  \n完成 Hello World 程序后，下一步是编译并运行它。为此，请打开“调试”菜单并选择“开始执行（不调试）”，或直接按\
+  \ `Ctrl + F5`。Visual Studio 将编译并运行该应用程序，并在控制台窗口中显示该字符串。\n\n## Visual Studio 编译\n\
+  \n完成 Hello World 程序后，下一步是编译并运行它。为此，请打开“调试”菜单并选择“开始执行（不调试）”，或直接按 `Ctrl + F5`。Visual\
+  \ Studio 将编译并运行该应用程序，并在控制台窗口中显示该字符串。\n\n不选择“开始调试”命令（`F5`）的原因是，程序执行完毕后控制台窗口会立即关闭。\n\
+  \n## 控制台编译\n\n如果你没有 Visual Studio 这样的 IDE，只要安装了 .NET Framework，仍然可以编译该程序。要尝试此操作，请打开一个控制台窗口（`C:\\\
+  Windows\\System32\\cmd.exe`）并导航到源文件所在的项目文件夹。然后你需要找到名为 `csc.exe` 的 C# 编译器，它位于类似于下面所示的路径中。以源文件名作为参数运行编译器，它将在当前文件夹中生成一个可执行文件。\n\
+  \n```\nC:\\MySolution\\MyProject> \\Windows\\Microsoft.NET\\Framework64\\v2.0.50727\\\
+  \ncsc.exe Program.cs\n```\n\n如果你尝试运行编译后的程序，它将显示与 Visual Studio 创建的相同输出。\n\n```\n\
+  C:\\MySolution\\MyProject> Program.exe\nHello World\n```\n\n## 注释\n\n注释用于在源代码中插入说明。C#\
+  \ 使用标准的 C++ 注释符号，包括单行注释和多行注释。它们仅用于增强源代码的可读性，对最终程序没有影响。单行注释以“`//`”开头，一直延伸到行尾。多行注释可以跨越多行，由“`/*`”和“`*/`”分隔。\n\
+  \n```\n// 单行注释\n/* 多行\n   注释 */\n```\n\n除此之外，还有两种文档注释。一种是以“`///`”开头的单行文档注释，另一种是由“`/**`”和“`*/`”分隔的多行文档注释。这些注释用于生成类文档。\n\
+  \n```\n/// <summary>类级别文档。</summary>\nclass MyApp\n{\n  /** <summary>程序入口点。</summary>\n\
+  \      <param name=\"args\">命令行参数。</param>\n   */\n  static void Main(string[] args)\n\
+  \  {\n    System.Console.WriteLine(\"Hello World\");\n  }\n}\n```\n\n"
+- "# 3. 变量\n\n**摘要**  \n变量用于在程序执行期间存储数据。\n\n变量用于在程序执行期间存储数据。\n\n## 数据类型\n\n根据你需要存储的数据，有几种不同的数据类型。C#\
+  \ 中的简单类型包括四种有符号整数类型和四种无符号整数类型、三种浮点类型以及 `char` 和 `bool`。\n\n| 数据类型 | 大小（位） | 描述 |\n\
+  |-----------|-------------|-------------|\n| `sbyte` `short` `int` `long` | 8 16\
+  \ 32 64 | 有符号整数 |\n| `byte` `ushort` `uint` `ulong` | 8 16 32 64 | 无符号整数 |\n| `float`\
+  \ `double` `decimal` | 32 64 128 | 浮点数 |\n| `char` | 16 | Unicode 字符 |\n| `bool`\
+  \ | 4 | 布尔值 |\n\n\n\n### 声明\n\n在 C# 中，变量在使用前必须先声明（创建）。要声明一个变量，你需要先指定它要存储的数据类型，然后跟上变量名。变量名几乎可以是任何你想要的，但最好给变量起一个与其将要存储的值密切相关的名称。\n\
+  \n`int myInt;`\n\n### 赋值\n\n通过使用等号（即赋值运算符`=`）将值赋给变量。这样变量就被定义或初始化了。\n\n`myInt = 10;`\n\
+  \n声明和赋值可以合并为一条语句。\n\n`int myInt = 10;`\n\n如果需要多个相同类型的变量，有一种简写方式，即使用逗号运算符（`,`）来声明或定义它们。\n\
+  \n`int myInt = 10, myInt2 = 20, myInt3;`\n\n一旦变量被定义（声明并赋值），就可以通过引用变量名来使用它。\n\n`System.Console.Write(myInt);\
+  \ // 10`\n\n## 整数类型\n\n有四种有符号整数类型可供使用，具体取决于你需要变量容纳的数字大小。\n\n```\n// 有符号整数\nsbyte\
+  \ myInt8  = 2;  // -128  到 +127\nshort myInt16 = 1;  // -32768 到 +32767\nint   myInt32\
+  \ = 0;  // -2³¹  到 +2³¹-1\nlong  myInt64 =-1;  // -2⁶³  到 +2⁶³-1\n```\n\n如果你只需要存储正值，可以使用无符号类型。\n\
+  \n```\n// 无符号整数\nbyte   uInt8  = 0;  // 0 到 255\nushort uInt16 = 1;  // 0 到 65535\n\
+  uint   uInt32 = 2;  // 0 到 2³²-1\nulong  uInt64 = 3;  // 0 到 2⁶⁴-1\n```\n\n除了标准的十进制表示法，整数也可以使用十六进制表示法赋值。\n\
+  \n`int myHex = 0xF; // 十六进制（基数为 16）`\n\n## 浮点类型\n\n浮点类型可以存储不同精度的实数。C# 中的常量浮点数始终被视为`double`类型，因此要将这样的数字赋值给`float`变量，需要附加一个`F`字符来将数字转换为`float`类型。对于`decimal`类型，同样适用`M`字符。\n\
+  \n```\nfloat   myFloat   = 3.14F; // 7 位精度\ndouble  myDouble  = 3.14;  // 15-16\
+  \ 位精度\ndecimal myDecimal = 3.14M; // 28-29 位精度\n```\n\n一种更常见且有用的数据类型转换方式是使用显式强制转换。显式强制转换通过在要转换的变量或常量之前放置所需的数据类型（用括号括起来）来执行。这会在赋值发生之前将值转换为指定的类型，在本例中为`float`。\n\
+  \n`myFloat = (float)myDecimal; // 显式强制转换`\n\n上面显示的精度指的是这些类型可以容纳的总位数。例如，当尝试给`float`赋值超过\
+  \ 7 位数字时，最低有效位将被舍入。\n\n`myFloat = 12345.6789F; // 舍入为 12345.68`\n\n浮点数可以使用十进制或指数表示法赋值。\n\
+  \n`myDouble = 3e2; // 3*10² = 300`\n\n## 字符类型\n\n`char`类型可以包含一个由单引号分隔的 Unicode 字符。\n\
+  \n`char c = '3'; // Unicode 字符`\n\n## 布尔类型\n\n`bool`类型可以存储一个布尔值，即只能为`true`或`false`的值。这些值使用`true`和`false`关键字指定。\n\
+  \n`bool b = true; // 布尔值`\n\n## 变量作用域\n\n变量的作用域指的是可以在其中无需限定即可使用该变量的代码块。例如，局部变量是在方法内部声明的变量。这样的变量仅在其声明之后，在该方法的代码块内可用。一旦方法的作用域结束，局部变量将被销毁。\n\
+  \n`int main() { int localVar; // 局部变量 }`\n\n除了局部变量，C# 还有字段和参数类型的变量，这些将在后续章节中介绍。然而，C#\
+  \ 没有像 C++ 那样的全局变量。\n\n"
+- "# 4. 运算符\n\n## 摘要\n\n运算符用于对值进行操作。它们可以分为五种类型：算术运算符、赋值运算符、比较运算符、逻辑运算符和位运算符。\n\n##\
+  \ 算术运算符\n\n算术运算符包括四种基本算术运算，以及用于获取除法余数的取模运算符（`%`）。\n\n```\nfloat x = 3 + 2; // 5\
+  \ // 加法\nx = 3 - 2; // 1 // 减法\nx = 3 * 2; // 6 // 乘法\nx = 3 / 2; // 1 // 除法\nx\
+  \ = 3 % 2; // 1 // 取模（除法余数）\n```\n\n请注意，除法运算给出了一个不正确的结果。这是因为它对两个整数值进行运算，因此会对结果进行舍入并返回一个整数。要获得正确的值，需要将其中一个数字转换为浮点数。\n\
+  \n`x = 3 / (float)2; // 1.5`\n\n## 赋值运算符\n\n第二组是赋值运算符。最重要的是赋值运算符（`=`）本身，它将一个值赋给一个变量。\n\
+  \n## 复合赋值运算符\n\n赋值运算符和算术运算符的一个常见用法是对一个变量进行运算，然后将结果保存回同一个变量。这些操作可以使用复合赋值运算符来缩短。\n\
+  \n```\nint x = 0;\nx += 5; // x = x+5;\nx -= 5; // x = x-5;\nx *= 5; // x = x*5;\n\
+  x /= 5; // x = x/5;\nx %= 5; // x = x%5;\n```\n\n## 递增和递减运算符\n\n另一个常见操作是将变量递增或递减\
+  \ 1。这可以使用递增（`++`）和递减（`--`）运算符来简化。\n\n```\nx++; // x = x+1;\nx--; // x = x-1;\n```\n\
+  \n这两个运算符都可以用在变量的前面或后面。\n\n```\nx++; // 后置递增\nx--; // 后置递减\n++x; // 前置递增\n--x; //\
+  \ 前置递减\n```\n\n无论使用哪种方式，对变量的结果都是一样的。区别在于，后置运算符在修改变量之前返回原始值，而前置运算符先修改变量，然后返回值。\n\n\
+  ```\nx = 5; y = x++; // y=5, x=6\nx = 5; y = ++x; // y=6, x=6\n```\n\n## 比较运算符\n\
+  \n比较运算符比较两个值并返回`true`或`false`。它们主要用于指定条件，即计算结果为`true`或`false`的表达式。\n\n```\nbool\
+  \ x = (2 == 3);  // false // 等于\nx = (2 != 3);  // true  // 不等于\nx = (2 > 3);  \
+  \ // false // 大于\nx = (2 < 3);   // true  // 小于\nx = (2 >= 3);  // false // 大于或等于\n\
+  x = (2 <= 3);  // true  // 小于或等于\n```\n\n## 逻辑运算符\n\n逻辑运算符通常与比较运算符一起使用。逻辑与（`&&`）在左右两侧都为`true`时计算结果为`true`，逻辑或（`||`）在左侧或右侧为`true`时计算结果为`true`。逻辑非（`!`）运算符用于反转布尔结果。请注意，对于“逻辑与”和“逻辑或”，如果结果已经由左侧确定，则不会计算运算符的右侧。\n\
+  \n```\nbool x = (true && false); // false // 逻辑与\nx = (true || false); // true \
+  \ // 逻辑或\nx = !(true);         // false // 逻辑非\n```\n\n\n\n### 位运算符\n\n位运算符可以操作整数中的单个位。例如，按位与（`&`）运算符会在运算符两侧的对应位均为\
+  \ 1 时，将结果位设为 1。\n\n```\nint x = 5 & 4;  // 101 & 100 = 100 (4)       // 与\n    x\
+  \ = 5 | 4;  // 101 | 100 = 101 (5)       // 或\n    x = 5 ^ 4;  // 101 ^ 100 = 001\
+  \ (1)       // 异或\n    x = 4 << 1; // 100 << 1  =1000 (8)       // 左移\n    x = 4\
+  \ >> 1; // 100 >> 1  =  10 (2)       // 右移\n    x = ∼4;     // ∼00000100 = 11111011\
+  \ (-5) // 取反\n```\n\n这些位运算符与算术运算符一样，也有简写的赋值运算符。\n\n```\nint x=5; x &= 4; // 101\
+  \ & 100 = 100 (4) // 与\n    x=5; x |= 4; // 101 | 100 = 101 (5) // 或\n    x=5; x\
+  \ ^= 4; // 101 ^ 100 = 001 (1) // 异或\n    x=5; x <<= 1;// 101 << 1  =1010 (10)//\
+  \ 左移\n    x=5; x >>= 1;// 101 >> 1  =  10 (2) // 右移\n```\n\n## 运算符优先级\n\n在 C# 中，表达式通常从左到右求值。但是，当一个表达式包含多个运算符时，这些运算符的优先级决定了它们的求值顺序。\n\
+  \n| 优先级 | 运算符 | 优先级 | 运算符 |\n| --- | --- | --- | --- |\n| 1 | `++` `--` `!` `∼`\
+  \ | 7 | `&` |\n| 2 | `*` `/` `%` | 8 | `^` |\n| 3 | `+` `-` | 9 | `&#124;` |\n|\
+  \ 4 | `<<` `>>` | 10 | `&&` |\n| 5 | `<` `<=` `>` `>=` | 11 | `&#124;&#124;` |\n\
+  | 6 | `==` `!=` | 12 | `=` `op=` |\n\n例如，逻辑与（`&&`）的绑定优先级低于关系运算符，而关系运算符的绑定优先级又低于算术运算符。\n\
+  \n```\nbool x = 2+3 > 1*4 && 5/5 == 1; // true\n```\n\n为了更清晰，可以使用括号来指定表达式的哪一部分将首先被求值。括号在所有运算符中具有最高的优先级。\n\
+  \n```\nbool x = ((2+3) > (1*4)) && ((5/5) == 1); // true\n```\n\n"
+- "# 5. 字符串\n\n摘要\n\n`string` 数据类型用于存储字符串常量，这些常量由双引号分隔。\n\n```\nstring a = \"Hello\"\
+  ;\n```\n\n## 字符串拼接\n\n加号用于组合两个字符串。在此上下文中，它被称为拼接运算符（`+`）。它还有一个配套的赋值运算符（`+=`），用于将一个字符串追加到另一个字符串并创建一个新字符串。\n\
+  \n```\nstring b = a + \" World\"; // Hello World\na += \" World\";           //\
+  \ Hello World\n```\n\n## 转义字符\n\n一条语句可以跨越多行，但字符串常量必须位于单行内。为了分割它，必须首先使用拼接运算符将字符串常量拆分。\n\
+  \n```\nstring c\n         = \"Hello \" +\n           \"World\";\n```\n\n要向字符串本身添加新行，可以使用转义字符\
+  \ `\\n`。\n\n```\nstring c = \"Hello\\nWorld\";\n```\n\n这种反斜杠表示法用于编写特殊字符，例如反斜杠本身或双引号。特殊字符中还包括用于编写任何字符的\
+  \ Unicode 字符表示法。\n\n| 字符 | 含义 | 字符 | 含义 |\n| --- | --- | --- | --- |\n| `\\n` |\
+  \ 换行 | `\\f` | 换页 |\n| `\\t` | 水平制表符 | `\\a` | 警报声 |\n| `\\v` | 垂直制表符 | `\\'` |\
+  \ 单引号 |\n| `\\b` | 退格 | `\\\"` | 双引号 |\n| `\\r` | 回车 | `\\\\` | 反斜杠 |\n| `\\0` |\
+  \ 空字符 | `\\uFFFF` | Unicode 字符（4 位十六进制数） |\n\n可以通过在字符串前添加 `@` 符号来忽略转义字符。这被称为逐字字符串，例如可用于使文件路径更易读。\n\
+  \n```\nstring e = \"c:\\\\Windows\\\\System32\\\\cmd.exe\";\nstring f = @\"c:\\\
+  Windows\\System32\\cmd.exe\";\n```\n\n## 字符串比较\n\n比较两个字符串的方法就是直接使用等于运算符。这不会像 Java\
+  \ 等其他语言那样比较内存地址。\n\n```\nbool c = (a == b); // true\n```\n\n## 字符串成员\n\n`string`\
+  \ 类有许多有用的成员。例如，`Replace`、`Insert` 和 `Remove` 等方法。需要注意的重要一点是，没有用于更改字符串的方法。看似修改字符串的方法实际上总是返回一个全新的字符串。这是因为\
+  \ `string` 类是不可变的。除非替换整个字符串，否则字符串变量的内容无法更改。\n\n```\nstring a = \"String\";\nstring\
+  \ b = a.Replace(\"i\", \"o\"); // Strong\n       b = a.Insert(0, \"My \");  // My\
+  \ String\n       b = a.Remove(0, 3);      // ing\n       b = a.Substring(0, 3);\
+  \   // Str\n       b = a.ToUpper();         // STRING\nint    i = a.Length;    \
+  \        // 6\n```\n\n## StringBuilder 类\n\n`StringBuilder` 是一个可变的字符串类。由于替换字符串会产生性能开销，因此当需要多次修改字符串时，`StringBuilder`\
+  \ 类是更好的选择。\n\n```\nSystem.Text.StringBuilder sb = new System.Text.StringBuilder(\"\
+  Hello\");\n```\n\n该类有多个可用于操作字符串实际内容的方法，例如：`Append`、`Remove` 和 `Insert`。\n\n```\n\
+  sb.Append(\" World\");   // Hello World\nsb.Remove(0, 5);       // World\nsb.Insert(0,\
+  \ \"Bye\");   // Bye World\n```\n\n要将 `StringBuilder` 对象转换回常规字符串，可以使用 `ToString`\
+  \ 方法。\n\n```\nstring s = sb.ToString(); // Bye World\n```\n\n"
+- "# 6. 数组\n\n摘要\n\n数组是一种数据结构，用于存储具有相同数据类型的值的集合。\n\n## 数组声明\n\n要声明一个数组，需要在数组将包含的数据类型后附加一对方括号，然后是数组的名称。可以使用任何数据类型声明数组，其所有元素都将是该类型。\n\
+  \n```\nint[] x; // 不是 int x[]\n```\n\n## 数组分配\n\n使用 `new` 关键字分配数组，后面再次跟上数据类型和一对方括号，其中包含数组的长度。这是数组可以包含的固定元素数量。一旦创建了数组，元素将自动被分配为该数据类型的默认值。\n\
+  \n```\nint[] x = new int[3];\n```\n\n## 数组赋值\n\n要填充数组元素，可以一次引用一个元素，然后为其赋值。通过将元素的索引放在方括号内来引用数组元素。请注意，第一个元素的索引从零开始。\n\
+  \n```\nx[0] = 1;\nx[1] = 2;\nx[2] = 3;\n```\n\n或者，可以使用花括号表示法一次分配所有值。如果同时声明数组，则可以省略\
+  \ `new` 关键字和数据类型。\n\n```\nint[] y = new int[] { 1, 2, 3 };\nint[] z = { 1, 2, 3\
+  \ };\n```\n\n## 数组访问\n\n一旦数组元素被初始化，就可以通过引用方括号内的元素索引来访问它们。\n\n```\nSystem.Console.Write(x[0]\
+  \ + x[1] + x[2]); // 6\n```\n\n## 矩形数组\n\nC# 中有两种多维数组：矩形数组和锯齿数组。矩形数组的所有子数组长度相同，并使用逗号分隔维度。\n\
+  \n```\nstring[,] x = new string[2, 2];\n```\n\n与一维数组一样，它们可以一次填充一个，也可以在分配时一次性填充。\n\
+  \n```\nx[0, 0] = \"00\"; x[0, 1] = \"01\";\nx[1, 0] = \"10\"; x[1, 1] = \"11\";\n\
+  string[,] y = { { \"00\", \"01\" }, { \"10\", \"11\" } };\n```\n\n## 锯齿数组\n\n锯齿数组是数组的数组，可以具有不规则的维度。维度一次分配一个，因此子数组可以分配为不同的大小。\n\
+  \n```\nstring[][] a = new string[2][];\na[0] = new string[1]; a[0][0] = \"00\";\n\
+  a[1] = new string[2]; a[1][0] = \"10\"; a[1][1] = \"11\";\n```\n\n可以在分配时赋值。\n\n\
+  ```\nstring[][] b = { new string[] { \"00\" },\n                 new string[] {\
+  \ \"10\", \"11\" } };\n```\n\n这些都是二维数组的例子。如果需要超过两个维度，可以为矩形数组添加更多逗号，或者为锯齿数组添加更多方括号。\n\
+  \n\n\n"
+- "# 7. 条件语句\n\n## 摘要\n\n条件语句用于根据不同的条件执行不同的代码块。\n\n## If 语句\n\n只有当括号内的条件计算结果为 `true`\
+  \ 时，`if` 语句才会执行。该条件可以包含任何比较运算符和逻辑运算符。\n\n```\nint x = new System.Random().Next(3);\
+  \ // 生成 0, 1 或 2\nif (x < 1) {\n  System.Console.Write(x + \" < 1\");\n}\n```\n\n\
+  为了测试其他条件，`if` 语句可以通过任意数量的 `else if` 子句进行扩展。每个附加条件仅在所有先前条件均为 false 时才会被测试。\n\n```\n\
+  else if (x > 1) {\n  System.Console.Write(x + \" > 1\");\n}\n```\n\n`if` 语句可以在末尾包含一个\
+  \ `else` 子句，当所有先前条件均为 false 时，该子句将会执行。\n\n```\nelse {\n  System.Console.Write(x\
+  \ + \" == 1\");\n}\n```\n\n关于花括号，如果只需要有条件地执行单个语句，则可以省略它们。\n\n```\nif (x < 1)\n \
+  \ System.Console.Write(x + \" < 1\");\nelse if (x > 1)\n  System.Console.Write(x\
+  \ + \" > 1\");\nelse\n  System.Console.Write(x + \" == 1\");\n```\n\n## Switch 语句\n\
+  \n`switch` 语句检查整数或字符串与一系列 case 标签之间的相等性，然后将执行权传递给匹配的 case。该语句可以包含任意数量的 `case` 子句，并且可以以\
+  \ `default` 标签结尾，用于处理所有其他情况。\n\n```\nint x = new System.Random().Next(3); // 生成\
+  \ 0, 1 或 2\nswitch (x)\n{\n  case 0: System.Console.Write(x + \" is 0\"); break;\n\
+  \  case 1: System.Console.Write(x + \" is 1\"); break;\n  default:System.Console.Write(x\
+  \ + \" is 2\"); break;\n}\n```\n\n请注意，每个 case 标签后的语句没有被花括号包围。相反，语句以 `break` 关键字结束，以跳出\
+  \ switch 结构。与许多其他语言不同，C# 中的 case 子句必须以跳转语句（如 `break`）结束。这意味着不能省略 `break` 关键字来允许执行“穿透”到下一个标签。这样做的原因是，无意的穿透是一种常见的编程错误。\n\
+  \n## Goto 语句\n\n为了实现穿透，必须使用 `goto` 跳转语句后跟一个 case 标签来显式指定此行为。这将导致执行跳转到该标签。\n\n```\n\
+  case 0: goto case 1;\n```\n\n`goto` 可以在 switch 之外使用，以跳转到同一方法作用域内的某个标签。控制权可以从嵌套作用域中转出，但不能转入嵌套作用域。然而，不鼓励以这种方式使用\
+  \ `goto`，因为它可能使执行流程难以跟踪。\n\n```\ngoto myLabel;\n// ...\nmyLabel:\n```\n\n## 三元运算符\n\
+  \n除了 `if` 和 `switch` 语句之外，还有三元运算符（`?:`）。此运算符可以替换为特定变量赋值的单个 `if`/`else` 子句。该运算符接受三个表达式。如果第一个表达式计算结果为\
+  \ `true`，则返回第二个表达式；如果为 false，则返回第三个表达式。\n\n```\n// 值在 0.0 和 1.0 之间\ndouble x = new\
+  \ System.Random().NextDouble();\nx = (x < 0.5) ? 0 : 1; // 三元运算符 (?:)\n```\n\n"
+- "# 8. 循环\n\n## 摘要\n\nC# 中有四种循环结构。它们用于多次执行特定的代码块。就像条件 `if` 语句一样，如果代码块中只有一个语句，则可以省略循环的花括号。\n\
+  \n## While 循环\n\n`while` 循环仅在其条件为 true 时执行代码块，并且只要条件保持为 true，就会继续循环。请注意，条件仅在每次迭代（循环）开始时检查。\n\
+  \n```\nint i = 0;\nwhile (i < 10) { System.Console.Write(i++); } // 0-9\n```\n\n\
+  ## Do-while 循环\n\n`do-while` 循环的工作方式与 `while` 循环相同，不同之处在于它在代码块之后检查条件，因此它至少会执行一次代码块。请记住，此循环以分号结尾。\n\
+  \n```\nint j = 0;\ndo { System.Console.Write(j++); } while (j < 10); // 0-9\n```\n\
+  \n## For 循环\n\n`for` 循环用于按特定次数执行代码块。它使用三个参数。第一个参数初始化一个计数器，并且在循环之前始终执行一次。第二个参数保存循环的条件，并在每次迭代之前检查。第三个参数包含计数器的增量，并在每次迭代结束时执行。\n\
+  \n```\nfor (int k = 0; k < 10; k++) {\n  System.Console.Write(k); // 0-9\n}\n```\n\
+  \n`for` 循环有几种变体。例如，第一个和第三个参数可以使用逗号运算符拆分为多个语句。\n\n```\nfor (int k = 0, m = 5; k <\
+  \ 10; k++, m--) {\n  System.Console.Write(k+m); // 5 (10x)\n}\n```\n\n还可以选择省略一个或多个参数。例如，第三个参数可以移到循环体内部。\n\
+  \n```\nfor (int k = 0; k < 10;) {\n  System.Console.Write(k++); // 0-9\n}\n```\n\
+  \n## Foreach 循环\n\n`foreach` 循环提供了一种遍历数组的简单方法。在每次迭代中，数组中的下一个元素被分配给指定的变量（迭代器），并且循环继续执行，直到遍历完整个数组。\n\
+  \n```\nint[] a = { 1, 2, 3 };\nforeach (int n in a) {\n  System.Console.Write(n);\
+  \ // 123\n}\n```\n\n请注意，迭代器变量是只读的，因此不能用于更改数组中的元素。\n\n## Break 和 Continue\n\n有两个特殊的关键字可以在循环内部使用——`break`\
+  \ 和 `continue`。`break` 关键字结束循环结构，而 `continue` 跳过当前迭代的剩余部分，并继续执行下一次迭代的开始部分。\n\n```\n\
+  for (int i = 0; i < 10; i++)\n{\n  break;    // 结束 for 循环\n  continue; // 开始下一次迭代\n\
+  }\n```\n\n"
+- "# 9. 方法\n\n## 摘要\n\n方法是一个可重用的代码块，仅在调用时执行。\n\n## 定义方法\n\n可以在类内部通过输入 `void` 后跟方法名、一对圆括号和一个代码块来创建方法。`void`\
+  \ 关键字意味着该方法不会返回值。方法的命名约定与类相同——使用描述性名称，每个单词的首字母大写。\n\n```\nclass MyApp\n{\n  void\
+  \ MyPrint()\n  {\n    System.Console.Write(\"Hello World\");\n  }\n}\n```\n\nC#\
+  \ 中的所有方法都必须属于一个类，并且它们是唯一可以执行语句的地方。C# 没有全局函数，即定义在类外部的方法。\n\n## 调用方法\n\n上面的方法将打印出一条文本消息。要调用它，必须首先使用\
+  \ `new` 关键字创建 `MyApp` 类的一个实例。然后在实例名称后使用点运算符来访问其成员，其中包括 `MyPrint` 方法。\n\n```\nclass\
+  \ MyApp\n{\n  static void Main()\n  {\n    MyApp m = new MyApp();\n    m.MyPrint();\
+  \ // Hello World\n  }\n\n  void MyPrint()\n  {\n    System.Console.Write(\"Hello\
+  \ World\");\n  }\n}\n```\n\n\n\n### 方法参数\n\n方法名后的圆括号用于向方法传递参数。为此，首先需要在方法定义中以逗号分隔的变量声明列表形式指定相应的参数。\n\
+  \n```\nvoid MyPrint(string s1, string s2)\n{\n  System.Console.Write(s1 + s2);\n\
+  }\n```\n\n一个方法可以定义为接受任意数量的参数，并且这些参数可以是任意数据类型。只需确保调用方法时使用相同类型和数量的参数即可。\n\n```\nstatic\
+  \ void Main()\n{\n  MyApp m = new MyApp();\n  m.MyPrint(\"Hello\", \" World\");\
+  \ // Hello World\n}\n```\n\n准确来说，参数出现在方法定义中，而实参出现在方法调用中。不过，这两个术语有时会混用。\n\n## Params\
+  \ 关键字\n\n若要接受特定类型的可变数量参数，可以在参数列表末尾添加一个带有 `params` 修饰符的数组。传递给方法的该类型的任何额外参数都会自动存储在该数组中。\n\
+  \n```\nvoid MyPrint(params string[] s)\n{\n  foreach (string x in s)\n    System.Console.Write(x);\n\
+  }\n```\n\n## 方法重载\n\n只要参数的类型或数量不同，就可以声明多个同名方法。这称为方法重载，例如在 `System.Console.Write`\
+  \ 方法的实现中就可以看到这一点，该方法有 18 个方法定义。这是一个强大的功能，允许一个方法处理各种参数，而程序员无需意识到使用了不同的方法。\n\n```\n\
+  void MyPrint(string s)\n{\n  System.Console.Write(s);\n}\n```\n\n```\nvoid MyPrint(int\
+  \ i)\n{\n  System.Console.Write(i);\n}\n```\n\n## 可选参数\n\n从 C# 4.0 开始，可以通过在方法声明中为参数提供默认值来将其声明为可选参数。调用方法时，可以省略这些可选参数以使用默认值。\n\
+  \n```\nclass MyApp\n{\n  void MySum(int i, int j = 0, int k = 0)\n  {\n    System.Console.Write(1*i\
+  \ + 2*j + 3*k);\n  }\n\n  static void Main()\n  {\n    new MyApp().MySum(1, 2);\
+  \ // 5\n  }\n}\n```\n\n## 命名参数\n\nC# 4.0 还引入了命名参数，允许使用对应参数的名称来传递参数。此功能补充了可选参数，使得可以按任意顺序传递参数，而不必依赖它们在参数列表中的位置。因此，可以指定任何可选参数，而无需指定其之前所有可选参数的值。可选参数和必需参数都可以命名，但命名参数必须放在未命名参数之后。\n\
+  \n```\nstatic void Main()\n{\n  new MyApp().MySum(1, k: 2); // 7\n}\n```\n\n## Return\
+  \ 语句\n\n方法可以返回值。此时，`void` 关键字将被替换为方法将要返回的数据类型，并且 `return` 关键字将被添加到方法体中，并带有一个指定返回类型的参数。\n\
+  \n```\nstring GetPrint()\n{\n  return \"Hello\";\n}\n```\n\n`Return` 是一个跳转语句，它会导致方法退出并将值返回到调用该方法的位置。例如，上面的\
+  \ `GetPrint` 方法可以作为参数传递给 `Write` 方法，因为该方法求值结果为字符串。\n\n```\nstatic void Main()\n\
+  {\n  MyApp m = new MyApp();\n  System.Console.Write( m.GetPrint() ); // Hello World\n\
+  }\n```\n\nreturn 语句也可以在 void 方法中使用，以便在到达结束块之前退出。\n\n```\nvoid MyMethod()\n{\n  return;\n\
+  }\n```\n\n## 值类型和引用类型\n\nC# 中有两种数据类型：值类型和引用类型。值类型的变量直接包含其数据，而引用类型的变量则持有对其数据的引用。C#\
+  \ 中的引用类型包括：类、接口、数组和委托类型。值类型包括简单类型，以及结构、枚举和可为空类型。引用类型变量通常使用 `new` 关键字创建，尽管这并非总是必要，例如字符串对象的情况。\n\
+  \n引用类型的变量通常被称为对象，尽管严格来说，对象是变量所引用的数据。对于引用类型，多个变量可以引用同一个对象，因此通过一个变量执行的操作将影响引用同一对象的任何其他变量。相比之下，对于值类型，每个变量将存储自己的值，对一个变量的操作不会影响另一个变量。\n\
+  \n## 按值传递\n\n当传递值类型的参数时，只传递变量的一个本地副本，因此如果修改该副本，不会影响原始变量。\n\n```\nvoid Set(int i)\
+  \ { i = 10; }\n```\n\n```\nstatic void Main()\n{\n  MyApp m = new MyApp();\n  int\
+  \ x = 0;               // 值类型\n  m.Set(x);                // 传递 x 的值\n  System.Console.Write(x);\
+  \ // 0\n}\n```\n\n## 按引用传递\n\n对于引用数据类型，C# 使用真正的按引用传递。这意味着当传递引用类型时，不仅可以更改其状态，还可以替换整个对象，并且更改会传播回原始对象。\n\
+  \n```\nvoid Set(int[] i) { i = new int[] { 10 }; }\n```\n\n```\nstatic void Main()\n\
+  {\n  MyApp m = new MyApp();\n  int[] y = { 0 };            // 引用类型\n  m.Set(y);\
+  \                   // 传递对象引用\n  System.Console.Write(y[0]); // 10\n}\n```\n\n###\
+  \ Ref 关键字\n\n通过在调用方和方法声明中使用 `ref` 关键字，可以按引用传递值类型的变量。这将导致变量按引用传入，因此更改它会更新原始值。\n\n\
+  ```\nvoid Set(ref int i) { i = 10; }\n```\n\n```\nstatic void Main()\n{\n  MyApp\
+  \ m = new MyApp();\n  int x = 0;               // 值类型\n  m.Set(ref x);         \
+  \   // 传递对值类型的引用\n  System.Console.Write(x); // 10\n}\n```\n\n### Out 关键字\n\n有时你可能希望按引用传递一个未赋值的变量，并在方法中为其赋值。但是，使用未赋值的局部变量会导致编译时错误。针对这种情况，可以使用\
+  \ `out` 关键字。它的功能与 `ref` 相同，不同之处在于编译器允许使用未赋值的变量，并且会强制你在方法中实际设置该变量。\n\n```\nvoid Set(out\
+  \ int i) { i = 10; }\n```\n\n```\nstatic void Main()\n{\n  MyApp m = new MyApp();\n\
+  \  int x;                   // 值类型\n  m.Set(out x);            // 传递对未设置值类型的引用\n\
+  \  System.Console.Write(x); // 10\n}\n```\n\n"
+- "# 类\n\n类是用于创建对象的模板。它们由成员组成，其中最主要的两个是字段和方法。字段是保存对象状态的变量，而方法则定义了对象可以做什么。\n\n```\n\
+  class MyRectangle\n{\n  int x, y;\n  int GetArea() { return x * y; }\n}\n```\n\n\
+  ## 对象创建\n\n要从定义类的外部使用类的成员，必须首先创建该类的一个对象。这通过使用 `new` 关键字来完成，它将在系统内存中创建一个新对象。\n\n\
+  ```\nclass MyClass\n{\n  static void Main()\n  {\n    // 创建一个 MyRectangle 对象\n \
+  \   MyRectangle r = new MyRectangle();\n  }\n}\n```\n\n对象也称为实例。该对象将包含自己的一组字段，这些字段可以保存与该类其他实例不同的值。\n\
+  \n\n\n### 访问对象成员\n\n除了创建对象之外，类中需要被访问的成员必须在类定义中声明为 `public`。\n\n```\nclass MyRectangle\n\
+  {\n  // 使成员对类的实例可访问\n  public int x, y;\n  public int GetArea() { return x * y;\
+  \ }\n}\n```\n\n在对象名称后使用点运算符来引用其可访问的成员。\n\n```\nstatic void Main()\n{\n  MyRectangle\
+  \ r = new MyRectangle();\n  r.x = 10;\n  r.y = 5;\n  int a = r.GetArea(); // 50\n\
+  }\n```\n\n## 构造函数\n\n类可以拥有一个构造函数。这是一种用于实例化（构造）对象的特殊方法。它总是与类同名，并且没有返回类型，因为它隐式地返回该类的一个新实例。为了能从其他类访问，它需要使用\
+  \ `public` 访问修饰符进行声明。\n\n```\npublic MyRectangle() { x = 10; y = 5; }\n```\n\n当创建类的新实例时，会调用构造函数方法，在上面的示例中，它将字段设置为指定的初始值。\n\
+  \n```\nstatic void Main()\n{\n  MyRectangle r = new MyRectangle();\n}\n```\n\n构造函数可以像任何其他方法一样拥有参数列表。如下所示，这可用于使字段的初始值依赖于创建对象时传递的参数。\n\
+  \n```\nclass MyRectangle\n{\n  public int x, y;\n  public MyRectangle(int width,\
+  \ int height)\n  {\n    x = width; y = height;\n  }\n  static void Main()\n  {\n\
+  \    MyRectangle r = new MyRectangle(20, 15);\n  }\n}\n```\n\n### This 关键字\n\n在构造函数以及属于该对象的其他方法内部，可以使用一个名为\
+  \ `this` 的特殊关键字。此关键字是对当前类实例的引用。例如，假设构造函数的参数与相应字段同名。那么，即使字段被参数遮蔽，仍然可以通过使用 `this`\
+  \ 关键字来访问它们。\n\n```\nclass MyRectangle\n{\n  int x, y;\n  public MyRectangle(int\
+  \ x, int y)\n  {\n    this.x = x; // 将字段 x 设置为参数 x\n    this.y = y;\n  }\n}\n```\n\
+  \n## 构造函数重载\n\n为了支持不同的参数列表，可以对构造函数进行重载。在下面的示例中，如果类在实例化时没有任何参数，字段将被赋予默认值。如果有一个参数，两个字段都将被设置为该指定值；如果有两个参数，每个字段将被赋予一个单独的值。尝试使用错误数量的参数或错误的数据类型创建对象将导致编译时错误，这与任何其他方法一样。\n\
+  \n```\npublic MyRectangle()\n{\n  x = 10; y = 5;\n}\npublic MyRectangle(int a)\n\
+  {\n  x = a; y = a;\n}\npublic MyRectangle(int a, int b)\n{\n  x = a; y = b;\n}\n\
+  ```\n\n## 构造函数链\n\n`this` 关键字也可以用于从一个构造函数调用另一个构造函数。这被称为构造函数链，它允许实现更高的代码复用。请注意，该关键字在构造函数体之前、冒号之后以方法调用的形式出现。\n\
+  \n```\npublic MyRectangle()             : this(10,5) {}\npublic MyRectangle(int\
+  \ a)        : this(a,a)  {}\npublic MyRectangle(int a, int b) { x = a; y = b; }\n\
+  ```\n\n## 初始字段值\n\n如果类中有需要被赋予初始值的字段（例如上面第一个构造函数的情况），则可以在声明字段的同时直接进行初始化。这可以使代码更简洁一些。初始值将在对象创建时、构造函数被调用之前被赋值。\n\
+  \n```\nclass MyRectangle\n{\n  int x = 10, y = 20;\n}\n```\n\n这种类型的赋值称为字段初始化器。这样的赋值不能引用另一个实例字段。\n\
+  \n## 默认构造函数\n\n即使没有定义构造函数，也可以创建一个类。这是因为编译器会自动为这样的类添加一个默认的无参数构造函数。默认构造函数将实例化对象并将每个字段设置为其默认值。\n\
+  \n```\nclass MyRectangle {}\nclass MyApp\n{\n  static void Main()\n  {\n    // 调用默认构造函数\n\
+  \    MyRectangle r = new MyRectangle();\n  }\n}\n```\n\n## 对象初始化器\n\n从 C# 3.0 开始，在创建对象时，可以在实例化语句中初始化对象的公共字段。然后添加一个代码块，其中包含一个逗号分隔的字段赋值列表。对象初始化器块将在构造函数被调用之后进行处理。\n\
+  \n```\nclass MyRectangle\n{\n  public int x, y;\n}\nclass MyClass\n{\n  static void\
+  \ Main()\n  {\n    // 对象初始化器\n    MyRectangle r = new MyRectangle() { x = 10, y\
+  \ = 5 };\n  }\n}\n```\n\n如果构造函数没有参数，则可以省略括号。\n\n```\nMyRectangle r = new MyRectangle\
+  \ { x = 10, y = 5 };\n```\n\n## 分部类\n\n通过使用 `partial` 类型修饰符，可以将一个类定义拆分到多个源文件中。这些分部类将由编译器合并成最终的类。分部类的所有部分都必须包含\
+  \ `partial` 关键字并共享相同的访问级别。\n\n```\n// File1.cs\npublic partial class MyPartialClass\
+  \ {}\n// File2.cs\npublic partial class MyPartialClass {}\n```\n\n将类拆分到多个源文件主要适用于类的部分代码是自动生成的情况。例如，Visual\
+  \ Studio 的图形用户界面构建器使用此功能将自动生成的代码与手动编写的代码分开。分部类还可以使多个程序员更容易同时处理同一个类。\n\n## 垃圾回收器\n\
+  \n.NET Framework 有一个垃圾回收器，它会定期释放那些不再可访问的对象所占用的内存。这使程序员从通常繁琐且容易出错的手动内存管理任务中解放出来。当一个对象不再有任何引用时，它就符合被销毁的条件。例如，当局部对象变量超出作用域时就会发生这种情况。在\
+  \ C# 中，不能显式地释放对象。\n\n## 析构函数\n\n除了构造函数之外，类还可以拥有一个析构函数。析构函数用于释放对象分配的任何非托管资源。它在对象被销毁之前自动调用，并且不能被显式调用。析构函数的名称与类名相同，但前面有一个波浪号（`∼`）。一个类只能有一个析构函数，它不接受任何参数，也不返回任何值。\n\
+  \n```\nclass MyComponent\n{\n  public System.ComponentModel.Component comp;\n  public\
+  \ MyComponent()\n  {\n    comp = new System.ComponentModel.Component();\n  }\n \
+  \ // 析构函数\n  ∼MyComponent()\n  {\n    comp.Dispose();\n  }\n}\n```\n\n通常，.NET Framework\
+  \ 垃圾回收器会自动管理对象内存的分配和释放。但是，当类使用非托管资源（例如文件、网络连接和用户界面组件）时，应该使用析构函数在不再需要这些资源时释放它们。\n\
+  \n### Null 关键字\n\n`null` 关键字用于表示空引用，即不引用任何对象的引用。它只能分配给引用类型的变量，而不能分配给值类型的变量。可以使用等于运算符（`==`）来测试对象是否为空。\n\
+  \n```\nString s = null;\nif (s == null) s = new String();\n```\n\n## 可为空类型\n\n通过在其基础类型后附加一个问号（`?`），可以使值类型除了其正常取值范围外，还能持有\
+  \ `null` 值。这被称为可为空类型，它允许简单类型以及其他结构类型表示一个未定义的值。例如，`bool?` 是一个可为空类型，它可以持有值 `true`、`false`\
+  \ 和 `null`。\n\n```\nbool? b = null;\n```\n\n\n\n### 空合并运算符\n\n空合并运算符（`??`）会在左操作数不为\
+  \ null 时返回该操作数，否则返回右操作数。这个条件运算符提供了一种简洁的语法，用于将可为 null 的类型赋值给不可为 null 的类型。\n\n```\n\
+  int? i = null;\nint j = i ?? 0; // 0\n```\n\n不应将可为 null 类型的变量显式强制转换为不可为 null 的类型。如果该变量的值为\
+  \ null，这样做将导致运行时错误。\n\n```\nint j = (int)i; // 运行时错误\n```\n\n## 默认值\n\n引用类型的默认值是\
+  \ null。对于简单数据类型，默认值如下：数值类型为 `0`，char 类型为零的 Unicode 字符（`\\0000`），bool 类型为 false。编译器会自动为字段分配默认值。然而，显式指定字段的默认值被认为是良好的编程习惯，因为这能使代码更易于理解。对于局部变量，编译器不会设置默认值。相反，编译器会强制程序员为所有使用的局部变量赋值，以避免与使用未赋值变量相关的问题。\n\
+  \n```\nclass MyApp\n{\n  int x;   // 字段被分配默认值 0\n  int dummy()\n  {\n    int x;\
+  \ // 如果使用局部变量，则必须为其赋值\n  }\n}\n```\n\n"
+- "# 11. 继承\n\n摘要\n\n继承允许一个类获取另一个类的成员。在下面的示例中，类 `Square` 继承自 `Rectangle`，通过冒号指定。`Rectangle`\
+  \ 成为 `Square` 的基类，而 `Square` 则成为 `Rectangle` 的派生类。除了自身的成员外，`Square` 还获得了 `Rectangle`\
+  \ 中所有可访问的成员，但构造函数和析构函数除外。\n\n```\n// 基类（父类）\nclass Rectangle\n{\n  public int x\
+  \ = 10, y = 10;\n  public int GetArea() { return x * y; }\n}\n\n// 派生类（子类）\nclass\
+  \ Square : Rectangle {}\n```\n\n## Object 类\n\nC# 中的类只能继承自一个基类。如果未指定基类，该类将隐式继承自\
+  \ `System.Object`。因此，它是所有其他类的根类。\n\n```\nclass Rectangle : System.Object {}\n```\n\
+  \nC# 拥有统一的类型系统，所有数据类型都直接或间接继承自 `Object`。这不仅适用于类，也适用于其他数据类型，例如数组和简单类型。例如，`int` 关键字只是\
+  \ `System.Int32` 结构类型的别名。同样，`object` 是 `System.Object` 类的别名。\n\n```\nSystem.Object\
+  \ o = new object();\n```\n\n由于所有类型都继承自 `Object`，因此它们共享一组通用的方法。其中一个方法是 `ToString`，它返回当前对象的字符串表示形式。\n\
+  \n```\nSystem.Console.Write( o.ToString() ); // System.Object\n```\n\n## 向下转换和向上转换\n\
+  \n从概念上讲，派生类是基类的特化。这意味着 `Square` 既是 `Rectangle` 的一种，也是 `Object` 的一种，因此可以在任何需要 `Rectangle`\
+  \ 或 `Object` 的地方使用。如果创建了 `Square` 的实例，它可以向上转换为 `Rectangle`，因为派生类包含了基类中的所有内容。\n\n\
+  ```\nSquare s = new Square();\nRectangle r = s;\n```\n\n该对象现在被视为 `Rectangle`，因此只能访问\
+  \ `Rectangle` 的成员。当该对象向下转换回 `Square` 时，`Square` 类特有的所有内容仍将保留。这是因为 `Rectangle` 只是包含了\
+  \ `Square`，并没有以任何方式改变 `Square` 对象。\n\n```\nSquare s2 = (Square)r;\n```\n\n向下转换必须显式进行，因为不允许将实际的\
+  \ `Rectangle` 向下转换为 `Square`。\n\n```\nRectangle r2 = new Rectangle();\nSquare s3\
+  \ = (Square)r2; // 错误\n```\n\n### Is 关键字\n\n有两个运算符可用于避免在转换对象时出现异常。首先是 `is` 运算符，如果左侧对象可以转换为右侧类型而不会引发异常，则返回\
+  \ true。\n\n```\nRectangle q = new Square();\nif (q is Square) { Square o = q; }\
+  \ // 条件为真\n```\n\n### As 关键字\n\n第二个用于避免对象转换异常的运算符是 `as` 运算符。该运算符提供了编写显式转换的另一种方式，区别在于如果转换失败，引用将被设置为\
+  \ null。\n\n```\nRectangle r = new Rectangle();\nSquare o = r as Square; // 无效转换，返回\
+  \ null\n```\n\n## 装箱\n\nC# 的统一类型系统允许将值类型的变量隐式转换为 `Object` 类的引用类型。此操作称为装箱，一旦值被复制到对象中，它就被视为引用类型。\n\
+  \n```\nint myInt = 5;\nobject myObj = myInt; // 装箱\n```\n\n## 拆箱\n\n与装箱相反的是拆箱。这将装箱后的值转换回其值类型的变量。拆箱操作必须显式进行，因为如果对象未拆箱为正确的类型，将发生运行时错误。\n\
+  \n```\nmyInt = (int)myObj; // 拆箱\n```\n\n"
+- "# 12. 重定义成员\n\n摘要\n\n派生类中的成员可以重定义其基类中的成员。这可以对所有类型的继承成员进行，但最常用于为实例方法提供新的实现。要为方法提供新的实现，需要在子类中使用与基类中相同的签名来重定义该方法。签名包括方法的名称、参数和返回类型。\n\
+  \n```\nclass Rectangle\n{ \n  public int x = 1, y = 10;\n  public int GetArea()\
+  \ { return x * y; }\n} \n\nclass Square : Rectangle\n{ \n  public int GetArea()\
+  \ { return 2 * x; }\n}\n```\n\n## 隐藏成员\n\n必须指定该方法是打算隐藏还是重写继承的方法。默认情况下，新方法会隐藏它，但编译器会发出警告，要求显式指定行为。要消除警告，需要使用\
+  \ `new` 修饰符。这指定了意图是隐藏继承的方法，并用新的实现替换它。\n\n```\nclass Square : Rectangle\n{ \n  public\
+  \ new int GetArea() { return 2 * x; }\n}\n```\n\n## 重写成员\n\n在可以重写方法之前，必须先将 `virtual`\
+  \ 修饰符添加到基类的方法中。此修饰符允许在派生类中重写该方法。\n\n```\nclass Rectangle\n{ \n  public int x = 1,\
+  \ y = 10;\n  public virtual int GetArea() { return x * y; }\n} \n```\n\n然后可以使用 `override`\
+  \ 修饰符来更改继承方法的实现。\n\n```\nclass Square : Rectangle\n{ \n  public override int GetArea()\
+  \ { return 2 * x; }\n}\n```\n\n## 隐藏与重写\n\n`override` 和 `new` 之间的区别在 `Square` 向上转换为\
+  \ `Rectangle` 时体现出来。如果使用 `new` 修饰符重定义方法，则允许访问在 `Rectangle` 中定义的先前被隐藏的方法。另一方面，如果使用\
+  \ `override` 修饰符重定义方法，则向上转换后仍会调用在 `Square` 中定义的版本。基本上，`new` 修饰符在类层次结构中向下重定义方法，而\
+  \ `override` 修饰符则在层次结构中向上和向下都重定义方法。\n\n\n\n### sealed 关键字\n\n若要阻止重写的方法在派生类的继承类中被进一步重写，可将该方法声明为\
+  \ `sealed`，以抵消 `virtual` 修饰符的作用。\n\n```\nclass MyClass\n{\n  public sealed override\
+  \ int NonOverridable() {}\n}\n```\n\n类也可以声明为 `sealed`，以防止任何类继承它。\n\n```\nsealed\
+  \ class NonInheritable {}\n```\n\n### base 关键字\n\n有一种方法可以访问父类的方法，即使它已被重新定义。这可以通过使用\
+  \ `base` 关键字来引用基类实例来实现。无论方法是隐藏还是重写，都可以通过使用此关键字来访问。\n\n```\nclass Triangle : Rectangle\n\
+  {\n  public override GetArea() { return base.GetArea()/2; }\n}\n```\n\n`base` 关键字也可用于从派生类构造函数调用基类构造函数。此时，该关键字在构造函数体之前用作方法调用，并以冒号为前缀。\n\
+  \n```\nclass Rectangle\n{\n  public int x = 1, y = 10;\n  public Rectangle(int a,\
+  \ int b) { x = a; y = b; }\n}\n\nclass Square : Rectangle\n{\n  public Square(int\
+  \ a) : base(a,a) {}\n}\n```\n\n当派生类构造函数没有显式调用基类构造函数时，编译器将自动插入对无参数基类构造函数的调用，以确保基类被正确构造。\n\
+  \n```\nclass Square : Rectangle\n{\n  public Square(int a) {} // 隐式添加了 : base()\n\
+  }\n```\n\n请注意，如果基类定义了非无参数的构造函数，编译器将不会创建默认的无参数构造函数。因此，在派生类中定义构造函数时，如果没有显式调用已定义的基类构造函数，将导致编译时错误。\n\
+  \n```\nclass Base { public Base(int a) {} }\nclass Derived : Base {} // 编译时错误\n\
+  ```\n\n"
+- "# 13. 访问级别\n\n## 概述\n\n每个类成员都有一个可访问性级别，该级别决定了成员在何处可见。C# 中有五种可访问性级别：`public`、`protected`、`internal`、`protected\
+  \ internal` 和 `private`。类成员的默认访问级别是 `private`。\n\n## 私有访问\n\n无论访问级别如何，所有成员在声明它们的类（即封闭类）中都是可访问的。这是唯一可以访问私有成员的地方。\n\
+  \n```\nclass MyBase\n{\n  // 无限制访问\n  public int myPublic;\n  // 定义程序集或派生类\n  protected\
+  \ internal int myProtInt;\n  // 定义程序集\n  internal int myInternal;\n  // 定义类或派生类\n\
+  \  protected int myProtected;\n  // 仅定义类\n  private int myPrivate;\n\n  void Test()\n\
+  \  {\n    myPublic    = 0; // 允许\n    myProtInt   = 0; // 允许\n    myInternal  =\
+  \ 0; // 允许\n    myProtected = 0; // 允许\n    myPrivate   = 0; // 允许\n  }\n}\n```\n\
+  \n## 受保护访问\n\n受保护成员也可以从派生类内部访问，但无法从其他类访问。\n\n```\nclass Derived : MyBase\n{\n  void\
+  \ Test()\n  {\n    myPublic    = 0; // 允许\n    myProtInt   = 0; // 允许\n    myInternal\
+  \  = 0; // 允许\n    myProtected = 0; // 允许\n    myPrivate   = 0; // 无法访问\n  }\n}\n\
+  ```\n\n## 内部访问\n\n内部成员可以在本地程序集内的任何位置访问，但不能从另一个程序集访问。在 .NET 中，程序集可以是程序（`.exe`）或库（`.dll`）。\n\
+  \n```\n// 定义程序集\nclass AnyClass\n{\n  void Test(MyBase m)\n  {\n    m.myPublic \
+  \   = 0; // 允许\n    m.myProtInt   = 0; // 允许\n    m.myInternal  = 0; // 允许\n   \
+  \ m.myProtected = 0; // 无法访问\n    m.myPrivate   = 0; // 无法访问\n  }\n}\n```\n\n##\
+  \ 受保护内部访问\n\n受保护内部访问意味着受保护或内部。因此，受保护内部成员可以在当前程序集内的任何位置访问，或者在程序集外部从封闭类派生的类中访问。\n\n\
+  ```\n// 其他程序集\nclass Derived : MyBase\n{\n  void Test(MyBase m)\n  {\n    m.myPublic\
+  \    = 0; // 允许\n    m.myProtInt   = 0; // 允许\n    m.myInternal  = 0; // 无法访问\n\
+  \    m.myProtected = 0; // 允许\n    m.myPrivate   = 0; // 无法访问\n  }\n}\n```\n\n##\
+  \ 公共访问\n\n公共访问允许从任何可以引用该成员的位置进行无限制访问。\n\n```\n// 其他程序集\nclass AnyClass\n{\n  void\
+  \ Test(MyBase m)\n  {\n    m.myPublic    = 0; // 允许\n    m.myProtInt   = 0; // 无法访问\n\
+  \    m.myInternal  = 0; // 无法访问\n    m.myProtected = 0; // 无法访问\n    m.myPrivate\
+  \   = 0; // 无法访问\n  }\n}\n```\n\n## 顶级访问级别\n\n顶级成员是在任何其他类型之外声明的类型。在 C# 中，以下类型可以在顶级声明：class、interface、struct、enum\
+  \ 和 delegate。默认情况下，这些未包含的成员被赋予内部访问权限。为了能够从另一个程序集使用顶级成员，必须将这些成员标记为 `public`。这是顶级成员唯一允许的其他访问级别。\n\
+  \n```\ninternal class MyInternalClass {}\npublic class MyPublicClass {}\n```\n\n\
+  ## 内部类\n\n类可以包含内部类，这些内部类可以设置为五种访问级别中的任何一种。访问级别对内部类的影响与对其他成员相同。如果类不可访问，则无法实例化或继承它。默认情况下，内部类是私有的，这意味着它们只能在定义它们的类中使用。\n\
+  \n```\nclass MyBase\n{\n  // 内部类（嵌套类）\n  public    class MyPublic {}\n  protected\
+  \ internal class MyProtInt {}\n  internal  class MyInternal {}\n  protected class\
+  \ MyProtected {}\n  private   class MyPrivate {}\n}\n```\n\n## 访问级别指南\n\n作为指南，在选择访问级别时，通常最好使用尽可能严格的级别。这是因为成员可被访问的地方越多，被错误访问的地方就越多，这会使代码更难调试。使用严格的访问级别还可以更容易地修改类，而不会破坏使用该类的其他程序员的代码。\n\
+  \n"
+- "# 14. 静态\n\n## 概述\n\n`static` 关键字可用于声明无需创建类实例即可访问的字段和方法。静态（类）成员只存在一个副本，属于类本身；而实例（非静态）成员则为每个新对象创建新的副本。这意味着静态方法不能使用实例成员，因为这些方法不是实例的一部分。另一方面，实例方法可以同时使用静态成员和实例成员。\n\
+  \n```\nclass MyCircle\n{\n  // 实例变量（每个对象一个）\n  float r = 10;\n  // 静态/类变量（只有一个副本）\n\
+  \  static float pi = 3.14 F;\n  // 实例方法\n  float GetArea()\n  {\n    return ComputeArea(r);\n\
+  \  }\n  // 静态/类方法\n  static float ComputeArea(float a)\n  {\n    return pi*a*a;\n\
+  \  }\n}\n```\n\n\n\n### 访问静态成员\n\n要从类外部访问静态成员，需要使用类名后跟点运算符。该运算符与用于访问实例成员的运算符相同，但访问实例成员需要对象引用。不能使用对象引用来访问静态成员。\n\
+  \n```\nstatic void Main()\n{\n  float f = MyCircle.ComputeArea(MyCircle.pi);\n}\n\
+  ```\n\n## 静态方法\n\n静态成员的优势在于，其他类无需创建类的实例即可使用它们。因此，当只需要变量的单个实例时，应将字段声明为静态。如果方法执行独立于任何实例变量的通用功能，则应将其声明为静态。`System.Math`\
+  \ 类就是一个很好的例子，它提供了大量的数学方法。该类仅包含静态成员和常量。\n\n```\nstatic void Main()\n{\n  double pi\
+  \ = System.Math.PI;\n}\n```\n\n## 静态字段\n\n静态字段的优势在于它们在应用程序的整个生命周期内持续存在。因此，例如，可以使用静态变量来记录方法被调用的次数。\n\
+  \n```\nstatic int count = 0;\n\npublic static void Dummy()\n{\n  count++;\n}\n```\n\
+  \n静态字段的默认值只会在其首次使用前设置一次。\n\n## 静态类\n\n如果一个类只包含静态成员和常量字段，它也可以被标记为 `static`。静态类不能被继承，也不能被实例化为对象。尝试这样做将导致编译时错误。\n\
+  \n```\nstatic class MyCircle {}\n```\n\n## 静态构造函数\n\n静态构造函数可以执行初始化类所需的任何操作。通常，这些操作涉及初始化那些在声明时无法初始化的静态字段。如果它们的初始化需要多行代码或其他逻辑，则可能需要这样做。\n\
+  \n```\nclass MyClass\n{\n  static int[] array = new int[5];\n\n  static MyClass()\n\
+  \  {\n    int i = 0;\n    for(int element : array)\n      element = i++;\n  }\n\
+  }\n```\n\n与常规实例构造函数不同，静态构造函数只会运行一次。这会在创建类的实例或引用类的静态成员时自动发生。静态构造函数不能直接调用，也不会被继承。如果静态字段也有初始化器，这些初始值将在静态构造函数运行之前被赋值。\n\
+  \n## 扩展方法\n\nC# 3.0 的一个新特性是扩展方法，它提供了一种看似在其定义之外向现有类添加新实例方法的方式。扩展方法必须在静态类中定义为 `static`，并且关键字\
+  \ `this` 用于第一个参数，以指定要扩展的类。\n\n```\nstatic class MyExtensions\n{\n  // 扩展方法\n  public\
+  \ static int ToInt(this string s) {\n    return Int32.Parse(s);\n  }\n}\n```\n\n\
+  扩展方法可为其第一个参数类型的对象（此处为 `string`）调用，就像它是该类的实例方法一样。无需引用静态类。\n\n```\nclass MyApp\n{\n\
+  \  static void Main() {\n    string s = \"10\";\n    int i = s.ToInt();\n  }\n}\n\
+  ```\n\n由于扩展方法拥有对象引用，因此它可以利用其所扩展类的实例成员。但是，它不能使用该类中因其访问级别而无法访问的成员。扩展方法的好处在于，它使您能够在不修改或派生原始类型的情况下向类“添加”方法。\n\
+  \n"
+- "# 属性\n\n摘要\n\nC# 中的属性提供了一种通过称为访问器的特殊方法对字段进行读写来保护字段的能力。它们通常声明为 `public`，数据类型与它们要保护的字段相同，后跟属性名称以及定义\
+  \ get 和 set 访问器的代码块。\n\n```\nclass Time\n{\n  private int seconds;\n\n  public int\
+  \ sec\n  {\n    get { return seconds; }\n    set { seconds = value; }\n  }\n}\n\
+  ```\n\n属性作为方法实现，但像字段一样使用。\n\n```\nstatic void Main()\n{\n  Time t = new Time();\n\
+  \  int s = t.sec;\n}\n```\n\n请注意，上下文关键字 `value` 对应于分配给属性的值。\n\n## 自动实现的属性\n\nget\
+  \ 和 set 访问器直接对应于某个字段的属性类型非常常见。因此，有一种简写方式来编写此类属性，即省略访问器代码块和私有字段。此语法在 C# 3.0 中引入，称为自动实现的属性。\n\
+  \n```\nclass Time\n{\n  public int sec\n  {\n    get;\n    set;\n  }\n}\n```\n\n\
+  ## 属性的优势\n\n由于上述属性中没有特殊逻辑，因此它在功能上与公共字段相同。但是，作为一般规则，在实际编程中永远不应使用公共字段，因为属性具有许多优点。\n\
+  \n首先，属性允许程序员更改属性的内部实现，而不会破坏任何使用它的程序。这对于可能被其他程序员使用的已发布类尤其重要。例如，在 `Time` 类中，字段的数据类型可能需要从\
+  \ `int` 更改为 `byte`。使用属性，可以在后台处理此转换。然而，对于公共字段，更改已发布类的基础数据类型很可能会破坏任何使用该类的程序。\n\n```\n\
+  class Time\n{\n  private byte seconds;\n\n  public int sec\n  {\n    get\n    {\n\
+  \      return (int)seconds;\n    }\n\n    set\n    {\n      seconds = (byte)value;\n\
+  \    }\n  }\n}\n```\n\n属性的第二个优点是，它们允许程序员在允许更改之前验证数据。例如，可以防止将负值分配给 `seconds` 字段。\n\
+  \n```\nset\n{\n  if (value > 0)\n    seconds = value;\n  else\n    seconds = 0;\n\
+  }\n```\n\n属性不必对应于实际的字段。它们也可以计算自己的值。数据甚至可能来自类外部，例如来自数据库。也没有任何东西阻止程序员在访问器中执行其他操作，例如维护更新计数器。\n\
+  \n```\npublic int hour\n{\n  get\n  {\n    return seconds / 3600;\n  }\n\n  set\n\
+  \  {\n    seconds = value * 3600;\n    count++;\n  }\n}\n\nprivate int count = 0;\n\
+  ```\n\n## 只读和只写属性\n\n可以省略其中一个访问器。没有 set 访问器，属性变为只读；而省略 get 访问器，则属性变为只写。\n\n```\n\
+  // 只读属性\nprivate int sec\n{\n  public get { return seconds; }\n}\n\n// 只写属性\nprivate\
+  \ int sec\n{\n  public set { seconds = value; }\n}\n```\n\n## 属性访问级别\n\n访问器的访问级别可以受到限制。例如，通过将\
+  \ set 属性设为私有。\n\n```\nprivate set { seconds = value; }\n```\n\n属性本身的访问级别也可以更改，以限制两个访问器。默认情况下，访问器是公共的，而属性本身是私有的。\n\
+  \n```\nprivate int sec { get; set; }\n```\n\n\n\n"
+- "# 16. 索引器\n\n**摘要**\n\n索引器允许将对象视为数组。它们的声明方式与属性相同，区别在于使用 `this` 关键字代替名称，并且其访问器接受参数。在下面的示例中，索引器对应一个名为\
+  \ `data` 的对象数组，因此索引器的类型被设置为 `object`。\n\n```\nclass MyArray\n{\n    object[] data\
+  \ = new object[10];\n    public object this[int i]\n    {\n        get\n       \
+  \ {\n            return data[i];\n        }\n        set\n        {\n          \
+  \  data[i] = value;\n        }\n    }\n}\n```\n\n`get` 访问器返回对象数组中的指定元素，`set` 访问器将值插入到指定元素中。有了索引器，就可以创建该类的实例并将其用作数组，既可以获取元素，也可以设置元素。\n\
+  \n```\nstatic void Main()\n{\n    MyArray a = new MyArray();\n    a[5] = \"Hello\
+  \ World\";\n    object o = a[5]; // Hello World\n}\n```\n\n## 索引器参数\n\n索引器的参数列表与方法类似，区别在于它必须至少有一个参数，并且不允许使用\
+  \ `ref` 或 `out` 修饰符。例如，如果存在一个二维数组，可以将列索引和行索引作为单独的参数传递。\n\n```\nclass MyArray\n{\n\
+  \    object[,] data = new object[10,10];\n    public object this[int i, int j]\n\
+  \    {\n        get { return data[i,j]; }\n        set { data[i,j] = value; }\n\
+  \    }\n}\n```\n\n索引参数不必是整数类型。对象同样可以作为索引参数传递。然后可以使用 `get` 访问器返回所传递对象所在的索引位置。\n\n\
+  ```\nclass MyArray\n{\n    object[] data = new object[10];\n    public int this[object\
+  \ o]\n    {\n        get { return System.Array.IndexOf(data, o); }\n    }\n}\n```\n\
+  \n## 索引器重载\n\n这两种功能都可以通过重载索引器来实现。参数的类型和数量将决定调用哪个索引器。\n\n```\nclass MyArray\n{\n\
+  \    object[] data = new object[10];\n    public int this[object o]\n    {\n   \
+  \     get { return System.Array.IndexOf(data, o); }\n    }\n    public object this[int\
+  \ i]\n    {\n        get { return data[i]; }\n        set { data[i] = value; }\n\
+  \    }\n}\n```\n\n请记住，在实际程序中，访问器中应包含范围检查，以避免因尝试访问超出数组长度的元素而引发的异常。\n\n```\npublic\
+  \ object this[int i]\n{\n    get\n    {\n        return (i >= 0 && i < data.Length)\
+  \ ? data[i] : null;\n    }\n    set\n    {\n        if (i >= 0 && i < data.Length)\n\
+  \            data[i] = value;\n    }\n}\n```\n\n"
+- "# 17. 接口\n\n**摘要**\n\n接口用于指定派生类必须实现的成员。它们使用 `interface` 关键字定义，后跟名称和代码块。其命名约定是以大写字母\
+  \ \"I\" 开头，并且每个单词的首字母大写。\n\n```\ninterface IMyInterface {}\n```\n\n## 接口签名\n\n接口代码块只能包含签名，并且只能是方法、属性、索引器和事件的签名。接口成员不能有任何实现。相反，它们的主体由分号代替。它们也不能有任何访问修饰符，因为接口成员始终是公共的。\n\
+  \n```\ninterface IMyInterface\n{\n    // 接口方法\n    int GetArea();\n    // 接口属性\n\
+  \    int Area { get; set; }\n    // 接口索引器\n    int this[int index] { get; set; }\n\
+  \    // 接口事件\n    event System.EventHandler MyEvent;\n}\n```\n\n## 接口示例\n\n在下面的示例中，定义了一个名为\
+  \ `IComparable` 的接口，其中包含一个名为 `Compare` 的单一方法。\n\n```\ninterface IComparable\n{\n\
+  \    int Compare(object o);\n}\n```\n\n下面定义的 `Circle` 类通过使用与继承相同的表示法来实现此接口。然后，`Circle`\
+  \ 类需要定义 `Compare` 方法，对于此类，该方法将返回圆半径之间的差值。实现的成员必须是公共的，并且具有与接口中定义的签名相同的签名。\n\n```\n\
+  class Circle : IComparable\n{\n    int r;\n    public int Compare(object o)\n  \
+  \  {\n        return r - (o as Circle).r;\n    }\n}\n```\n\n尽管一个类只能从一个基类继承，但它可以实现任意数量的接口，方法是在任何基类之后以逗号分隔的列表形式指定它们。\n\
+  \n## 功能接口\n\n`IComparable` 展示了接口的第一种用法，即定义类可以共享的特定功能。它允许程序员使用接口成员，而无需知道类的实际类型。为了说明，下面的方法接受两个\
+  \ `IComparable` 对象并返回较大的一个。此方法适用于所有实现 `IComparable` 接口的类，无论其类型如何，因为该方法仅使用通过该接口公开的功能。\n\
+  \n```\nstatic object Largest(IComparable a, IComparable b)\n{\n    return (a.Compare(b)\
+  \ > 0) ? a : b;\n}\n```\n\n## 类接口\n\n接口的第二种用法是为类提供一个实际的接口，通过该接口可以使用该类。这样的接口定义了使用该类的程序员所需的功能。\n\
+  \n```\ninterface IMyClass\n{\n    void Exposed();\n}\n\nclass MyClass : IMyClass\n\
+  {\n    public void Exposed() {}\n    public void Hidden()  {}\n}\n```\n\n然后，程序员可以通过将此接口类型的变量中的对象封装起来，通过此接口查看类的实例。\n\
+  \n```\nIMyInterface m = new MyClass();\n```\n\n这种抽象提供了两个好处。首先，它使其他程序员更容易使用该类，因为他们现在只能访问与他们相关的成员。其次，它使类更加灵活，因为只要遵循接口，其实现就可以更改，而使用该类的其他程序员不会察觉到。\n\
+  \n"
+- "# 18. 抽象类\n\n**摘要**\n\n抽象类提供了一个部分实现，其他类可以在此基础上构建。当一个类被声明为抽象时，意味着该类除了包含普通的类成员外，还可以包含必须在派生类中实现的不完整成员。\n\
+  \n## 抽象成员\n\n任何需要主体的成员都可以声明为抽象——例如方法、属性和索引器。这些成员保持未实现状态，仅指定其签名，而其主体由分号代替。\n\n```\n\
+  abstract class Shape\n{\n    // 抽象方法\n    public abstract int GetArea();\n    //\
+  \ 抽象属性\n    public abstract int area { get; set; }\n    // 抽象索引器\n    public abstract\
+  \ int this[int index] { get; set; }\n    // 抽象事件\n    public delegate void MyDelegate();\n\
+  \    public abstract event MyDelegate MyEvent;\n    // 抽象类\n    public abstract\
+  \ class InnerShape {};\n}\n```\n\n\n\n### 抽象类示例\n\n以下示例中，包含一个名为 `GetArea` 的抽象方法。\n\
+  \n```\nabstract class Shape\n{\n  private int x = 100, y = 100;\n  public abstract\
+  \ int GetArea();\n}\n```\n\n如果某个类继承自该抽象类，则必须重写该抽象成员。这与 `virtual` 修饰符不同，后者指定该成员可以被重写。\n\
+  \n```\nclass Rectangle : Shape\n{\n  public int GetArea() { return x * y; }\n}\n\
+  ```\n\n派生类也可以声明为抽象类，在这种情况下，它无需实现任何抽象成员。\n\n```\nabstract class Rectangle : Shape\
+  \ {}\n```\n\n抽象类也可以继承自非抽象类。\n\n```\nclass NonAbstract {}\nabstract class Abstract\
+  \ : NonAbstract {}\n```\n\n如果基类包含虚成员，则可以将这些成员重写为抽象成员，以强制进一步的派生类为其提供新的实现。\n\n```\n\
+  class MyClass\n{\n  void virtual Dummy() {}\n}\n\nabstract class Abstract : MyClass\n\
+  {\n  void abstract override Dummy() {}\n}\n```\n\n抽象类可以用作接口，来持有由派生类创建的对象。\n\n```\n\
+  Shape s = new Rectangle();\n```\n\n抽象类无法被实例化。即便如此，抽象类也可以拥有构造函数，这些构造函数可以通过 `base`\
+  \ 关键字从派生类中调用。\n\n```\nShape s = new Shape(); // 编译时错误\n```\n\n## 抽象类与接口\n\n抽象类在许多方面与接口相似。它们都可以定义派生类必须实现的成员签名，并且两者都无法被实例化。主要区别在于：首先，抽象类可以包含非抽象成员，而接口则不能。其次，一个类可以实现任意数量的接口，但只能继承自一个类（无论是否为抽象类）。\n\
+  \n```\n// 定义默认功能和定义\nabstract class Shape\n{\n  public int x = 100, y = 100;\n \
+  \ public abstract int GetArea();\n}\n\nclass Rectangle : Shape {}     // 类是一种 Shape\n\
+  \n// 定义接口或特定功能\ninterface IComparable\n{\n  int CompareTo();\n}\n\nclass MyClass\
+  \ : IComparable {} // 类可以被比较\n```\n\n抽象类与非抽象类一样，可以扩展一个基类并实现任意数量的接口。然而，接口不能继承自类。尽管它可以继承自另一个接口，这实际上是将两个接口合并为一个。\n\
+  \n"
+- "# 命名空间\n\n摘要\n\n命名空间提供了一种将相关的顶级成员分组到层次结构中的方法。它们也用于避免命名冲突。未包含在命名空间中的顶级成员（如类）被认为属于默认命名空间。通过将其包含在命名空间块中，可以将其移动到另一个命名空间。命名空间的命名约定与类相同，每个单词的首字母大写。\n\
+  \n```\nnamespace MyNamespace\n{\n  class MyClass {}\n}\n```\n\n## 嵌套命名空间\n\n命名空间可以嵌套任意多层，以进一步定义命名空间层次结构。\n\
+  \n```\nnamespace MyNamespace\n{\n  namespace NestedNamespace\n  {\n    class MyClass\
+  \ {}\n  }\n}\n```\n\n一种更快捷的写法是直接用点号分隔命名空间。\n\n```\nnamespace MyNamespace.NestedNamespace\n\
+  {\n  class MyClass {}\n}\n```\n\n请注意，在项目中的另一个类中再次声明相同的命名空间，其效果与将两个命名空间包含在同一个块中相同，即使该类位于另一个代码文件中也是如此。\n\
+  \n## 命名空间访问\n\n要从另一个命名空间访问类，需要指定其完全限定名称。\n\n```\nnamespace MyNamespace.NestedNamespace\n\
+  {\n  public class MyClass {}\n}\n\nnamespace OtherNamespace\n{\n  class MyApp\n\
+  \  {\n    static void Main()\n    {\n      MyNamespace.NestedNamespace.MyClass myClass;\n\
+  \    }\n  }\n}\n```\n\n## Using 指令\n\n通过使用 using 指令包含命名空间，可以缩短完全限定名称。然后，可以在代码文件中的任何位置访问该命名空间的成员，而无需在每个引用前都加上命名空间前缀。必须将\
+  \ using 指令放在代码文件中所有其他成员之前。\n\n```\nusing MyNamespace.NestedNamespace;\n```\n\n直接访问这些成员意味着，如果当前命名空间中存在冲突的成员签名，则包含的命名空间中的成员将被隐藏。例如，如果\
+  \ `OtherNamespace` 中也有一个 `MyClass`，则默认会使用该类。要使用包含的命名空间中的类，则必须再次指定完全限定名称。\n\n```\n\
+  using MyNamespace.NestedNamespace;\n\nnamespace MyNamespace.NestedNamespace\n{\n\
+  \  public class MyClass\n  {\n    public static int x;\n  }\n}\n\nnamespace OtherNamespace\n\
+  {\n  public class MyClass\n  {\n    static void Main()\n    {\n      int x = MyNamespace.NestedNamespace.MyClass.x\n\
+  \    }\n  }\n}\n```\n\n为了简化此引用，可以将 using 指令改为将命名空间分配给一个别名。\n\n```\nusing MyAlias\
+  \ = MyNamespace.NestedNamespace;\n\n//  ...\nint x = MyAlias.MyClass.x;\n```\n\n\
+  更简短的方式是，使用相同的别名表示法，将完全限定的类名定义为代码文件的新类型。\n\n```\nusing MyType = MyNamespace.NestedNamespace.MyClass;\n\
+  \n//  ...\nint x = MyType.x;\n```\n\n"
+- "# 枚举\n\n摘要\n\n枚举是一种特殊的值类型，由一组命名常量列表组成。要创建一个枚举，需要使用 `enum` 关键字，后跟名称和一个代码块，其中包含一个逗号分隔的常量元素列表。\n\
+  \n```\nenum State { Run, Wait, Stop, Offline };\n```\n\n此枚举类型可用于创建能够持有这些常量的变量。要为枚举变量赋值，可以从枚举中访问元素，就像它们是类的静态成员一样。\n\
+  \n```\nState s = State.Run;\n```\n\n## 枚举示例\n\nswitch 语句提供了一个很好的示例，说明枚举何时有用。与使用普通常量相比，枚举的优势在于允许程序员明确指定允许哪些常量值。这提供了编译时类型安全性，并且\
+  \ IntelliSense 也使这些值更容易记忆。\n\n```\nswitch (s)\n{\n  case State.Run:     break;\n\
+  \  case State.Wait:    break;\n  case State.Stop:    break;\n  case State.Offline:\
+  \ break;\n}\n```\n\n## 枚举常量值\n\n通常无需知道常量所代表的实际常量值，但有时可能是必要的。默认情况下，第一个元素的值为 0，后续每个元素的值依次递增\
+  \ 1。\n\n```\nenum State\n{\n  Run,    // 0\n  Wait,   // 1\n  Stop,   // 2\n  Offline\
+  \ // 3\n};\n```\n\n可以通过为常量赋值来覆盖这些默认值。这些值可以是计算得出的，并且不必是唯一的。\n\n```\nenum State\n\
+  {\n  Run = 0, Wait = 3, Stop = 5, Offline = Stop + 5\n};\n```\n\n\n\n### 枚举常量类型\n\
+  \n常量元素的底层类型默认隐式指定为 `int`，但可以通过在枚举名称后加冒号并指定所需的整数类型来更改。\n\n`enum MyEnum : byte {};`\n\
+  \n### 枚举的访问级别与作用域\n\n枚举的访问级别与类相同。默认情况下为内部访问，但也可以声明为公共访问。虽然枚举通常定义在顶层，但它们也可以包含在类中。在类中，枚举默认具有私有访问权限，并且可以设置为任一访问级别。\n\
+  \n### 枚举方法\n\n枚举常量可以强制转换为 `int` 类型，并且可以使用 `ToString` 方法获取其名称。大多数其他枚举方法可以在 `System.Enum`\
+  \ 类中找到。\n\n```\nstatic void Main()\n{\n  State s = State.Run;\n  int i = (int)s;\
+  \          // 0\n  string t = s.ToString(); // Run\n}\n```\n\n"
+- "# 21. 异常处理\n\n摘要\n\n异常处理允许程序员处理程序中可能出现的意外情况。例如，考虑使用 `System.IO` 命名空间中的 `StreamReader`\
+  \ 类打开文件。要查看此类可能抛出哪些类型的异常，可以在 Visual Studio 中将光标悬停在类名上。例如，`System.IO` 异常 `FileNotFoundException`\
+  \ 和 `DirectoryNotFoundException`。如果发生其中任何一个异常，程序将终止并显示错误消息。\n\n```\nusing System;\n\
+  using System.IO;\n\nclass ErrorHandling\n{\n  static void Main()\n  {\n    // 运行时错误\n\
+  \    StreamReader sr = new StreamReader(\"missing.txt\");\n  }\n}\n```\n\n## Try-catch\
+  \ 语句\n\n为避免程序崩溃，必须使用 try-catch 语句捕获异常。该语句由一个包含可能导致异常的代码的 try 块，以及一个或多个 catch 子句组成。如果\
+  \ try 块成功执行，程序将在 try-catch 语句之后继续运行。但是，如果发生异常，执行将传递给第一个能够处理该异常类型的 catch 块。\n\n```\n\
+  try\n{\n  StreamReader sr = new StreamReader(\"missing.txt\");\n}\ncatch\n{\n  Console.Write(\"\
+  File not found\");\n}\n```\n\n## Catch 块\n\n由于上面的 catch 块未设置为处理任何特定异常，因此它将捕获所有异常。这等效于捕获\
+  \ `System.Exception` 类，因为所有异常都派生自该类。\n\n`catch (Exception) {}`\n\n要捕获更具体的异常，catch\
+  \ 块需要放在更通用的异常之前。\n\n`catch (FileNotFoundException) {}`\n\n`catch (Exception) {}`\n\
+  \ncatch 块可以选择定义一个异常对象，该对象可用于获取有关异常的更多信息，例如错误的描述。\n\n```\ncatch (Exception e)\n{\n\
+  \  Console.Write(\"Error: \" + e.Message);\n}\n```\n\n## Finally 块\n\n作为 try-catch\
+  \ 语句中的最后一个子句，可以添加一个 finally 块。此块用于清理在 try 块中分配的某些资源。通常，有限的系统资源和图形组件在不再需要时需要以这种方式释放。无论是否发生异常，finally\
+  \ 块中的代码都将始终执行。即使 try 块以跳转语句（例如 return）结束，情况也是如此。\n\n在前面使用的示例中，如果在 try 块中成功打开了文件，则应将其关闭。这在下一个代码段中正确完成。为了能够从\
+  \ finally 子句中访问 `StreamReader` 对象，必须在 try 块外部声明它。请记住，如果忘记关闭流，垃圾回收器最终会为您关闭它，但自己动手是一种良好的实践。\n\
+  \n```\nStreamReader sr = null;\ntry\n{\n  sr = new StreamReader(\"missing.txt\"\
+  );\n}\ncatch (FileNotFoundException) {}\nfinally\n{\n  if (sr != null) sr.Close();\n\
+  }\n```\n\n上面的语句称为 try-catch-finally 语句。可以省略 catch 块以创建 try-finally 语句。此语句不会捕获任何异常。相反，它将确保正确处置在\
+  \ try 块中分配的任何资源。如果分配的资源不抛出任何异常，这可能很有用。例如，`System.Drawing` 命名空间中的 `Bitmap` 类就是这样的类。\n\
+  \n```\nusing System.Drawing;\n//  ...\nBitmap b = null;\ntry\n{\n  b = new Bitmap(100,\
+  \ 100);\n  System.Console.WriteLine(\"Width: \"  + b.Width +\n                 \
+  \        \", Height: \" + b.Height);\n}\nfinally\n{\n  if (b != null) b.Dispose();\n\
+  }\n```\n\n请注意，在使用控制台项目时，需要手动添加对 `System.Drawing` 程序集的引用，才能访问这些成员。为此，请在解决方案资源管理器窗口中右键单击“引用”文件夹，然后选择“添加引用”。然后从“.NET”选项卡中选择\
+  \ `System.Drawing` 程序集，然后单击“确定”将其引用添加到您的项目中。\n\n## Using 语句\n\nusing 语句为编写 try-finally\
+  \ 语句提供了一种更简单的语法。此语句以 `using` 关键字开头，后跟要获取的资源（在括号中指定）。然后包含一个代码块，在该代码块中可以使用所获取的资源。当代码块执行完毕时，会自动调用对象的\
+  \ `Dispose` 方法进行清理。此方法来自 `System.IDisposable` 接口，因此指定的资源必须实现此接口。下面的代码执行与上一个示例相同的功能，但代码行数更少。\n\
+  \n```\nusing System.Drawing;\n//  ...\nusing (Bitmap b = new Bitmap(100, 100))\n\
+  {\n  System.Console.WriteLine(\"Width: \"  + b.Width +\n                       \
+  \  \", Height: \" + b.Height);\n}\n```\n\n## 抛出异常\n\n当方法遇到无法恢复的情况时，它可以生成一个异常来向调用者指示该方法已失败。这是使用\
+  \ `throw` 关键字后跟一个派生自 `System.Exception` 的类的新实例来完成的。\n\n```\nstatic void MakeError()\n\
+  {\n  throw new System.DivideByZeroException(\"My Error\");\n}\n```\n\n然后，异常将沿着调用堆栈向上传播，直到被捕获。如果调用者捕获了异常但无法从中恢复，则可以使用仅包含\
+  \ `throw` 关键字的语句重新抛出该异常。\n\n```\nstatic void Main()\n{\n  try { MakeError(); } catch\
+  \ { throw; }\n}\n```\n\n如果没有更多的 try-catch 语句，程序将停止执行并显示错误消息。\n\n"
+- "# 22. 运算符重载\n\n摘要\n\n运算符重载允许重新定义运算符，并在其中一个或两个操作数属于某个特定类时使用。如果正确执行，这可以简化代码，并使自定义类型像简单类型一样易于使用。\n\
+  \n\n\n### 运算符重载示例\n\n本示例中有一个名为 `MyNum` 的类，它包含一个整数字段和一个用于设置该字段的构造函数。此外，还有一个静态的 `Add`\
+  \ 方法，用于将两个 `MyNum` 对象相加，并将结果作为一个新的 `MyNum` 对象返回。\n\n```\nclass MyNum\n{\n  public\
+  \ int val;\n  public MyNum(int i) { val = i; }\n  public static MyNum Add(MyNum\
+  \ a, MyNum b) {\n    return new MyNum(a.val + b.val);\n  }\n}\n```\n\n两个 `MyNum`\
+  \ 实例可以使用 `Add` 方法进行相加。\n\n`MyNum a = new MyNum(10), b = new MyNum(5);`\n\n`MyNum\
+  \ c = MyNum.Add(a, b);`\n\n## 二元运算符重载\n\n运算符重载的作用是简化这种语法，从而为类提供更直观的接口。要将 `Add` 方法转换为加法运算符的重载方法，只需将方法名称替换为\
+  \ `operator` 关键字，后跟要重载的运算符即可。关键字与运算符之间的空格可以省略。请注意，要使运算符重载方法生效，它必须同时定义为 `public`\
+  \ 和 `static`。\n\n```\nclass MyNum\n{\n  public int val;\n  public MyNum(int i) {\
+  \ val = i; }\n  public static MyNum operator +(MyNum a, MyNum b)\n  {\n    return\
+  \ new MyNum(a.val + b.val);\n  }\n}\n```\n\n由于该类现在重载了加法运算符，因此可以使用此运算符来执行所需的计算。\n\
+  \n`MyNum a = new MyNum(10), b = new MyNum(5);`\n\n`MyNum c = a + b;`\n\n## 一元运算符重载\n\
+  \n加法是一个二元运算符，因为它需要两个操作数。要重载一元运算符（例如自增运算符 `++`），则只需使用一个方法参数。\n\n```\npublic static\
+  \ MyNum operator ++(MyNum a)\n{\n  return new MyNum(a.val + 1);\n}\n```\n\n请注意，这将同时重载自增运算符的后缀和前缀版本。\n\
+  \n`MyNum a = new MyNum(10);`\n\n`a++;`\n\n`++a;`\n\n## 返回类型和参数\n\n重载一元运算符时，返回类型和参数类型必须与包含该运算符的类型相同。另一方面，重载大多数二元运算符时，返回类型可以是除\
+  \ `void` 之外的任何类型，并且只有一个参数必须与包含该运算符的类型相同。这意味着可以使用其他方法参数进一步重载二元运算符，例如允许将 `MyNum` 和\
+  \ `int` 相加。\n\n```\npublic static MyNum operator +(MyNum a, int b)\n{\n  return\
+  \ new MyNum(a.val + b);\n}\n```\n\n## 可重载的运算符\n\nC# 允许重载几乎所有运算符，如下表所示。复合赋值运算符不能显式重载。相反，当它们对应的算术或位运算符被重载时，它们会被隐式重载。\n\
+  \n| 二元运算符 | 一元运算符 | 不可重载 |\n| --- | --- | --- |\n| `+` `-` `*` `/` `%` (`+=` `-=`\
+  \ `*=` `/=` `%=`) `&` `\\|` `^` `<<` `>>` (`&=` `\\|=` `^=` `<<=` `>>=`) `==` `!=`\
+  \ `>` `<` `>=` `<=` | `+` `-` `!` `~` `++` `--` `true` `false` | `&&` `\\|\\|` `=`\
+  \ `.` `( )` `::` `?:` `new` `as` `is` `typeof` `checked` `unchecked` |\n\n比较运算符以及\
+  \ `true` 和 `false` 必须成对重载。例如，重载相等运算符意味着也必须重载不等运算符。\n\n## true 和 false 运算符重载\n\n\
+  请注意，在前面的表格中，`true` 和 `false` 被视为运算符。通过重载它们，该类的对象可以在需要将对象作为布尔类型求值的条件语句中使用。重载它们时，返回类型必须是\
+  \ `bool`。\n\n```\nclass MyNum\n{\n  public int val;\n  public MyNum(int i) { val\
+  \ = i; }\n  public static bool operator true(MyNum a) {\n    return (a.val != 0);\n\
+  \  }\n  public static bool operator false(MyNum a) {\n    return (a.val == 0);\n\
+  \  }\n}\n\nclass MyClass\n{\n  static void Main() {\n    MyNum a = new MyNum(10);\n\
+  \    if (a) System.Console.WriteLine(\"对象为真\");\n    else   System.Console.WriteLine(\"\
+  对象为假\");\n  }\n}\n```\n\n"
+- "# 23. 自定义转换\n\n## 摘要\n\n本章介绍如何为对象定义自定义类型转换。如下例所示，有一个名为 `MyNum` 的类，它包含一个 `int` 字段和一个构造函数。通过自定义类型转换，可以允许将\
+  \ `int` 隐式转换为该类的对象。\n\n```\nclass MyNum\n{\n  public int val;\n  public MyNum(int\
+  \ i) { val = i; }\n}\n```\n\n## 隐式转换方法\n\n为了实现这一点，需要向该类添加一个隐式转换方法。该方法的签名看起来类似于一元运算符重载所使用的签名。它必须声明为\
+  \ `public static`，并包含 `operator` 关键字。但是，这里不使用运算符符号，而是指定返回类型，即转换的目标类型。单个参数将保存要转换的值。同时还需要包含\
+  \ `implicit` 关键字，它指定该方法用于执行隐式转换。\n\n```\npublic static implicit operator MyNum(int\
+  \ a)\n{\n  return new MyNum(a);\n}\n```\n\n有了这个方法，`int` 就可以隐式转换为 `MyNum` 对象。\n\n\
+  `MyNum a = 5;`\n\n可以添加另一个转换方法来处理相反方向的转换，即从 `MyNum` 对象转换为 `int`。\n\n```\npublic static\
+  \ implicit operator int(MyNum a)\n{\n  return a.val;\n}\n```\n\n## 显式转换方法\n\n为了防止编译器进行可能非预期的对象类型转换，可以将转换方法声明为\
+  \ `explicit` 而不是 `implicit`。\n\n```\npublic static explicit operator int(MyNum a)\n\
+  {\n  return a.val;\n}\n```\n\n`explicit` 关键字意味着程序员必须指定一个显式强制转换才能调用类型转换方法。特别是，如果转换结果会导致信息丢失，或者转换方法可能抛出异常，则应使用显式转换方法。\n\
+  \n`MyNum a = 5;`\n\n`int i = (int)a;`\n\n"
+- "# 24. 常量\n\n## 摘要\n\n在 C# 中，可以通过在数据类型前添加 `const` 关键字来将变量变为编译时常量。此修饰符意味着该变量不能被更改，因此必须在声明它的同时为其赋值。任何尝试为常量赋新值的行为都将导致编译时错误。\n\
+  \n## 局部常量\n\n局部常量必须在声明的同时进行初始化。\n\n```\nstatic void Main()\n{\n  const int a = 10;\
+  \ // 编译时常量\n}\n```\n\n`const` 修饰符创建了一个编译时常量，因此编译器会将所有使用该常量的地方替换为其值。因此，赋给的值必须在编译时已知。因此，`const`\
+  \ 修饰符只能与简单类型以及枚举和字符串类型一起使用。\n\n## 常量字段\n\n`const` 修饰符可以用于字段和局部变量。与 C++ 不同，C# 不允许将方法参数设为常量。\n\
+  \n```\nclass MyClass\n{\n  const int b = 5; // 编译时常量字段\n}\n```\n\n标记为 `const` 的字段的访问方式与静态字段相同。常量字段不能声明为\
+  \ `static`。\n\n`int a = MyClass.b;`\n\n\n\n### Readonly 关键字\n\n另一个与 `const` 类似的变量修饰符是\
+  \ `readonly`，它创建一个运行时常量。此修饰符只能应用于字段，与 `const` 一样，它使字段不可更改。\n\n```\nclass MyClass\n\
+  {\n  readonly int c = 3; // 运行时常量字段\n}\n```\n\n然而，由于 `readonly` 字段是在运行时赋值的，因此它可以被赋予一个直到运行时才知道的动态值。\n\
+  \n```\nreadonly int d = System.DateTime.Now.Hour;\n```\n\n与 `const` 不同，`readonly`\
+  \ 可以应用于任何数据类型。\n\n```\nreadonly int[] e = { 1, 2, 3 };\n```\n\n此外，`readonly` 字段不仅可以在声明时初始化，还可以在构造函数中为其赋值。\n\
+  \n```\nclass MyClass\n{\n  readonly string s;\n  public MyClass() { s = \"Hello\
+  \ World\"; }\n}\n```\n\n## 常量指南\n\n通常，如果变量不需要重新赋值，最好始终将它们声明为常量。这可以确保变量不会在程序中的任何地方被意外更改，从而有助于防止错误。\n\
+  \n"
+- "# 25. 预处理器\n\n## 摘要\n\nC# 包含一组主要用于条件编译的预处理器指令。尽管 C# 编译器不像 C 和 C++ 编译器那样拥有独立的预处理器，但下面显示的指令会像存在预处理器一样被处理。也就是说，它们看起来是在实际编译发生之前被处理的。\n\
+  \n| 指令 | 描述 |\n| --- | --- |\n| `#if` `#elif` `#else` `#endif` | 如果 否则如果 否则 结束如果\
+  \ |\n| `#define` `#undef` | 符号定义 符号取消定义 |\n| `#error` `#warning` `#line` | 生成错误\
+  \ 生成警告 设置行号 |\n| `#region` `#endregion` | 标记区域开始 标记区域结束 |\n\n## 预处理器指令语法\n\n预处理器指令很容易与普通编程代码区分开来，因为它们以井号（`#`）开头。它们必须始终独占一行，不能与其他任何内容（单行注释除外）共存。井号前后可以选择性地包含空格。\n\
+  \n```\n#line 1 // 设置行号\n```\n\n## 条件编译 – `#if` 和 `#endif`\n\n`#if` 和 `#endif` 指令指定了一段代码，该代码将根据给定条件被包含或排除。大多数情况下，这个条件是一个条件编译符号。\n\
+  \n```\n#if MySymbol\n // ...\n#endif\n```\n\n## 定义符号\n\n使用 `#define` 指令后跟符号名称来创建条件编译符号。当一个符号被定义后，它将导致使用该条件的条件表达式被评估为\
+  \ true。该符号仅在当前源文件中从创建该符号的行开始保持定义状态。\n\n```\n#define MySymbol\n```\n\n## 取消定义符号\n\
+  \n`#undef`（取消定义）指令可以禁用一个先前定义的符号。\n\n```\n#undef MySymbol\n```\n\n## 条件编译 – `#elif`\
+  \ 和 `#else`\n\n与 C# 的 `if` 语句一样，`#if` 指令可以选择性地包含任意数量的 `#elif`（否则如果）指令和一个最终的 `#else`\
+  \ 指令。条件指令也可以嵌套在另一个条件部分中。在较长的条件语句中，最好向 `#endif` 指令添加注释，以帮助跟踪它们对应的 `#if` 指令。\n\n```\n\
+  #if Professional\n // ...\n#elif Advanced || Enterprise\n // ...\n#else\n  #if Debug\n\
+  // ...\n  #endif // Debug\n#endif   // 不是 Professional、Advanced 或 Enterprise\n```\n\
+  \n## 诊断指令\n\n有两个诊断指令：`#error` 和 `#warning`。`#error` 指令用于通过生成编译错误来中止编译。此指令可以选择性地接受一个参数来指定错误描述。\n\
+  \n```\n#if Professional && Enterprise\n #error 构建不能同时是 Professional 和 Enterprise\n\
+  #endif\n```\n\n与错误类似，`#warning` 指令会生成编译警告消息。此指令不会停止编译。\n\n```\n#if !Professional\
+  \ && !Enterprise\n #warning 构建应为 Professional 或 Enterprise\n#endif\n```\n\n## 行指令\n\
+  \n另一个影响编译器输出的指令是 `#line`。此指令用于更改编译期间发生错误或警告时显示的行号，并可选择性地更改源文件名。这在将源文件合并到中间文件然后进行编译的程序中特别有用。\n\
+  \n```\n#line 500 \"MyFile\"\n#error MyError // 第 500 行的 MyError\n```\n\n## 区域指令\n\
+  \n最后两个指令是 `#region` 和 `#endregion`。它们划定了一个代码段，可以使用 Visual Studio 的大纲功能展开或折叠该代码段。\n\
+  \n```\n#region MyRegion\n#endregion\n```\n\n与条件指令一样，区域可以嵌套任意多层。\n\n```\n#region\
+  \ MyRegion\n #region MySubRegion\n #endregion\n#endregion\n```\n\n"
+- "# 26. 委托\n\n## 摘要\n\n委托是一种用于引用方法的类型。这允许将方法分配给变量并作为参数传递。委托的声明指定了委托类型的对象可以引用的方法签名。按照惯例，委托的命名方式为每个单词首字母大写，并在名称末尾加上“Delegate”。\n\
+  \n```\ndelegate void MyDelegate(string s);\n```\n\n与委托签名匹配的方法可以分配给此类型的委托对象。\n\n\
+  ```\nclass MyClass\n{\n  static void Print(string t)\n  {\n    System.Console.Write(t);\n\
+  \  }\n  static void Main()\n  {\n    MyDelegate d = Print;\n  }\n}\n```\n\n这个委托对象的行为就像它本身是该方法一样，无论它引用的是静态方法还是实例方法。对对象的方法调用将由委托转发给该方法，任何返回值都将通过委托传回。\n\
+  \n```\nMyDelegate d = Print;\nd(\"Hello\");\n```\n\n上面用于实例化委托的语法实际上是 C# 2.0 中引入的简化表示法。向后兼容的实例化委托方式是使用常规的引用类型初始化语法。\n\
+  \n```\nMyDelegate d = new MyDelegate(Print);\n```\n\n## 匿名方法\n\nC# 2.0 还引入了匿名方法，可以将其分配给委托对象。匿名方法通过使用\
+  \ `delegate` 关键字后跟方法参数列表和主体来指定。这可以简化委托的实例化，因为无需定义单独的方法即可实例化委托。\n\n```\nMyDelegate\
+  \ f = delegate(string t)\n{\n  System.Console.Write(t);\n};\n```\n\n\n\n### Lambda\
+  \ 表达式\n\nC# 3.0 更进一步，引入了 lambda 表达式。它们实现了与匿名方法相同的目标，但语法更简洁。lambda 表达式写作一个参数列表，后跟\
+  \ lambda 运算符 (`=>`) 和一个表达式。\n\n```\ndelegate int MyDelegate(int i);\n\nstatic void\
+  \ Main()\n{\n  // 匿名方法\n  del a = delegate(int x) { return x * x; };\n  // Lambda\
+  \ 表达式\n  del b = (int x) => x * x;\n\n  a(5); // 25\n  b(5); // 25\n}\n```\n\nlambda\
+  \ 必须与委托的签名匹配。通常，编译器可以根据上下文确定参数的数据类型，因此无需指定。如果 lambda 只有一个输入参数，括号也可以省略。\n\n```\n\
+  del c = x => x * x;\n```\n\n如果不需要输入参数，则必须指定一对空括号。\n\n```\ndelegate void MyEmptyDelegate();\n\
+  \n//  ...\nMyEmptyDelegate d = () => System.Console.Write(\"Hello\");\n```\n\n只执行单个语句的\
+  \ lambda 表达式称为表达式 lambda。lambda 的表达式也可以用花括号括起来，以使其包含多个语句。这种形式称为语句 lambda。\n\n```\n\
+  MyDelegate e = (int x) => {\n  int y = x * x;\n  return y;\n};\n```\n\n### 多播委托\n\
+  \n一个委托对象可以引用多个方法。这样的对象称为多播委托，它所引用的方法包含在所谓的调用列表中。要向委托的调用列表中添加另一个方法，可以使用加法运算符或加法赋值运算符。\n\
+  \n```\nstatic void Hi()  { System.Console.Write(\"Hi\"); }\nstatic void Bye() {\
+  \ System.Console.Write(\"Bye\"); }\n\n//  ...\nMyDelegate d = Hi;\nd = d + Hi;\n\
+  d += Bye;\n```\n\n类似地，要从调用列表中移除方法，可以使用减法或减法赋值运算符。\n\n```\nd -= Hi;\n```\n\n调用多播委托对象时，其调用列表中的所有方法将按照它们被添加到列表中的顺序，使用相同的参数进行调用。\n\
+  \n```\nd(); // HiBye\n```\n\n如果委托返回一个值，则只返回最后调用的方法的值。同样，如果委托有一个 `out` 参数，其最终值将是最后一个方法分配的值。\n\
+  \n### 委托签名\n\n如前所述，如果方法与委托的签名匹配，则可以将其分配给委托对象。但是，方法不必与签名完全匹配。委托对象也可以引用具有比委托中定义的返回类型更具体的派生类型的方法，或者具有比委托对应参数类型更基础的祖先参数类型的方法。\n\
+  \n```\nclass Base {}\nclass Derived : Base {}\n\ndelegate Base MyDelegate(Derived\
+  \ d);\n\nclass MyClass\n{\n  static Derived Dummy(Base o) { return new Derived();\
+  \ }\n\n  static void Main()\n  {\n    MyDelegate d = Dummy;\n  }\n}\n```\n\n###\
+  \ 委托作为参数\n\n委托的一个重要特性是它们可以作为方法参数传递。为了演示此特性的好处，将定义两个简单的类。第一个是名为 `PersonDB` 的数据存储类，它有一个包含几个名字的数组。它还有一个方法，该方法接受一个委托对象作为其参数，并为数组中的每个名字调用该委托。\n\
+  \n```\ndelegate void ProcessPersonDelegate(string name);\n\nclass PersonDB\n{\n\
+  \  string[] list = { \"John\", \"Sam\", \"Dave\" };\n\n  public void Process(ProcessPersonDelegate\
+  \ f)\n  {\n    foreach (string s in list) f(s);\n  }\n}\n```\n\n第二个类是 `Client`，它将使用存储类。它有一个\
+  \ `Main` 方法，该方法创建 `PersonDB` 的实例，并使用 `Client` 类中定义的方法调用该对象的 `Process` 方法。\n\n```\n\
+  class Client\n{\n  static void Main()\n  {\n    PersonDB p = new PersonDB();\n \
+  \   p.Process(PrintName);\n  }\n\n  static void PrintName(string name)\n  {\n  \
+  \  System.Console.WriteLine(name);\n  }\n}\n```\n\n这种方法的好处是它允许将数据存储的实现与数据处理的实现分离开来。存储类只处理存储，不了解对数据执行的处理。这使得存储类可以比必须实现客户端可能希望对数据执行的所有潜在处理操作时编写得更通用。通过这种解决方案，客户端可以简单地将自己的处理代码插入到现有的存储类中。\n\
+  \n"
+- "# 事件\n\n## 摘要\n\n事件使对象能够在发生感兴趣的事情时通知其他对象。引发事件的对象称为发布者，处理事件的对象称为订阅者。\n\n## 发布者\n\
+  \n为了演示事件的使用，将首先创建发布者。这将是一个继承自 `ArrayList` 的类，但此版本将在向列表中添加项时引发一个事件。在创建事件之前，需要一个将容纳订阅者的委托。这可以是任何类型的委托，但标准设计模式是使用一个接受两个参数的\
+  \ void 委托。第一个参数指定事件的源对象，第二个参数是类型为 `System.EventArgs` 类或其派生类的类型。此参数通常包含事件的详细信息，但在此示例中无需传递任何事件数据，因此将使用基类\
+  \ `EventArgs` 作为参数的类型。\n\n```\npublic delegate void\n  EventHandlerDelegate(object\
+  \ sender,\n                       System.EventArgs e);\n\nclass Publisher : System.Collections.ArrayList\n\
+  {\n  // ...\n}\n```\n\n### Event 关键字\n\n定义了委托后，可以在 `Publisher` 类中使用 `event` 关键字创建事件，后跟委托和事件名称。`event`\
+  \ 关键字创建一种特殊的委托，该委托只能在其声明的类内部调用。其访问级别为 public，以便允许其他类订阅此事件。`event` 关键字后面的委托称为事件委托。事件名称通常是一个动词。在这种情况下，事件将在添加项之后引发，因此使用动词\
+  \ \"Add\" 的过去式 \"Added\"。如果改为创建前置事件（在实际事件之前引发），则将使用动词的 –ing 形式，在本例中为 \"Adding\"\
+  。\n\n```\npublic event EventHandlerDelegate Added;\n```\n\n或者，可以使用预定义的 `System.EventHandler`\
+  \ 委托来代替此自定义事件委托。此委托与之前定义的委托相同，并在 .NET 类库中用于创建没有事件数据的事件。\n\n## 事件调用者\n\n为了调用事件，可以创建一个事件调用者。此方法的命名约定是在事件名称前加上单词\
+  \ \"On\"，在本例中变为 `OnAdded`。该方法具有 protected 访问级别，以防止从无关的类调用它，并且被标记为 virtual 以允许派生类重写它。它接受事件参数作为其一个参数，在本例中为\
+  \ `EventArgs` 类型。该方法仅当事件不为 null 时才会引发事件，这意味着仅当事件有任何已注册的订阅者时。要引发事件，将 `this` 实例引用作为发送者传递，并将\
+  \ `EventArgs` 对象作为传递给该方法的对象传递。\n\n```\nprotected virtual void OnAdded(System.EventArgs\
+  \ e)\n{\n  if (Added != null) Added(this, e);\n}\n```\n\n\n\n### 引发事件\n\n现在类中有了一个事件及其调用方法，最后一步是重写\
+  \ `ArrayList` 的 `Add` 方法，使其能够引发该事件。在这个重写版本的方法中，首先调用基类的 `Add` 方法，并存储其结果。然后通过 `OnAdded`\
+  \ 方法引发事件，并向其传递 `System.EventArgs` 类中的 `Empty` 字段，该字段表示一个不含数据的事件。最后，将结果返回给调用方。\n\n\
+  ```\npublic override int Add(object value)\n{\n  int i = base.Add(value);\n  OnAdded(System.EventArgs.Empty);\n\
+  \  return i;\n}\n```\n\n完整的发布者类现在如下所示。\n\n```\nclass Publisher : System.Collections.ArrayList\n\
+  {\n  public delegate void\n    EventHandlerDelegate(object sender,\n           \
+  \              System.EventArgs e);\n  public event EventHandlerDelegate Added;\n\
+  \  protected virtual void OnAdded(System.EventArgs e)\n  {\n    if (Added != null)\
+  \ Added(this, e);\n  }\n  public override int Add(object value)\n  {\n    int i\
+  \ = base.Add(value);\n    OnAdded(System.EventArgs.Empty);\n    return i;\n  }\n\
+  }\n```\n\n## 订阅者\n\n为了使用发布者类，将创建另一个类来订阅该事件。\n\n```\nclass Subscriber\n{\n  //...\n\
+  }\n```\n\n## 事件处理程序\n\n该类包含一个事件处理程序，这是一个与事件委托具有相同签名的方法，用于处理事件。处理程序的名称通常与事件名称相同，后跟“EventHandler”后缀。\n\
+  \n```\nclass Subscriber\n{\n  public void AddedEventHandler(object sender,\n   \
+  \                             System.EventArgs e)\n  {\n    System.Console.WriteLine(\"\
+  AddEvent occurred\");\n  }\n}\n```\n\n## 订阅事件\n\n发布者类和订阅者类现已完成。为了演示它们的用法，添加了一个 `Main`\
+  \ 方法，在其中创建了 `Publisher` 和 `Subscriber` 类的对象。为了将 `Subscriber` 对象中的处理程序注册到 `Publisher`\
+  \ 对象的事件中，需要将事件处理程序添加到事件中，就像添加委托一样。然而，与委托不同的是，不能从其包含类的外部直接调用该事件。相反，事件只能由 `Publisher`\
+  \ 类引发，在本例中，当向该对象添加项时就会引发事件。\n\n```\nclass MyApp\n{\n  static void Main()\n  {\n\
+  \    Subscriber s = new Subscriber();\n    Publisher  p = new Publisher();\n   \
+  \ p.Added += s.AddedEventHandler;\n    p.Add(10); // AddEvent occurred\n  }\n}\n\
+  ```\n\n"
+- "# 泛型\n\n## 摘要\n\n泛型指的是使用类型参数，它提供了一种设计可与不同数据类型一起运行的代码模板的方法。具体来说，可以创建泛型方法、类、接口、委托和事件。\n\
+  \n## 泛型方法\n\n在下面的示例中，有一个交换两个整数参数的方法。\n\n```\nstatic void Swap(ref int a, ref int\
+  \ b)\n{\n  int temp = a;\n  a = b;\n  b = temp;\n}\n```\n\n为了将其变成一个可以处理任何数据类型的泛型方法，首先需要在方法名称后面添加一个类型参数，并用尖括号括起来。类型参数的命名约定是，它们应以大写字母\
+  \ `T` 开头，然后描述参数的每个单词的首字母大写。然而，在这种情况下，描述性名称不会增加太多价值，通常只需用大写字母 `T` 来命名参数。\n\n```\n\
+  static void Swap<T>(ref int a, ref int b)\n{\n  int temp = a;\n  a = b;\n  b = temp;\n\
+  }\n```\n\n现在，类型参数可以在方法内部像任何其他类型一样使用，因此完成泛型方法需要做的第二件事是将要泛化的数据类型替换为类型参数。\n\n```\n\
+  static void Swap<T>(ref T a, ref T b)\n{\n  T temp = a;\n  a = b;\n  b = temp;\n\
+  }\n```\n\n## 调用泛型方法\n\n泛型方法现已完成。要调用它，需要在方法参数之前的尖括号中指定所需的类型参数。\n\n```\nint a = 0,\
+  \ b = 1;\nSwap<int>(ref a, ref b);\n```\n\n在这种情况下，泛型方法也可以像普通方法一样被调用，而无需指定类型参数。这是因为编译器可以自动确定类型，因为泛型方法的参数使用了类型参数。但是，如果不是这种情况，或者要使用与编译器选择的类型参数不同的另一个类型参数，则需要显式指定类型参数。\n\
+  \n```\nSwap(ref a, ref b);\n```\n\n每当在运行时首次调用泛型时，都会实例化该泛型的一个特化版本，其中类型参数的每次出现都会被替换为指定的类型参数。被调用的是这个生成的方法，而不是泛型方法本身。使用相同的类型参数再次调用泛型方法将重用这个已实例化的方法。\n\
+  \n```\nSwap<int>(ref a, ref b); // 创建并调用 Swap<int>\nSwap<int>(ref a, ref b); //\
+  \ 调用 Swap<int>\n```\n\n当使用新类型调用泛型方法时，将实例化另一个特化方法。\n\n```\nlong c = 0, d = 1;\nSwap<long>(ref\
+  \ c, ref d); // 创建并调用 Swap<long>\n```\n\n## 泛型类型参数\n\n可以通过在尖括号之间添加更多类型参数来定义接受多个类型参数的泛型。泛型方法也可以根据它们定义的类型参数数量进行重载。\n\
+  \n```\nstatic void Dummy<T, U>() {}\nstatic void Dummy<T>() {}\n```\n\n## 默认值\n\n\
+  使用泛型时，可能出现的一个问题是如何为类型参数分配默认值，因为该值取决于类型。解决方案是使用 `default` 关键字，后跟用括号括起来的类型参数。无论使用哪种类型参数，此表达式都将返回默认值。\n\
+  \n```\nstatic void Reset<T>(ref T a)\n{\n  a = default(T);\n}\n```\n\n## 泛型类\n\n\
+  泛型类允许类成员使用类型参数。它们的定义方式与泛型方法相同，即在类名后添加一个类型参数。\n\n```\nclass Point<T>\n{\n  public\
+  \ T x, y;\n}\n```\n\n要实例化泛型类的对象，使用标准表示法，但需要在两个类名之后指定类型参数。请注意，与泛型方法不同，泛型类必须始终显式指定类型参数才能实例化。\n\
+  \n```\nPoint<short> p = new Point<short>();\n```\n\n\n\n### 泛型类继承\n\n泛型类的继承机制略有不同。首先，泛型类可以继承自非泛型类（也称为具体类）。其次，它可以继承自另一个已指定类型参数的泛型类，即所谓的封闭构造基类。最后，它可以继承自一个开放构造基类，即类型参数未指定的泛型类。\n\
+  \n```\nclass BaseConcrete  {}\nclass BaseGeneric<T>{}\nclass Gen1<T> : BaseConcrete\
+  \    {} // 具体类\nclass Gen2<T> : BaseGeneric<int>{} // 封闭构造\nclass Gen3<T> : BaseGeneric<T>\
+  \  {} // 开放构造\n```\n\n继承自开放构造基类的泛型类必须定义基类的所有类型参数，即使派生类本身不需要这些参数。这是因为在实例化子类时，只有子类的类型参数可以被传递。\n\
+  \n```\nclass BaseMultiple<T, U, V> {}\nclass Gen4<T, U> : BaseMultiple<T, U, int>\
+  \ {}\n```\n\n这也意味着非泛型类只能继承自封闭构造基类，而不能继承自开放构造基类，因为非泛型类在实例化时无法指定任何类型参数。\n\n```\nclass\
+  \ Con1 : BaseGeneric<int> {} // 正确\nclass Con2 : BaseGeneric<T> {}   // 错误\n```\n\
+  \n## 泛型接口\n\n使用类型参数声明的接口即为泛型接口。泛型接口与常规接口具有相同的两个目的：要么用于公开将被其他类使用的类成员，要么用于强制类实现特定功能。实现泛型接口时，必须指定类型参数。泛型接口可以由泛型类和非泛型类共同实现。\n\
+  \n```\n// 泛型功能接口\ninterface IGenericCollection<T>\n{\n  void store(T t);\n}\n\n\
+  // 实现泛型接口的非泛型类\nclass Box : IGenericCollection<int>\n{\n  public int myBox;\n  public\
+  \ void store(int i) { myBox = i; }\n}\n\n// 实现泛型接口的泛型类\nclass GenericBox<T> : IGenericCollection<T>\n\
+  {\n  public T myBox;\n  public void store(T t) { myBox = t; }\n}\n```\n\n## 泛型委托\n\
+  \n可以使用类型参数定义委托。例如，下面的泛型委托使用其类型参数来指定可引用方法的参数。通过此委托类型，可以创建委托对象，该对象可以引用任何接受单个参数（无论其类型如何）的\
+  \ void 方法。\n\n```\nclass MyClass\n{\n  public delegate void MyDelegate<T>(T arg);\n\
+  \  public void Print(string s)\n  {\n    System.Console.Write(s);\n  }\n  static\
+  \ void Main()\n  {\n    MyDelegate<string> d = Print;\n  }\n}\n```\n\n## 泛型事件\n\n\
+  泛型委托可用于定义泛型事件。例如，与其使用事件发送者为 `Object` 类型的典型设计模式，不如使用类型参数来指定发送者的实际类型。这将使参数成为强类型，从而允许编译器强制对该参数使用正确的类型。\n\
+  \n```\ndelegate void MyDelegate<T, U>(T sender, U eventArgs);\nevent MyDelegate<MyClass,\
+  \ System.EventArgs> myEvent;\n```\n\n## 泛型与 Object\n\n通常，应避免使用 `Object` 类型作为通用容器。.NET\
+  \ 类库中存在 `ArrayList` 等 `Object` 容器的原因，是因为泛型直到 C# 2.0 才被引入。与 `Object` 类型相比，泛型不仅能在编译时确保类型安全，还能消除将值类型装箱和拆箱到\
+  \ `Object` 容器中带来的性能开销。\n\n```\n// Object 容器类\nclass MyBox { public object o; }\n\
+  \n// 泛型容器类\nclass MyBox<T> { public T o; }\n\nclass MyClass\n{\n  static void Main()\n\
+  \  {\n    // .NET Object 容器\n    System.Collections.ArrayList a;\n    // .NET 泛型容器（推荐）\n\
+  \    System.Collections.Generic.List<int> b;\n  }\n}\n```\n\n## 约束\n\n在定义泛型类或方法时，可以对实例化该类或方法时可能使用的类型参数种类应用编译时强制限制。这些限制称为约束，并使用\
+  \ `where` 关键字指定。总共有六种约束。\n\n首先，可以使用 `struct` 关键字将类型参数限制为值类型。\n\n```\nclass C<T>\
+  \ where T : struct {} // 值类型\n```\n\n其次，可以使用 `class` 关键字将类型参数限制为引用类型。\n\n```\nclass\
+  \ D<T> where T : class {}  // 引用类型\n```\n\n第三，约束可以是类名。这将把类型限制为该类或其派生类之一。\n\n```\n\
+  class B {}\nclass E<T> where T : B {}      // 是基类或派生自基类\n```\n\n第四，可以将类型限制为是另一个类型参数或派生自该类型参数。\n\
+  \n```\nclass F<T, U> where T : U {}   // 是 U 或派生自 U\n```\n\n第五种约束是指定一个接口。这将把类型参数限制为仅实现指定接口或本身就是接口类型的那些类型。\n\
+  \n```\ninterface I {}\nclass G<T> where T : I {}      // 是接口或实现接口\n```\n\n最后，可以将类型参数限制为仅具有公共无参构造函数的那些类型。\n\
+  \n```\nclass H<T> where T : new() {}  // 无参构造函数\n```\n\n## 多重约束\n\n可以通过在逗号分隔的列表中指定多个约束来应用于一个类型参数。此外，要约束多个类型参数，可以添加额外的\
+  \ `where` 子句。请注意，如果使用了 `class` 或 `struct` 约束，它必须出现在列表的第一位。此外，如果使用了无参构造函数约束，它必须是列表中的最后一个。\n\
+  \n```\nclass J<T, U>\n  where T : class, I\n  where U : I, new() {}\n```\n\n## 为何使用约束\n\
+  \n除了将泛型方法或类的使用限制为仅特定参数类型之外，应用约束的另一个原因是增加约束类型所支持的允许操作和方法调用的数量。未约束的类型可能只能使用 `System.Object`\
+  \ 方法。然而，通过应用基类约束，该基类的可访问成员也变得可用。\n\n```\nclass Person\n{\n  public string name;\n\
+  }\n\nclass PersonNameBox<T> where T : Person\n{\n  public string box;\n  public\
+  \ void StorePersonName(T a)\n  {\n    box = a.name;\n  }\n}\n```\n\n下面的另一个示例使用了无参构造函数约束。此约束允许实例化类型参数的新对象。\n\
+  \n```\nclass MyClass<T> where T : new() {}\n```\n\n请注意，如果一个类对其类型参数有约束，并且该类的子类有一个受基类约束的类型参数，则该约束也必须应用于子类的类型参数。\n\
+  \n```\nclass MyChild<T> : MyClass<T>\n  where T : MyClass<T>, new() {}\n```\n\n"
+- "# 结构体\n\n## 摘要\n\nC# 中的 `struct` 关键字用于创建值类型。结构体与类相似，都表示一个主要包含字段和方法成员的结构。然而，结构体是值类型，而类是引用类型。因此，结构体变量直接存储结构体的数据，而类变量仅存储对内存中分配的对象的引用。\n\
+  \n\n\n### 结构体变量\n\n结构体与类共享大部分相同的语法。例如，下面的结构体名为 `Point`，包含两个公共字段。\n\n```\nstruct\
+  \ Point\n{\n  public int x, y;\n}\n```\n\n根据上述结构体定义，可以使用熟悉的 `new` 运算符初始化 `Point`\
+  \ 类型的变量。\n\n`Point p = new Point();`\n\n以这种方式创建结构体变量时，将调用默认构造函数，该函数会将字段设置为其默认值。与类不同，结构体也可以在不使用\
+  \ `new` 运算符的情况下实例化。此时字段将保持未赋值状态。然而，类似于尝试使用未初始化的局部变量，编译器将不允许在字段初始化之前读取它们。\n\n`Point\
+  \ q;`\n\n`int y = q.x; // 编译时错误`\n\n### 结构体构造函数\n\n结构体可以包含类所能包含的相同成员，但结构体不能包含析构函数或无参构造函数。无参构造函数是自动提供的，且不允许用户自定义。不过，结构体可以声明带参数的构造函数。编译器随后会强制要求在构造函数中为所有结构体字段赋值，以避免与未赋值变量相关的问题。\n\
+  \n```\nstruct Point\n{\n  public int x, y;\n  public Point(int x, int y)\n  {\n\
+  \    this.x = x;\n    this.y = y;\n  }\n}\n```\n\n根据上述定义，以下语句都将创建一个字段初始化为零的 `Point`。\n\
+  \n`Point p1 = new Point();`\n\n`Point p2 = new Point(0, 0);`\n\n### 结构体字段初始化器\n\n\
+  结构体内的字段不能赋予初始值，除非它们被声明为 `const` 或 `static`。\n\n```\nstruct Point\n{\n  public int\
+  \ x = 1, y = 1; // 编译时错误\n  public static int A = 5; // 允许\n  public const int B\
+  \ = 10; // 允许\n}\n```\n\n### 结构体继承\n\n结构体不能继承自另一个结构体或类，也不能作为基类。这也意味着结构体成员不能声明为 `protected`\
+  \ 或 `protected internal`，并且结构体方法不能标记为 `virtual`。结构体隐式继承自 `System.ValueType`，而 `System.ValueType`\
+  \ 又继承自 `System.Object`。虽然结构体不支持用户自定义的继承，但它们可以像类一样实现接口。\n\n### 结构体使用指南\n\n结构体类型通常用于表示封装小型相关变量组的轻量级类。使用结构体而非类的主要原因是获得值类型语义。例如，简单类型实际上都是结构体类型。对于这些类型，赋值时复制值而非引用更为自然。\n\
+  \n结构体在性能方面也很有用。在内存方面，结构体比类更高效。它不仅比类占用更少的内存，而且不需要像引用类型对象那样为其分配内存。此外，类需要两个内存空间，一个用于变量，一个用于对象，而结构体只需要一个。这对于处理大量数据结构的程序来说，可以产生显著差异。请记住，与引用类型相比，结构体的赋值和值参数传递通常更昂贵，因为此类操作需要复制整个结构体。\n\
+  \n"
+- "# 30. 异步方法\n\n## 摘要\n\n异步方法是一种可以在执行完毕前返回的方法。任何执行可能长时间运行任务的方法（例如访问 Web 资源或读取文件）都可以设为异步，以提高程序的响应能力。这在图形应用程序中尤为重要，因为在用户界面线程上执行时间较长的任何方法都会导致程序在等待该方法完成时无响应。\n\
+  \n## Async 和 Await\n\nC# 5.0 中引入的 `async` 和 `await` 关键字允许使用与同步（常规）方法类似的简单结构来编写异步方法。`async`\
+  \ 修饰符指定该方法是异步的，因此它可以包含一个或多个 `await` 表达式。`await` 表达式由 `await` 关键字后跟一个可等待的方法调用组成。\n\
+  \n```\nasync void MyAsync()\n{\n  System.Console.Write(\"A\");\n  await System.Threading.Tasks.Task.Delay(2000);\n\
+  \  System.Console.Write(\"C\");\n}\n```\n\n上述方法将同步运行，直到遇到 `await` 表达式，此时该方法被挂起，执行权返回给调用方。被等待的任务被安排在同一个线程的后台运行。在此例中，该任务是一个定时延迟，将在\
+  \ 2000 毫秒后完成。任务完成后，异步方法的剩余部分将继续执行。\n\n从 `Main` 调用该异步方法将输出“AB”，延迟后输出“C”。注意此处使用了 `ReadKey`\
+  \ 方法，以防止控制台程序在异步方法完成前退出。\n\n```\nstatic void Main()\n{\n  new MyApp().MyAsync();\n\
+  \  System.Console.Write(\"B\");\n  System.Console.ReadKey();\n}\n```\n\n## 异步返回类型\n\
+  \n异步方法可以具有三种内置返回类型之一：`Task<T>`、`Task` 和 `void`。指定 `Task` 或 `void` 表示该方法不返回值，而 `Task<T>`\
+  \ 表示它将返回类型为 `T` 的值。与 `void` 相比，`Task` 和 `Task<T>` 类型是可等待的，因此调用方可以使用 `await` 关键字挂起自身，直到任务完成。`void`\
+  \ 类型主要用于定义异步事件处理程序，因为事件处理程序需要 `void` 返回类型。\n\n\n\n### 自定义异步方法\n\n为了异步调用一个方法，需要将其包装在另一个返回已启动任务的方法中。为了说明这一点，以下方法定义、启动并返回一个任务，该任务需要执行\
+  \ 2000 毫秒才能返回字母“Y”。为简洁起见，这里通过使用 lambda 表达式来定义任务。\n\n```\nusing System.Threading.Tasks;\n\
+  using System.Threading;\n// ...\n\nTask<string> MyTask()\n{\n    return Task.Run<string>(\
+  \ () => {\n        Thread.Sleep(2000);\n        return \"Y\";\n    });\n}\n```\n\
+  \n这个任务方法可以从一个异步方法中异步调用。这些方法的命名约定是在方法名后追加“Async”。本例中的异步方法会等待任务的结果，然后将其打印出来。\n\n```\n\
+  async void MyTaskAsync()\n{\n    string result = await MyTask();\n    System.Console.Write(result);\n\
+  }\n```\n\n异步方法的调用方式与常规方法相同，如下面的 `Main` 方法所示。程序的输出将是“XY”。\n\n```\nstatic void Main()\n\
+  {\n    new MyApp().MyTaskAsync();\n    System.Console.Write(\"X\");\n    System.Console.ReadKey();\n\
+  }\n```\n\nMikael Olsson  \nC# 快速语法参考  \n10.1007/978-1-4302-6281-7  \n© Apress 2013\
+  \  \n\n索引  \nA  \nabstract  \n访问级别  \n访问器  \n匿名方法  \n数组  \nas  \n程序集  \n赋值运算符 (`=`)\
+  \  \nasync  \n异步方法  \nawait  \nB  \nbase  \nbool  \n装箱  \nbreak  \nbyte  \nC  \n\
+  catch  \nchar  \nclass  \n类成员  \n代码块  \n逗号运算符 (`,`)  \n注释  \n编译  \n连接运算符 (`+`) \
+  \ \n条件语句  \nconst  \n约束  \n构造函数  \ncontinue  \n花括号 (`{}`)  \n自定义转换  \nD  \n数据类型\
+  \  \ndecimal  \n声明  \n递减运算符 (`--`)  \ndefault  \n默认构造函数  \n默认值  \ndefine  \n`#define`\
+  \  \n委托  \n析构函数  \n点运算符 (`.`)  \ndouble  \ndo-while  \n向下转换  \nE  \n`#elif`  \n\
+  `#else`  \n封闭类  \n`#endif`  \n`#endregion`  \nenum  \n`#error`  \n转义字符  \n事件  \n\
+  事件处理程序  \n异常处理  \nexplicit  \n显式转换  \n扩展方法  \nF  \nfalse  \n字段  \n字段初始化器  \nfinally\
+  \  \nfloat  \nfor  \nforeach  \nG  \n垃圾回收器  \n泛型  \ngoto  \nH  \nhello world  \n\
+  I  \nIDE  \nif  \n`#if`  \nimplicit  \n递增运算符 (`++`)  \n索引器  \n继承  \n初始化  \n内部类 \
+  \ \n实例  \n实例成员  \n实例化  \nint  \n接口  \ninternal  \n调用列表  \n调用  \nis  \n迭代  \nJ, K\
+  \  \n交错数组  \nL  \nlambda 表达式  \nlambda 运算符 (`=>`)  \n`#line`  \n逻辑与 (`&&`)  \n逻辑非\
+  \ (`!`)  \n逻辑或 (`||`)  \nlong  \n循环  \nM  \n`Main` 方法  \n方法  \n方法重载  \n取模运算符 (`%`)\
+  \  \n多播委托  \n多维数组  \nN  \n命名参数  \n命名空间  \nnew  \nnull  \n可为空类型  \n空合并运算符 (`??`)\
+  \  \nO  \n对象  \n对象初始化器  \n运算符  \n运算符重载  \n可选参数  \nout  \noverride  \nP, Q  \nparams\
+  \  \npartial  \n预处理器  \nprivate  \n属性  \nprotected  \nprotected internal  \npublic\
+  \  \n发布者  \nR  \nreadonly  \n矩形数组  \n重定义  \nref  \n引用类型  \n`#region`  \nreturn \
+  \ \nS  \nsbyte  \n作用域  \nsealed  \n分号 (`;`)  \nshort  \n签名  \n简单类型  \nstatic  \n\
+  字符串  \nStringBuilder  \nstruct  \n订阅者  \nswitch  \nT  \n三元运算符 (`?:`)  \nthis  \n\
+  throw  \n顶级成员  \n`ToString`  \ntrue  \ntry  \nU  \nuint  \nulong  \n拆箱  \n`#undef`\
+  \  \n向上转换  \nushort  \nusing  \nV  \n值  \n值类型  \n变量  \n逐字字符串  \nvirtual  \nvoid\
+  \  \nW, X, Y, Z  \n`#warning`  \nwhere  \nwhile  \n`WriteLine`\n"
