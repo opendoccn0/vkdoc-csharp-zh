@@ -1,0 +1,8 @@
++   [Visual Studio 2017 Web 应用程序构建指南](README.md)
++   [本书的目标](building-web-applications-with-visual-studio-2017_0.md)
++   [第一部分](building-web-applications-with-visual-studio-2017_1.md)
++   [1.  Entity Framework Core 简介](building-web-applications-with-visual-studio-2017_2.md)
++   [2. 使用 Entity Framework Core 构建数据访问层](building-web-applications-with-visual-studio-2017_3.md)
++   [3. 使用 ASP.NET Core MVC 服务构建 RESTful 服务](building-web-applications-with-visual-studio-2017_4.md)
++   [4. ASP.NET Core MVC Web 应用程序简介](building-web-applications-with-visual-studio-2017_5.md)
++   [5. 使用 ASP.NET Core MVC 构建 SpyStore 应用程序](building-web-applications-with-visual-studio-2017_6.md)

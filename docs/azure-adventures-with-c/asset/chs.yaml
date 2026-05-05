@@ -1,0 +1,3922 @@
+- '
+
+
+  ![](img/979-8-8688-0424-3_CoverFigure.jpg)
+
+
+  ISBN 979-8-8688-0423-6 e-ISBN 979-8-8688-0424-3 [`doi.org/10.1007/979-8-8688-0424-3`](https://doi.org/10.1007/979-8-8688-0424-3)
+  © Michał Świtalik 2024
+
+  本作品受版权保护。所有权利均由出版商独家许可，无论涉及材料的全部或部分，具体包括翻译、重印、重用插图、朗诵、广播、以缩微胶卷或任何其他物理方式复制、传输或信息存储与检索、电子改编、计算机软件，或使用目前已知或未来开发的类似或不同方法。在本出版物中使用通用描述性名称、注册商标名称、商标、服务标志等，即使未作明确声明，也不意味着这些名称免于相关保护法律和法规的约束，因此可自由用于一般用途。出版商、作者和编辑假定，本书中的建议和信息在出版之日是真实准确的。出版商、作者或编辑均不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的担保。出版商在已出版地图和机构归属方面的管辖权主张上保持中立。
+
+
+  本 Apress 印记由注册公司 APress Media, LLC（Springer Nature 的一部分）出版。
+
+
+  注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
+
+
+  *我想将本书献给我的妻子，她一直在我的职业生涯中支持我，鼓励我永不停止学习和成长。即使我的想法很疯狂，她也始终相信我，并激励我追寻梦想。*
+
+
+  引言
+
+
+  仅仅作为一名 C#开发人员会限制你在就业市场上的机会。为了保持竞争力，扩展你的技能和知识非常重要。在本书中，我们将学习什么是 Azure，以及如何使用它来提升你的开发技能，为你的职业生涯开辟新的可能性。
+
+
+  我喜欢通过查看具体示例并亲眼看到工作成果来学习，而无需构建一个大型项目来了解如何操作。在本书中，你将找到分步说明和代码。
+
+
+  我还尝试为书中提到的所有组件提供使用示例，以便你可以轻松地将这些概念应用到自己的项目中。你将能够构建一个 API、保护它并部署基础设施。在每章的开头，我尝试简要概述你将在该章中学到的内容。这有助于开发人员、架构师和项目经理在深入技术细节之前理解每个概念的目的和价值。
+
+
+  第 1 章是对 Azure 云平台的介绍，涵盖了关键概念和优势。
+
+
+  第 2 章展示了如何使用 Azure Functions 构建 API，并提供了示例场景。
+
+
+  第 3 章展示了如何使用 Application Insights 监控你的 Azure 环境。
+
+
+  第 4 章演示了如何使用 Azure 存储并实现高级功能，如 Blob 存储、表存储和文件存储。
+
+
+  第 5 章展示了如何使用 Event Grid 构建事件驱动型应用程序并自动化工作流。
+
+
+  第 6 章展示了如何使用 Service Bus 构建可靠的消息传递解决方案，并跨不同服务集成应用程序。
+
+
+  在第 7 章中，我们将 SQL Server 与 Azure Functions 结合使用。
+
+
+  在第 8 章中，我们将使用 Key Vault 服务来安全地存储和管理敏感信息和密钥。
+
+
+  在第 9 章中，我们将使用托管标识来对应用程序进行身份验证和授权，以安全地访问 Azure 资源。我们还将为服务定义一些基本角色，并使用 RBAC 相应地定义其权限和访问级别。
+
+
+  第 10 章展示了如何将虚拟网络集成到我们的 Azure 资源中，以提高安全性和隔离性。
+
+
+  我相信读完本书后，你将成为一名更优秀的开发人员，并能充分利用 Azure 的功能。
+
+
+  关于作者 关于技术审阅者
+
+
+  '
+- '# 1.  Azure 简介
+
+
+  云计算是一个概念，用于描述通过互联网分发计算服务，包括网络、软件、存储、数据库、分析和人工智能。根据组织的需求和目标，可以选择云计算而非本地部署解决方案。本章将介绍使用云计算的主要优势。
+
+
+  云计算的主要优势之一是它消除了单个组织的硬件维护开销。与组织必须自行购买、安装和管理自有服务器、存储设备和网络设备的本地部署解决方案不同，云计算允许组织作为服务从云提供商处访问这些资源。这意味着云提供商负责维护、升级和保护硬件，以及提供技术支持和故障排除。这可以为组织节省时间、金钱和资源，并降低硬件故障或停机的风险。它还有助于减轻自然和人为灾难（如火灾、地震、蓄意设备破坏或盗窃）的影响。
+
+
+  云计算的另一个优势是它使组织能够在不同地点创建数据副本，不仅限于不同国家，还可以是不同大洲。这也被称为数据冗余或备份。数据冗余对于确保数据的可用性和可靠性，以及保护数据免受自然灾害、网络攻击或人为错误的影响至关重要。通过使用云计算，组织可以将其数据存储在全球多个位置，并从任何设备或位置访问这些数据。这还可以提高数据访问的性能和速度，并遵守不同地区的数据法规和法律。
+
+
+  云计算的第三个优势是它提供易于扩展的服务。可扩展性是指系统适应资源需求增减的能力。云计算通过允许组织根据其需求调整资源使用量来提供可扩展性。例如，如果组织遇到流量或工作负载激增，它可以轻松地通过添加更多服务器、存储或带宽来增加其云容量。相反，如果组织遇到需求下降，它可以减少云使用量并节省成本。这样，云计算可以帮助组织优化其性能和效率，并避免资源过度配置或利用不足。开发人员和架构师需要警惕云资源的扩展，并确保仅配置所需数量的资源，以避免不必要的成本。
+
+
+
+  ## SaaS、PaaS、IaaS
+
+
+  了解云计算包含三个不同的层级是很有必要的。某些层级可能需要更多的工作来维护和开发复杂的解决方案。这取决于解决方案的具体需求；它会增加或减少为企业创建软件所需的工作量和成本。因此，为特定解决方案选择正确的层级至关重要。这三个层级分别是：软件即服务（SaaS）、平台即服务（PaaS）和基础设施即服务（IaaS）。
+
+
+  采用软件即服务（SaaS）交付模式，客户可以在线访问托管在云端的应用程序。SaaS 应用程序通常基于订阅或按使用量付费，用户无需安装或维护。SaaS 应用程序的例子包括
+  Microsoft 365 应用程序（包括 Teams、Word 和 SharePoint）、Dynamics 365 和 Power BI。
+
+
+  开发人员可以在云中由 PaaS（平台即服务）提供的平台上创建、测试、部署和管理应用程序，而无需担心云硬件问题。PaaS 为各种编程语言、数据库和 Web 服务器提供了工具和框架。PaaS
+  服务的例子包括 Azure App Service、Azure Functions、Event Grid、Service Bus 和 Azure SQL Database。
+
+
+  IaaS 是一个提供基本计算资源（如服务器、存储、网络和虚拟化）的云层级。IaaS 允许用户对其基础设施拥有完全的控制权和灵活性，但也需要对安全性、备份和维护承担更多责任。IaaS
+  服务的例子包括 Azure Virtual Machines、Azure Storage 和 Azure Virtual Network。
+
+
+  在每个层级中维护或创建应用程序或解决方案所需的工作量，取决于抽象化和定制化的程度。SaaS 提供了最高级别的抽象化和最低级别的定制化，这意味着用户无需担心基础设施或平台，但修改应用程序的选项也有限。PaaS
+  在抽象化和定制化之间取得了平衡，这意味着用户可以专注于应用程序逻辑和功能，同时对平台配置也有一定的控制权。IaaS 提供了最低级别的抽象化和最高级别的定制化，这意味着用户必须管理从基础设施到应用程序的所有内容，但也拥有最大的自由来定制其解决方案。
+
+
+  ## Azure Portal
+
+
+  Azure Portal 是一个基于 Web 的应用程序，允许用户访问和管理各种 Azure 服务和资源。用户可以使用命令行界面（CLI）或图形用户界面（GUI）来创建、配置、监控云应用程序和基础设施，并进行故障排除。可以在
+  Azure Portal 中完成的一些任务包括：
+
+
+  *   创建和部署虚拟机、容器、Web 应用、数据库和其他云服务
+
+  *   管理订阅、计费和资源组
+
+  *   设置身份和访问管理（IAM）、基于角色的访问控制（RBAC）和安全策略
+
+  *   检查云应用和资源的可用性、性能和运行状况
+
+  *   使用诊断工具、日志和警报排查问题
+
+  *   与其他 Azure 服务和第三方工具集成
+
+
+  图 1-1 中的 Azure Dashboard 是一个高度可定制的界面，使用户能够生成和管理其资源（包括资源组和函数）的各种列表和可视化表示。用户可以通过 Azure
+  Portal 访问仪表板，并根据个人喜好和需求自定义其设置和配置。仪表板能够呈现来自监视器以及其他统计指标的信息，包括指标、警报、日志和运行状况。通过使用仪表板，用户可以获取其资源的简明摘要，并有效跟踪其性能和可访问性。
+
+
+  ![](img/616843_1_En_1_Fig1_HTML.jpg)
+
+
+  Azure Portal 的截图。顶部有一个搜索栏。左侧面板是服务列表。右侧面板是资源列表。
+
+
+  图 1-1
+
+
+  Azure Portal
+
+
+  该仪表板在设计上具有高度的灵活性和用户友好性，允许用户通过添加各种小部件、布局、过滤器和主题来进行个性化设置。用户可以通过从现有集合中选择，或使用 JSON 或
+  ARM 模板创建自己的小部件，将其添加到界面中。小部件能够显示多种形式的数据，包括图表、表格、地图、图片或文本。用户可以根据自己的偏好修改小部件的大小、位置或将其移除。仪表板能够支持多个选项卡，从而使用户能够将其小部件系统地分类到不同的分组或场景中。此外，用户还可以将他们的仪表板分发给其他用户或将其转换为
+  PDF 格式。
+
+
+  Azure Portal 还提供了打开 Cloud Shell 的功能。要运行它，您需要创建一个或使用任何现有的存储帐户。它可以运行任何 Azure CLI 命令来管理、创建或删除资源或权限。本章稍后将详细介绍
+  Azure CLI。
+
+
+
+
+  ## Azure 资源
+
+
+  Azure 是一个云计算平台，为不同需求提供多种服务和解决方案。使用 Azure 时需要理解的关键概念之一是其资源的组织与结构方式。在本节中，我们将解释 Azure
+  资源层次结构的四个主要层级：管理组、订阅、资源组和资源。它们之间的关系如图 1-2 所示。
+
+
+  ![](img/616843_1_En_1_Fig2_HTML.jpg)
+
+
+  一张展示 Azure 资源层次结构的示意图。顶部是一个管理组，其中包含一个订阅。该订阅包含多个资源组，每个资源组又包含多个资源。图中展示了三个资源组，每个资源组各有一个资源。最左侧的资源组包含四个资源。
+
+
+  图 1-2
+
+
+  Microsoft Azure 资源层次结构
+
+
+  Azure 中的管理组拥有高于订阅的最高作用域范围。它们是用于将订阅和资源组织成层次结构的容器，从而能够更高效地跨多个订阅管理访问权限、策略和合规性。借助管理组，您可以同时对多个订阅应用策略和访问控制。这种结构对于拥有复杂资源安排的大型组织尤其有用，因为它简化了治理，并为管理各种订阅和资源提供了清晰的层次结构。例如，您可以为组织内的不同团队或部门分配不同级别的访问权限和许可，或者根据合规性要求限制资源所在的区域。订阅是
+  Azure 资源层次结构的第二层级。它是一个逻辑容器，包含您使用的所有 Azure 服务、数据和应用程序。订阅与一个计费账户相关联，该账户决定了您如何为所使用的
+  Azure 服务付费。您可以在一个计费账户下拥有多个订阅，并利用它们来区分不同的环境、项目或团队。
+
+
+  资源组是 Azure 资源层次结构的第二层级。它有助于将生命周期、访问策略和策略相似的资源逻辑地组合在一起。它可以包含来自不同 Azure 服务的资源，例如虚拟机、数据库、存储账户、Web
+  应用等。资源组帮助您将资源作为一个单元进行管理、监控和部署。您可以在一个订阅下拥有多个资源组，并按照功能、位置或任何其他标准来组织您的资源。
+
+
+  资源是 Azure 资源层次结构的最低层级。它是您创建和使用的 Azure 服务或应用程序的单个实例。例如，虚拟机、数据库、网络接口等都是资源。一个资源在其资源组内拥有唯一的名称和
+  ID，并且具有您可以配置和修改的属性与设置。您可以在一个资源组下拥有多个资源，并利用它们来执行特定的任务或功能。
+
+
+  ### 如何创建资源
+
+
+  您可以使用 Bicep、Azure 门户、Azure CLI 或其他库在 Azure 云中构建资源。这些是现代解决方案中用于创建和管理所有资源的广泛使用方法。Bicep
+  和 Azure CLI 易于使用，并且可以轻松集成到持续部署管道中，以便一次性创建或更新多个环境和资源。
+
+
+  要创建资源组，请遵循以下步骤：
+
+
+  *   访问 [`www.portal.azure.com`](http://www.portal.azure.com)。
+
+  *   如果需要，请登录 – 从一个新的订阅开始。
+
+  *   点击“创建资源”磁贴。
+
+  *   将打开一个包含所有可用资源的市场。
+
+  *   搜索“资源组”并点击“创建”。
+
+  *   决定选择哪个订阅，输入新的资源组名称，选择区域，然后点击“查看 + 创建”按钮。
+
+  *   点击“创建”按钮，您现在就可以进入新创建的资源组了。
+
+
+  完成这些步骤后，您就创建了一个资源组。在其中，您可以创建许多资源，例如 Azure Functions、SQL Server、存储账户以及更多其他资源。微软每年都在为其云平台增加更多功能。您可以轻松找到适合您解决方案的资源，并在未来创建、配置和管理它。
+
+
+
+
+  ## 定价
+
+
+  要估算解决方案为满足所有必需和收集的业务需求所需资源的总成本，通常比较困难。你可以通过以下选项估算 Azure 定价：
+
+
+  *   使用定价计算器来了解 Azure 服务按小时或按月计费的成本。你可以自定义参数，选择所需的服务，并查看预估成本。此外，你还可以将估算结果导出为 PDF
+  文件，并与不同云提供商的价格进行比较。
+
+
+  *   了解 Microsoft Azure 提供的几种采购方案。有两种付款方式可供选择：即用即付和预付预留实例。即用即付选项允许用户仅为他们使用的资源付费。另一方面，预付预留实例则需要承诺特定的使用时长（一年或三年），以换取折扣价格。用户还可以从可能降低费用的独家促销、激励措施和计划中获益。
+
+
+  *   请评估每个 Azure 服务及其相应功能的成本信息。每个服务的定价表可以在其各自的产品页面或“定价详情”页面上找到。定价表显示了每个服务的单价，以每小时费率、每
+  GB 费用或每次请求费用等指标表示。定价结构可能因地理位置、服务层级和性能级别等因素而异。
+
+
+  *   可以通过使用 Azure 成本管理和计费功能来有效跟踪和管理资源的使用和支出。用户可以访问其计费账户，在那里他们可以监控发票和付款，根据特定服务或资源组评估支出，设置预算和警报，并通过利用建议来优化支出。
+
+
+  *   此工具旨在研究利用 Azure 工具和资源进行成本估算的高级方法。可以使用总拥有成本 (TCO) 计算器来比较在本地或其他云平台（如 AWS 或 Google
+  Cloud）上运行应用程序的相关费用。可以使用 Azure 定价 API 以编程方式检索所有 Azure 服务的最新定价数据。可以下载 Azure 零售价目表以获取所有
+  Azure 区域和货币的定价信息。
+
+
+  在图 1-3 中，屏幕截图显示了 Microsoft 为其客户提供的定价计算器，用于估算 Azure 资源的未来费用。可以一次性选择多个资源，并且可以根据解决方案的需求对这些资源进行修改和调整。你还可以在下一个选项卡中找到许多
+  Azure 云的配置示例。这些示例将向你展示可用的各种配置类型。
+
+
+  ![](img/616843_1_En_1_Fig3_HTML.jpg)
+
+
+  Microsoft Azure 定价计算器的屏幕截图。该计算器包含“产品”、“示例场景”、“已保存的估算”和“常见问题解答”选项卡。“产品”选项卡有一个搜索栏和一个热门
+  Azure 服务列表，包括虚拟机、Azure SQL 数据库、Azure Cosmos DB、Azure Functions、Microsoft 成本管理等。
+
+
+  图 1-3
+
+
+  总拥有成本屏幕截图
+
+
+  在选择过程中，一开始可能会发现某些资源显示的成本很高，例如，默认的采用 vCore 的 Azure SQL 数据库，其成本可能高达 375 美元，如图 1-4
+  所示。然而，大多数小型项目并不需要如此大的规模和快速的数据中心。如果解决方案的用户数量有限，那么考虑合适的数据库事务单位 (DTU) 模型并选择 100 甚至
+  10 个 DTU 是值得的。
+
+
+  ![](img/616843_1_En_1_Fig4_HTML.jpg)
+
+
+  Azure SQL 数据库定价示例的屏幕截图。它包含数据库类型、购买模型以及一个使用 730 小时的数据库。
+
+
+  图 1-4
+
+
+  Azure SQL 数据库价格示例
+
+
+  价格也取决于区域，因此，如果并非关键要求或必须在此特定数据中心创建资源，那么检查其他区域也是值得的。
+
+
+  以一个小型项目为例，我们可能会选择使用存储帐户来存储文件，假设我们仅使用 100GB 用于数据检索和索引，并且每月执行大约 10,000 次操作；其成本可能仅为
+  32 美元。示例成本如图 1-5 所示。
+
+
+  ![](img/616843_1_En_1_Fig5_HTML.jpg)
+
+
+  Azure 存储成本明细的屏幕截图。该明细显示了迭代写入操作、数据检索、数据写入、索引以及所有其他操作的成本。
+
+
+  图 1-5
+
+
+  Azure 存储成本示例
+
+
+  然后，我们添加采用消耗层级的 Azure Functions。我们假设每月对 API 的请求不会超过 1,000,000 次——这可能是免费的。另一方面，在应用服务计划的“标准”层级上托管
+  Azure Functions 的成本可能为 73 美元，如图 1-6 所示。值得注意的是，“高级”层级为更复杂和高级的解决方案提供了更多功能。应用服务计划可以托管许多应用程序。
+
+
+  ![](img/616843_1_En_1_Fig6_HTML.jpg)
+
+
+  Azure Functions 定价的屏幕截图。它包含一个用于操作系统的下拉菜单、一个用于层级的下拉菜单和一个用于实例的下拉菜单。实例下拉菜单中选择了 1。预付成本为
+  73 美元，每月成本为 73 美元。
+
+
+  图 1-6
+
+
+  应用服务成本示例
+
+
+  最后但同样重要的是，选择一个只有 20 个 DTU 的 SQL 数据库实例的成本可能接近 30 美元。该项目每月总支出约为 134 美元。当然，这只是对一个简单且不复杂的项目的一种可能结果。Azure
+  平台定价计算器可在此 URL 找到：[`https://azure.microsoft.com/en-us/pricing/calculator/`](https://azure.microsoft.com/en-us/pricing/calculator/)。
+
+
+
+
+  ## Azure CLI
+
+
+  除了网站之外，还可以使用命令行工具来管理 Azure 资源。这对于希望自动化日常任务、执行操作或管理资源的开发人员或管理员来说非常有用。您可以使用 Azure
+  CLI（一组命令）来创建和管理 Azure 资源。可以通过 Docker、Windows、macOS、Linux 和 Azure Cloud Shell 来访问它。您可以按照适用于您操作系统的说明，通过此链接安装
+  Azure CLI：[`https://learn.microsoft.com/en-us/cli/azure/install-azure-cli`](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli)。要使用
+  Azure CLI，您需要使用命令 `az login` 通过您的 Azure 账户凭据登录。
+
+
+  Azure CLI 有许多模块，对应不同的 Azure 服务。您可以使用命令 `az --help` 列出所有可用的模块。本书中一些有用的模块如下：
+
+
+  *   `az functionapp` – 此模块允许创建、管理和部署 Azure Functions，这些是按需响应事件运行的无服务器应用程序。
+
+  *   `az network` – 此模块允许创建、管理和配置 Azure 虚拟网络 (vnet)，这些是连接您的 Azure 资源并提供安全通信的隔离网络。
+
+  *   `az keyvault` – 此模块允许创建、管理和访问 Azure Key Vault，这是用于存储机密、密钥和证书的安全存储。
+
+  *   `az group` – 此模块允许创建、管理和删除 Azure 资源组，这些是 Azure 资源的逻辑容器，可帮助您组织和管理它们。
+
+  *   `az bicep` – 此模块允许使用 Bicep 语言创建、构建和部署 Azure 资源管理器 (ARM) 模板，Bicep 是一种用于描述 Azure
+  资源的声明性语法。
+
+  *   `az role` – 此模块允许创建、管理和分配 Azure 角色和权限，这些角色和权限控制用户和组对 Azure 资源的访问级别。
+
+  *   `az storage` – 此模块允许创建、管理和访问 Azure 存储帐户，这些帐户为您的数据提供可扩展且持久的云存储。
+
+
+  ## Bicep
+
+
+  一种用于 Azure 资源部署的声明性语言称为 Bicep。它旨在简化基础设施即代码的编写和管理。Bicep 在 Azure 资源管理器 (ARM) 模板之上提供了清晰的抽象，这意味着任何可以使用
+  ARM 模板完成的操作也可以使用 Bicep 完成。
+
+
+  要部署 Bicep 文件，您需要安装 Azure CLI 并启用 Bicep 扩展。可以使用 `az bicep` 命令构建、部署和反编译 Bicep 文件。`build`
+  命令将 Bicep 文件转换为 ARM 模板，然后可以使用 `az deployment` 命令进行部署。`decompile` 命令将 ARM 模板转换为 Bicep
+  文件，这对于将现有模板迁移到 Bicep 非常有用。
+
+
+  Bicep 文件由一个或多个定义要部署的 Azure 资源的资源组成。每个资源都有一个类型、一个名称、一个 API 版本和一组属性。例如，清单 1-1 中的代码定义了一个存储帐户。
+
+
+  ```
+
+  resource stg ''Microsoft.Storage/storageAccounts@2023-01-01'' = {
+
+  name: ''mystorageaccount''
+
+  location: resourceGroup().location
+
+  sku: {
+
+  name: ''Standard_LRS''
+
+  }
+
+  kind: ''StorageV2''
+
+  }
+
+  清单 1-1
+
+  存储帐户的 Bicep 代码
+
+  ```
+
+
+  Bicep 支持变量和参数，以使代码更具可重用性和可配置性。变量是在 Bicep 文件中定义的值，可以被文件中的其他元素引用。参数是从外部（例如从命令行或参数文件）传递给
+  Bicep 文件的值。例如，清单 1-2 中的代码使用了一个参数和一个变量来定义存储帐户名称和位置。
+
+
+  ```
+
+  param storageName string = ''mystorageaccount''
+
+  var location string = resourceGroup().location
+
+  resource stg ''Microsoft.Storage/storageAccounts@2023-01-01'' = {
+
+  name: storageName
+
+  location: location
+
+  ...
+
+  }
+
+  清单 1-2
+
+  带变量的 Bicep 代码
+
+  ```
+
+
+  Bicep 还支持模块化，这意味着您可以将代码拆分为多个文件，并从主文件中引用它们。这有助于组织代码并避免重复。要引用另一个 Bicep 文件，您需要使用 `module`
+  关键字，并提供文件路径和要传递给它的参数。例如，清单 1-3 中的模块引用了一个定义虚拟网络的 Bicep 文件。
+
+
+  ```
+
+  module vnet ''./vnet.bicep'' = {
+
+  name: ''vnetModule''
+
+  params: {
+
+  vnetName: ''myvnet''
+
+  addressSpace: ''10.0.0.0/16''
+
+  }
+
+  }
+
+  清单 1-3
+
+  使用模块的 Bicep 代码
+
+  ```
+
+
+  为了进行部署，您可以使用 Azure CLI 命令 `az deployment`。它需要提供一些属性，例如 `--template-file` 以及 Bicep
+  文件的路径。您可以在不同的资源级别上部署 Bicep——从租户到订阅再到资源组。包含 Azure Function 和资源组的完整 Bicep 文件示例将在第二章中给出。那里还将提供如何部署文件的说明。
+
+
+
+
+  ## 安全性
+
+
+  安全责任的划分由客户和云提供商共同承担。这一概念通常被称为**共享责任模型**。具体职责的分配可能因服务类型（如 SaaS、PaaS 和 IaaS）而异。
+
+
+  从广义上讲，微软负责确保云环境的安全。这包括保护基础设施的基础组件，例如作为 Azure 服务托管平台的硬件、软件和设施。微软提供了广泛的工具和功能，旨在帮助客户保护其在云环境中的数据和应用。
+
+
+  云中的安全责任则由客户承担，他们需要保护自己在 Azure 平台上使用或部署的数据、身份、设备和应用程序。除了数据和工作负载，客户还需遵守任何适用的法律或监管义务。
+
+
+  在图 1-7 中，表格总结了每种服务类型的主要责任领域。我们重点关注 PaaS 层，在该层中，客户需要负责其应用程序、数据以及（如果需要）身份验证的安全性。操作系统、互联网连接和物理基础设施的安全则由托管提供商负责。
+
+
+  ![](img/616843_1_En_1_Fig7_HTML.jpg)
+
+
+  一个 5 列 7 行的表格。列标题为 SaaS、PaaS 和 IaaS。行标签为安全性、应用程序、数据和身份验证。
+
+
+  图 1-7
+
+
+  IaaS、PaaS 和 SaaS 示例
+
+
+  在本书中，我们将介绍 PaaS 层。其主要优势在于我们无需操心操作系统，包括系统更新、安装、选择正确版本、许可证等。我们可以专注于应用程序的开发、数据的存储以及访问管理。此外，PaaS
+  提供了可扩展性和灵活性，使我们能够根据需要轻松扩展应用程序并适应不断变化的业务需求。它还提供了一个协作高效的开发环境，使团队能够无缝协作并简化开发流程。此外，PaaS
+  还提供内置的安全功能，确保数据得到保护并降低安全漏洞的风险。总体而言，PaaS 层简化了应用程序的开发和部署，为组织释放了宝贵的时间和资源，使其能够专注于核心业务。
+
+
+  Azure Entra ID（也称为 Azure Active Directory，AAD）提供身份和访问管理等功能。它可以启用诸如单点登录和多重身份验证（通过短信、应用程序或电话）等功能。此外，该组件还支持使用条件访问策略，根据地理位置、设备类型或用户归属等特定变量来调节对资源的访问。这有助于加强企业内的安全协议，从而降低未经授权访问的可能性。
+
+
+  此外，Azure Entra ID 提供名为**身份保护**的全面审计和监控功能，使企业能够有效监控用户操作并及时识别任何潜在的非法活动。通过利用这些安全措施，企业可以有效降低安全漏洞的可能性，并确保其应用程序和数据的真实性与可靠性。通过使用
+  Azure Entra ID，Azure 资源的身份保护得到了增强。此功能使企业能够管理用户对其 Azure 资源的访问授权，从而确保只有授权人员才能访问机密数据和应用程序。
+
+
+  **Privileged Identity Management (PIM)** 服务是 Azure 平台内置的一项功能，旨在增强身份保护。PIM 使企业能够通过实施实时访问、限时访问和审批工作流来有效管理对其
+  Azure 资源的特权访问。此措施降低了未经授权访问的可能性，并可作为安全漏洞的威慑。此外，PIM 提供全面的审计日志和报告功能，使企业能够有效监控和跟踪特权访问活动，以确保符合所需标准。
+
+
+  **Key Vault** 服务允许开发人员和架构师安全地操作和保存云应用程序中使用的加密密钥和机密。此服务消除了开发人员在其代码中硬编码这些敏感凭据的需要，从而降低了在发生安全漏洞时暴露的风险。此外，Key
+  Vault 与 Azure Active Directory 无缝集成，并提供强大的访问控制，允许开发人员将访问权限限制为仅限授权个人或服务。总体而言，Key
+  Vault 增强了云应用程序的安全态势，并确保了敏感信息的机密性和完整性。
+
+
+  ## 数据备份
+
+
+  数据备份是创建和存储数据副本的过程，这些副本可用于在数据损坏或丢失时恢复原始数据。数据备份是每个组织数据保护策略的关键组成部分，因为它能确保业务连续性并降低数据丢失的可能性。
+
+
+  在 PaaS 层，我们拥有 SQL 数据库、存储帐户和其他数据服务。SQL 数据库可以复制到同一区域或另一个地理区域内的其他数据中心。存储备份选项分为三类：
+
+
+  *   **本地冗余存储 (LRS)** – 这是云服务提供商使用的一种数据存储复制策略。它涉及在单个数据中心内存储数据的多个副本。这种冗余确保即使一个数据副本不可用，也可以从同一数据中心内的另一个副本轻松访问。对于在本地区域内优先考虑数据可用性和持久性的企业来说，LRS
+  是一种经济高效的选择。
+
+
+  *   **区域冗余存储 (ZRS)** – 这是云服务提供商使用的一种类似的数据存储复制策略。但是，ZRS 并非在单个数据中心内存储数据的多个副本，而是将副本分布在同一地理区域内的多个数据中心。这为应对局部灾难或中断提供了额外的保护层。对于需要更高数据弹性和可用性的企业来说，ZRS
+  是一种更强大的选择。
+
+
+  *   **异地冗余存储** – 另一方面，此策略将数据复制更进一步，将数据副本存储在多个地理区域。这确保即使整个数据中心或特定区域遭遇灾难或中断，数据仍可从另一个位置访问和恢复。这种级别的冗余为企业提供了最高级别的数据保护和可用性，使其成为无法承受任何中断或数据丢失的企业所有者的理想选择。
+
+
+
+
+  ## 策略
+
+
+  Azure Policy 是一种能够帮助您执行组织标准并为 Azure 资源定义合规性的工具。您可以使用 Azure Policy 创建规则，以管理资源在云环境中的部署和配置方式。
+
+
+  借助 Azure Policy，您可以通过将策略定义应用于资源来管理和预防 IT 问题。策略定义是描述规则条件和效果的 JSON 文件。您可以将策略定义分配给任何资源范围，包括单个资源、订阅、资源组和管理组。
+
+
+  Azure Policy 可帮助您针对各种场景实施治理，例如成本、管理、安全性、法规合规性和资源一致性。Azure 为这些常见用例提供了内置策略定义，您也可以创建自己的自定义策略定义以满足特定需求。
+
+
+  Azure Policy 还支持您使用组织原则使资源达到合规状态。您可以批量修正现有资源，或在创建新资源时自动修正它们。Azure Policy 合规性仪表板让您可以监控资源的合规性状态。
+
+
+  以下是策略使用的一些示例：
+
+
+  *   可以使用策略来限制允许创建 Azure Functions 应用、Azure 存储帐户和 SQL 数据库服务器的位置。这有助于遵守数据主权要求并减少延迟。
+
+
+  *   可以应用策略来调查或限制创建缺乏静态或传输中数据加密措施的 Azure Functions 应用、Azure 存储帐户和 SQL 数据库服务器。通过引入这些保护措施，您可以有效保护数据免遭未经授权的访问，并确保遵循既定的安全协议。
+
+
+  *   可以使用策略来限制 Azure Functions 应用、Azure 存储帐户和 SQL 数据库服务器的 SKU 或层级的利用。这种方法可以改善成本管理并提高运营效率。
+
+
+  *   可以应用策略来为 Azure Functions 应用、Azure 存储帐户和 SQL 数据库服务器分配元数据，例如所有者、部门、项目或环境。此工具有助于组织资源，并自动化计费和报告流程。
+
+
+  ## 安装开发环境所需的组件
+
+
+  在继续之前，让我们为 Visual Studio 安装一些 Azure 组件。按照以下步骤安装所需的库：
+
+
+  *   运行 Visual Studio 安装程序。
+
+  *   选择“修改”选项。
+
+  *   勾选“Azure 平台编程”组件，然后点击“关闭”。
+
+  *   转到“组件”选项卡，确保已勾选“.Net 8 运行时”。
+
+  *   点击“安装”按钮。
+
+
+  这将安装 Azure 应用程序所需的 SDK 和运行时。它还将提供 Azure Functions 或 Azure Resource Manager 的模板。需要创建一个包含默认代码和配置的新解决方案，才能开始在
+  Azure 平台上进行编程。
+
+
+  Azurite 是 Azure 存储的本地模拟器，可用于开发和测试目的。它支持 Blob、队列和表服务。它可以作为独立应用程序安装。Azurite 不会随 Visual
+  Studio 2022 或解决方案一起安装。可以使用 NuGet 包管理器将其添加为依赖项，然后必须将正确的值添加到 `appsettings.json` 文件中。在创建解决方案时，也可以通过勾选“使用
+  Azurite 作为运行时存储帐户”选项来添加它。
+
+
+  安装 Azure Storage Explorer 也是值得的。该程序是一个强大的工具，可以轻松便捷地管理和操作 Azure 存储资源。它提供了一个图形界面，用于浏览和管理各种类型的存储帐户，包括
+  Blob、队列和表服务。使用 Azure Storage Explorer，用户可以轻松上传、下载和删除文件，以及查看和编辑存储资源的属性。它还支持高级功能，例如创建和管理共享访问签名以及生成
+  SAS 令牌。
+
+
+  ## 总结
+
+
+  在本章中，我介绍了云术语、其工作原理、云计算的分层结构、Azure 的工作原理、层次结构以及如何计算未来服务使用的定价。本章提到了开发所需的工具以及如何安装它们。还提到了一些重要甚至在某些情况下至关重要的事项，例如云中数据和应用程序的安全性和备份。本章还讨论了云提供商和客户之间如何划分安全责任。
+
+
+  '
+- "# 2. Azure Functions\n\n当我们需要一个 API 时，传统上我们会创建一个包含控制器的 ASP.NET 服务。然而，即使是一个只有几个控制器的简单服务，最终也会变成一个庞大而复杂的解决方案，需要一台具有适当设置的专用服务器。因此，在本书中，我们不会描述这种方法，而是会介绍\
+  \ Azure Functions，这是一种无服务器解决方案。\n\nAzure Functions 是一种无服务器解决方案，它允许我们在无需专用服务器或复杂控制器的情况下创建\
+  \ API。Azure Functions 的一些优点如下：\n\n*   它们具有可伸缩性，可以处理可变的请求负载。\n*   它们具有成本效益，仅按使用的时间和资源收费。\n\
+  *   它们易于使用各种工具和语言进行开发和部署。\n*   它们与第三方应用和其他 Azure 服务具有良好的集成性。\n\n在本书中，我们将重点放在平台即服务（PaaS）级别上创建解决方案。Azure\
+  \ Functions 就是这种资源的绝佳示例，它被广泛使用并具有多种选项。得益于 PaaS 方法，我们可以从一开始就保持高效，因为它允许我们部署和执行代码，而无需担心服务器基础设施维护、Web\
+  \ 服务器配置、系统更新等问题。在本章中，我们将介绍 Azure Functions 的基本和更高级的功能。由于它正在不断改进，并且每年都会增加许多额外的功能，本章将帮助您开始使用\
+  \ Azure Functions，并指导您构建第一个解决方案。\n\n\n\n## 使用函数的场景\n\n在开始实现应用程序之前，有必要了解 Azure Function\
+  \ 可能适用的场景。以下是在解决方案中使用 Azure Functions 的一些示例。\n\n*   **事件处理**\n\n场景：你有一个应用程序需要处理事件或消息以响应特定触发器。事件处理对于需要快速自动响应特定触发器的实时应用程序至关重要。通过高效分析和处理传入的事件或消息，应用程序可以执行诸如更新数据库、发送通知或触发其他进程等操作。实施事件处理可确保及时执行时效性任务，从而提升用户体验并实现系统无缝运行。\n\
+  \n示例：使用 Azure Functions 处理来自服务总线队列、事件网格或存储账户队列事件的消息。这对于订单处理系统非常有用。它可以将任务添加到队列中，然后由\
+  \ Azure Functions 异步处理，以处理通知、配送或付款。此外，事件处理还可用于分析实时数据流，使企业能够更快地做出更明智的决策。通过利用事件处理，组织可以自动化重复性任务，减少人工干预，并提高整体效率。此外，事件处理还允许集成不同的系统，实现不同应用程序和服务之间的无缝通信和数据传输。\n\
+  \n![](img/616843_1_En_2_Fig1_HTML.jpg)\n\n图表展示了事件网格将事件发送到 Azure Function，后者将实体保存到\
+  \ SQL 数据库。\n\n图 2-1\n\n事件处理示意图\n\n在图 2-1 中，图表展示了从外部来源的事件开始，该事件被事件网格捕获，然后触发一个 Azure\
+  \ Function。Azure Function 将一个实体保存到 SQL 数据库。\n\n*   **计划任务**\n\n![](img/616843_1_En_2_Fig2_HTML.jpg)\n\
+  \n图表展示了 Azure Function 计时器触发器，用于创建和发送报告。\n\n图 2-2\n\n计划任务示意图\n\n场景：你的应用程序需要定期执行计划任务。使用\
+  \ Azure Functions，你可以通过在预定时间间隔触发特定事件来轻松自动化这些任务。这消除了人工干预的需要，并确保这些任务能够一致且准时地执行。\n\n\
+  示例：实施计划性的 Azure Functions 来执行数据清理、发送定期报告或在指定时间间隔触发维护活动等任务。Azure Functions 允许你安排每日、每周或每月的任务。这可以在无需用户干预的情况下自动化数据保留、备份和系统更新。\n\
+  \n在图 2-2 中，图表展示了一个自动化工作流，其中由计时器触发的 Azure Function 生成并发送一份报告。\n\n*   **REST API 端点**\n\
+  \n![](img/616843_1_En_2_Fig3_HTML.jpg)\n\n图表展示了单页应用程序如何触发 Azure Function HTTP 触发器并将数据保存到\
+  \ SQL 服务器。\n\n图 2-3\n\nREST API 示意图\n\n场景：通过添加轻量级的 RESTful API 端点来扩展你的 C# 应用程序。其他应用程序或服务可以访问这些端点来检索或操作数据。使用\
+  \ REST API 端点，可以轻松地将你的 C# 应用程序与前端单页应用程序（SPA）集成。\n\n示例：创建 Azure Functions 来处理特定的\
+  \ HTTP 请求，使你的应用程序能够为特定功能公开 API 端点。这对于微服务架构尤其有用。这可以实现更好的可伸缩性、可维护性以及应用程序不同部分的独立部署。\n\
+  \n在图 2-3 中，图表展示了一个 SPA 触发了一个 HTTP Azure Function 触发器类型，然后它可以将数据保存到 SQL Server。\n\
+  \n![](img/616843_1_En_2_Fig4_HTML.jpg)\n\n图表展示了 SQL 服务器触发并将数据发送到 Azure Function\
+  \ SQL 触发器，后者将输出保存到 Cosmos 数据库。\n\n图 2-4\n\n数据处理与转换示意图\n\n*   **数据处理与转换**\n\n场景：你的应用程序需要处理和转换数据。可以使用\
+  \ REST API 端点将数据发送到外部系统或从外部系统接收数据进行处理和转换。你可以利用 REST API 端点从数据库检索数据，对数据执行计算或转换，然后将处理后的数据发送到另一个系统或服务。这允许与各种数据处理工具或服务无缝集成，从而增强应用程序的能力和效率。\n\
+  \n示例：使用 Azure Functions 处理来自 Azure 存储、Cosmos DB 或其他来源的数据。例如，你可能为了报告目的而转换和聚合数据，或者将数据转换为不同的格式。\n\
+  \n在图 2-4 中，图表展示了一个 SQL Server 触发更改并将其发送到 Azure Function，然后 Azure Function 可能会将更改保存到另一个\
+  \ Cosmos DB 以进行集成处理，或者在需要时发送关于更改的通知。\n\n*   **实时数据流处理**\n\n场景：处理实时数据流。Azure Stream\
+  \ Analytics 处理实时数据流。这项技术让你能够处理和分析流式数据，以便快速做出决策或采取快速行动。这对于需要快速准确数据处理的实时监控、欺诈检测和物联网应用非常重要。\n\
+  \n![](img/616843_1_En_2_Fig5_HTML.jpg)\n\n图表展示了物联网设备触发并将数据发送到 Azure Function HTTP\
+  \ 触发器，后者将输出转发到流分析。\n\n图 2-5\n\n实时数据流处理示意图\n\n示例：利用 Azure Functions 处理和分析来自 Azure\
+  \ 事件中心或 IoT 中心的实时数据。这对于需要实时洞察的应用程序（如监控和分析）非常有益。利用 Stream Analytics 的另一种方法是将其与 Power\
+  \ BI 集成。这允许用户创建交互式仪表板和可视化，提供对流式数据的实时洞察。\n\n在图 2-5 中，图表展示了向 Azure Function 发送数据的物联网设备。这些数据可以是遥测数据或通知。然后，它可以进一步将数据中继到数据库或\
+  \ Stream Analytics 服务，以进行进一步调查和统计。\n\n*   **与外部服务集成**\n\n![](img/616843_1_En_2_Fig6_HTML.jpg)\n\
+  \n图表展示了单页应用程序如何触发 Azure Function HTTP 触发器，并将输出发送到需要额外授权的外部源。\n\n图 2-6\n\n与外部服务集成示意图\n\
+  \n场景：将你的应用程序与外部服务或 API 集成。\n\n示例：使用 Azure Functions 处理与第三方 API 的交互，处理结果，并相应地更新你的应用程序。这对于与支付网关或社交媒体平台集成等场景非常有用。\n\
+  \n在图 2-6 中，图表展示了系统可以轻松集成。在此示例中，SPA 应用程序正在触发一个 HTTP 函数。在完成其业务逻辑（如保存到数据库、发送通知等）后，它可以将数据发送到另一个外部系统进行进一步处理。\n\
+  \n*   **异步处理**\n\n![](img/616843_1_En_2_Fig7_HTML.jpg)\n\n\n\n一张示意图展示了单页应用程序如何触发\
+  \ Azure Functions 的 HTTP 触发器，将输出存储在 SQL 数据库中，并将数据转发到 SharePoint 库。\n\n图 2-7\n\n\
+  异步处理示意图\n\n场景：异步执行任务以提高应用程序的响应能力。\n\n示例：将耗时任务（如发送电子邮件或处理大型数据集）移至 Azure Functions。这样，当这些任务被卸载到无服务器函数时，您的主应用程序可以保持响应。如果应用程序需要在生成大数据报告并向其他用户或系统发送通知时快速高效地工作，这一点可能至关重要。这将增强单页应用程序或桌面程序中的用户体验。\n\
+  \n在图 2-7 中，该图显示了另一个 SPA 应用程序向 Azure Function 发送请求。作为对调用的响应，它仅发送请求已被接受的信息；这可以是 202\
+  \ HTTP 状态码。用户不会立即看到结果。该函数可以将信息发送到 Azure 队列存储，然后另一个函数可以拾取并处理该信息，在此示例中，将其存储在 SQL 数据库和\
+  \ SharePoint 库中。\n\n## 第一个函数\n\n可以通过 Visual Studio（在 Windows 或 Mac OS 系统上）创建 Azure\
+  \ Function。第一个项目将是一个 HTTP 触发器函数。它由来自浏览器或其他工具的请求触发。它们可以配置为在 POST、GET、DELETE 和其他类型的方法上触发。\n\
+  \n按照以下步骤创建一个包含 Azure Function 示例的解决方案：\n\n*   运行 Visual Studio。\n\n*   选择“云”类别。\n\
+  \n*   搜索并选择“Azure Functions”模板，然后单击“下一步”。\n\n*   输入您的项目名称和解决方案名称，如有必要，更改其他字段，然后单击“下一步”。\n\
+  \n*   从“函数模板”中选择“HTTP 触发器”。\n\n*   从“授权级别”中选择“匿名”。图 2-8 显示了包含所选选项的最终页面。\n\n*   选择新解决方案的位置，然后单击“创建”。\n\
+  \n![](img/616843_1_En_2_Fig8_HTML.jpg)\n\n附加信息对话框的屏幕截图。它列出了 Azure Functions 下的选项，包括函数辅助角色、带有选定持久函数编排的函数以及选定的运行时存储帐户。底部突出显示了“创建”按钮。\n\
+  \n图 2-8\n\nVisual Studio 2022 – 选择 Azure Function 作为模板\n\nAzure Functions 有两种类型：隔离模型和进程内模型。隔离解决方案是自包含的，不依赖于其他组件或系统。进程内解决方案是较大项目的一部分，需要与其他元素集成。进程内模型将于\
+  \ 2026 年 11 月 10 日终止支持，建议将应用程序迁移到隔离模型。\n\n隔离解决方案和进程内解决方案之间的主要区别在于所涉及的复杂性和风险级别。隔离解决方案通常更简单，更易于测试、调试和部署。进程内解决方案的部署可能更复杂，并且需要与其他开发人员和管理员进行更多的协调和沟通。它们遇到错误、冲突或兼容性问题的可能性也更高。\n\
+  \n该解决方案将创建几个文件：\n\n*   `host.json` – 此文件包含应用程序的设置，例如日志记录级别或路由前缀。\n\n*   `local.settings.json`\
+  \ – 此文件包含从 Visual Studio 运行时加载的本地设置，例如，可以为本地 Azurite 模拟器设置 Azure 存储。\n\n*   `Function.cs`\
+  \ – 此文件包含函数的代码。\n\n```\n[Function(\"Function1\")]\npublic HttpResponseData Run([HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req)\n{\n_logger.LogInformation(\"C# HTTP\
+  \ trigger function processed a request.\");\nvar response = req.CreateResponse(HttpStatusCode.OK);\n\
+  response.Headers.Add(\"Content-Type\",\n\"text/plain; charset=utf-8\");\nresponse.WriteString(\"\
+  Welcome to Azure Functions!\");\nreturn response;\n}\n代码清单 2-1\n默认 Azure Function\
+  \ HTTP 触发器的 Hello World\n```\n\n代码清单 2-1 描述了一个简单的 HttpTrigger 函数。在代码片段中，“Function”属性将该方法设置为函数执行的起点。在\
+  \ Function 属性中传递的字符串定义了函数的名称，在本例中为“Function1”。\n\nRun 方法签名可以包含以下部分：触发器、绑定、执行上下文和取消令牌。触发器定义了函数的调用方式。它们具有关联的数据，称为函数的有效负载。HttpTrigger\
+  \ 属性具有以下参数：AuthLevel、HTTP 方法和 Route。绑定用于定义方法、参数和返回类型。在我们的示例中，我们有 HttpRequestData\
+  \ 参数，它包含原始的 HTTP 请求。在函数体中，记录器记录了信息，表明 HTTP 触发器已被触发。然后，代码创建一个对象响应，HTTP 状态码为 OK。然后，将内容类型\
+  \ text/plain 添加到响应的标头中。然后，将一个字符串写入响应并返回给浏览器。\n\n要运行该项目，请按 F5。将出现一个新的命令行窗口。此终端将包含诸如初始加载日志、已加载的\
+  \ Azure Function 触发器（在本例中，只有默认的 HTTP 触发器及其请求地址）、程序的控制台输出以及异常或其他跟踪信息。\n\n![](img/616843_1_En_2_Fig9_HTML.jpg)\n\
+  \n命令行界面窗口的屏幕截图。它显示目录路径为 C:\\Program Files\\dotnet\\dotnet.exe，以及 Azure Functions\
+  \ Core Tools 版本和函数运行时。\n\n图 2-9\n\n终端 – Azure Function HTTP 触发器的执行\n\n当您从终端复制名为\
+  \ Function1 的 URL 并将其粘贴到浏览器时，您应该会在浏览器中看到如图 2-10 所示的结果。\n\n![](img/616843_1_En_2_Fig10_HTML.jpg)\n\
+  \n本地主机 7196/api/function1 的屏幕截图，显示文本“Welcome to Azure Functions!”。\n\n图 2-10\n\n\
+  浏览器中 Azure Function 结果的屏幕截图\n\n在终端（如图 2-9 所示）中，您应该会看到有关触发 Azure Function（消息以 C#\
+  \ HTTP trigger... 开头）及其执行结束（消息以 Executed... 开头）的日志。\n\n\n\n## 程序类\n\n默认情况下，项目会包含\
+  \ Program.cs 文件。这个文件非常重要。你可以在此处添加服务以将其注入到类中、设置自定义中间件或添加自定义日志记录。\n\n```\nusing Microsoft.Azure.Functions.Worker;\n\
+  using Microsoft.Extensions.DependencyInjection;\nusing Microsoft.Extensions.Hosting;\n\
+  var host = new HostBuilder()\n.ConfigureFunctionsWorkerDefaults()\n.ConfigureServices(services\
+  \ =>\n{\nservices.AddApplicationInsightsTelemetryWorker Service();\nservices.ConfigureFunctionsApplicationInsights();\n\
+  })\n.Build();\nhost.Run();\n清单 2-2\n默认 Program.cs 文件中的代码\n```\n\n清单 2-2 中的代码是创建\
+  \ Azure Function 时的默认设置。在 ConfigureFunctionsWorkerDefaults 程序中，设置了默认配置，例如将环境变量添加到\
+  \ IConfiguration 接口、与 Azure Function 日志记录集成等。在 ConfigurationServices 中，你可以设置服务，以便使用\
+  \ Scope、Singleton 或 Transient 生命周期将它们作为依赖项注入到不同的类中。也可以在此处添加 HTTP 客户端或其他托管服务。\n\n\
+  服务可以通过以下方法进行注入：\n\n*   AddScope/TryAddScope – 在同一个请求或计时器运行中共享单个实例。\n*   AddSingleton/TryAddSingleton\
+  \ – 在不同类之间共享服务的单个实例。\n*   AddTransient/TryAddTransient – 为每个请求或计时器运行创建一个新实例。\n\n\
+  ## 部署 Azure 资源\n\n在将应用程序部署到 Azure 云之前，首先需要创建资源。为你的资源创建一个资源组；本书第一章对此进行了描述。然后使用脚本自动创建所有必需的资源，或者在\
+  \ Azure 门户中手动创建它们。\n\n以下来自清单 2-3 的 bicep 脚本将创建部署并在 Azure 平台上启动 Azure Function 所需的资源。将其保存为\
+  \ function1.bicep。将 appName 变量更改为你自己的唯一名称。此变量将成为 URL 的一部分。\n\n```\nparam appName\
+  \ string = 'azure-function-2'\nparam location string = resourceGroup().location\n\
+  var functionAppName = appName\nvar hostingPlanName = appName\nvar storageAccountName\
+  \ = replace('sa2${appName}', '-', '')\nresource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01'\
+  \ = {\nname: storageAccountName\nlocation: location\nsku: {\nname: 'Standard_LRS'\n\
+  }\nkind: 'Storage'\nproperties: {\nsupportsHttpsTrafficOnly: true\n}\n}\nresource\
+  \ hostingPlan 'Microsoft.Web/serverfarms@2022-09-01' = {\nname: hostingPlanName\n\
+  location: location\nsku: {\nname: 'Y1'\ntier: 'Dynamic'\n}\nproperties: {}\n}\n\
+  resource functionApp 'Microsoft.Web/sites@2022-09-01' = {\nname: functionAppName\n\
+  location: location\nkind: 'functionapp'\nidentity: {\ntype: 'SystemAssigned'\n}\n\
+  properties: {\nserverFarmId: hostingPlan.id\nsiteConfig: {\nappSettings: [\n{\n\
+  name: 'AzureWebJobsStorage'\nvalue: 'DefaultEndpointsProtocol=https;Account Name=${storageAccountName};EndpointSuffix=${environment().suffixes.storage};AccountKey=${storageAccount.listKeys().keys[0].value}'\n\
+  }\n{\nname: 'WEBSITE_CONTENTAZUREFILECONNECTIONSTRING'\nvalue: 'DefaultEndpointsProtocol=https;AccountName=${storageAccountName};EndpointSuffix=${environment().suffixes.storage};AccountKey=${storageAccount.listKeys().keys[0].value}'\n\
+  }\n{\nname: 'WEBSITE_CONTENTSHARE'\nvalue: toLower(functionAppName)\n}\n{\nname:\
+  \ 'FUNCTIONS_EXTENSION_VERSION'\nvalue: '~4'\n}\n{\nname: 'FUNCTIONS_WORKER_RUNTIME'\n\
+  value: 'dotnet-isolated'\n}\n]\nftpsState: 'FtpsOnly'\nminTlsVersion: '1.2'\n}\n\
+  httpsOnly: true\n}\n}\n清单 2-3\n包含 Azure Function、存储帐户和服务应用计划的 Bicep 文件\n```\n\n\
+  现在，你可以运行清单 2-4 中的命令来创建资源。\n\n![](img/616843_1_En_2_Fig11_HTML.jpg)\n\nAzure function\
+  \ 1 页面的屏幕截图。它列出了概览下的选项，包括基本信息和资源。资源包含一个三列表格，标题分别为名称、类型和位置。\n\n图 2-11\n\n已创建的 Azure\
+  \ 资源组的屏幕截图\n\n```\naz group create --name Azure-Function-1 --location westeurope\n\
+  az deployment group create --resource-group Azure-Function-1 --template-file function1.bicep\n\
+  清单 2-4\n部署 bicep 文件的命令\n```\n\n在图 2-11 中，屏幕截图显示了一个新的资源组，其中预配了 bicep 文件中列出的资源。左侧有用于管理此资源安全性和权限、查看部署或更改历史记录的各个部分。\n\
+  \n部署时，函数文件保存在存储帐户资源中。AzureWebJobsStorage 和 WEBSITE_CONTENTAZUREFILECONNECTIONSTRING\
+  \ 参数是部署目的以及加载和运行应用程序的权限所必需的。WEBSITE_CONTENTSHARE 参数指定部署期间文件存储的目标文件夹。这是 Azure Function\
+  \ 计划的标准层和高级层的默认设置。存储帐户将在第三章中详细说明。以下是使用文件流存储 Azure Functions 运行时文件的一些好处：\n\n*   它允许函数应用具有更大的灵活性和可伸缩性，因为可以从不同的实例和区域访问运行时文件。\n\
+  *   它降低了因函数主机上的硬件故障或意外删除而导致运行时文件丢失或损坏的风险。\n*   它可以更快地部署和更新函数应用，因为运行时文件可以在多个实例和区域之间同步，而无需重启函数主机。\n\
+  *   它简化了函数应用的管理和监控，因为可以从一个中心位置访问和修改多个应用程序的运行时文件。\n\n免费层或开发层计划可以存储在 Azure Function\
+  \ 实例中。为此，你必须从 ARM 和应用程序配置中删除 WEBSITE_CONTENTAZUREFILECONNECTIONSTRING 和 WEBSITE_CONTENTSHARE\
+  \ 变量；你也可以从 ARM 模板中删除存储帐户。然后必须重新部署应用程序。这将降低应用程序的成本（无需存储帐户）并提高安全性，因为它将与其他资源隔离。\n\n\
+  包含 hostingPlan 资源变量的代码指定了托管计划的名称、位置、sku 和属性。名称是一个可由用户设置的参数。Azure 资源的位置是函数和其他服务将要部署的地方。sku\
+  \ 是资源的定价层和大小。在此例中，代码选择了“Y1”sku，这是一个动态计划，可根据请求数量自动缩放。属性是可选的，可用于配置资源的其他设置。\n\n## 部署\
+  \ Azure Function\n\n在 Azure 平台上创建应用程序和资源后，你现在可以将应用程序部署到主机。为了在 Azure 上部署和测试函数，请按照以下步骤部署应用程序：\n\
+  \n*   右键单击项目，然后选择“发布”。\n*   选择“Azure”，然后单击“下一步”按钮。\n*   选择“Azure Function App (Windows)”，然后单击“下一步”按钮。\n\
+  *   登录到你的 Azure 订阅。\n*   选择之前创建的资源组和服务应用计划。\n*   单击“发布”按钮。\n*   测试它！\n\n你的 URL 可以在函数资源“概览”部分的\
+  \ URL 属性中找到。转到浏览器并输入 URL 以测试 Azure function（将主机名替换为你自己的）：\n\n[`www.hostname.azurewebsites.com/api/Function1`](https://www.hostname.azurewebsites.com/api/Function1)\n\
+  \n\n\n## 请求对象\n\n请求对象（默认变量名为 req 的 HttpRequestData 类）包含请求者发送的信息，例如：\n\n*   正文\n\n\
+  *   标头\n\n*   声明\n\n*   请求的 URL\n\n*   方法\n\n*   参数\n\n*   查询\n\n## 读取参数\n\n为了从请求中接收\
+  \ JSON 对象，必须将正文作为字符串读取，然后可以将其转换为类并传递给另一个方法。要从请求的正文中读取字符串，可以使用 `ReadAsString` 方法（清单\
+  \ 2-5）。\n\n```\nvar requestBody = req.ReadAsString();\n清单 2-5\n如何使用 ReadAsString\
+  \ 方法\n```\n\n安装 Newtonsoft NuGet 包后，可以通过 `DeserializeObject` 方法的示例用法将字符串转换为 C# 类。此方法的用法见清单\
+  \ 2-6。\n\n```\nvar models = JsonConvert.DeserializeObject(req.ReadAsString());\n\
+  清单 2-6\n如何使用 Newtonsoft 包反序列化对象\n```\n\n从路径中读取参数可以通过在函数的 URL 的大括号中添加变量名称，然后将该变量添加到方法参数中来实现。清单\
+  \ 2-7 展示了如何实现。\n\n```\n[Function(\"ReadingFromRequest\")]\npublic HttpResponseData\
+  \ Run([HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"post\", Route = \"ReadingFromRequest/{name}\"\
+  )] HttpRequestData req, string name)\n{\n_logger.LogInformation(\"C# HTTP trigger\
+  \ function processed a request.\");\n_logger.LogInformation(name);\nvar response\
+  \ = req.CreateResponse(HttpStatusCode.OK);\nresponse.Headers.Add(\"Content-Type\"\
+  ,\n\"text/plain; charset=utf-8\");\nresponse.WriteString(\"Welcome to Azure Functions!\"\
+  );\nreturn response;\n}\n清单 2-7\n带有读取名称参数的 HTTP 触发器方法\n```\n\n在浏览器中输入以下 URL（如果更改了路由，则输入不同的\
+  \ URL）：`localhost:7196/api/ReadingFromRequest/Rhonin`。然后，您应该会在终端中看到输出，如图 2-12 所示。\n\
+  \n![](img/616843_1_En_2_Fig12_HTML.jpg)\n\n一个命令行界面窗口的截图。它展示了在本地开发环境中初始化和执行多个 Azure\
+  \ Functions 的过程，其中包括函数 1、从请求中读取以及将对象作为字符串返回。\n\n图 2-12\n\n已执行并带有日志记录的 Azure Function\
+  \ 截图\n\n要从查询中读取参数，可以在问号之后通过 `HttpRequestData` 类的 `Query` 属性进行访问。代码清单 2-8 是一个如何使用\
+  \ 'name' 索引从查询中读取值的示例。\n\n```\nvar name = req.Query[\"name\"];\n清单 2-8\n从查询中读取参数\n\
+  ```\n\n此属性还具有其他方法和属性：\n\n*   `AllKeys`/`Keys` – 它们将返回查询中所有可用的键。\n*   `GetValues`\
+  \ – 这将返回所请求键的所有值。\n\n## 响应对象\n\n`HttpResponseData` 类收集将发送回请求者的输出值。它具有以下属性：\n\n*\
+  \   标头\n*   正文\n*   状态码\n*   Cookie\n\n响应不仅可以包含字符串，还可以包含对象（序列化后）或文件。包含字符串或类对象可以使用清单\
+  \ 2-9 中的代码完成。\n\n```\n[Function(\"ReturningObjectAsString\")]\npublic HttpResponseData\
+  \ Run([HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"post\")] HttpRequestData\
+  \ req)\n{\nvar response = req.CreateResponse(HttpStatusCode.OK);\nresponse.Headers.Add(\"\
+  Content-Type\", \"application/json\");\nvar objectModel = new ObjectViewModel\n\
+  {\nName = \"New post\"\n};\nresponse.WriteString(JsonConvert.SerializeObject (objectModel));\n\
+  return response;\n}\n清单 2-9\n带有对象响应的代码\n```\n\n在清单 2-9 中，我们创建了一个带有 `Name` 属性的简单\
+  \ `ObjectViewModel` 变量。在使用 `WriteString` 方法的代码行中，对象首先被序列化为字符串，然后被添加到响应对象中。然后，脚本或其他\
+  \ API 可以从响应的 `content` 属性中读取它。\n\n## 路由\n\n如果需要更改函数的路由，可以通过 `HttpTrigger` 属性中的 `Route`\
+  \ 属性来实现。它接受一个字符串作为参数，该字符串将成为方法的新路由。清单 2-10 中的代码展示了如何使用它。\n\n```\npublic HttpResponseData\
+  \ Run([HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"post\", Route = \"anotherUrl\"\
+  )] HttpRequestData req)\n清单 2-10\n在 HttpTrigger 中带有路由的代码\n```\n\n清单 2-11 中的代码展示了如何指定不同的路由前缀。默认前缀是\
+  \ \"api\" 字符串。要更改此设置，请转到 `host.json` 文件并添加一个 `http` 对象；在其中，您可以添加一个 `routePrefix`\
+  \ 属性并分配任何其他字符串，或者将其留空以删除前缀。\n\n```\n{\n\"version\": \"2.0\",\n\"http\": {\n\"routePrefix\"\
+  : \"\"\n}\n}\n清单 2-11\n带有空 routePrefix 属性的 host.json 文件\n```\n\n## 计时器触发器\n\n计时器触发的函数使您能够在指定的时间间隔运行代码。它们基于\
+  \ CRON 表达式。此表达式在代码的计时器触发器属性中提供。清单 2-12 是此类函数的一个示例。\n\n```\n[Function(\"TimerFunction\"\
+  )]\npublic void Run([TimerTrigger(\"0 0 7 * * 1\")] MyInfo myTimer)\n{\n_logger.LogInformation($\"\
+  Timer trigger function\");\n}\n清单 2-12\n计时器触发器代码\n```\n\nCRON 是一种时间精度精确到秒的表达式。函数读取以下公式：秒\
+  \ 分钟 小时 日 月 星期几。\n\n以下是一些常用的 Azure CRON 表达式示例：\n\n*   每周一早上 7 点一次：`0 0 7 * * 1`\n\
+  *   每天凌晨 3 点一次：`0 0 3 * * *`\n*   每小时一次：`0 0 * * * *`\n*   每周五晚上 10 点一次：`0 0 22\
+  \ ? * FRI`\n\n使用了特殊字符，例如星号代表所有可能的值。问号符号用于表示没有特定值。在这个特定示例中，它表示没有特定的月份中的某一天。\n\n有时，您可能需要在不同环境中更改\
+  \ CRON 表达式，或者只是为了测试某些内容，并希望提前运行它或其他情况。因此，与其再次部署所有应用程序，可以使用添加到配置变量中的特殊引用。\n\n清单 2-13\
+  \ 中的代码是一个使用引用从配置变量中读取值的示例。\n\n```\npublic void Run([TimerTrigger(\"%TimerFunctionCRON%\"\
+  )] MyInfo myTimer)\n清单 2-13\n计时器触发器代码\n```\n\n`appsettings.json` 配置文件中的变量将如下所示：\n\
+  \n*   `\"TimerFunctionCRON\": \"0 0 7 * * 1\"`\n\nCRON 变量也可以插入到 Azure 门户的 Azure\
+  \ Function 配置部分中，如图 2-13 所示。\n\n![](img/616843_1_En_2_Fig13_HTML.jpg)\n\n一个“添加或编辑应用程序设置”对话框的截图。它包含名称和值字段。名称显示为\
+  \ `timer function C R O N`，并已高亮显示。\n\n图 2-13\n\nAzure Function 配置中添加新变量的截图\n\n*\
+  \   转到 Azure Function 资源。\n*   转到左侧的“配置”部分。\n*   单击“新建应用程序设置”。\n*   输入 `TimerFunctionCRON`\
+  \ 作为名称。\n*   输入 `0 0 7 * * 1` 作为值。\n*   单击“确定”按钮。\n*   单击“保存”并确认。\n\n\n\n## 持久函数\n\
+  \n在 Azure 云无服务器服务中编写有状态函数，是通过持久函数（Azure Functions 的扩展）实现的。此扩展允许你定义具有状态的工作流。这可以通过编写一个名为编排器（orchestrator）的函数和一个有状态实体（stateful\
+  \ entity）来实现。它们可用于在多个实体之间拆分任务，以实现多线程处理。如果某个任务需要前一个任务的参数，它们还可以将结果从一个实体传递给另一个实体。在处理复杂流程时，持久函数尤为出色。\n\
+  \n要在 Visual Studio 2022 中创建 Azure 持久函数，请遵循以下步骤：\n\n*   打开 Visual Studio 2022 程序并创建一个新项目；搜索并选择\
+  \ Azure Functions 类型。\n\n*   输入项目名称、解决方案名称以及其他必要信息，然后点击“下一步”按钮。\n\n*   在附加信息中，选择\
+  \ .NET 8.0 独立版本，勾选使用 Azurite 的复选框，并为函数的触发器类型选择“持久函数编排”。\n\n*   点击“创建”按钮。\n\n清单 2-14\
+  \ 是默认模板的一个示例类。\n\n```\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.DurableTask;\nusing Microsoft.DurableTask.Client;\nusing Microsoft.Extensions.Logging;\n\
+  namespace DurableFunctionApp\n{\npublic static class Function1\n{\n[Function(nameof(Function1))]\n\
+  public static async Task> RunOrchestrator(\n[OrchestrationTrigger] TaskOrchestrationContext\
+  \ context)\n{\nILogger logger = context.CreateReplaySafeLogger (nameof(Function1));\n\
+  logger.LogInformation(\"Saying hello.\");\nvar outputs = new List();\noutputs.Add(await\
+  \ context.CallActivityAsync(nameof(SayHello), \"Tokyo\"));\noutputs.Add(await context.CallActivityAsync(nameof(SayHello),\
+  \ \"Seattle\"));\noutputs.Add(await context.CallActivityAsync(nameof(SayHello),\
+  \ \"London\"));\nreturn outputs;\n}\n[Function(nameof(SayHello))]\npublic static\
+  \ string SayHello([ActivityTrigger] string name, FunctionContext executionContext)\n\
+  {\nILogger logger = executionContext.GetLogger(\"SayHello\");\nlogger.LogInformation(\"\
+  Saying hello to {name}.\", name);\nreturn $\"Hello {name}!\";\n}\n[Function(\"Function1_HttpStart\"\
+  )]\npublic static async Task HttpStart(\n[HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req,\n[DurableClient] DurableTaskClient client,\n\
+  FunctionContext executionContext)\n{\nILogger logger = executionContext.GetLogger\
+  \ (\"Function1_HttpStart\");\nstring instanceId = await client.ScheduleNewOrchestrationInstanceAsync(\n\
+  nameof(Function1));\nlogger.LogInformation(\"Started orchestration with ID = '{instanceId}'.\"\
+  , instanceId);\nreturn client.CreateCheckStatusResponse(req, instanceId);\n}\n}\n\
+  }\n清单 2-14\n持久函数默认代码示例\n```\n\n这是 `DurableFunctionApp` 类的默认代码，用于在 Azure Functions\
+  \ 中创建函数链。在这个类中，定义了三个方法：\n\n*   `HttpStart` – 这是一个由 HTTP 请求触发的方法，负责启动函数编排器。\n\n*\
+  \   `RunOrchestrator` – 这是一个作为函数编排器的方法，协调链中其他函数的调用。\n\n*   `SayHello` – 这是一个由编排器触发的方法，返回一条问候消息。\n\
+  \n`ActivityTrigger` 是一个绑定属性，使你能够在持久函数中编写活动函数。活动函数是在工作流中执行特定任务的方法，例如调用 API、发送电子邮件或处理数据。编排器函数可以使用\
+  \ `TaskOrchestrationContext` 对象的 `CallActivityAsync` 方法来调用活动函数。`ActivityTrigger`\
+  \ 属性指定了活动函数的名称和输入参数的类型。输入参数可以从参数中检索。活动函数可以使用 `return` 语句向编排器函数提供响应。\n\n`TaskOrchestrationContext`\
+  \ 是 `Microsoft.DurableTask` 命名空间中的一个类，编排器使用它来执行诸如调度任务、持久计时器、等待外部事件以及获取当前编排的基本信息等操作。它是一个抽象类，为编排器执行各种操作提供了上下文对象。`TaskOrchestrationContext`\
+  \ 类定义在 `Microsoft.DurableTask.Abstractions.dll` 程序集中。\n\n`TaskOrchestrationContext`\
+  \ 类可用于获取当前的 UTC 编排时间、当前编排实例的唯一 ID，以及编排器当前是否正在重放之前的执行。它还可用于创建一个在设定日期和时间或指定延迟后过期的持久计时器。\n\
+  \n`TaskOrchestrationContext` 类提供了多种方法，包括 `CallActivityAsync`，它通过名称（第一个参数）和指定的输入值（第二个参数）异步调用一个活动。它还提供了\
+  \ `CallSubOrchestratorAsync`，用于执行一个命名的子编排器并返回结果。\n\n使用此类的一个示例如下：\n\n*   应用程序向 `HttpStart`\
+  \ 方法发送一个包含名称参数的 HTTP 请求，例如 [`https://myfunctionapp.azurewebsites.net/api/Function1_HttpStart`](https://myfunctionapp.azurewebsites.net/api/Function1_HttpStart)。\n\
+  \n*   `HttpStart` 方法将启动函数编排器 `RunOrchestrator`，并返回一组属性，其中包括唯一的实例 ID 和用于监控编排状态的 URL。\n\
+  \n*   函数编排器 `RunOrchestrator` 将使用字符串参数调用 `SayHello` 方法。\n\n*   `SayHello` 方法将返回一条包含给定名称的问候消息，例如“Hello,\
+  \ Tokyo!”。\n\n*   函数编排器 `RunOrchestrator` 将结束编排，并将结果返回给 `HttpStart` 方法。\n\n*   `HttpStart`\
+  \ 方法将返回一个包含编排对象的 HTTP 响应。\n\n返回的对象具有以下属性：\n\n*   `Id` – 正在运行的编排的唯一 GUID。\n\n*  \
+  \ `purgeHistoryDeleteUri` – 可用于删除编排历史的 URL。\n\n*   `sendEventPostUri` – 如果工作流需要，用于发送事件的\
+  \ URL。\n\n*   `statusQueryGetUri` – 用于检查当前编排状态的 URL。\n\n*   `terminatePostUri` –\
+  \ 可用于取消正在运行的编排及其任务的 URL。\n\n## 获取结果并检查状态\n\n将 `statusQueryGetUri` 返回对象属性中的 URL 复制并粘贴到浏览器中（如图\
+  \ 2-14 所示），将显示一个包含以下属性的新对象：\n\n*   `name` – 编排器的名称。\n\n*   `instanceId` – 特定实例运行的\
+  \ GUID。\n\n*   `runtimeStatus` – 编排器的状态。\n\n*   `input` – 包含传递给编排器的输入。\n\n*   `customStatus`\
+  \ – 如果提供了自定义状态，则包含该状态。例如，可以是当前正在进行的活动触发器的名称。\n\n*   `output` – 编排器完成时的输出。\n\n* \
+  \  `createdTime` – 编排的开始时间。\n\n*   `lastUpdatedTime` – 历史记录的最后更新时间。\n\n以下是 `runtimeStatus`\
+  \ 属性的可能值：\n\n![](img/616843_1_En_2_Fig14_HTML.jpg)\n\n本地主机网页的屏幕截图。它包含 14 行代码，包括名称、实例\
+  \ ID、运行时状态、输入、自定义状态、输出、创建时间和最后更新时间。\n\n图 2-14\n获取 Azure 函数的状态和结果\n\n*   `Pending`\
+  \ – 函数正在等待启动。\n\n*   `Running` – 函数正在积极执行。\n\n*   `Completed` – 函数已成功完成。\n\n*  \
+  \ `Failed` – 函数遇到错误或未处理的异常。\n\n*   `Canceled` – 函数已被用户或计时器过期取消。\n\n*   `Terminated`\
+  \ – 函数已被用户终止。\n\n\n\n## 持久函数 – 链式模式\n\n函数链式调用是指一系列函数按照特定顺序执行，将前一个函数的结果作为后一个函数的输入。这创建了一个方法调用序列，可以根据前一个函数的结果应用不同的操作。这在某些场景下至关重要。\n\
+  \n```\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.DurableTask;\nusing Microsoft.DurableTask.Client;\nusing Microsoft.Extensions.Logging;\n\
+  using Newtonsoft.Json;\nnamespace FunctionAppChaining\n{\npublic static class Function1\n\
+  {\n[Function(nameof(Function1))]\npublic static async Task> RunOrchestrator(\n[OrchestrationTrigger]\
+  \ TaskOrchestrationContext context)\n{\nIlogger logger = context.CreateReplaySafeLogger(nameof(Function1));\n\
+  logger.LogInformation(\"Starting Orchestrator...\");\nvar results = new List();\n\
+  var inputEntity = context.GetInput();\nvar entity = await context.CallActivityAsync(nameof(SavingDataToDb),\
+  \ inputEntity);\nresults.Add(await context.CallActivityAsync(nameof(SendingNotification),\
+  \ entity));\nreturn results;\n}\n[Function(nameof(SavingDataToDb))]\npublic static\
+  \ OrderEntity SavingDataToDb([ActivityTrigger] OrderEntity entity, FunctionContext\
+  \ executionContext)\n{\nIlogger logger = executionContext.GetLogger(nameof(SavingDataToDb));\n\
+  entity.Id = 1;\nreturn entity;\n}\n[Function(nameof(SendingNotification))]\npublic\
+  \ static string SendingNotification([ActivityTrigger] OrderEntity dbEntity, FunctionContext\
+  \ executionContext)\n{\nIlogger logger = executionContext.GetLogger(nameof(SendingNotification));\n\
+  return dbEntity.Id.ToString();\n}\n[Function(\"Function1_HttpStart\")]\npublic static\
+  \ async Task HttpStart(\n[HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"\
+  post\")] HttpRequestData req,\n[DurableClient] DurableTaskClient client,\nFunctionContext\
+  \ executionContext)\n{\nIlogger logger = executionContext.GetLogger (\"Function1_HttpStart\"\
+  );\nvar data = await req.ReadFromJsonAsync();\nstring instanceId = await client.ScheduleNewOrchestrationInstanceAsync(\n\
+  nameof(Function1), data);\nreturn client.CreateCheckStatusResponse(req, instanceId);\n\
+  }\n}\npublic class OrderEntity\n{\npublic int Id { get; set; }\npublic int Quantity\
+  \ { get; set; }\npublic string ProductName { get; set; }\npublic string UserGuid\
+  \ { get; set; }\n}\n}\n清单 2-15\n演示如何传递结果的代码\n```\n\n清单 2-15 中的代码是一个持久函数的示例，它模拟了一个工作流：先将数据添加到数据库，然后发送通知。首先，必须以\
+  \ JSON 格式在请求体中包含 Order 实体来请求 HttpStart 方法。Order 类具有简单的属性，如 Id、ProductName、Quantity\
+  \ 和 UserGuid。使用 `ReadFromJsonAsync<OrderEntity>()` 方法解析请求中的 JSON 数据后，该函数使用 `ScheduleNewOrchestrationInstanceAsync()`\
+  \ 调度一个新的编排实例。\n\n编排函数的名称为 Function1，传递给它的数据是反序列化后的订单实体。使用 `GetInput<OrderEntity>()`\
+  \ 方法，它读取参数并将其转换为正确的类。当使用 `CallActivityAsync<OrderEntity>()` 方法调用活动触发器时，它将模型作为第二个参数传递。提供的泛型类型将是该方法的输出。\n\
+  \n`SavingDataToDb` 模拟了在数据库中保存模型并添加 ID 属性的过程。第一个参数是我们的输入；它可以是一个字符串、整数，或者在本例中是一个类。然后，模型被发送到\
+  \ `SendingNotification` 活动方法，该方法模拟发送通知。最后，`HttpStart` 函数使用 `CreateCheckStatusResponse()`\
+  \ 方法，传入请求和实例 ID 来返回响应。\n\n为了测试此函数，可以使用清单 2-16 中的 PowerShell 脚本来请求它。\n\n```\n$uri\
+  \ = \"http://localhost:7166/api/Function1_HttpStart\"\n$body = @{\nProductName =\
+  \ \"Book\"\nQuantity = 1\nUserGuid = \"dbcb2026-e6f4-461d-b329-fde3fa4fcfd6\"\n\
+  }\n$response = Invoke-RestMethod -Method Post -Uri $uri-ContentType \"application/json\"\
+  \ -Body ($body | ConvertTo-Json)\n$response\n清单 2-16\n用于在 Azure 函数上发起请求的 PowerShell\
+  \ 脚本\n```\n\n该脚本包含以下变量：\n\n*   `$uri` – 应用程序的 URI\n*   `$body` – JSON 格式的订单类\n*\
+  \   `$response` – 包含来自 `Invoke-RestMethod` 的响应。\n\n此脚本准备数据和地址，然后使用 Method (Post)、Content-Type\
+  \ (application/json)、Uri (`$uri`) 和 Body (`$body`) 等参数调用服务器。在终端窗口（图 2-15）中，可以看到已执行方法的日志。它们显示了每个被调用的方法，并且可以追踪到这些方法按顺序被调用，并传递了正确的数据。\n\
+  \n![](img/616843_1_En_2_Fig15_HTML.jpg)\n\n一个命令行界面窗口的截图。它显示了包含函数执行的日志，包括编排启动、单个函数调用、将数据保存到数据库以及通知。每个日志都带有特定的时间戳和用于追踪的唯一标识符。\n\
+  \n图 2-15\n显示函数日志的终端截图\n\n\n\n## 持久函数 – 扇出/扇入模式\n\n当需要同时运行多个函数然后合并输出时，扇出/扇入模式就派上了用场。结果可以保存到存储帐户、通过电子邮件发送，或由函数通过\
+  \ URL 结果返回。扇出/扇入模式允许并行执行多个函数，这可以显著提高性能并减少执行时间。通过将工作负载分配到多个函数，该模式最大限度地提高了资源利用率，并确保有效利用可用计算能力。此外，该模式通过将大量数据拆分成更小的块、同时处理它们，然后合并结果，从而高效地处理大量数据。\n\
+  \n```\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.DurableTask;\nusing Microsoft.DurableTask.Client;\nusing Microsoft.Extensions.Logging;\n\
+  using Newtonsoft.Json;\nnamespace AzureAdveture_2_DurableFanoutFanin\n{\npublic\
+  \ static class Function\n{\n[Function(nameof(Function))]\npublic static async Task<List<string>>\
+  \ RunOrchestrator(\n[OrchestrationTrigger] TaskOrchestrationContext context)\n{\n\
+  Ilogger logger = context.CreateReplaySafeLogger(nameof(Function));\nvar orderModels\
+  \ = context.GetInput<List<OrderEntity>>();\nvar saveTasks = new List<Task<string>>();\n\
+  foreach (var order in orderModels)\n{\nsaveTasks.Add(context.CallActivityAsync<string>(nameof(SaveMultipleOrders),\
+  \ order));\n}\nawait Task.WhenAll(saveTasks);\nreturn saveTasks.Select(task => task.Result).ToList();\n\
+  }\n[Function(nameof(SaveMultipleOrders))]\npublic static string SaveMultipleOrders([ActivityTrigger]\
+  \ OrderEntity model, FunctionContext executionContext)\n{\nIlogger logger = executionContext.GetLogger(nameof\
+  \ (SaveMultipleOrders));\nmodel.Id = Guid.NewGuid().ToString();\nlogger.LogInformation($\"\
+  Saving order number: {model.Id}\");\nreturn model.Id;\n}\n[Function(\"Function_HttpStart\"\
+  )]\npublic static async Task<HttpResponseData> HttpStart(\n[HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req,\n[DurableClient] DurableTaskClient client,\n\
+  FunctionContext executionContext)\n{\nIlogger logger = executionContext.GetLogger\
+  \ (\"Function_HttpStart\");\nvar orders = req.ReadFromJsonAsync<List<OrderEntity>>();\n\
+  string instanceId = await client.ScheduleNewOrchestrationInstanceAsync(\nnameof(Function),\
+  \ orders);\nlogger.LogInformation(\"Started orchestration with ID = '{instanceId}'.\"\
+  , instanceId);\nreturn client.CreateCheckStatusResponse(req, instanceId);\n}\npublic\
+  \ class OrderEntity\n{\npublic string Id { get; set; }\npublic int Quantity { get;\
+  \ set; }\npublic string ProductName { get; set; }\npublic string UserGuid { get;\
+  \ set; }\n}\n}\n}\n清单 2-17\n扇出/扇入代码模式\n```\n\n清单 2-17 是一个持久函数代码，它也模拟了将订单保存到数据库的工作流。与前面的示例一样，我们在\
+  \ HttpStart 方法中从请求正文读取数据。然后启动编排。编排函数为每个订单运行“SaveMultipleOrders”方法，这是一个 ActivityTrigger\
+  \ 类型的函数。它们并行运行，其 promise 被添加到列表中。然后等待所有 promise 完成，直到它们将数据保存到数据库中。所有函数都将返回一个 GUID\
+  \ 字符串。然后它们都被读取并返回给主函数，并可由应用程序收集。\n\n为了测试此函数，可以使用清单 2-18 中的 PowerShell 脚本请求它。\n\n\
+  ```\n$uri = \"http://localhost:7166/api/Function1_HttpStart\"\n$body = @(\n@{\n\
+  ProductName = \"Book\"\nQuantity = 1\nUserGuid = \"dbcb2026-e6f4-461d-b329-fde3fa4fcfd6\"\
+  \n},\n@{\nProductName = \"Pen\"\nQuantity = 13\nUserGuid = \"2e98e4a2-42d4-45df-9c20-bea2aa5b2750\"\
+  \n},\n@{\nProductName = \"Notebook\"\nQuantity = 22\nUserGuid = \"f3fd9053-eb2c-490a-8b13-bc27485c9f1e\"\
+  \n}\n)\n$response = Invoke-RestMethod -Method Post -Uri $uri -ContentType \"application/json\"\
+  \ -Body ($body | ConvertTo-Json)\n$response\n清单 2-18\n用于调用 Azure 函数的 PowerShell\
+  \ 脚本\n```\n\n## 持久函数 – 监控模式\n\n当需要监控长时间运行的工作流的进度时，监控模式就派上了用场。它允许你跟踪工作流的不同阶段，并确保任务按时完成。此外，监控提供了关于工作流效率的宝贵反馈和见解，帮助你识别任何瓶颈或需要改进的领域。通过持续了解进度，你可以及时进行调整，以确保工作流成功完成。\n\
+  \n```\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.DurableTask;\nusing Microsoft.DurableTask.Client;\nusing Microsoft.Extensions.Logging;\n\
+  namespace AzureAdventure2_MonitoringPattern\n{\npublic static class Function1\n\
+  {\n[Function(nameof(Function1))]\npublic static async Task<string> RunOrchestrator(\n\
+  [OrchestrationTrigger] TaskOrchestrationContext context)\n{\nIlogger logger = context.CreateReplaySafeLogger(nameof(Function1));\n\
+  using var canncelationToken = new CancellationTokenSource();\nvar expiryTime = TimeSpan.FromMinutes(20);\n\
+  var expiryTask = context.CreateTimer(context.CurrentUtcDateTime.Add(expiryTime),\
+  \ canncelationToken.Token);\nvar resultTask = context.CallActivityAsync<string>\
+  \ (nameof(LongRunningTask), \"Inputs\");\nawait Task.WhenAny(resultTask, expiryTask);\n\
+  if (resultTask.IsCompletedSuccessfully)\n{\nreturn \"Task completed successfully\"\
+  ;\n}\nreturn \"Timeout!\";\n}\n[Function(nameof(LongRunningTask))]\npublic static\
+  \ string LongRunningTask([ActivityTrigger] string name, FunctionContext executionContext)\n\
+  {\nIlogger logger = executionContext.GetLogger(nameof (LongRunningTask));\nTask.Delay(TimeSpan.FromMinutes(1));\n\
+  return \"Completed\";\n}\n[Function(\"Function1_HttpStart\")]\npublic static async\
+  \ Task<HttpResponseData> HttpStart(\n[HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req,\n[DurableClient] DurableTaskClient client,\n\
+  FunctionContext executionContext)\n{\nIlogger logger = executionContext.GetLogger\
+  \ (\"Function1_HttpStart\");\nstring instanceId = await client.ScheduleNew OrchestrationInstanceAsync(\n\
+  nameof(Function1));\nlogger.LogInformation(\"Started orchestration with ID = '{instanceId}'.\"\
+  , instanceId);\nreturn client.CreateCheckStatusResponse(req, instanceId);\n}\n}\n\
+  }\n清单 2-19\n监控模式的代码\n```\n\n在清单 2-19 中，LongRunningTask 方法延迟一分钟以模拟工作负载。在 Function1\
+  \ 方法中，创建了 Cancellation token，然后创建了 Timer，最后调用了 LongRunningTask。Task.WhenAny 等待两个任务中哪一个先完成。然后，如果任务成功完成，则返回结果；否则，将返回“Timeout!”字符串。\n\
+  \n\n\n## 持久函数 – 人工交互模式\n\n当工作流依赖于与人类用户的交互时，人工交互模式就派上了用场。它允许程序暂停并等待用户输入，然后再进行下一步。这种模式可以通过结合使用计时器、事件和用户界面控件来实现。通过使用人工交互模式，程序可以有效地与用户交互，提供指令、收集输入并响应用户操作。\n\
+  \n```\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.DurableTask;\nusing Microsoft.DurableTask.Client;\nusing Microsoft.Extensions.Logging;\n\
+  using Newtonsoft.Json;\nnamespace AzureAdventure2_HumanInteraction\n{\npublic static\
+  \ class Function1\n{\n[Function(nameof(Function1))]\npublic static async Task RunOrchestrator(\n\
+  [OrchestrationTrigger] TaskOrchestrationContext context)\n{\nIlogger logger = context.CreateReplaySafeLogger\
+  \ (nameof(Function1));\nvar response = await context.WaitForExternalEvent (\"Approve\"\
+  );\nlogger.LogInformation($\"User Response: {JsonConvert.SerializeObject(response)}\"\
+  );\n// do other required actions, like calling other Activity Trigger to save the\
+  \ data into the database\n}\n[Function(\"Function1_HttpStart\")]\npublic static\
+  \ async Task HttpStart(\n[HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"\
+  post\")] HttpRequestData req,\n[DurableClient] DurableTaskClient client,\nFunctionContext\
+  \ executionContext)\n{\nIlogger logger = executionContext.GetLogger (\"Function1_HttpStart\"\
+  );\nstring instanceId = await client.ScheduleNew OrchestrationInstanceAsync(\nnameof(Function1));\n\
+  logger.LogInformation(\"Started orchestration with ID = '{instanceId}'.\", instanceId);\n\
+  return client.CreateCheckStatusResponse(req, instanceId);\n}\n}\npublic class EventResponse\n\
+  {\npublic bool IsApproved { get; set; }\npublic string Comments { get; set; }\n\
+  }\n}\n清单 2-20\n人工交互模式的代码\n```\n\n在清单 2-20 中，是一个如何使用 Azure 持久函数实现人工交互模式的示例。该代码由两个函数组成：一个是协调器函数，另一个是\
+  \ HTTP 触发器函数。\n\n名为 Function1 的协调器函数负责帮助组织流程的逻辑。它使用 `TaskOrchestrationContext` 参数来访问持久函数\
+  \ API。它做的第一件事是等待一个名为“Approve”的外部事件，该事件代表人工输入或其他应用程序。该外部事件由一个允许用户批准或拒绝请求的 Web 应用程序或移动应用程序发送。协调器函数将事件数据作为\
+  \ `EventResponse` 对象接收，该对象包含两个属性：`IsApproved` 和 `Comments`。然后，协调器函数记录用户响应，并可能执行其他操作，例如调用另一个活动函数将数据保存到数据库中。\n\
+  \n此代码演示了如何在无服务器环境中使用 Azure 持久函数实现人工交互模式。它展示了如何使用协调器触发器和持久客户端属性、如何等待外部事件以及如何处理事件数据。\n\
+  \n为了执行此示例，首先在 Visual Studio 中运行项目，然后运行清单 2-21 中的 PowerShell 脚本。\n\n```\n$uri = \"\
+  http://localhost:7039/runtime/webhooks/durabletask/instances/873f3ac035b2472eb78a9680c09a41b4/raiseEvent/Approve?code=a_rrOi9qAbO8wk-BKXohgFCbl0SwE7RYmJhobr6Xgs3tAzFug7_96g==\"\
+  \n$body = @{\nIsApproved = $true\nComments = \"Some Comments\"\n}\n$response = Invoke-RestMethod\
+  \ -Method Post -Uri $uri -ContentType \"application/json\" -Body ($body | ConvertTo-Json)\n\
+  $response\n清单 2-21\n用于与 Azure 函数交互的 PowerShell 脚本\n```\n\n该代码使用 POST 方法调用包含特定对象的\
+  \ URL。在图 2-16 的截图中，记录器显示了用户响应对象。该事件可以更改，可以是简单的字符串、整数或布尔值。\n\n![](img/616843_1_En_2_Fig16_HTML.jpg)\n\
+  \n一个命令行界面窗口的截图。它展示了函数的协调和执行过程，包括初始化、调度和编排、单个函数的执行以及用户响应。\n\n图 2-16\n\n显示运行 Azure\
+  \ 持久函数结果的终端截图\n\n\n\n## 缩放\n\nAzure Functions 的缩放是指根据函数应用接收的需求或负载，调整分配给它的资源量的过程。Azure\
+  \ Functions 的缩放可以是自动的，也可以是手动的，具体取决于函数应用的托管计划与配置。\n\n自动缩放意味着 Azure Functions 基础架构会根据导致应用函数激活的事件数量，动态地增加或减少函数主机的实例。例如，如果某个\
+  \ HTTP 请求触发了一项服务，缩放控制器会监控每秒的请求速率，并相应地横向扩展函数应用。同样，如果某个队列消息触发了一个函数，缩放控制器会监控队列长度，并横向扩展函数应用以更快地处理消息。\n\
+  \n手动缩放意味着开发人员或管理员指定在任何给定时间运行的函数主机实例数量。此选项适用于使用专用托管计划或应用服务环境 (ASE) 的函数应用。手动缩放可以更可控、更可预测地管理函数应用的性能和成本，但需要更多的管理和监控工作。\n\
+  \n一个基于 CPU 使用率的 Azure Functions 缩放示例如下：当函数应用使用消耗托管计划时，它会根据 CPU 和内存压力自动横向扩展。如果某个函数应用因密集计算而导致\
+  \ CPU 使用率激增，缩放控制器将添加更多函数主机实例来分散负载并维持最佳性能。\n\n一个基于每秒请求数进行 Azure Functions 缩放的示例如下：当函数应用因高流量而收到大量\
+  \ HTTP 请求时，它会根据每秒事件数自动横向扩展。为了处理这些请求并防止延迟或超时，缩放控制器将创建更多函数主机实例。在图 2-17 中，图表展示了实施自动缩放配置后会发生什么；函数将添加更多实例来处理流量。\n\
+  \n![](img/616843_1_En_2_Fig17_HTML.jpg)\n\n一个图表，展示了 Azure 函数实例 1 如何向不同的 Azure 函数添加实例。\n\
+  \n图 2-17\n增加 Azure 函数实例示意图\n\n要使用 Azure 门户添加规则，可以按照以下步骤操作：\n\n![](img/616843_1_En_2_Fig19_HTML.jpg)\n\
+  \n一个页面截图。其中包含选定的自定义自动缩放，包括自动缩放设置名称、资源组、实例计数、删除警告、缩放模式、规则、实例限制和计划。\n\n图 2-19\n自定义自动缩放\n\
+  \n![](img/616843_1_En_2_Fig18_HTML.jpg)\n\n一个缩放页面截图。其中包含横向扩展方法，包括手动和基于规则的选项。基于规则的选项被高亮显示。其中包含文本，内容为：应用服务提供了多种功能，帮助应用程序在缩放需求变化时发挥最佳性能。\n\
+  \n图 2-18\n基于规则的缩放选项\n\n*   转到你的 Azure 函数，进入“横向扩展 (应用服务计划)”，并勾选“基于规则”选项，如图 2-18 所示。\n\
+  \n在下一个站点上，选择“自定义自动缩放”，你应该会看到图 2-19 所示的内容。点击“添加规则”，你应该会看到一个带有配置选项的侧面板；你可以像图 2-20\
+  \ 那样设置值。选择“标准指标”作为指标命名空间，选择“CPU 百分比”作为指标名称；在“运算符”字段中，选择“大于”，并将阈值设置为 70，持续时间设置为 10\
+  \ 分钟，增加计数设置为 1，时间聚合统计信息设置为“平均值”。\n\n![](img/616843_1_En_2_Fig20_HTML.jpg)\n\n一个缩放规则窗口的截图。其中包括指标源、资源类型、资源、指标命名空间、指标名称、维度名称、运算符、维度值、CPU\
+  \ 百分比、运算符、持续时间、时间粒度以及操作。它有一个呈下降趋势的折线图。\n\n图 2-20\n用于增加实例的缩放规则\n\n要减少实例数量，请添加另一条规则，但将“操作”字段设置为“减少计数”，如图\
+  \ 2-21 所示。\n\n![](img/616843_1_En_2_Fig21_HTML.jpg)\n\n一个操作对话框的截图。其中包括以下字段：操作、冷却时间（分钟）和实例计数。\n\
+  \n图 2-21\n将实例减少 1 个\n\n如果你更喜欢使用命令行，可以通过 Azure CLI 设置自动缩放规则，如清单 2-22 所示。\n\n```\n\
+  az monitor autoscale create –-resource azure-function-1 -–resource-group Azure-Function-1\
+  \ --name CPUAutoScale --count 1 --min-count 1 --max-count 10\naz monitor autoscale\
+  \ rule create -g Azure-Function-1 --autoscale-name CPUAutoScale --scale out 1 --condition\
+  \ \"Percentage CPU > 70 avg 5m\"\naz monitor autoscale rule create -g Azure-Function-1\
+  \ --autoscale-name CPUAutoScale --scale in 1 --condition \"Percentage CPU < 30 avg\
+  \ 1m\"\n清单 2-22\n用于创建配置的 CLI 命令\n```\n\n这些命令为具有指定 ID 的资源创建了一个自动缩放设置。该设置的名称为 CPUAutoScale，并指定该资源默认应有一个实例。横向扩展或缩减的条件基于五分钟平均\
+  \ CPU 使用率的百分比。“min-count”参数用于设置最小值。“max-count”参数用于设置资源可以拥有的最大实例数量。在此示例中，我们可以拥有 1\
+  \ 到 10 个实例。\n\n同样的自动缩放规则也可以通过清单 2-23 中的 Bicep 来应用。\n\n```\nresource myFunction 'Microsoft.Web/sites@2022-09-01'\
+  \ = {\nname: 'myFunction'\nlocation: resourceGroup().location\nkind: 'functionapp'\n\
+  properties: {\nserverFarmId: plan.id\nsiteConfig: {\nappSettings: [\n{\nname: 'FUNCTIONS_WORKER_RUNTIME'\n\
+  value: 'dotnet'\n}\n]\n}\n}\n}\nresource autoscalRule 'Microsoft.Insights/autoscalesettings@2022-10-01'\
+  \ = {\nname: 'CPUAutoScale'\nlocation: resourceGroup().location\nproperties: {\n\
+  profiles: [\n{\nname: 'defaultProfile'\ncapacity: {\nminimum: '1'\nmaximum: '10'\n\
+  default: '10'\n}\nrules: [\n{\nmetricTrigger: {\nmetricName: 'Percentage CPU'\n\
+  metricResourceUri: myFunction.id\ntimeGrain: 'PT1M'\nstatistic: 'Average'\ntimeWindow:\
+  \ 'PT5M'\ntimeAggregation: 'Average'\noperator: 'GreaterThan'\nthreshold: 70\n}\n\
+  scaleAction: {\ndirection: 'Increase'\ntype: 'ChangeCount'\nvalue: '1'\ncooldown:\
+  \ 'PT1M'\n}\n}\n]\n}\n]\n}\n}\n清单 2-23\n包含自动缩放规则的 Bicep\n```\n\n清单 2-24 中的代码展示了一个使用\
+  \ Azure CLI 为 Azure 函数创建自动缩放的示例命令。该命令创建了一条自动缩放规则，当过去五分钟内的请求总数超过 100 时，将实例数量横向扩展一个；当请求数低于\
+  \ 50 时，则横向缩减一个。该命令还将最大实例数设置为 10，最小实例数设置为 1。该命令假定资源组、函数应用和存储账户已经创建好。\n\n```\naz monitor\
+  \ autoscale create --resource-group Azure-Function-1 --name RequestsAutoscale --resource-type\
+  \ Microsoft.Web/sites --resource azure-function-1 --min-count 1 --max-count 10\n\
+  az monitor autoscale rule create --resource-group Azure-Function-1 --autoscale-name\
+  \ RequestsAutoscale --scale out 1 --cooldown 1 --condition \"requests > 100 avg\
+  \ 5m\"\naz monitor autoscale rule create --resource-group Azure-Function-1 --autoscale-name\
+  \ RequestsAutoscale --scale in 1 --cooldown 1 --condition \"requests < 50 avg 5m\"\
+  \n清单 2-24\n用于创建自动缩放规则的 Azure CLI 命令\n```\n\n\n\n清单 2-25 中的 bicep 文件创建了相同的规则。\n\n\
+  ```\nresource azureFunction 'Microsoft.Web/sites@2022-09-01' = {\nname: 'azureFunction'\n\
+  location: resourceGroup().location\nproperties: {\nserverFarmId: plan.id\n}\n}\n\
+  resource RequestsAutoscale 'Microsoft.Insights/autoscalesettings@2022-10-01' = {\n\
+  name: 'RequestsAutoscale'\nlocation: resourceGroup().location\nproperties: {\nprofiles:\
+  \ [\n{\nname: 'Default'\ncapacity: {\nminimum: '1'\nmaximum: '10'\ndefault: '1'\n\
+  }\nrules: [\n{\nmetricTrigger: {\nmetricName: 'Requests'\nmetricResourceUri: azureFunction.id\n\
+  timeGrain: 'PT1M'\nstatistic: 'Average'\ntimeWindow: 'PT5M'\ntimeAggregation: 'Average'\n\
+  operator: 'GreaterThan'\nthreshold: 100\n}\nscaleAction: {\ndirection: 'Increase'\n\
+  type: 'ChangeCount'\nvalue: '1'\ncooldown: 'PT1M'\n}\n}\n{\nmetricTrigger: {\nmetricName:\
+  \ 'Requests'\nmetricResourceUri: azureFunction.id\ntimeGrain: 'PT1M'\nstatistic:\
+  \ 'Average'\ntimeWindow: 'PT5M'\ntimeAggregation: 'Average'\noperator: 'LessThan'\n\
+  threshold: 50\n}\nscaleAction: {\ndirection: 'Decrease'\ntype: 'ChangeCount'\nvalue:\
+  \ '1'\ncooldown: 'PT1M'\n}\n}\n]\n}\n]\n}\n}\n清单 2-25\n包含自动缩放规则的 Bicep 文件\n```\n\
+  \n## 始终开启功能\n\nAzure Functions 中的“始终开启”功能在维持最佳性能方面起着至关重要的作用。Azure Function 应用程序资源将在\
+  \ 20 分钟后释放。它会 ping Azure Function 以使其保持活动状态。启用“始终开启”后，函数应用将持续运行，确保它始终准备好响应传入请求，即使在低流量期间也是如此。这消除了在需求突然增加时扩展实例的任何潜在延迟。通过保持函数应用处于热状态，“始终开启”功能显著减少了延迟，并确保了用户的无缝体验。\n\
+  \n“始终开启”功能只能在专用应用服务计划（基本、标准和高级层）上启用。此功能在消耗计划上不可用。图 2-22 中的截图展示了如何更改应用服务计划。要在 Azure\
+  \ Function 资源上更改它，可以按照以下步骤操作：\n\n![](img/616843_1_En_2_Fig22_HTML.jpg)\n\n更改应用服务计划对话框的截图。它列出了应用服务计划和目标计划详细信息下的选项，包括计划类型、应用服务计划、资源组、区域和定价层。\n\
+  \n图 2-22\n\n更改 Azure Function 的应用服务计划的截图\n\n*   转到 Azure Function。\n*   找到并单击“更改应用服务计划”。\n\
+  *   从“计划类型”选项中选择“函数高级版”。\n*   如有需要，更改名称；否则将是一个随机字符串。\n*   根据应用程序的需求和要求更改“定价层”。\n\
+  \n可以通过几种不同的方式在 Azure Function 上启用具有合适应用服务计划的功能。\n\n可以通过清单 2-26 中的 Azure CLI 启用它。\n\
+  \n```\naz functionapp config set -g Function1ResourceGroup -n Function1 --always-on\
+  \ true\n清单 2-26\n通过 Powershell 命令启用始终开启功能的命令\n```\n\n要通过 Bicep 文件启用它，请在 siteConfig\
+  \ 部分插入一个值为 true 的 alwaysOn 属性并将其设置为 true，如清单 2-27 中的代码片段所示。\n\n```\nresource functionApp\
+  \ 'Microsoft.Web/sites@2022-09-01' = {\nname: functionAppName\nlocation: location\n\
+  kind: 'functionapp'\nidentity: {\ntype: 'SystemAssigned'\n}\nproperties: {\nserverFarmId:\
+  \ hostingPlan.id\nsiteConfig: {\nalwaysOn: true\n}\n// 为清晰起见，其余代码已省略\n}\n}\n清单 2-27\n\
+  启用了“始终开启”功能的 Bicep 脚本\n```\n\n要通过 Azure 门户函数配置启用“始终开启”，如图 2-23 所示，请按照以下步骤操作：\n\n\
+  ![](img/616843_1_En_2_Fig23_HTML.jpg)\n\n页面截图。它列出了常规设置下的选项，包括堆栈和平台设置。堆栈包括堆栈和 .NET\
+  \ 版本。平台设置包括平台、管道版本、FTP 状态、HTTP 版本、WebSocket 和始终开启。\n\n图 2-23\n\n在 Azure Function\
+  \ 上启用“始终开启”功能的截图\n\n*   转到你的 Azure Function。\n*   在左侧搜索并单击“配置”部分。\n*   搜索“常规设置”选项卡并选择它。\n\
+  *   在“始终开启”选项旁边的单选框中，选择“开启”选项，如图所示。\n\n## 身份验证\n\n你可以使用各种身份验证方法来保护你的函数并控制谁可以访问它们。Azure\
+  \ Functions 中一些内置的身份验证类型如下：\n\n*   **匿名** – 无需身份验证。任何人都可以调用你的函数。\n*   **管理员** –\
+  \ 在这种情况下，调用你的函数或同一函数应用中的任何其他函数都需要一个主密钥。你可以像查看函数密钥一样查看这些密钥。\n*   **函数** – 此身份验证类型需要一个函数密钥才能访问该函数。函数密钥特定于单个函数，并且可以独立管理。\n\
+  \n要使用内置密钥进行身份验证，请按照以下步骤操作：\n\n![](img/616843_1_En_2_Fig24_HTML.jpg)\n\n窗口截图。它列出了新主机密钥下的选项，包括名称和值对应的系统密钥，以及名称及其对应值的主机密钥。\n\
+  \n图 2-24\n\nAzure Function 的主机密钥列表\n\n*   通过门户转到你的 Azure Function 资源。\n*   在左侧，选择“应用密钥”部分。\n\
+  *   将你的密钥复制到你的请求中（如图 2-24 所示）。\n*   在请求 URL 的末尾包含一个参数，`?code={key}`，其中 `{key}` 占位符被替换为密钥中的值。\n\
+  \n\n\n### 通过 Azure 门户进行身份验证\n\n为了通过 Azure 门户设置身份验证，你必须：\n\n*   在门户中转到你的函数应用，然后在“设置”下选择“身份验证/授权”。\n\
+  \n    ![](img/616843_1_En_2_Fig25_HTML.jpg)\n\n    窗口截图。其中包含一个类似人物的图标，以及文字“选择标识提供者来管理应用程序的用户标识和身份验证流程”，并且“添加标识提供者”选项被高亮显示。\n\
+  \n    图 2-25\n\n    Azure 函数的身份验证\n\n![](img/616843_1_En_2_Fig26_HTML.jpg)\n\n“添加标识提供者”对话框的截图。它列出了“基本信息”下的选项，其中包括标识提供者，有\
+  \ Microsoft、Apple 和 Facebook。\n\n图 2-26\n\n选择标识提供者\n\n*   单击“添加标识提供者”，然后从列表中选择一个标识提供者，如图\
+  \ 2-25 和 2-26 所示。\n\n![](img/616843_1_En_2_Fig27_HTML.jpg)\n\n“添加标识提供者”对话框的截图。它列出了“基本信息”下的选项，包括标识提供者、租户类型、应用注册（包含类型、名称和受支持的帐户类型），以及应用服务身份验证设置（包含限制访问和未经身份验证的请求）。\n\
+  \n图 2-27\n\n配置标识提供者设置\n\n*   配置标识提供者设置，例如客户端 ID、客户端密码、允许的令牌受众等，如图 2-27 所示。\n\n![](img/616843_1_En_2_Fig28_HTML.jpg)\n\
+  \n“Azure 函数 2 身份验证”对话框的截图。它列出了“身份验证”下的选项，包括应用服务身份验证、限制访问、未经授权的请求、令牌存储和标识提供者。标识提供者包括应用\
+  \ ID、了解详细信息、编辑和删除选项。\n\n图 2-28\n\n已配置的 Azure 函数身份验证\n\n*   （可选）启用其他设置，例如令牌存储、未经身份验证的请求处理等。\n\
+  \n*   保存更改并重启你的函数应用。结果应在右上角显示一条通知，如图 2-28 所示。\n\n要在 C# 代码中访问用户令牌，你可以使用 `HttpRequestData`\
+  \ 类的 `Identities` 属性。它将返回一个 `ClaimIdentity` 列表对象，其中包含有关已验证用户的信息，例如姓名、租户、电子邮件以及许多其他声明。清单\
+  \ 2-28 展示了如何使用内置属性和自定义属性从 `Identity` 类读取属性。需要注意的是，在 localhost 测试期间，声明可能为空。\n\n```\n\
+  [Function(\"Function1\")]\npublic HttpResponseData Run([HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req)\n{\nvar identityName = req.Identities.FirstOrDefault().Name;\n\
+  var email = req.Identities.FirstOrDefault().FindFirst(\"Email\");\nreturn req.CreateResponse(HttpStatusCode.OK);\n\
+  }\n清单 2-28\n在独立函数中读取标识\n```\n\n## 创建中间件\n\n你可以创建一个中间件函数，作为其他函数的代理。中间件函数是一个普通的 HTTP\
+  \ 触发函数，它接收请求，执行一些逻辑，然后使用 HTTP 客户端将请求转发给另一个函数。\n\n使用中间件的示例场景包括：\n\n*   自定义身份验证\n\
+  *   修改传入或传出的消息\n*   验证数据\n*   附加日志记录\n\n清单 2-29 是一个用于 Azure Functions 的自定义中间件示例。该代码使用了\
+  \ `Microsoft.Azure.Functions.Worker` 命名空间，其中包含 .NET 辅助角色的类型和接口。它还使用了 `Microsoft.Azure.Functions.Worker.Http`\
+  \ 命名空间，其中包含用于处理 HTTP 触发器和绑定的类型和接口。该代码定义了一个名为 `CustomMiddleware` 的类，该类引用了 `IFunctionsWorkerMiddleware`\
+  \ 接口。它要求该类实现一个名为 `Invoke` 的方法，该方法接受两个参数：一个 `FunctionContext` 对象和一个 `FunctionExecutionDelegate`\
+  \ 对象。`FunctionContext` 对象提供对函数应用配置、绑定、记录器和其他服务的访问。`FunctionExecutionDelegate` 对象表示管道中的下一个中间件或函数。\n\
+  \n`Invoke` 方法执行多项任务来操作 HTTP 请求和响应。首先，它使用 `BindingContext` 对象的 `BindingData` 属性从请求路径中读取一个参数。该代码使用\
+  \ `TryGetValue` 方法查找 `name` 参数的值并将其存储在名为 `name` 的变量中。然后，它使用 `FunctionContext` 对象上的\
+  \ `GetHttpRequestDataAsync` 扩展方法获取 `HttpRequestData` 对象的实例。此对象表示 HTTP 请求和响应数据，例如标头、正文、查询、状态代码等。`HttpRequestData`\
+  \ 类与 HTTP 触发器 Azure 函数中使用的类相同。然后，该代码使用 `HttpRequestData` 对象的 `Headers` 属性从请求中获取特定标头。HTTP\
+  \ 标头在此属性中由一组键值对表示。该代码使用 `FirstOrDefault` 方法获取键为“Authorization”的标头，并将其存储在名为 `authorizationHeader`\
+  \ 的变量中。然后，它使用 `HttpRequestData` 对象上的 `ReadAsStringAsync` 方法获取请求的正文。此函数将请求正文的内容作为字符串返回。该代码将此字符串存储在名为\
+  \ `body` 的变量中。\n\n然后，该代码使用 `HttpRequestData` 对象的 `Query` 属性从请求的查询字符串中获取一些参数。此属性是\
+  \ `QueryCollection` 的一个实例，它是一个表示查询参数的键值对集合。该代码使用 `GetValues` 方法获取与键 `id` 关联的所有值，并将其分配给名为\
+  \ `id1` 的变量。接下来，它使用 `FunctionContext` 对象的 `Identities` 属性从请求的标识中获取一些声明。这是一个 `ClaimsIdentity`\
+  \ 类类型对象的集合，表示与请求关联的标识。该代码使用 `FirstOrDefault` 方法获取第一个标识，然后获取其 `NameClaimType` 属性，该属性返回一个表示名称声明的声明类型的字符串。该代码将此字符串存储在名为\
+  \ `name2` 的变量中。最后，它使用 `FunctionExecutionDelegate` 对象的 `Invoke` 方法，并将 `FunctionContext`\
+  \ 对象作为参数传递，以调用管道中的中间件或函数。\n\n```\nusing Microsoft.Azure.Functions.Worker;\nusing\
+  \ Microsoft.Azure.Functions.Worker.Http;\nusing Microsoft.Azure.Functions.Worker.Middleware;\n\
+  namespace AzureAdventure_Middleware\n{\npublic class CustomMiddleware : IFunctionsWorkerMiddleware\n\
+  {\npublic async Task Invoke(FunctionContext context, FunctionExecutionDelegate next)\n\
+  {\ncontext.BindingContext.BindingData.TryGetValue(\"name\", out var name);\nvar\
+  \ data = await context.GetHttpRequestDataAsync();\n// 获取标头\nvar header = data.Headers.FirstOrDefault(h\
+  \ => h.Key.Equals(\"Authorization\"));\n// 获取正文\nvar body = await data.ReadAsStringAsync();\n\
+  // 从查询中获取参数\nvar id1 = data.Query.GetValues(\"id\");\n// 获取声明\nvar name2 = data.Identities.FirstOrDefault()?.NameClaimType;\n\
+  await next.Invoke(context);\n}\n}\n}\n清单 2-29\n一个自定义中间件\n```\n\n\n\n## Azure Function\
+  \ 门户概述\n\n部署 Bicep 文件后，会创建一些资源。现在我们将仔细查看 Azure Function 资源，了解有哪些选项以及可以通过 Azure 门户执行哪些操作。\n\
+  \n图 2-29 是 Azure Function 管理视图的截图。其中包含一些有用的信息，例如状态（正在运行或已停止）、函数地址 URL（可通过该地址请求函数）、标签以及当前使用的应用服务计划。左侧有一个侧边菜单。本书将深入介绍以下部分内容：\n\
+  \n![](img/616843_1_En_2_Fig29_HTML.jpg)\n\nAzure Function 2 对话框的截图。它列出了概览下的选项以及基本信息，包括资源组、状态、运行中、位置、西欧、订阅、订阅\
+  \ ID、标签和函数。\n\n图 2-29\n\nAzure 站点上函数应用的截图\n\n*   **访问控制 (IAM)** – 授予其他用户或资源对当前应用程序的访问权限。\n\
+  *   **标签** – 用于对具有相同用途或属于同一部门的资源进行分组或查找。\n*   **活动日志** – 资源变更的历史记录。\n*   **部署槽位**\
+  \ – 当前应用程序所有相关槽位的列表。通常至少有两个槽位：**暂存槽位**和**生产槽位**。当应用程序准备就绪并部署后，可以将其与暂存槽位交换到生产槽位，并且不会出现服务不可用的情况。\n\
+  *   **配置** – 在此部分，可以插入环境变量，并选择应用程序的语言和版本。\n*   **身份验证** – 如果需要，可以使用内置的身份验证来保护应用程序。\n\
+  *   **Application Insights** – 在此部分，可以配置额外的日志记录。\n*   **网络** – 如果解决方案需要，所有资源都可以通过内部虚拟网络进行连接。\n\
+  *   **标识** – 可以激活此功能，以允许其他应用程序仅使用托管标识（无需机密）连接到该资源。它将在 Azure Active Directory 中创建一个应用程序，其他资源可以使用它进行授权。\n\
+  *   **高级工具** – 提供对 Kudu 的访问权限，Kudu 是一个强大的工具，用于处理环境变量、命令控制台、访问应用程序文件以及许多其他选项。\n*\
+  \   **CORS** – 允许限制可以访问应用程序的地址。\n*   **日志** – 所有日志都应在此处可用，并且可以配置为保存在存储帐户中。\n\n##\
+  \ 标签\n\nAzure 标签是一项功能，允许用户为其 Azure 资源（例如资源组、Azure Functions、存储帐户、Web 应用和数据库）分配元数据。更多支持的资源可以在\
+  \ Microsoft 网站上找到。并非所有资源都能使用标签。标签可用于多种目的，例如按类别组织资源、跟踪成本、强制执行策略以及自动化任务。\n\n业务用户可以使用\
+  \ Azure 标签按业务部门、项目、环境或任何对其组织有意义的其他标准对资源进行分组。这样，他们可以轻松筛选和报告与其目标相关的资源。例如，业务用户可以使用其所属客户的名称、所处的开发生命周期阶段或分配到的预算来标记资源。通过使用标签，业务用户可以更好地了解和控制其\
+  \ Azure 资源，并优化支出。\n\n管理员可以使用 Azure 标签对其 Azure 资源强制执行策略和治理。例如，管理员可以创建一项策略，要求所有资源都包含一个带有所有者姓名和联系信息的标签。这样，他们可以确保资源的问责制和合规性。管理员还可以使用标签根据特定条件自动执行任务，例如备份、恢复或删除资源。例如，管理员可以创建一个带有资源过期日期的标签，并使用它来触发一个工作流，当日期到达时删除该资源。\n\
+  \n开发人员可以使用 Azure 标签来简化其开发和测试流程。例如，开发人员可以使用其正在运行的代码版本或正在处理的功能来标记资源。这样，他们可以轻松识别和隔离其任务所需的资源。开发人员还可以使用标签将其\
+  \ Azure 资源与其他工具和服务（例如源代码管理、持续集成或监控）集成。\n\n要添加、编辑或删除任何类型资源的标签，请转到“标签”部分；标签是一个键值对集合。图\
+  \ 2-30 显示了资源组的标签。它们易于管理。标签本身不会自动应用于其下的资源。要强制为其他资源创建标签，可以使用策略来实现。\n\n![](img/616843_1_En_2_Fig30_HTML.jpg)\n\
+  \nAzure Function 1 对话框的截图。它列出了标签下的选项，包括部门名称及其对应的“我的 IT 部门”值。\n\n图 2-30\n\nAzure\
+  \ Function 的标签\n\n## 资源组 – 资源可视化工具\n\nAzure 资源可视化工具是一个允许您查看 Azure 虚拟网络中的资源及其之间关系的工具。\n\
+  \n要使用 Azure 资源可视化工具，您需要转到要可视化的资源组。然后，您可以单击“监控”部分下的“资源可视化工具”。您将看到一个图表，其中显示了同一资源组中的所有资源。您还可以将图表下载为\
+  \ svg 格式的可编辑图像文件，或将其导出为 png 文件。该图表可能有助于您更好地了解您的云资源及其配置方式，例如 IP 地址、网络安全规则和路由表。图 2-31\
+  \ 显示了资源组下此类可视化工具的示例。\n\n![](img/616843_1_En_2_Fig31_HTML.jpg)\n\nAzure Function\
+  \ 1 对话框的截图。它列出了资源可视化工具下的选项，包括 sa2azurefunction2 存储帐户、azurefunction2 应用服务和 test123123123321312\
+  \ 应用服务，以及其对应的应用服务计划。\n\n图 2-31\n\n资源可视化工具截图\n\n\n\n## 托管计划层级\n\n要在 Azure 上运行无服务器代码函数，需要为函数应用选择一个托管计划，该计划需满足解决方案的需求。所有托管计划都具有不同的功能和配置。Azure\
+  \ Functions 提供三种不同的托管计划：消耗计划、高级计划和专用计划。\n\n消耗计划是 Azure Functions 的默认托管计划。当函数具有不可预测或偶发性的需求，并且希望优化成本时，消耗计划是理想选择。消耗计划存在一些限制，例如每次函数调用的最长执行时间为十分钟，并且不支持虚拟网络连接。\n\
+  \n高级计划是消耗计划的增强版本，可提供更好的性能和更多功能。它允许您在预热的实例上运行函数，从而消除空闲期后的冷启动延迟。它还支持更大、性能更强的实例、更长的执行时间（保证时间长达\
+  \ 60 分钟，且不受限制）以及虚拟网络连接。高级计划适用于函数持续或频繁运行、需要更多 CPU 或内存选项，或需要消耗计划中不可用的高级功能的场景。\n\n\
+  专用计划类似于用于托管 Web 应用和其他 App Service 应用的 App Service 计划。无论函数是否在运行，您都需要为分配给 App Service\
+  \ 计划的计算资源付费。当函数具有无法使用 Durable Functions 实现的长时间运行或复杂工作流，或者需要完全控制函数应用的缩放和配置时，建议使用专用计划。\n\
+  \n无论选择哪种计划层级，始终可以在单个应用服务订阅上托管多个 Azure Functions。如果微服务有许多 Azure Functions，并且它们应连接到虚拟网络，那么将它们放在一个服务计划中是一个很好的做法。\n\
+  \n## 总结\n\n在本章中，您学习了什么是 Azure Function；如何编程简单的触发器，包括 HTTP 和计时器；如何从客户端 POST 和响应中读取属性；以及什么是自动缩放以及如何使用它来防止可用性丢失。出于各种原因（例如额外的身份验证），创建中间件也很重要。我们提到了身份验证主题、Durable\
+  \ Functions 和模式以及如何使用它们。本章还展示了 Azure 中每个资源的一些功能，例如标签，或者对它们进行了简要描述（未提供示例）。在下一章中，我将介绍\
+  \ Application Insights 以及如何使用它们来记录或搜索问题。\n\n"
+- '# 3. Application Insights
+
+
+  用于 Azure Functions 的 Application Insights 是一项功能，可为云中 Azure Function 的性能和错误提供监控功能。Application
+  Insights 从函数收集所有数据，例如日志、指标、跟踪和事件。
+
+
+  该服务提供了分析和诊断与应用程序性能、可靠性和质量相关的问题所需的工具。例如，如果最终用户提交了与应用程序性能下降或用户体验不佳相关的工单，技术团队将能够使用
+  Application Insights 跟踪端到端事务日志、了解用户流程，并轻松进行故障排除和确定根本原因。Application Insights 具有许多功能，可以显示应用程序地图、实时指标、事务搜索、警报、日志、工作簿、用户流程、会话等。
+
+
+  ## 部署 Application Insights
+
+
+  在继续将 Application Insights 与应用程序集成之前，我们必须将资源部署到 Azure。为此，我们可以使用清单 3-1 中的 Bicep 脚本。
+
+
+  ```
+
+  param appName string = ''azure-function-2''
+
+  param location string = resourceGroup().location
+
+  var functionAppName = appName
+
+  var hostingPlanName = appName
+
+  resource hostingPlan ''Microsoft.Web/serverfarms@2022-09-01'' = {
+
+  name: hostingPlanName
+
+  location: location
+
+  sku: {
+
+  name: ''Y1''
+
+  tier: ''Dynamic''
+
+  }
+
+  properties: {}
+
+  }
+
+  resource workspace ''Microsoft.OperationalInsights/workspaces@2022-10-01'' = {
+
+  location: location
+
+  name: ''workspace-${appName}''
+
+  }
+
+  resource applicationInsights ''Microsoft.Insights/components@2020-02-02'' = {
+
+  name: ''application-insights-${appName}''
+
+  location: location
+
+  kind: ''web''
+
+  properties: {
+
+  WorkspaceResourceId: workspace.id
+
+  Application_Type: ''web''
+
+  }
+
+  }
+
+  resource functionApp ''Microsoft.Web/sites@2022-09-01'' = {
+
+  name: functionAppName
+
+  location: location
+
+  kind: ''functionapp''
+
+  identity: {
+
+  type: ''SystemAssigned''
+
+  }
+
+  properties: {
+
+  serverFarmId: hostingPlan.id
+
+  siteConfig: {
+
+  appSettings: [
+
+  {
+
+  name: ''APPINSIGHTS_INSTRUMENTATIONKEY''
+
+  value: applicationInsights.properties.InstrumentationKey
+
+  }
+
+  {
+
+  name: ''APPLICATIONINSIGHTS_CONNECTION_STRING''
+
+  value: ''InstrumentationKey=${applicationInsightsInstrumentationKey}''
+
+  {
+
+  name: ''ApplicationInsightsAgent_EXTENSION_VERSION''
+
+  value: ''~2''
+
+  }
+
+  {
+
+  name: ''FUNCTIONS_EXTENSION_VERSION''
+
+  value: ''~4''
+
+  }
+
+  {
+
+  name: ''FUNCTIONS_WORKER_RUNTIME''
+
+  value: ''dotnet-isolated''
+
+  }
+
+  ]
+
+  ftpsState: ''FtpsOnly''
+
+  minTlsVersion: ''1.2''
+
+  }
+
+  httpsOnly: true
+
+  }
+
+  }
+
+  清单 3-1
+
+  包含 Azure Function 和 Application Insights 的 Bicep 脚本
+
+  ```
+
+
+  您可以将 `appName` 变量更改为您选择的名称，保存它，然后使用相同的命令进行部署。执行命令后，资源组中将提供以下资源：
+
+
+  *   Application Insights
+
+
+  *   工作区
+
+
+  变量 `workspace` 定义了一个新的工作区资源类型。它是一个容器，用于存储由不同 Application Insights 实例收集的数据。借助此解决方案，即使有多个
+  Application Insights，也可以在一个单一工作区中查看来自不同应用程序的所有数据。
+
+
+  下一步是创建 Application Insights 并将其分配给变量 `applicationInsight`。在属性中，我们提供所需的参数，例如名称和位置。我们还提供了一个工作区标识符，所有应用程序日志最终将发送到该工作区。然后，您可以使用
+  Application Insights 标识符来识别来自特定应用程序的日志。
+
+
+
+
+  ## Application Insights 概述
+
+
+  部署 Application Insights 后，请前往你的资源组。你应该会看到一个名称与 bicep 文件中输入的名称一致的新资源。屏幕左侧有许多部分。我们将介绍以下部分：
+
+
+  *   **日志** – 此部分可帮助你使用 Kusto 查询语言 (KQL) 查询和分析来自应用程序的遥测数据。
+
+
+  *   **事务** – 此部分显示应用程序流的端到端视图，包括调用新函数、跟踪、异常或依赖项。
+
+
+  *   **失败** – 此部分显示所有失败的请求及其详细信息。
+
+
+  *   **指标** – 在此部分中，你可以找到现成的、可直接使用的指标，用于指示函数性能。你也可以为特定的、重要的代码逻辑创建新的自定义指标进行衡量。
+
+
+  *   **警报** – 在此部分中，你可以针对异常或其他奇怪的应用程序行为创建警报。可以通过电子邮件、短信或 Teams 频道消息接收警报。
+
+
+  图 3-1 是 Azure 门户上一个 Application Insights 实例的示例截图。默认情况下，你会看到一个关于失败请求、平均响应时间、服务器请求计数和应用程序可用性的图表。你可以随时编辑此页面并根据你的需求和业务要求进行自定义。
+
+
+  ![](img/616843_1_En_3_Fig1_HTML.jpg)
+
+
+  一张截图。它包含了资源组、位置、检测密钥、连接字符串和其他详细信息。它以图形方式展示了失败请求、服务器响应时间、服务器请求和可用性。
+
+
+  图 3-1
+
+
+  Application Insights 资源截图
+
+
+  ## 与现有项目集成
+
+
+  如果你想继续之前的项目，可以安装 NuGet 包，对 Program 类进行修改，并添加配置变量。要将日志从 Azure 函数插入到新资源中，需要对其进行配置并与检测密钥连接。第一步是使用密钥配置变量：
+
+
+  *   登录 Azure 门户并搜索你的 Application Insights。
+
+
+  *   检测密钥应位于主视图（概述部分）上。
+
+
+  *   将其复制到配置变量中：
+
+
+  `APPINSIGHTS_INSTRUMENTATIONKEY` – 仅插入密钥
+
+
+  `APPLICATIONINSIGHTS_CONNECTION_STRING` – 以 `InstrumentationKey={key}` 格式复制检测密钥连接字符串
+
+
+  *   下一步是在项目中安装以下 NuGet 包：`Microsoft.ApplicationInsights.WorkerService` 和 `Microsoft.Azure.Functions.Worker.ApplicationInsights`。
+
+
+  *   修改 Program.cs 并添加用于 Application Insights 配置的方法，如清单 3-2 所示。
+
+
+  ```
+
+  using Microsoft.Extensions.DependencyInjection;
+
+  using Microsoft.Extensions.Hosting;
+
+  var host = new HostBuilder()
+
+  .ConfigureFunctionsWorkerDefaults()
+
+  .ConfigureServices(services =>
+
+  {
+
+  services.AddApplicationInsightsTelemetryWorkerService();
+
+  services.ConfigureFunctionsApplicationInsights();
+
+  })
+
+  .Build();
+
+  host.Run();
+
+  清单 3-2
+
+  包含 Application Insights 配置的 Program 类
+
+  ```
+
+
+  现在，可以注入 `ILogger` 接口服务，并将其用作记录器，将信息输出到 Application Insights。例如，创建一个类和一个接口。
+
+
+  ```
+
+  using Microsoft.Extensions.Logging;
+
+  namespace AzureAdventure.FirstFunction
+
+  {
+
+  public class ResponseService : IResponseService
+
+  {
+
+  private readonly ILogger _logger;
+
+  public string GetValue()
+
+  {
+
+  _logger.LogTrace("Trace");
+
+  _logger.LogDebug("Debug");
+
+  _logger.LogInformation("Information");
+
+  _logger.LogWarning("Warning");
+
+  _logger.LogError("Error");
+
+  _logger.LogCritical("Critical");
+
+  _logger.LogMetric("Custom Metric", 2.0);
+
+  _logger.LogMetric("Custom Metric", 1.0, new Dictionary()
+
+  {
+
+  {
+
+  "CustomProperty", "CustomValue"
+
+  }
+
+  });
+
+  using (_logger.BeginScope("Scope"))
+
+  {
+
+  _logger.LogInformation("Information in scope");
+
+  _logger.LogInformation("Second information in scope");
+
+  }
+
+  return "Hi!";
+
+  }
+
+  public interface IResponseService
+
+  {
+
+  string GetValue();
+
+  }
+
+  }
+
+  清单 3-3
+
+  包含日志记录的服务
+
+  ```
+
+
+  清单 3-3 中的类定义了一个接口 `IResponseService`，该接口只有一个公共方法 `GetValue`，返回一个字符串值。`ResponseService`
+  类实现了该接口。在构造函数中，我们注入了 `ILogger` 接口类型并将其赋值给一个私有变量。该记录器接口来自 `Microsoft.Extensions.Logging`
+  命名空间。`GetValue` 方法返回一个 "Hi!" 字符串值，并且还调用了几个日志记录方法，其结果应在 Application Insights 日志中可见。
+
+
+  记录器对象使用了几个方法，这些方法可用于向日志写入具有不同严重级别的消息。此代码中使用的方法如下：
+
+
+  *   `LogTrace` 和 `LogDebug` – 这些方法发送的消息在调试和测试时非常有用。它们有助于故障排除和跟踪应用程序流程。
+
+
+  *   `LogInformation` – 此方法应包含有关程序执行的消息，例如操作的开始或结束。它们可以在生产环境中用于监控程序的运行状况及其性能。
+
+
+  *   `LogWarning` – 此方法可用于指示程序执行期间发生了某些异常情况，但不会影响应用程序的流程。它可能需要在将来采取行动，并由软件工程师或管理员进行调查，并在可能的情况下提供修复方案。
+
+
+
+
+  *   LogError 和 LogCritical – 这些方法可用于指示应用程序的故障、异常或其他意外行为，并且应尽快进行调查。它们应由管理员监控，或者在出现时发送自动警报。
+
+
+  *   LogMetric – 此方法可用于监控应用程序的一些自定义指标，例如响应时间、内存使用情况或方法运行情况。在此代码示例中，我们使用了两种不同的执行方式。在第一次调用中，我们仅提供自定义指标的名称及其值；它可以是一个浮点变量。第二次调用还提供了第三个参数，即一个字典，我们可以在其中放入有关该指标的附加信息。然后，这些值可用于监控并创建显示变化趋势的图表。
+
+
+  日志记录器对象还使用 `BeginScope` 方法来为跟随该作用域的相关消息创建一个逻辑作用域，直到该作用域被释放。这样，我们可以将日志与应用程序中的特定上下文或逻辑关联起来。此方法接受一个参数；它可以是一个表示作用域的字符串。它将返回一个
+  `IDisposable` 对象，该对象在不再需要时需要被释放。此对象可以与 `using` 语句一起使用。所有消息都应与此作用域关联，并且以后在需要调查时应更容易过滤出来。
+
+
+  要注入此服务，请将以下内容添加到 `Program.cs` 文件的服务构建器方法中，如清单 3-4 所示。
+
+
+  ```
+
+  using System.Net;
+
+  using Microsoft.Azure.Functions.Worker;
+
+  using Microsoft.Azure.Functions.Worker.Http;
+
+  using Microsoft.Extensions.Logging;
+
+  namespace AzureAdventure.FirstFunction
+
+  {
+
+  public class Function1
+
+  {
+
+  private readonly ILogger _logger;
+
+  private readonly IResponseService _responseService;
+
+  public Function1(ILoggerFactory loggerFactory, IResponseService responseService)
+
+  {
+
+  _logger = loggerFactory.CreateLogger();
+
+  _responseService = responseService;
+
+  }
+
+  [Function("Function1")]
+
+  public HttpResponseData Run([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post",
+  Route = "helloworld")] HttpRequestData req)
+
+  {
+
+  _logger.LogInformation("C# HTTP trigger function processed a request.");
+
+  var response = req.CreateResponse(HttpStatusCode.OK);
+
+  response.Headers.Add("Content-Type", "text/plain; charset=utf-8");
+
+  response.WriteString(_responseService.GetValue());
+
+  return response;
+
+  }
+
+  }
+
+  }
+
+  清单 3-5
+
+  将服务注入 Azure 函数类
+
+  ```
+
+
+  ```
+
+  services.AddScoped();
+
+  清单 3-4
+
+  添加 ResponseService
+
+  ```
+
+
+  清单 3-5 在构造函数中注入了 `ResponseService` 类，并将其分配给名为 `_responseService` 的私有变量。然后执行 `GetValue`
+  方法以获取响应对象的值。最后，将响应对象返回给请求者。
+
+
+  ## 从函数读取日志
+
+
+  在 Azure 门户中有几种方法可以读取应用程序日志。要在函数执行期间检查实时日志，请转到你的 Azure 函数资源。找到并单击你的函数名称。然后转到“监视”部分（如图
+  3-2 所示）。你将在“调用”选项卡中看到函数执行历史记录列表，并在“日志”选项卡中看到实时流。
+
+
+  ![](img/616843_1_En_3_Fig2_HTML.jpg)
+
+
+  一张截图。该部分有一个搜索栏。它展示了开发者、调用和日志。调用提供了关于成功计数、错误计数和调用跟踪的数据，以及过滤调用的选项。
+
+
+  图 3-2
+
+  函数的监视部分
+
+
+  “日志”部分显示带有时间和严重性等附加数据的日志。示例消息如图 3-3 所示。在命令栏中，有一些有用的命令。例如日志源，默认设置为“应用程序见解日志”；你可以将其更改为“文件系统日志”。除了
+  Application Insights 之外，你将收到更多日志。然后，你可以使用“日志级别”过滤器来选择你想要查看的严重性日志，无论你是需要它们进行调试（可以选择信息严重性），还是查找异常（可以选择错误级别）。
+
+
+  ![](img/616843_1_En_3_Fig3_HTML.jpg)
+
+
+  一张日志截图，展示了应用程序见解日志、日志级别、停止、复制、清除和其他选项。日志以表格形式显示，包含三列：时间、应用程序见解和消息。
+
+
+  图 3-3
+
+  正在运行的函数的日志
+
+
+  当你从图 3-3 的截图中选择任何历史运行记录时，你将看到类似于图 3-4 的日志。这些日志将包含日期和消息。你可以使用顶部的链接查看日志详细信息。
+
+
+  ![](img/616843_1_En_3_Fig4_HTML.jpg)
+
+
+  一张截图展示了调用详细信息。有一个在 Application Insights 中运行查询的选项。下面的表格有两列，标题为时间戳和消息。
+
+
+  图 3-4
+
+  正在运行的函数的历史记录
+
+
+
+
+  ## 在日志中搜索
+
+
+  在某些情况下，您需要搜索日志，无论这些日志是由多次执行中的一个或多个函数发送的。您可以使用 KQL 语言来筛选结果、投影结果或设置时间范围。
+
+
+  要使用它，请遵循以下步骤：
+
+
+  1.  转到资源组上的 Application Insights 资源。
+
+
+  2.  然后选择“日志”部分。
+
+
+  3.  您将看到一个包含一些示例查询的模态窗口。
+
+
+  4.  点击右上角的 X 按钮关闭它。
+
+
+  5.  在顶部，您应该看到一个文本字段，您可以在其中输入查询。
+
+
+  所有结果将显示在查询下方。
+
+
+  KQL 是 Kusto 查询语言的缩写。它是一种强大的查询语言，可以帮助您筛选、聚合或排序日志。将“traces”关键字输入文本字段，然后从命令栏中选择“运行”按钮。您应该会从
+  Application Insights 中获取所有跟踪信息。此操作的结果如图 3-5 所示。
+
+
+  ![](img/616843_1_En_3_Fig5_HTML.jpg)
+
+
+  一张屏幕截图，显示了运行、保存、共享和添加新警报规则的选项。下方。表格有 3 列，标题分别为时间戳、消息和服务器。
+
+
+  图 3-5
+
+
+  在日志部分中搜索
+
+
+  要筛选结果，我们可以使用“where”函数，然后提供逻辑语法。例如，我们可以使用图 3-6 中的查询来获取所有错误严重级别的日志。您还可以使用另外两个运算符：
+
+
+  ![](img/616843_1_En_3_Fig6_HTML.jpg)
+
+
+  一张屏幕截图。它包括运行、保存和共享选项，以及查询。下方。结果表格有 3 列，标题分别为时间戳、消息和服务器。
+
+
+  图 3-6
+
+
+  App Insights 中的 Where 查询
+
+
+  *   Contains – 示例语法：traces | where message contains “not delivered”。此运算符将搜索与后续字符串匹配的任何子字符串。
+
+
+  *   Has – 示例语法：traces | where message has “not delivered”。此运算符将搜索完全相同的字符串。
+
+
+  其他值得一提的运算符如下：
+
+
+  *   Take – 语法：traces | take 10。用于限制检索到的日志数量。
+
+
+  *   Distinct – 语法：traces | distinct columnName。此运算符将根据指定的列创建去重后的日志。
+
+
+  清单 3-6 中的查询展示了如何获取过去 48 小时内的所有跟踪信息。
+
+
+  ```
+
+  traces
+
+  | where timestamp > ago(48hr)
+
+  | order by timestamp desc
+
+  清单 3-6
+
+  查询过去 48 小时的跟踪信息
+
+  ```
+
+
+  清单 3-7 中的查询汇总了过去 48 小时内所有请求的平均时间。
+
+
+  ```
+
+  requests
+
+  | where timestamp > ago(48hr)
+
+  | order by timestamp desc
+
+  | summarize avg(duration)
+
+  清单 3-7
+
+  查询过去 48 小时请求的平均时间
+
+  ```
+
+
+  清单 3-8 中的查询显示了所有请求的平均响应时间，但它们是按用户分组的。
+
+
+  ```
+
+  requests
+
+  | summarize avgDuration = sum(duration) / count() by user_AccountId
+
+  清单 3-8
+
+  查询以汇总按用户分组的所有请求的平均响应时间
+
+  ```
+
+
+  ## 在事务部分中搜索
+
+
+  Azure Application Insights 中的事务搜索是一项功能，允许您查找和探索应用程序中的所有跟踪信息、异常或其他日志。事务搜索帮助您跟踪和诊断事务，以识别问题并优化性能。
+
+
+  要使用事务搜索，您需要在 Azure 门户中打开 Web 应用程序的 Application Insights 资源。您可以选择要查看的事件类型，例如请求、依赖项、异常或自定义事件。您还可以按时间范围、操作名称或其他属性筛选结果。当您选择特定的遥测项时，您将被转发到一个页面，其中包含此项的详细信息以及与之相关的其他日志。
+
+
+  事务搜索对于调试和排查 Web 应用程序问题非常有用。您可以查看请求或页面视图的端到端事务详细信息，包括属于同一操作的依赖项调用、异常、跟踪日志和自定义事件。
+
+
+  图 3-7 中的屏幕截图显示了事务的外观。您可以在文本字段中输入任何字符串，所有项目将按这些字符串在所有列中进行筛选，然后显示出来。图 3-8 中的屏幕截图显示了当您输入一个特定事务时，该事务的所有日志及其详细信息。所有跟踪信息、异常、日志等都将在此处可见，以便轻松跟踪请求的流程。
+
+
+  ![](img/616843_1_En_3_Fig8_HTML.jpg)
+
+
+  一张屏幕截图，显示了端到端事务 ID，以及跟踪信息和事件。有一个搜索栏用于筛选特定组件和调用。下方，一个表格有 3 列，标题分别为本地时间、类型和详细信息。
+
+
+  图 3-8
+
+
+  特定项目的详细信息截图
+
+
+  ![](img/616843_1_En_3_Fig7_HTML.jpg)
+
+
+  一张屏幕截图。顶部有刷新、重置、在日志中查看、复制链接、反馈和帮助这 6 个选项。下方，有一个搜索栏用于搜索项目。底部，是 2023 年 12 月 27 日至
+  2023 年 12 月 28 日期间结果的图形化表示。
+
+
+  图 3-7
+
+
+  事务搜索
+
+
+  ## 指标
+
+
+  指标是可测量的数据，用于指示应用程序的性能或使用情况。Azure Application Insights 从您的应用程序及其依赖的资源（例如 Azure 服务、Web
+  服务器、数据库等）收集不同类型的指标。指标可用于跟踪应用程序、其组件或特定代码逻辑（通过自定义指标）的功能、可用性和整体运行状况。
+
+
+  图 3-9 中的屏幕截图显示了用于 ResponseService 类的自定义指标的简单折线图。您可以更改图表以显示所提供指标的平均值、总和或计数。
+
+
+  ![](img/616843_1_En_3_Fig9_HTML.jpg)
+
+
+  一张屏幕截图。有新建图表、刷新、诊断、共享和反馈等选项，以及其他选项。下方，一个图形化表示描绘了一条大约在 1.50 处的水平虚线。
+
+
+  图 3-9
+
+
+  自定义指标的截图
+
+
+  以下是一些指标示例：
+
+
+  *   **可用性** – 这是成功的 Web 运行状况检查的百分比，显示您的应用程序从不同位置的可访问性。
+
+
+  *   **浏览器页面加载时间** – 这是用户浏览器加载网页所需的时间量。
+
+
+  *   **服务器响应时间** – 这是您的应用程序在处理请求后发送响应所用的时间。
+
+
+  *   **依赖项持续时间** – 这是您的应用程序调用外部服务或资源（例如数据库或 API）所花费的时间。
+
+
+  *   **性能计数器** – 系统级指标，显示您的应用程序的资源消耗，例如磁盘 I/O、内存使用率和 CPU 使用率。
+
+
+
+
+  ## 失败请求
+
+
+  要搜索对 API 函数的失败请求，您可以进入“失败请求”部分。图 3-10 中的截图展示了一个名为 Function1 的 Azure 函数的失败示例。这里将显示所有失败函数及其失败次数。在图
+  3-11 的截图中，您将看到点击失败函数时，详细信息是如何显示的。
+
+
+  ![](img/616843_1_En_3_Fig11_HTML.jpg)
+
+
+  一张快照。左侧展示了前 3 个响应代码及其计数，以及前 3 个异常类型及其对应计数的数据。右侧提供了选择示例异常的选项，并附有建议和其他信息。
+
+
+  图 3-11
+
+  失败函数详情截图
+
+
+  ![](img/616843_1_En_3_Fig10_HTML.jpg)
+
+
+  一张截图。左侧展示了“调查”和“监控”选项卡及其对应的功能。右侧的“操作”选项卡包含失败请求计数、请求计数、选择操作和操作名称的输入部分。
+
+
+  图 3-10
+
+  失败函数截图
+
+
+  您可以滚动浏览失败函数或搜索它们。当您在窗格中选择一个示例异常时，您将被重定向到一个新站点，其外观类似于图 3-7。
+
+
+  ## 工作簿
+
+
+  Azure 工作簿有助于在集中位置可视化和分析数据，从而更容易获得见解并做出明智的决策。您可以使用来自各种来源的输入数据，并创建自定义可视化以满足您的特定需求。您可以将以下内容作为数据源：请求、跟踪、失败请求等。您可以使用内置的工作簿模板，也可以从头开始创建自己的模板。在图
+  3-12 中，您可以看到一个使用跟踪数据创建的自定义可视化示例，该示例显示了其中有多少是信息性的或关键性的。
+
+
+  ![](img/616843_1_En_3_Fig12_HTML.jpg)
+
+
+  查询 2 的编辑项截图。“设置”选项卡突出显示了“运行查询”选项。它包括关于资源、时间范围、可视化、大小、数据源、样本和资源类型的数据。下方展示了应用程序见解日志查询和一个环形图。
+
+
+  图 3-12
+
+  编辑工作簿的查询
+
+
+  ## 应用程序地图
+
+
+  您可以借助应用程序地图查看函数应用与其他服务或组件之间存在的依赖关系和关联。这些服务或组件可能包括存储帐户、数据库、其他应用程序编程接口 (API) 或密钥保管库。此外，您还可以查看每个依赖项的失败次数、请求时间和性能。
+
+
+  图 3-13 中的截图显示了一个示例 Azure 函数的依赖项，该函数正在调用存储帐户以获取 Blob 文件。您可以在箭头上看到调用次数和平均请求时间。
+
+
+  ![](img/616843_1_En_3_Fig13_HTML.jpg)
+
+
+  一个流程图。具有 1 个实例、1.7 秒和 71 次调用的 azure-function-1 指向 Azure Blob 的存储帐户和 Azure 存储的 blob
+  base C 下载，并附有相应的平均请求时间和调用次数。
+
+
+  图 3-13
+
+  Azure 函数的应用程序地图
+
+
+  ## 警报
+
+
+  规则和操作组是与 Application Insights 相关的两个概念，Application Insights 是一项监控应用程序可用性和性能的服务。规则是当应用程序出现问题时（例如失败、异常或请求缓慢）触发警报的条件。操作组是在触发警报时执行的一组相关操作，例如发送通知、调用
+  Webhook 或执行 Azure 函数。
+
+
+  规则和操作组在 Azure Application Insights 中创建和管理。您可以为不同类型的智能检测模块创建规则，这些模块是自动检测应用程序中异常和问题的功能。您还可以为这些规则创建操作组，以便在检测到新问题时启用多种执行操作或触发通知的方法。
+
+
+  您可以向一个警报规则添加多个操作组，并且多个警报规则可以使用同一个操作组。操作组是并发执行的，没有特定的顺序。您可以为操作组分配不同类型的操作，例如电子邮件、短信、语音呼叫、Webhook、Azure
+  函数、逻辑应用或自动化 Runbook。
+
+
+  以下说明将帮助您在程序执行期间发生异常时创建示例警报和通知：
+
+
+  *   转到 Application Insights。
+
+  *   转到“警报”部分。
+
+  *   单击命令栏中的“创建”按钮，然后选择“创建操作组”按钮。
+
+  *   填写所有必填字段、操作组显示名称和唯一名称，然后选择您的资源组、创建它们的订阅以及区域，如图 3-14 所示。
+
+
+  ![](img/616843_1_En_3_Fig14_HTML.jpg)
+
+
+  “创建操作组”选项卡的快照。“基本信息”子选项卡显示了项目详细信息和保险详细信息的数据。
+
+
+  图 3-14
+
+  “创建操作组”步骤的“基本信息”选项卡
+
+
+  *   转到“通知”选项卡；如果您选择“电子邮件/短信/推送/语音”选项（如图 3-15 所示），您可以在新窗格中勾选并填写所需的文本字段（如图 3-16 所示）。
+
+
+  ![](img/616843_1_En_3_Fig16_HTML.jpg)
+
+
+  窗格通知设置的快照。它勾选了电子邮件复选框，并在输入部分包含了相应的电子邮件地址。底部有一个“确定”按钮。
+
+
+  图 3-16
+
+  “创建操作组”的窗格通知设置
+
+
+  ![](img/616843_1_En_3_Fig15_HTML.jpg)
+
+
+  “通知”选项卡的截图。它显示通知类型为电子邮件或短信或推送或语音。
+
+
+  图 3-15
+
+  “创建操作组”的“通知”选项卡
+
+
+  *   在“操作”选项卡中，您可以选择不同的操作；当前可用的选项有：Azure 函数、自动化 Runbook、事件中心、ITSM、逻辑应用、安全 Webhook
+  和 Webhook。
+
+
+  然后，我们将创建一个规则来触发已创建的操作组：
+
+
+  *   返回“警报”部分。
+
+  *   单击命令栏中的“创建”按钮，然后选择“创建警报”按钮。
+
+  *   在“范围”选项卡中，为您的 Azure 函数选择 Application Insights。
+
+  *   在“条件”中，您可以选择各种不同的条件；所有列表如图 3-17 所示。我们选择“自定义日志搜索”；在文本字段中，输入此查询：`traces where
+  severity >= 3`。当发生错误或更高级别的严重性时，它将触发警报。
+
+
+  ![](img/616843_1_En_3_Fig17_HTML.jpg)
+
+
+  “条件”选项卡的截图。有一个下拉菜单用于选择信号名称。常用的下拉选项包括可用性、失败请求、异常、服务器响应时间、服务器异常和自定义日志搜索。
+
+
+  图 3-17
+
+  为警报选择条件
+
+
+  *   在“操作”部分，选择之前创建的操作组。
+
+
+
+
+  *   在“警报逻辑”部分，将阈值设置为 1，其余选项保持如图 3-18 所示。
+
+
+  ![](img/616843_1_En_3_Fig18_HTML.jpg)
+
+
+  一张截图。它包含警报逻辑的三个部分，按维度、评估时间以及相应选项进行划分。
+
+
+  图 3-18
+
+
+  设置警报逻辑
+
+
+  *   进入下一个“详细信息”选项卡，设置警报的严重级别，并输入警报名称和简短描述。
+
+
+  *   最后，进入“查看 + 创建”选项卡。您将看到此警报的价格；在此示例中，仅为 0.10 美元/月，如图 3-19 所示。单击“创建”按钮完成操作。
+
+
+  ![](img/616843_1_En_3_Fig19_HTML.jpg)
+
+
+  一张快照。它展示了一条包含 1 个条件的指标警报规则，总价为每月 0.10 美元。
+
+
+  图 3-19
+
+
+  警报定价
+
+
+  ## 总结
+
+
+  在本章中，我们了解了 Application Insights 服务。这是一项为 Azure 云中的性能和错误提供监控功能的服务。它收集指标、跟踪和事件等数据，使用户能够快速分析和诊断错误。App
+  Insights 资源包括日志、事务、故障、指标和警报等部分。
+
+
+  对于 C# 项目，使用了 ILogger 接口。这是一个可用于将信息输出到 Application Insights 的服务。logger 对象可以使用 LogTrace、LogDebug、LogInformation、LogWarning、LogError、LogCritical
+  和 LogMetric 等方法，以不同的严重级别将消息写入日志。
+
+
+  Azure Application Insights 提供了多种读取应用程序日志的方法，包括在函数执行期间检查实时日志、搜索日志以及使用 Kusto 查询语言
+  (KQL) 来筛选、聚合或排序日志。“日志”部分显示运行函数的历史记录，包含日期和消息。KQL 可用于筛选、聚合或排序日志，例如跟踪、where、请求和异常。事务搜索允许用户查找和探索应用程序中的所有跟踪、异常或其他日志，有助于跟踪和诊断事务。事务搜索对于调试和排查
+  Web 应用程序问题非常有用，可提供请求或页面视图的端到端事务详细信息。自定义指标可用于衡量应用程序的运行状况、可用性和性能。
+
+
+  可以在 Azure Application Insights 中创建和管理规则与操作组，使用户能够为智能检测模块创建规则，并为多种采取操作或触发通知的方法创建操作组。
+
+
+  '
+- "# 4. 存储帐户\n\n存储帐户是 Azure 中一个重要的组成部分，它允许您存储和管理各种类型的数据。本章将向您介绍使用存储帐户的优势和好处，例如安全性、可伸缩性、性能和可用性。此外，您还将了解存储帐户可以提供的多种存储服务，包括队列、表和\
+  \ Blob。通过本章的学习，您将能够根据自己的需求和场景建立并配置一个存储帐户。\n\nBlob 是一种二进制大型对象，能够存储任何类型的数据，包括文本文件、照片、音频文件、电影、文档等。Blob\
+  \ 存储在容器中，容器是具有共享元数据和访问控制的 Blob 的逻辑集合。\n\n队列是一种符合先进先出 (FIFO) 原则的数据结构。应用程序需要异步处理的消息存储在队列中。队列服务存储队列，并提供用于添加、删除和管理队列及消息的功能。\n\
+  \n表可以按行和列存储结构化或半结构化数据。可以使用一个键或键组合高效查询的数据存储在表中。表服务存储表，并提供用于添加、删除和管理表及实体的功能。表允许灵活的模式，因此可以自定义每个实体的属性。\n\
+  \n## 如何部署\n\n您可以通过 Azure 门户部署存储帐户资源。登录到门户上的帐户，搜索“存储帐户”类型的资源，选择所有必填字段（名称和 SKU 级别\
+  \ – LRS 应该足够），然后选择要创建它的订阅和资源组。单击“查看 + 创建”按钮；要确认，请单击“创建”。\n\n```\nresource storageAccount\
+  \ 'Microsoft.Storage/storageAccounts@2023-01-01' = {\nname: 'azureadventureaccount'\n\
+  location: resourceGroup().location\nsku: {\nname: 'Standard_LRS'\n}\nkind:'StorageV2'\n\
+  properties: {\nsupportsHttpsTrafficOnly: true\nencryption: {\nservices: {\nblob:\
+  \ {\nenabled: true\n}\nqueue: {\nenabled: true\n}\n}\n}\naccessTier:'Hot'\nminimumTlsVersion:'TLS1_2'\n\
+  }\n}\n清单 4-1\n部署存储帐户\n```\n\n清单 4-1 展示了一个可用于部署的包含存储帐户的脚本示例。其中为 azureadventureaccount\
+  \ 设置了一个名称；该名称最多 24 个字符，并且只允许使用小写字母和数字。它必须是全局唯一的。该名称将用作访问存储帐户的 URL 的一部分。\n\n然后，SKU\
+  \ 设置为标准 LRS。所有类型的 SKU 都在第一章“数据备份”部分中进行了描述。“kind”属性设置了存储帐户的版本。目前，最新版本是版本 2。\n\n然后，仅\
+  \ HTTPS 流量选项设置为 true，并且出于安全原因，为 Blob、队列和表启用了加密。这确保了存储在这些实体中的数据受到保护且安全。\n\n访问层设置为热层。当\
+  \ Blob 被频繁访问和更改时，此选项成本较低。另一个选项是将访问层设置为冷层。此选项降低了访问频率较低的 Blob 的成本。但是，它可能会增加这些 Blob\
+  \ 的检索时间。\n\nBicep 脚本可能包含更多功能，例如虚拟网络集成和 RBAC 设置。\n\n```\nresource queueService 'Microsoft.Storage/storageAccounts/queueServices@2023-01-01'\
+  \ = {\nparent: storageAccount\nname: 'default'\nproperties: {}\n}\nresource blobService\
+  \ 'Microsoft.Storage/storageAccounts/blobServices@2023-01-01' = {\nparent: storageAccount\n\
+  name: 'default'\nproperties: {}\n}\nresource azureAdventureQueue 'Microsoft.Storage/storageAccounts/queueServices/queues@2023-01-01'\
+  \  = {\nparent: queueService\nname: 'azure-adventure-queue'\nproperties: {}\n}\n\
+  resource azureAdventureContainer 'Microsoft.Storage/storageAccounts/blobServices/containers@2023-01-01'\
+  \ = {\nparent: blobService\nname: 'azure-adventure-reports'\nproperties: {}\n}\n\
+  resource tableService 'Microsoft.Storage/storageAccounts/tableServices@2023-01-01'\
+  \ = {\nparent: storageAccount\nname: 'default'\nproperties: {}\n}\nresource azureAdventureTable\
+  \ 'Microsoft.Storage/storageAccounts/tableServices/tables@2023-01-01' = {\nparent:\
+  \ tableService\nname: 'azure-adventure-table'\nproperties: {}\n}\n清单 4-2\n存储帐户的服务\n\
+  \n清单 4-2 中的脚本片段是一个示例，展示了如何使用 bicep 语言在 Azure 中创建和配置各种类型的存储资源。\n\n前两行代码在存储帐户下创建了一个队列服务和一个\
+  \ Blob 服务。\n\n接下来的两行代码在相应的服务下创建了一个队列和一个容器。队列名为“azure-adventure-queue”，将用于存储消息。容器名为“azure-adventure-reports”，将用于存储报告。\n\
+  \n最后两行代码在存储帐户下创建了一个表服务和一个表。表服务允许将结构化数据存储在表中，可以使用 OData 协议进行查询。表名为“azure-adventure-table”，将用于存储信息。\n\
+  \n\n\n这段代码演示了如何以简洁一致的方式使用 Bicep 在 Azure 中创建各种类型的存储资源。它还展示了如何使用 `parent` 属性来指定资源之间的层级关系。\n\
+  \n### Azure 存储资源管理器\n\n为了给你提供示例，首先让我们安装 Azure 存储资源管理器，这是一个用于管理和操作 Azure 存储帐户的图形用户界面\
+  \ (GUI) 应用程序。该应用程序提供了一种更简单的方式来导航和与你的存储帐户进行交互。\n\n在你常用的搜索引擎中搜索“Azure 存储资源管理器”，并按照官方下载说明进行操作。安装完成后，运行该应用程序。图\
+  \ 4-1 在左侧显示了你的所有存储帐户列表。在这里，你可以轻松地管理和访问你的存储资源。在每个存储帐户下，你都会找到可以与之交互的容器、文件共享和队列。\n\n\
+  ![](img/616843_1_En_4_Fig1_HTML.jpg)\n\nMicrosoft Azure 存储资源管理器应用程序的屏幕截图，显示了菜单栏选项：文件、编辑、视图和帮助。左侧是一个窗口，列出了存储帐户、快速访问、模拟器和附加项、存储帐户、附加容器以及模拟器默认端口密钥。右侧显示的是“入门”部分。\n\
+  \n图 4-1\n\n正在运行的 Azure 存储资源管理器\n\n如果你在创建 Azure 函数时在向导中选择了 Azurite 选项（如图 4-2 所示），你应该会看到如图\
+  \ 4-3 所示的日志。这些日志包含有关在后台运行 Azurite 模拟器的信息。加载解决方案后，你可以运行 Azure 存储资源管理器来访问存储帐户，创建一个示例容器或文件夹，并上传一个文件。\n\
+  \n![](img/616843_1_En_4_Fig3_HTML.jpg)\n\nVisual Studio 输出日志的屏幕截图。它显示“显示输出来源：服务依赖项”，随后输出显示“确保\
+  \ Azure Functions 核心工具是最新的”。下面进一步列出了 Azure 函数。\n\n图 4-3\n\nVisual Studio 输出日志\n\n\
+  ![](img/616843_1_En_4_Fig2_HTML.jpg)\n\n一个已选中的复选框的屏幕截图，用于“使用 Azurite 作为运行时存储帐户 (Azure\
+  \ Web 作业存储)”，并带有一个信息符号。\n\n图 4-2\n\n为运行时使用 Azurite 模拟器\n\n图 4-4 展示了当你连接到存储帐户时它的样子。我创建了一个名为“documents”的容器。在其中，我上传了两个文档并创建了一个文件夹。为了练习，请尝试执行相同的操作。容器名称最多可包含\
+  \ 63 个字符，并且必须是小写字母或数字。内部的目录可以包含大小写字母、数字和特殊字符的组合。\n\n![](img/616843_1_En_4_Fig4_HTML.jpg)\n\
+  \n存储帐户模拟器的屏幕截图，其中包含一个文件夹和文档，字符限制最多为 63 个字符，区分大小写字符和数字。选中文档文件夹后，它会列出文档文件夹的名称：2023、doc1.docx\
+  \ 和 doc2.docx。\n\n图 4-4\n\n包含文件夹和文档的存储帐户模拟器\n\n在图 4-5 中，你可以看到“操作”菜单。除了删除、打开或刷新等显而易见的操作外，还可以执行一些其他操作，这些操作对于管理内容或自定义设置非常有用。\n\
+  \n![](img/616843_1_En_4_Fig5_HTML.jpg)\n\n存储帐户资源管理器中“操作属性”选项卡的屏幕截图。操作包括：打开、在新选项卡中打开、删除、获取共享访问签名、管理存储的访问策略、设置公共访问级别、获取租约、中断租约、属性、刷新和固定到快速访问。\n\
+  \n图 4-5\n\n容器可用的操作\n\n“设置公共访问级别”按钮允许你更改资源的公共访问设置。有三个级别可供选择：\n\n*   无公共访问权限 – 将设置为私有访问，只有经过身份验证的用户才能访问。\n\
+  *   对容器和 Blob 的公共读取访问 – 容器和 Blob 内的所有资源都将对公众开放读取。\n*   仅对 Blob 的公共读取访问 – 容器中的每个\
+  \ Blob 都可以被任何有互联网连接的人读取。\n\n可以通过“获取共享访问签名”方法生成一个特殊的令牌，该令牌提供对容器或 Blob 的相对短期访问。图 4-6\
+  \ 显示了此令牌可用的所有选项。你可以选择令牌何时过期、何时生效，以及最重要的是，将授予哪些权限。你还可以选择设置 IP 范围或版本。\n\n![](img/616843_1_En_4_Fig6_HTML.jpg)\n\
+  \n共享访问签名的屏幕截图。它列出了签名密钥、访问策略、开始时间、到期时间、时区、权限和可选参数。权限包括：读取、添加、创建、写入、删除、删除版本、列出、查找和标记。已选择“读取”和“列出”选项。\n\
+  \n图 4-6\n\n创建共享访问签名\n\n这是一个带有 SAS 令牌的示例 URL 可能的样子：`http://127.0.0.1:10000/mydevaccount1/documents?sv=2018-03-28&st=2024-01-13T15%3A43%3A12Z&se=2024-01-14T15%3A43%3A12Z&sr=c&sp=rl&sig=Cg%2FLkEa1mu3Rn6muS7zmvB18Kb9MDqxW%2FwXAYxhY4s8%3D`。其中参数\
+  \ `st` 代表开始时间，`se` 代表结束时间，`sr` 代表资源类型，`sp` 代表权限，`sig` 代表签名。\n\n你可以使用此令牌或 URL，并将其共享给需要对资源进行短期访问的其他用户。他们可以使用它来查看或下载资源；这取决于与令牌或\
+  \ URL 关联的给定权限。它可能是一个 Word 文档、演示文稿或一些重要的协议，需要安全地共享并由多人访问。\n\n你可以通过单击“管理存储的访问策略”来设置访问策略。你可以将访问策略设置为在特定时间段内进行读取、添加、创建、写入或删除版本。你可以在创建\
+  \ SAS 令牌时使用它。\n\n“获取租约”按钮允许你在指定时间段内锁定对特定容器或 Blob 的访问。此锁定可防止在此期间执行任何其他操作。你仍然可以专注于自己的任务，而无需担心其他用户的干扰。当指定时间到期时，锁定会自动释放，其他用户可以对容器或\
+  \ Blob 执行操作。这可以帮助你避免两个或多个用户同时尝试修改同一个容器或 Blob 并覆盖彼此工作的情况。你可以在按下“中断租约”按钮后释放锁定。\n\n\
+  ## Blob\n\n有些解决方案的需求是存储、管理或处理文件。Azure 提供了一项服务来解决这个问题，那就是 Azure Blob 存储。对于希望最大化其数据存储能力的公司来说，这是一个可靠且安全的选择。它为保存大量非结构化文件并将其发送回来提供了高可伸缩性和高性能。它还提供了高级功能，例如数据加密和访问控制。\n\
+  \n要保存 Blob，首先必须创建一个存储帐户；拥有存储帐户后，就可以在该帐户中创建一个容器。然后，你可以直接将 Blob 保存到容器中，或者在容器内创建子目录来组织你的\
+  \ Blob。\n\n\n\n### 通过 Azure Function 处理 Blob\n\n借助 Azure Function，可以管理和修改 Azure\
+  \ 存储账户中的 Blob。Azure Function 提供了一种便捷的方式，用于对 Blob 执行各种操作，例如上传、下载和删除。此外，你还可以使用 Azure\
+  \ Function 执行复制和移动 Blob 等操作。Azure Function 简化了 Blob 管理，并允许与其他 Azure 服务无缝集成。\n\n\
+  要在函数中开始处理 Blob，请创建一个 HTTP 触发器类型的新项目，并在创建 Azure Function 时选择“使用 Azurite 作为运行时存储账户”选项。然后，使用\
+  \ Visual Studio 中的包管理器工具，从 NuGet 源安装“Azure.Storage.Blobs”包。\n\nAzure Portal 上存储账户资源站点的“访问密钥”部分包含连接字符串，你需要使用该字符串在本地对存储进行身份验证。要使用本地模拟器，请确保在项目中创建了\
+  \ `local.settings.json` 文件，并且其“AzureWebJobsStorage”键的值设置为 `UseDevelopmentStorage=true`。文件内容应类似于代码清单\
+  \ 4-3 中的代码片段。在本地运行时，它将连接到 Visual Studio 中正在运行的 Azurite 模拟器。\n\n```\n{\n\"IsEncrypted\"\
+  : false,\n\"Values\": {\n\"AzureWebJobsStorage\": \"UseDevelopmentStorage=true\"\
+  ,\n\"FUNCTIONS_WORKER_RUNTIME\": \"dotnet-isolated\"\n}\n}\n代码清单 4-3\nAzure Function\
+  \ 的本地设置文件\n```\n\n要对存储账户进行身份验证，你还需要从属性中获取连接字符串，并将其复制到 Azure Function 资源的环境变量中。请按照以下步骤操作：\n\
+  \n![](img/616843_1_En_4_Fig7_HTML.jpg)\n\nAzure Portal 中 Blob 访问密钥的屏幕截图。已选中“访问密钥”选项，其中列出了存储账户名称，后跟密钥\
+  \ 1 和密钥 2。这些密钥包括一个连接字符串和一个轮换密钥选项。\n\n图 4-7\n存储账户访问密钥\n\n*   转到你的存储账户。\n*   找到并单击“访问密钥”部分。\n\
+  *   从“连接字符串”字段复制第一个值，如图 4-7 的屏幕截图所示。\n\n![](img/616843_1_En_4_Fig8_HTML.jpg)\n\n\
+  “添加或编辑应用程序设置”的屏幕截图。其中列出了名称和值。下方提供了一个用于部署槽位设置的复选框。\n\n图 4-8\n应用程序设置\n\n*   转到你的 Azure\
+  \ Function。\n*   转到“配置”。\n*   你将看到所有应用程序设置。单击“新建应用程序设置”按钮。\n*   输入“AzureWebJobsStorage”字符串作为键，输入连接字符串作为值，如图\
+  \ 4-8 所示。\n\n下一步是创建一个示例 Blob 服务类。首先，创建一个接口，如代码清单 4-4 所示，该接口定义了与 Blob 服务交互的方法。\n\n\
+  ```\npublic interface IBlobService\n{\nstring AcquireLeaseOnBlob(string blobName);\n\
+  BlobContainerClient CreateBlobContainer(string containerName = \"reports\");\nvoid\
+  \ DeleteBlob(string blobName);\nbyte[] DownloadBlob(string blobName);\nstring DownloadTextFile(string\
+  \ blobName);\nList GetBlobsInFolder(string folderName);\nstring GetSasTokenForBlob(string\
+  \ blobName);\nvoid ReleaseLeaseOnBlob(string leaseId, string blobName);\nvoid UploadBlob(string\
+  \ blobName, Stream blobContent);\nvoid UploadBlob(string blobName, Stream blobContent,\
+  \ string leaseId);\n}\n代码清单 4-4\nBlob 服务的接口\n```\n\n然后将此接口实现到一个新的服务类中，但我们将逐步进行。首先，创建一个类、一个构造函数和\
+  \ `CreateBlobContainer` 方法。代码清单 4-5 包含了新服务类的第一部分。我们定义了一个新的私有只读变量 `_configuration`，并在构造函数中使用\
+  \ `IConfiguration` 接口对其进行初始化。此变量将用于访问配置设置。在 `CreateBlobContainer` 方法中，我们使用 `_configuration`\
+  \ 变量从配置设置中检索连接字符串。此变量直接作为参数添加到 `BlobServiceClient` 构造函数中，使我们能够连接到 Blob 存储解决方案。在新实例上，我们调用\
+  \ `GetBlobContainerClient` 来获取 `BlobContainerClient` 类型的实例。此客户端允许你创建、更新、删除或检查容器是否存在。它还允许你删除、上传或下载容器内的\
+  \ Blob。我们使用 `BlobServiceClient` 类中的 `CreateIfNotExists` 方法来创建容器（如果尚未创建）。方法完成后，我们返回一个新的容器客户端实例，以便在其他方法中使用。\n\
+  \n```\npublic class BlobService : IBlobService\n{\nprivate readonly IConfiguration\
+  \ _configuration;\npublic BlobService(IConfiguration configuration)\n{\n_configuration\
+  \ = configuration;\n}\npublic BlobContainerClient CreateBlobContainer(string containerName\
+  \ = \"reports\")\n{\nvar blobServiceClient = new BlobServiceClient(_configuration.GetValue(\"\
+  AzureWebJobsStorage\"));\nBlobContainerClient containerClient = blobServiceClient.GetBlobContainerClient(containerName);\n\
+  containerClient.CreateIfNotExists();\nreturn containerClient;\n}\n}\n代码清单 4-5\n\
+  构造函数和 CreateBlobContainer 方法\n```\n\n代码清单 4-6 展示了一个 `UploadBlob` 方法。它有一个参数 `blobName`（字符串类型，用于指定\
+  \ Blob 名称）和一个 `blobContent`（流类型，用于文件内容）。在代码的第一行，我们使用之前的 `CreateBlobContainer` 来获取容器客户端实例，然后使用\
+  \ `GetBlobClient` 方法获取给定 Blob 名称的 Blob 客户端实例。它允许你操作 Blob。第三行将流的内容上传到 Blob，并覆盖任何现有内容。在上传的第二个方法中，有第三个参数用于租约标识。当你上传文件时，作为第二个参数传递\
+  \ `BlobUploadOptions`，并提供带有 `leaseId` 字符串的 `Conditions` 参数。这样，如果 Blob 上的租约处于活动状态，我们就可以上传文件。\n\
+  \n```\npublic void UploadBlob(string blobName, Stream blobContent)\n{\nvar containerClient\
+  \ = CreateBlobContainer();\nBlobClient blobClient = containerClient.GetBlobClient(blobName);\n\
+  blobClient.Upload(blobContent, true);\n}\npublic void UploadBlob(string blobName,\
+  \ Stream blobContent, string leaseId)\n{\nvar containerClient = CreateBlobContainer();\n\
+  BlobClient blobClient = containerClient.GetBlobClient(blobName);\nblobClient.Upload(blobContent,\
+  \ new BlobUploadOptions\n{\nConditions = new BlobRequestConditions\n{\nLeaseId =\
+  \ leaseId\n}\n});\n}\n代码清单 4-6\nUploadBlob 方法\n```\n\n代码清单 4-7 展示了一个下载 Blob 并将其作为字节数组返回的方法。要下载的\
+  \ Blob 的名称作为字符串参数传递给该方法。它创建一个 Blob 客户端对象，该对象通过名称引用要下载的特定 Blob。然后，它创建一个内存流对象，用于将下载的数据存储在内存中。之后，它调用\
+  \ Blob 客户端对象的 `DownloadTo` 方法，该方法将 Blob 数据下载到内存流。最后，它调用内存流对象的 `ToArray` 方法，该方法将内存流中的数据转换为字节数组并返回。\n\
+  \n\n\n```\npublic byte[] DownloadBlob(string blobName)\n{\nvar containerClient =\
+  \ CreateBlobContainer();\nBlobClient blobClient = containerClient.GetBlobClient(blobName);\n\
+  MemoryStream ms = new MemoryStream();\nblobClient.DownloadTo(ms);\nreturn ms.ToArray();\n\
+  }\n清单 4-7\n下载 Blob\n```\n\n清单 4-8 展示了一个从 Blob 存储下载文本文件并以字符串形式返回其内容的方法。它通过将 Blob\
+  \ 名称作为参数传递给 `GetBlobClient` 方法来创建一个 `BlobClient` 对象。该对象代表包含文本文件的 Blob。它调用了 Blob\
+  \ 客户端的 `DownloadContent` 方法，该方法返回一个包含 Blob 内容和元数据的 `Response<BlobDownloadResult>`\
+  \ 对象。然后我们访问 `Response<BlobDownloadResult>` 对象的 `Content` 属性，该属性会提供一个代表 Blob 内容的\
+  \ `BinaryData` 对象。最后，我们调用 `BinaryData` 对象的 `ToString` 方法，将内容转换为字符串并返回。\n\n```\n\
+  public string DownloadTextFile(string blobName)\n{\nvar containerClient = CreateBlobContainer();\n\
+  BlobClient blobClient = containerClient.GetBlobClient(blobName);\nvar content =\
+  \ blobClient.DownloadContent();\nreturn content.Value.Content.ToString();\n}\n清单\
+  \ 4-8\n将 Blob 作为文本下载\n```\n\n清单 4-9 展示了一个删除 Blob 的方法。它通过将 Blob 名称作为参数传递给容器客户端的 `DeleteBlob`\
+  \ 方法来创建一个 `BlobClient` 对象。在下一行，我们运行 `GetBlobClient` 来获取 Blob 客户端实例。我们调用 `DeleteIfExists`\
+  \ 方法。如果 Blob 存在，它将删除该 Blob。\n\n```\npublic void DeleteBlob(string blobName)\n{\n\
+  var containerClient = CreateBlobContainer();\nvar blobClient = containerClient.GetBlobClient(blobName);\n\
+  blobClient.DeleteIfExists();\n}\n清单 4-9\n删除 Blob\n```\n\n清单 4-10 展示了一个列出容器内所有 Blob\
+  \ 并返回包含其名称的列表的方法。该方法的参数是一个文件夹名称；它可以是一个包含几个子文件夹的前缀，例如 `reports/2024/01`。然后 `GetBlobs`\
+  \ 获取所有具有特定前缀的 Blob。在代码的最后一行，使用 LINQ（语言集成查询）的 `Select` 方法来生成一个仅包含 Blob 名称的列表。\n\n\
+  ```\npublic List GetBlobsInFolder(string folderName)\n{\nvar containerClient = CreateBlobContainer();\n\
+  var blobs = containerClient.GetBlobs(prefix: folderName);\nreturn blobs.Select(blob\
+  \ => blob.Name).ToList();\n}\n清单 4-10\n获取 Blob 名称列表\n```\n\n清单 4-11 展示了一个为特定 Blob\
+  \ 生成并返回 SAS 令牌的方法。它通过将 Blob 名称作为参数传递给容器客户端的 `GetBlobClient` 方法来创建一个 `BlobClient`\
+  \ 对象。然后我们使用以下参数创建一个 `BlobSasBuilder` 对象：`BlobName`、`ResourceType`、`StartsOn` 和 `ExpiresOn`。根据解决方案的需求，还有更多可用的参数。资源类型可以是以下之一：\n\
+  \n*   `b` – 如果是 Blob，则提供对 Blob 内容和元数据的访问权限\n*   `c` – 如果是容器，则提供对容器内任何 Blob 内容和元数据的访问权限\n\
+  \n然后我们使用 `SetPermissions` 方法来设置权限；在此例中，我们设置为只读。在代码的最后一行，我们在 `blobClient` 实例上调用 `GenerateSasUri`\
+  \ 来创建 SAS 令牌。然后我们调用 `Query` 属性仅返回访问令牌。如果需要且更方便，也可以使用 `AbsoluteUri` 属性返回包含访问令牌的完整\
+  \ URL。\n\n```\npublic string GetSasTokenForBlob(string blobName)\n{\nvar containerClient\
+  \ = CreateBlobContainer();\nBlobClient blobClient = containerClient.GetBlobClient(blobName);\n\
+  BlobSasBuilder sasBuilder = new BlobSasBuilder()\n{\nBlobName = blobName,\nResource\
+  \ = \"b\",\nStartsOn = DateTimeOffset.UtcNow,\nExpiresOn = DateTimeOffset.UtcNow.AddHours(2),\n\
+  };\nsasBuilder.SetPermissions(BlobSasPermissions.Read);\nreturn blobClient.GenerateSasUri(sasBuilder).Query;\n\
+  }\n清单 4-11\n生成 SAS 令牌\n```\n\n清单 4-12 中的代码展示了如何在 Azure Blob 存储中获取和释放 Blob 上的租约。租约是一种机制，用于在特定客户端访问\
+  \ Blob 时，防止其他客户端修改或删除该 Blob。要获取租约，客户端需要指定 Blob 的名称。该代码从 `BlobClient` 实例创建一个 `BlobLeaseClient`。然后我们调用\
+  \ `Acquire` 方法并将租约持续时间设置为 60 秒。`AcquireLeaseOnBlob` 方法返回租约 ID，这是租约的唯一标识符。要释放租约，`BlobLeaseClient`\
+  \ 需要提供租约 ID。在 `ReleaseLeaseOnBlob` 方法内部调用了 `BlobLeaseClient` 类的 `Release` 方法，该方法会移除\
+  \ Blob 上的锁定，并允许其他客户端访问它。\n\n```\npublic string AcquireLeaseOnBlob(string blobName)\n\
+  {\nvar containerClient = CreateBlobContainer();\nBlobClient blobClient = containerClient.GetBlobClient(blobName);\n\
+  BlobLeaseClient blobLeaseClient = blobClient.GetBlobLeaseClient();\nBlobLease lease\
+  \ = blobLeaseClient.Acquire(duration: TimeSpan.FromSeconds(60));\nreturn lease.LeaseId;\n\
+  }\npublic void ReleaseLeaseOnBlob(string leaseId, string blobName)\n{\nvar containerClient\
+  \ = CreateBlobContainer();\nBlobClient blobClient = containerClient.GetBlobClient(blobName);\n\
+  BlobLeaseClient blobLeaseClient = blobClient.GetBlobLeaseClient(leaseId);\nblobLeaseClient.Release();\n\
+  }\n清单 4-12\n在 Blob 上创建并释放租约\n```\n\n清单 4-13 中的代码是我们添加到 Blob 服务中的一个方法的示例用法。每次使用方法后，我们都会使用一个日志信息方法来跟踪程序的当前流程。我们之前实现的\
+  \ `IBlobService` 和 `ILogger` 接口被注入到构造函数中，并分配给私有变量 `_logger` 和 `_blobService`。当函数启动时，我们调用的第一个方法是\
+  \ `CreateBlobContainer`，用于创建一个容器来存储新文件或文件夹。\n\n然后创建内容和文件名来模拟使用文件，接着使用这些变量创建一个内存流。这将模拟处理来自传入\
+  \ HTTP 请求的文件。\n\n然后我们使用 `UploadBlob` 方法将文件发送到容器。如果你在此方法之后设置一个断点，可以使用 Azure 存储资源管理器检查容器以查看该文件。然后我们使用\
+  \ `DownloadTextFile` 方法下载并显示一个文件。\n\n接着我们使用 `AcquireLeaseOnBlob` 方法锁定文件，防止其他客户端修改。然后我们创建另一个模拟文件来模拟上传新版本。`UploadBlob`\
+  \ 方法位于 `try catch` 块内，因为它会抛出异常。在 `catch` 块中，我们使用 `leaseId` 调用 `UploadBlob`。然后再次下载文件并记录其内容。在最后的\
+  \ `finally` 块中，使用 `ReleaseLeaseOnBlob` 方法释放 Blob 文件上的锁定。\n\n最后几行是创建一个带有 SAS 令牌的\
+  \ URL，最后从容器中删除该文件。\n\n\n\n```\npublic class Function1\n{\nprivate readonly ILogger\
+  \ _logger;\nprivate readonly IBlobService _blobService;\npublic Function1(ILoggerFactory\
+  \ loggerFactory, IBlobService blobService)\n{\n_logger = loggerFactory.CreateLogger();\n\
+  _blobService = blobService;\n}\n[Function(\"Function1\")]\npublic async Task RunAsync([HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req)\n{\n_blobService.CreateBlobContainer();\n\
+  var fileContent = Encoding.UTF8.GetBytes(\"My finance report\");\nvar fileContentStream\
+  \ = new MemoryStream(fileContent);\nvar fileName = \"Finance.txt\";\n_blobService.UploadBlob(fileName,\
+  \ fileContentStream);\nvar leaseId = _blobService.AcquireLeaseOnBlob(fileName);\n\
+  _logger.LogInformation($\"Lease is acquired with ID: {leaseId}\");\nvar content\
+  \ = _blobService.DownloadTextFile(fileName);\n_logger.LogInformation($\"File Content:\
+  \ {content}\");\nvar fileContent2 = Encoding.UTF8.GetBytes(\"My finance report v2\"\
+  );\nvar fileContentStream2 = new MemoryStream(fileContent2);\ntry\n{\n_blobService.UploadBlob(fileName,\
+  \ fileContentStream2);\n}\ncatch (RequestFailedException ex)\n{\n_logger.LogError(\"\
+  Blob need a lease id.\");\nfileContentStream2.Position = 0;\n_blobService.UploadBlob(fileName,\
+  \ fileContentStream2, leaseId);\nvar content2 = _blobService.DownloadTextFile(fileName);\n\
+  _logger.LogInformation($\"File Content with lease: {content2}\");\n}\nfinally\n\
+  {\n_logger.LogInformation(\"Releasing lease\");\n_blobService.ReleaseLeaseOnBlob(leaseId,\
+  \ fileName);\n}\nvar token = _blobService.GetSasTokenForBlob(fileName);\n_logger.LogInformation($\"\
+  SAS token URL: {token}\");\n_blobService.DeleteBlob(fileName);\n_logger.LogInformation(\"\
+  Blob is deleted\");\nreturn req.CreateResponse(HttpStatusCode.OK);\n}\n}\n清单 4-13\n\
+  HTTP 函数，演示如何使用新服务\n```\n\n## 队列\n\n存储帐户队列是一项重要的服务，它允许可靠且可扩展地处理消息。它们提供了一种以 FIFO（先进先出）顺序存储和检索消息的方式。这种顺序确保消息按照它们被添加到队列的相同顺序进行处理。此服务对于需要不同组件或服务之间进行异步通信的系统至关重要。它有助于确保所有消息都按正确顺序处理，并防止任何消息被跳过或丢失。如果项目需要确保重要消息得到处理，但结果无需尽快返回，那么此解决方案将满足这一要求。\n\
+  \n清单 4-14 展示了一个仅包含一个方法的 `QueuesService` 类示例。在构造函数中，我们注入 `IConfiguration` 对象并将其分配给私有变量\
+  \ `_configuration`。在 `SendMessage` 方法中，消息被添加到队列中进行处理。首先，我们从环境中检索连接字符串，然后使用连接字符串作为第一个参数、队列名称作为第二个参数创建\
+  \ `QueueClient` 类实例。在第三个参数中，提供了 `QueueClientOptions`，可用于配置其他选项，例如消息处理和重试策略。我们仅在\
+  \ `Base64` 选项中配置了 `MessageEncoding` 属性。最后，我们使用 `queueClient` 对象的 `SendMessage` 方法将其发送到队列服务。如果你想发送一个类，可以将其序列化为字符串并作为参数传递。\n\
+  \n```\nusing Azure.Storage.Queues;\nusing Microsoft.Extensions.Configuration;\n\
+  namespace AzureAdventures4_Queues\n{\npublic class QueuesService : IQueuesService\n\
+  {\nprivate readonly IConfiguration _configuration;\npublic QueuesService(IConfiguration\
+  \ configuration)\n{\n_configuration = configuration;\n}\npublic void SendMessage(string\
+  \ message)\n{\nvar connectionString = _configuration.GetValue(\"AzureWebJobsStorage\"\
+  );\nvar queueClient = new QueueClient(connectionString, \"incoming-reports\", new\
+  \ QueueClientOptions\n{\nMessageEncoding = QueueMessageEncoding.Base64\n});\nqueueClient.SendMessage(message);\n\
+  }\n}\n}\n清单 4-14\n队列服务类\n```\n\n清单 4-15 中的代码是一个函数，我们注入了之前创建的 `IQueueService` 接口，并在\
+  \ HTTP 触发器中运行带有示例文本的 `SendMessage` 方法。如果队列不存在，这将创建一个新队列，并添加一条新消息。调用此方法后，你可以转到 Azure\
+  \ 存储资源管理器程序，在新队列中查看该消息。在程序中，转到资源管理器窗口中的“模拟器和附加项”，然后展开“存储帐户”、“模拟器”和“队列”，应该可以看到一个名为\
+  \ `incoming-reports` 的新队列，其中包含一条新插入的消息，如图 4-9 所示。\n\n![](img/616843_1_En_4_Fig9_HTML.jpg)\n\
+  \nAzure 门户资源管理器的屏幕截图。传入报告列出了新的存储队列。右侧提供了 ID、消息文本、插入时间和过期时间。\n\n图 4-9\n包含传入消息的新队列\n\
+  \n```\nusing System.Net;\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  namespace AzureAdventures4_Queues\n{\npublic class QueueFunction\n{\nprivate readonly\
+  \ IQueuesService _queuesService;\npublic QueueFunction(IQueuesService queuesService)\n\
+  {\n_queuesService = queuesService;\n}\n[Function(\"QueueFunction\")]\npublic HttpResponseData\
+  \ Run([HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"post\")] HttpRequestData\
+  \ req)\n{\n_queuesService.SendMessage(\"Test Message\");\nreturn req.CreateResponse(HttpStatusCode.OK);\n\
+  }\n}\n}\n清单 4-15\n带有 QueueService 的 HTTP 触发器\n```\n\n\n\n为了接收和处理消息，我们可以创建一个带有队列触发器的新函数，该函数将监听传入消息并自动执行所需操作。清单\
+  \ 4-16 展示了一个示例触发器，它将使用记录器在控制台上显示一条示例消息。该函数还有一个名为 `message` 的参数，该参数使用 `QueueTrigger`\
+  \ 特性进行修饰。根据此属性，每当有新消息添加到 `incoming-reports` 队列时，该函数都会执行。方法体包含一条语句，该语句使用 `_logger`\
+  \ 对象（`ILogger` 的一个实例）将消息记录到控制台。在实际示例中，方法体内可能包含其他逻辑，例如错误处理或数据处理。\n\n```\nusing Azure.Storage.Queues.Models;\n\
+  using Microsoft.Azure.Functions.Worker;\nusing Microsoft.Extensions.Logging;\nnamespace\
+  \ AzureAdventures4_Queues\n{\npublic class Function1\n{\nprivate readonly ILogger\
+  \ _logger;\npublic Function1(ILogger logger)\n{\n_logger = logger;\n}\n[Function(nameof(Function1))]\n\
+  public void Run([QueueTrigger(\"incoming-reports\")] string message)\n{\n_logger.LogInformation($\"\
+  New message in the queue: {message}\");\n}\n}\nListing 4-16\nQueue trigger\n```\n\
+  \n清单 4-17 展示了一个如何读取可表示为 C# 类的 JSON 对象的示例。此代码片段展示了如何定义一个函数，该函数在消息添加到名为 `incoming-reports`\
+  \ 的队列时运行。该函数将消息作为参数，该参数是 `ReportModel` 类型的对象。`ReportModel` 类有两个属性：`Id` 和 `Name`，分别存储报告的标识符和名称。该函数使用记录器将报告的名称和\
+  \ ID 写入控制台。\n\n```\n[Function(nameof(Function1))]\npublic void Run([QueueTrigger(\"\
+  incoming-reports\")] ReportModel message)\n{\n_logger.LogInformation($\"Report Name:\
+  \ {message.Name}, ID: {message.Id}\");\n}\n}\npublic class ReportModel\n{\npublic\
+  \ string Id { get; set; }\npublic string Name { get; set; }\n}\nListing 4-17\nQueue\
+  \ trigger with a handle class model\n```\n\n要测试这个新触发器，我们可以使用清单 4-18 中的新方法。它接受一个\
+  \ `ReportModel` 类型的参数，然后将其序列化为字符串，并传递给之前创建的现有 `SendMessage` 方法。\n\n```\npublic void\
+  \ SendObjectMessage(ReportModel model)\n{\nSendMessage(JsonConvert.SerializeObject(model));\n\
+  }\nListing 4-18\nSendObjectMessage method\n```\n\n另一种测试方法是通过 Azure 存储资源管理器程序将消息直接输入到队列中。转到您的队列；在顶部，有一个带有按钮的命令，用于管理消息，如图\
+  \ 4-10 所示。您可以删除、添加或清除队列。单击“添加”按钮，将显示一个新窗口。输入清单 4-19 中的示例 JSON 对象。将选项保留为默认值，并将编码类型保留为\
+  \ Base64。\n\n![](img/616843_1_En_4_Fig10_HTML.jpg)\n\n传入报告的屏幕截图。它包括查看、添加、出队、删除、清除队列、重新排队等选项。下面列出了\
+  \ ID、消息文本和插入时间。\n\n图 4-10\n\nincoming-reports 队列的命令栏\n\n```\n{\n\"Id\": \"1\",\n\
+  \"Name\": \"New secret report\"\n}\nListing 4-19\nExample JSON message\n```\n\n\
+  当您运行程序时，队列触发器的输出应该可见，如图 4-11 所示。\n\n![](img/616843_1_En_4_Fig11_HTML.jpg)\n\n运行输出时队列触发器详细信息的屏幕截图。它读取消息\
+  \ ID 和报告名称，以获取带有已执行函数的新秘密响应。\n\n图 4-11\n\n运行队列触发器的屏幕截图\n\n## 表\n\n表是 Azure 中的一种数据存储服务，非常适合以可扩展且灵活的方式保存结构化、非关系型数据。表非常适合存储不需要复杂查询或事务的大量数据。\n\
+  \nAzure 中的表旨在处理海量数据，并提供快速访问以检索和更新记录。使用表，您可以通过简单的键值结构轻松存储和检索数据。这使得它们特别适用于需要存储大型数据集并快速访问它们的场景，例如物联网应用程序或日志记录和遥测系统。\n\
+  \n要通过站点部署表，您需要遵循以下步骤：\n\n*   从左侧菜单中找到并选择“存储帐户”。\n\n*   选择或创建一个将在其中创建表的存储帐户。\n\n\
+  *   在存储帐户的概览页面中，找到并单击“服务”部分下的“表”。\n\n*   单击“+ 表”以创建新表。\n\n*   为表提供一个名称，然后单击“确定”。\n\
+  \n使用 Bicep 创建表的过程在本章开头已有描述。\n\n要在 C# 中使用 Azure 表，我们需要安装 `Azure.Data.Tables` NuGet\
+  \ 包。首先，创建一个包含我们将要实现的方法的接口，如清单 4-20 所示。其中有添加、更新、删除、获取和查询实体的方法。\n\n```\npublic interface\
+  \ IAdventureTableService\n{\nTask AddEntityAsync(T entity) where T : ITableEntity;\n\
+  TableClient CreateTableClient(IConfiguration configuration);\nTask DeleteEntityAsync(string\
+  \ partitionKey, string rowKey);\nTask GetEntityAsync(string partitionKey, string\
+  \ rowKey) where T : class, ITableEntity, new();\nList Query(string query) where\
+  \ T : class, ITableEntity, new();\nTask UpdateEntityAsync(T entity) where T : ITableEntity;\n\
+  }\nListing 4-20\nIAdventureTable interface for service\n```\n\n然后更改 `Program.cs`\
+  \ 文件，以使用接口注入类，如清单 4-21 所示。\n\n```\nvar host = new HostBuilder()\n.ConfigureFunctionsWorkerDefaults()\n\
+  .ConfigureServices(services =>\n{\nservices.AddScoped();\n})\n.Build();\nListing\
+  \ 4-21\nInjecting a new interface\n```\n\n清单 4-22 展示了构造函数和 `CreateTableClient` 方法。我们获取\
+  \ `IConfiguration` 实例，然后调用 `CreateTableClient`，在其中从环境变量中获取连接字符串，然后创建一个 `TableClient`\
+  \ 实例。此对象可用于创建新表、获取、添加或获取实体。此对象被分配给私有变量 `_tableClient`，并可在其他方法中使用。\n\n```\npublic\
+  \ class AdventureTableService : IAdventureTableService\n{\nprivate readonly TableClient\
+  \ _tableClient;\npublic AdventureTableService(IConfiguration configuration)\n{\n\
+  _tableClient = CreateTableClient(configuration);\n}\npublic TableClient CreateTableClient(IConfiguration\
+  \ configuration)\n{\nvar connectionString = configuration.GetValue(\"AzureWebJobsStorage\"\
+  );\nvar tableClient = new TableClient(connectionString, \"reports\");\ntableClient.CreateIfNotExists();\n\
+  return tableClient;\n}\n}\nListing 4-22\nConstructor in the AdventureTableService\
+  \ class\n```\n\n清单 4-23 中的代码片段展示了如何使用 `Azure.Data.Tables` 库对 Azure 表执行基本操作。该库提供了在表中创建、更新、删除和查询实体的方法。该代码假设在每个方法中，一个名为\
+  \ `_tableClient` 的 `TableClient` 对象已在构造函数中使用连接字符串和表名进行了初始化。\n\n`AddEntityAsync`\
+  \ 方法接受一个实现 `ITableEntity` 接口的实体对象，并将其异步添加到表中。实体对象必须具有分区键和行键的属性，这些属性用于以唯一的方式区分表中的实体。该方法返回一个\
+  \ `Task` 对象，可以等待该对象或用于处理错误。\n\n\n\n`DeleteEntityAsync` 方法的参数是分区键和行键，用于标识一个实体并异步将其从表中删除。\n\
+  \n`UpdateEntityAsync` 方法接收一个实现了 `ITableEntity` 接口的实体对象，并异步更新表中的该实体。该实体对象必须包含分区键和行键的属性，以及一个表示实体版本的\
+  \ `ETag` 属性。该方法还接收一个 `ETag` 参数，用于指定更新实体的条件。\n\n`GetEntityAsync` 方法需要分区键和行键来搜索实体，并异步从表中返回该实体。该方法还接收一个泛型类型参数，用于指定要返回的实体对象的类型。该类型必须实现\
+  \ `ITableEntity` 接口。如果未找到实体，该方法会抛出一个状态码为 404 的 `RequestFailedException` 异常，该异常被处理后，我们返回\
+  \ `null`。\n\n`Query` 方法接收一个查询字符串，用于指定从表中检索实体的筛选条件。该方法还接收一个泛型类型参数，用于指定要返回的实体对象的类型。该方法返回一个实现了\
+  \ `IEnumerable` 的 `Pageable` 对象，允许按页迭代实体。该方法还支持使用 LINQ 表达式来查询实体。\n\n```\npublic\
+  \ async Task AddEntityAsync(T entity) where T : ITableEntity\n{\nawait _tableClient.AddEntityAsync(entity);\n\
+  }\npublic async Task DeleteEntityAsync(string partitionKey, string rowKey)\n{\n\
+  await _tableClient.DeleteEntityAsync(partitionKey, rowKey);\n}\npublic async Task\
+  \ UpdateEntityAsync(T entity) where T : ITableEntity\n{\nawait _tableClient.UpdateEntityAsync(entity,\
+  \ ETag.All);\n}\npublic async Task GetEntityAsync(string partitionKey, string rowKey)\
+  \ where T : class, ITableEntity, new()\n{\ntry\n{\nreturn await _tableClient.GetEntityAsync(partitionKey,\
+  \ rowKey);\n}\ncatch (RequestFailedException ex)\n{\nif (ex.Status == 404)\n{\n\
+  Console.WriteLine(\"Entity not found.\");\n}\nreturn null;\n}\n}\npublic List Query(string\
+  \ query) where T : class, ITableEntity, new()\n{\nPageable entities = _tableClient.Query(query);\n\
+  return entities.ToList();\n}\n代码清单 4-23\nAdventureTableService 类的方法\n```\n\n为了测试目的，我们将创建一个如代码清单\
+  \ 4-24 所示的 `ReportModel` 类。它包含了接口中所有必需的属性。时间戳包含有关实体最后编辑时间的信息。`ETag` 属性用于管理版本；它可以用来比较我们是否拥有最新版本以及我们的实体是否需要更新。我添加了一个名为\
+  \ `FileName` 的额外字段，类型为字符串。\n\n```\npublic class ReportModel : ITableEntity\n{\n\
+  public string PartitionKey { get; set; }\npublic string RowKey { get; set; }\npublic\
+  \ DateTimeOffset? Timestamp { get; set; }\npublic ETag ETag { get; set; }\npublic\
+  \ string FileName { get; set; }\n}\n代码清单 4-24\nReportModel 类\n```\n\n我们新服务的使用方法在代码清单\
+  \ 4-25 中进行了演示。`AdventureTableService` 被注入到构造函数中，并赋值给名为 `tableService` 的私有变量，这与 `_logger`\
+  \ 私有变量通过 `ILogger` 接口注入的方式相同。在 `RunAsync` 方法中，我们创建了一个 `ReportModel` 类变量，并为其简单的属性赋值。这个模型将在下一行用于插入到表中。然后，通过一个简单的\
+  \ `where` 查询（用于获取具有特定分区键的项）检索该模型，并将其赋值给 `retrievedEntity` 变量。如果它不为 `null`，则记录有关该实体的信息。在下一行，更新了文件名属性，并调用\
+  \ `UpdateEntityAsync` 方法使用此模型进行更新，并记录其信息。再下一行，我们使用一个示例查询来检索它，并记录检索到的实体数量。最后，使用删除实体的最后一个方法从表中移除该行。\n\
+  \n```\npublic class Function1\n{\nprivate readonly ILogger _logger;\nprivate readonly\
+  \ IAdventureTableService _tableService;\npublic Function1(ILoggerFactory loggerFactory,\
+  \ IAdventureTableService tableService)\n{\n_logger = loggerFactory.CreateLogger();\n\
+  _tableService = tableService;\n}\n[Function(\"Function1\")]\npublic async Task RunAsync([HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req)\n{\nvar entity = new ReportModel()\n\
+  {\nPartitionKey = \"partition1\",\nRowKey = \"row1\",\nFileName = \"SecretReport.xls\"\
+  ,\n};\nawait _tableService.AddEntityAsync(entity);\nvar retrievedEntity = await\
+  \ _tableService.GetEntityAsync(\"partition1\", \"row1\");\nif (retrievedEntity !=\
+  \ null)\n{\n.LogInformation($\"Retrieved entity: PartitionKey={retrievedEntity.PartitionKey},\
+  \ RowKey={retrievedEntity.RowKey}, FileName={retrievedEntity.FileName}\");\nretrievedEntity.FileName\
+  \ = \"IWillNeverGiveYouUp.xls\";\nawait _tableService.UpdateEntityAsync(retrievedEntity);\n\
+  _logger.LogInformation($\"Updated entity: PartitionKey={retrievedEntity.PartitionKey},\
+  \ RowKey={retrievedEntity.RowKey}, FileName= {retrievedEntity.FileName}\");\nvar\
+  \ entities = _tableService.Query(\"PartitionKey eq 'partition1'\");\n_logger.LogInformation($\"\
+  Queried entities: {entities.Count}\");\nawait _tableService.DeleteEntityAsync(\"\
+  partition1\", \"row1\");\n_logger.LogInformation(\"Deleted entity.\");\n}\nreturn\
+  \ req.CreateResponse(HttpStatusCode.OK);\n}\n}\n代码清单 4-25\nHTTP 触发器函数\n```\n\n图\
+  \ 4-12 中的截图显示了来自代码清单 4-25 示例类的程序执行日志。您可以看到实体被正确添加到表中，然后被检索、更新、查询，最后被删除。\n\n![](img/616843_1_En_4_Fig12_HTML.jpg)\n\
+  \n终端输出的截图。它列出了程序执行输出，包括正在执行的函数、检索到的实体、更新后的实体、查询到的实体以及已删除的实体。\n\n图 4-12\n\n带有日志的终端\n\
+  \n## 总结\n\nAzure 存储帐户对于管理各种类型的数据至关重要，提供了安全性、可伸缩性、性能和可用性等优势。可以通过 Azure 门户创建存储帐户。您可以使用\
+  \ Bicep 在 Azure 中创建和设置存储资源，包括队列、表和 Blob。\n\n您已经熟悉了 Azure 存储资源管理器。它是一个用于管理和处理存储帐户的\
+  \ GUI 工具，提供了一种更简单的导航和交互方式。通过使用此应用程序，用户可以访问存储帐户并与之交互；创建容器、表和队列；并管理其项目。\n\n对于希望优化其数据存储能力的企业来说，Azure\
+  \ Blob 存储是一个可靠且安全的选择。它提供了高可伸缩性、性能、数据加密和访问控制。在本章中，我们学习了如何管理、创建和下载 Blob。我们了解了什么是共享访问签名、如何使用它们以及它们如何对业务场景有用。本章还展示了如何通过租约防止数据覆盖。\n\
+  \n队列是 Azure 中用于以 FIFO（先进先出）顺序存储和检索消息的基本服务。队列触发器可以监听传入的消息并自动执行所需的操作。\n\n表是 Azure\
+  \ 中的数据存储服务，允许以可伸缩且灵活的方式存储结构化的非关系型数据。它们非常适合大型数据集，并提供快速访问以检索和更新记录，使其适用于物联网应用程序或日志记录和遥测系统等场景。表允许灵活的模式，并且可以为每个实体的属性进行自定义。\n\
+  \n\n\n# 5. 事件网格\n\n事件网格非常适合实时应用，用于将来自 Azure 服务及其他应用的事件进行路由。借助事件网格，开发者可以订阅特定事件并实时接收通知，从而能够立即采取行动。这使得事件网格在物联网设备监控、日志处理和工作流自动化等场景中尤为有用。此外，事件网格支持广泛的\
+  \ Azure 服务，并能无缝连接这些服务之间的事件，使开发者能够在 Azure 生态系统中构建健壮且可扩展的事件驱动型解决方案。\n\n事件网格是一种推送传递机制，可确保事件可靠且高效地传递，使其成为实时事件处理的可靠选择。\n\
+  \n图 5-1 展示了事件网格系统的组件及其关系，包括主题、事件源、事件订阅、事件处理程序和筛选器。\n\n![](img/616843_1_En_5_Fig1_HTML.jpg)\n\
+  \n事件网格的框图。事件源将事件主题发送出去，以传播事件订阅，并将事件转发给事件处理程序。\n\n图 5-1\n\n事件网格中的组件及其关系图\n\n事件是简短的消息，对于实现响应式和事件驱动型架构至关重要，它使开发者能够轻松集成并响应其应用程序中的事件。\n\
+  \n事件源是事件的起源，开发者可以订阅这些事件并从中接收通知。这些事件源可以是 Azure 服务（如 Blob 存储、Azure Functions 和 Azure\
+  \ Cosmos DB），也可以是运行在 Azure 外部的自定义应用程序和资源。\n\n事件网格中的主题用于定义开发者希望接收通知的事件类型或类别。通过定义主题，开发者可以指定他们想要订阅的特定事件，确保只收到相关的通知。这使得开发者能够更好地控制他们正在处理的事件，并实现更高效、更精简的开发流程。此外，事件网格还提供了筛选和路由等功能。\n\
+  \n事件订阅用于定义开发者希望接收特定事件通知的端点。这可以是 HTTP 端点、webhook 或存储帐户。开发者可以配置事件订阅，根据特定条件筛选事件，确保只收到满足其要求的事件通知。\n\
+  \n事件处理程序负责处理接收到的事件并执行必要的操作。它是开发者构建的用于处理由事件网格触发的事件的组件。通过实现事件处理程序，开发者可以执行数据处理、发送通知和更新数据库等任务。这使得可以根据接收到的事件执行自定义逻辑，从而在事件处理过程中提供灵活性和定制化。\n\
+  \nAzure 存储 Blob 变更事件可以作为 Azure Function CloudEvent 或 EventGridEvent 的源——CloudEvent\
+  \ 和 EventGridEvent 的一个关键区别在于它们提供的事件详细程度不同。CloudEvent 提供更通用、更抽象的事件表示，而 EventGridEvent\
+  \ 则提供更具体的信息，例如事件类型及其关联的资源。两者都有一组必需和可选的属性，例如 ID、源、类型、数据、主题和时间。CloudEvent 和 EventGridEvent\
+  \ 的主要区别在于，EventGridEvent 具有一些额外的属性，例如 `dataVersion`、`topic` 和 `dataVersion`，这些属性是事件网格特有的。\n\
+  \n一个使用 Azure 事件网格并将 CloudEvent 类或 EventGridEvent 作为 Azure Function 触发器的真实示例是，创建一个无服务器应用程序，用于响应来自事件网格源（例如\
+  \ Blob 存储帐户）的事件。例如，你可以使用带有事件网格触发器的 Azure Function，在每次将新的 Excel 文件添加到 Blob 存储容器时运行报告统计。另一个示例是在应用程序内部传播变更。例如，如果创建了新用户或任务状态发生了变化，其他系统可能希望获知此信息以进行同步并执行其逻辑。\n\
+  \n图 5-2 是一个示例，展示了事件网格如何将 Azure Blob 存储中关于新文件（或其修改）的信息传播到其他系统。例如，当你的应用程序或用户将文档上传到\
+  \ Blob 存储时，它会向事件网格发送一个事件。所有已连接的事件处理程序都将收到该信息。它可以是 Azure Function 或逻辑应用。它们可以下载该文件，或将此事件的信息发送到其他系统。该文件可以上传到\
+  \ SharePoint 库、Amazon S3 或本地服务器，具体取决于组织的特定需求。\n\n![](img/616843_1_En_5_Fig2_HTML.jpg)\n\
+  \n事件网格使用示例的框图。Blob 存储包含一个用于 SharePoint 库、Amazon S3 和本地服务器的事件网格。\n\n图 5-2\n\n事件网格的使用示例\n\
+  \n\n\n## 创建事件网格\n\n事件网格可以通过 Azure 门户创建，也可以使用 Azure CLI 或 Bicep 中的 Azure SDK 以编程方式创建。这使得它可以轻松集成各种\
+  \ Azure 服务和自定义应用程序，成为事件驱动架构的多功能工具。\n\n要创建事件网格，请遵循以下步骤：\n\n![](img/616843_1_En_5_Fig3_HTML.jpg)\n\
+  \n事件网格主题磁贴的截图。它列出了 Microsoft 和 Azure 服务。创建事件网格主题的选项位于底部。\n\n图 5-3\n\n创建事件网格\n\n\
+  *   转到你的资源组。\n\n*   在顶部命令栏上，单击“创建”按钮。\n\n*   在“事件网格主题”磁贴下单击“创建”按钮，然后单击“事件网格主题”按钮，如图\
+  \ 5-3 所示。\n\n![](img/616843_1_En_5_Fig4_HTML.jpg)\n\nAzure 门户的截图，列出了项目详细信息。它包括订阅、资源组、为此主题输入所需设置、名称和区域。资源组下方提供了一个“新建”选项。\n\
+  \n图 5-4\n\n事件网格的基本属性\n\n*   在表单上，填写所有必填字段，如图 5-4 所示。其他字段保留默认值，然后单击“查看 + 创建”按钮。\n\
+  \n*   然后单击“创建”按钮，等待部署完成。这可能需要几分钟时间。\n\n创建完成后，转到该资源。图 5-5 是事件网格资源的截图。这些是你可以在第一页找到的新属性。你拥有供程序发送自定义事件的主题端点。有关身份验证的信息，如果已启用，则需要使用\
+  \ SAS 令牌或访问密钥才能从本地 PC 连接到存储。此外，还有定价层和可用性区域信息。\n\n![](img/616843_1_En_5_Fig5_HTML.jpg)\n\
+  \n事件网格服务属性的截图。它列出了类型、主题端点、本地身份验证、定价层和可用性区域。\n\n图 5-5\n\n事件网格服务可用的新属性\n\n在“访问密钥”部分，你将看到两个可见的访问密钥，如图\
+  \ 5-6 所示。当你从应用程序发送事件时，可以使用这些密钥来授权对事件网格主题的请求。\n\n![](img/616843_1_En_5_Fig6_HTML.jpg)\n\
+  \n事件网格访问密钥的截图。它列出了密钥 1 和密钥 2，并带有用于重新生成密钥 1 和密钥 2 的刷新按钮选项。\n\n图 5-6\n\n事件网格的访问密钥\n\
+  \n在“事件订阅”部分，你可以查看所有能够从主题接收新事件的活跃程序。你也可以在此处创建新的订阅。\n\n## 创建事件处理程序\n\n在创建新订阅之前，我们必须创建一个带有事件网格触发器的新\
+  \ Azure 函数来处理传入的事件。它也可以是逻辑应用或存储帐户中的队列。这是新订阅所必需的。它将要求我们选择一个现有的处理程序来处理事件。此事件处理程序将定义如何处理传入事件以及根据这些事件采取什么操作。\n\
+  \n出于演示目的，创建一个包含 Azure 函数和事件网格触发器的解决方案。首先，安装 `Azure.Messaging.EventGrid` NuGet 包。然后创建一个\
+  \ `EventGridService` 类。将清单 5-1 中的代码添加到新创建的类中。\n\n清单 5-1 中的代码是一个如何使用 Azure 事件网格（一种允许你发布事件的服务）的示例。该代码包含两个类：`IEventGridService`\
+  \ 和 `EventGridService`。第一个是一个接口，定义了一个名为 `SendEventGridEventAsync` 的方法，该方法负责向事件网格端点发送事件。第二个是实现该接口并提供方法逻辑的类。\n\
+  \n`EventGridService` 类有一个构造函数，它接受一个 `ILogger` 参数，用于记录信息和错误。\n\n`SendEventGridEventAsync`\
+  \ 方法初始化一些变量，例如端点 URL、主题密钥和用于身份验证的凭据。`SendEventGridEventAsync` 方法创建 `EventGridPublisherClient`\
+  \ 类的实例，该类用于向事件网格端点发送事件。然后，该方法调用客户端的 `SendEventAsync` 方法，并将一个 `EventGridEvent` 对象作为参数传递。`EventGridEvent`\
+  \ 对象包含有关事件的信息，例如主题、主题、ID 和数据。数据是一个匿名对象，具有两个属性：`Name` 和 `Time`。\n\n然后，该方法记录一条消息，指示事件已成功发送。该方法是异步的，这意味着它不会阻塞代码的执行，直到完成。\n\
+  \n```\nusing Azure;\nusing Azure.Messaging.EventGrid;\nusing Microsoft.Extensions.Logging;\n\
+  namespace AzureAventure5_EventGrid\n{\npublic interface IEventGridService\n{\nTask\
+  \ SendEventGridEventAsync();\n}\npublic class EventGridService : IEventGridService\n\
+  {\nprivate readonly ILogger _logger;\npublic EventGridService(ILogger logger)\n\
+  {\n_logger = logger;\n}\npublic async Task SendEventGridEventAsync()\n{\n_logger.LogInformation(\"\
+  Sending event\");\nvar endpoint = \"https://adventure-event-grid.westeurope-1.eventgrid.azure.net/api/events\"\
+  ;\nvar topicKey = \"yourtopickey\";\nvar credential = new AzureKeyCredential(topicKey);\n\
+  var client = new EventGridPublisherClient(new Uri(endpoint), credential);\nawait\
+  \ client.SendEventAsync(new EventGridEvent(\"MyResources\", \"NewResource\", \"\
+  1\", new\n{\nName = \"Event Adventure\",\nTime = DateTime.UtcNow\n}));\n_logger.LogInformation(\"\
+  Event sent\");\n}\n}\n}\n清单 5-1\nEventGridService 类\n```\n\n要使用该代码，我们必须将其添加到 `Program.cs`\
+  \ 文件的服务中，以便将其注入到类中。清单 5-2 显示了它应该是什么样子。\n\n```\nservices.AddScoped();\n清单 5-2\n将服务添加到服务中\n\
+  ```\n\n清单 5-3 显示了我们之前创建的修改后的函数。此类有两个方法：`EventTrigger` 和 `SendEventGridEvent`。`EventTrigger`\
+  \ 方法使用 `EventGridTrigger` 属性进行修饰，这意味着每当从事件网格接收到事件时，它都会被调用。该方法接受一个 `EventGridEvent`\
+  \ 参数，该参数表示事件数据，并使用 `ILogger` 接口记录它。`SendEventGridEvent` 方法使用 `HttpTrigger` 属性进行修饰，这意味着它将由\
+  \ HTTP 请求调用。该方法使用 `IEventGridService` 接口，这是一个封装了向事件网格发送事件逻辑的自定义服务。它使用 `SendEventGridEventAsync`\
+  \ 方法发送事件。\n\n```\nusing System.Text.Json;\nusing Azure.Messaging;\nusing Azure.Messaging.EventGrid;\n\
+  using Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.Extensions.Logging;\nnamespace AzureAventure5_EventGrid\n{\npublic\
+  \ class Function1\n{\nprivate readonly ILogger _logger;\nprivate readonly IEventGridService\
+  \ _eventGridService;\npublic Function1(ILogger logger, IEventGridService eventGridService)\n\
+  {\n_logger = logger;\n_eventGridService = eventGridService;\n}\n[Function(\"EventGridTrigger\"\
+  )]\npublic void EventTrigger([EventGridTrigger] EventGridEvent eventGridEvent)\n\
+  {\n_logger.LogInformation($\"{JsonSerializer.Serialize(eventGridEvent)}\");\n}\n\
+  [Function(\"SendEventGridEvent\")]\npublic async Task SendEventGridEvent([HttpTrigger(AuthorizationLevel.Anonymous,\
+  \ \"get\", \"post\")] HttpRequestData req)\n{\nawait _eventGridService.SendEventGridEventAsync();\n\
+  }\n}\n}\n清单 5-3\n具有 HTTP 和事件触发器的函数\n```\n\n\n\n## 创建订阅\n\n通过在现有 Event Grid 资源中创建订阅，可以确保\
+  \ `SendEventGridEventAsync` 方法发送的事件得到妥善处理和加工。此订阅允许您定义在从 Event Grid 接收事件时要执行的特定终结点或操作。\n\
+  \n将解决方案发布到资源组；您可以创建一个新的资源组，也可以使用已有的资源组。部署完成后，您将在列表中看到函数，如图 5-7 所示。\n\n![](img/616843_1_En_5_Fig7_HTML.jpg)\n\
+  \n一张创建新订阅表单的截图。其中列出了事件订阅详细信息、主题详细信息、事件类型和终结点详细信息。\n\n图 5-7\n创建新订阅的表单\n\n通过在现有 Event\
+  \ Grid 资源中创建订阅，可以确保 `SendEventGridEventAsync` 方法发送的事件得到妥善处理和加工。此订阅允许您定义在从 Event\
+  \ Grid 接收事件时要执行的特定终结点或操作。\n\n*   转到 Event Grid 资源。\n*   单击“新建订阅”按钮。\n*   将打开一个新表单，如图\
+  \ 5-8 所示。提供一个名称，将架构选择为“Event Grid 架构”，并将终结点类型更改为“Azure 函数”。\n\n    ![](img/616843_1_En_5_Fig8_HTML.jpg)\n\
+  \n    一张选择终结点函数的截图。其中列出了资源组 Azure function 5、函数应用 Event adventure、槽位 Production\
+  \ 和 EventGrid 函数。\n\n    图 5-8\n    选择函数终结点\n\n*   在窗格中，配置一个终结点，如图 5-8 所示。选择您的资源组、已部署的函数和函数名称。\n\
+  \n在筛选器选项卡（如图 5-9 所示）中，您可以选择希望终结点接收哪些事件。有三个可用选项：\n\n![](img/616843_1_En_5_Fig9_HTML.jpg)\n\
+  \n一张主题筛选器选项卡的截图。其中，“启用主题筛选”复选框已选中。“主题开头为”设置为“My Resource”，“主题结尾为”设置为“.jpg”。“区分大小写的主题匹配”复选框未选中。\n\
+  \n图 5-9\n事件的筛选器\n\n*   主题以提供的值开头。\n*   主题以提供的值结尾。\n*   如果需要查找匹配值，请启用区分大小写。\n\n##\
+  \ 运行事件\n\n在前面的步骤中，我们在 Event Grid 中为 Azure 函数配置了终结点。现在，我们需要确保事件能够顺利运行。通过选择已部署的资源和函数名称，我们可以监控并接收特定事件。这使我们能够查看处理过程并接收事件。\n\
+  \n转到已部署的函数。单击 `SendEventGridEvent` 函数名称。转到“监视”部分，然后单击“日志”选项卡。这样，我们将检查应用程序是否已启动并接收到消息。\n\
+  \n然后，转到 `SendEventGridEvent` 函数。像上一个函数一样，转到“日志”选项卡。然后在另一个窗口中打开“代码 + 测试”部分。在图 5-10\
+  \ 中，您将看到运行函数的方法。\n\n![](img/616843_1_En_5_Fig10_HTML.jpg)\n\n一张“Send Event Grid\
+  \ Event 代码 + 测试”部分的截图。其中列出了 12 行 .NET 代码，并在 Azure 门户中显示为不受支持的独立函数。\n\n图 5-10\nSendEventGridEvent\
+  \ 函数的“代码 + 测试”部分\n\n*   单击“运行”按钮。\n*   将打开一个新窗格；无需更改其中的任何值。\n*   单击下一个“运行”按钮。\n\n\
+  您应该会在发送者函数的日志中看到消息是否已发送，如图 5-11 所示。\n\n![](img/616843_1_En_5_Fig11_HTML.jpg)\n\n\
+  一张在当前“代码 + 测试”面板中运行函数的截图。其中列出了发送事件的原因和成功状态。\n\n图 5-11\n运行发送者函数\n\n在触发器函数的日志中，您应该会看到以\
+  \ JSON 对象格式接收的事件数据，如图 5-12 所示。通过检查触发器函数的日志，您可以验证事件是否已成功接收和处理。JSON 对象格式便于识别和提取相关数据点，例如事件\
+  \ ID、主题、主题、自定义数据、事件类型、事件时间和数据版本。这些详细信息对于排查问题和分析系统内的事件流至关重要。\n\n![](img/616843_1_En_5_Fig12_HTML.jpg)\n\
+  \n一张接收事件网格日志的截图。其中包含一个事件列表，列出了事件 ID、主题、主题、自定义数据、事件类型、事件时间和数据版本等详细信息。\n\n图 5-12\n\
+  接收事件日志\n\n\n\n## 接收云事件\n\n在本节中，我们将接收一个云事件，其中包含有关 Blob 是已创建还是已删除的信息。要在存储帐户上使用事件，我们需要创建一个版本\
+  \ 2 或对其进行升级。此升级将允许我们接收包含更详细信息的云事件，例如对 Blob 执行的操作类型以及任何关联的元数据。通过利用此升级版本，我们可以增强有效监控和跟踪存储帐户内更改的能力。\n\
+  \n要升级到存储帐户的版本 2，请转到你的资源，进入“配置”部分，单击“升级”按钮，然后在新窗格中确认。请记住，此操作无法撤消。确保所有相关利益相关者都知晓此次升级，以避免监控和跟踪过程中出现任何中断。\n\
+  \n左侧菜单上将出现一个名为“事件”的新按钮。图 5-13 显示了它的外观。你将看到该资源的现有订阅列表以及一个用于创建新订阅的按钮。\n\n![](img/616843_1_En_5_Fig13_HTML.jpg)\n\
+  \n事件冒险存储帐户的屏幕截图。已选中“事件”选项卡，并列出事件订阅。\n\n图 5-13\n\n资源的事件\n\n在创建新订阅之前，首先使用清单 5-4 中的代码向现有项目添加一个新函数。这是一个简单的方法，它接收\
+  \ CloudEvent 参数，将其序列化，并显示所有信息。\n\n```\n[Function(\"CloudTrigger\")]\npublic void\
+  \ CloudTrigger([EventGridTrigger] CloudEvent cloudEvent)\n{\n_logger.LogInformation($\"\
+  {JsonSerializer.Serialize(cloudEvent)}\");\n}\n清单 5-4\n云触发器函数\n```\n\n然后返回到你的资源，并单击“新建订阅”按钮。该表单与之前用于标准事件触发器的表单相同。唯一的区别在于源是存储帐户，并且你可以选择事件类型，如图\
+  \ 5-14 所示。构建并发布你更新后的函数。你现在应该在资源中看到三个函数。\n\n![](img/616843_1_En_5_Fig14_HTML.jpg)\n\
+  \n事件类型的屏幕截图。它包括用于筛选事件类型和终结点详细信息的选项。已为“Blob 已创建”、“Blob 已删除”、“目录已创建”、“目录已删除”、“Blob\
+  \ 已重命名”和“目录已重命名”选中了 6 个筛选事件类型。还有 4 个未勾选的复选框。\n\n图 5-14\n\n资源的事件类型\n\n当你为函数创建新订阅时，请转到新函数的“监视器”，然后查看“日志”，以查看当前已处理消息的实时流。在一个窗口中，打开你的存储资源，创建一个新容器，并上传一个文件。在日志中，你应该会看到这个新的云事件，其中包含所有数据和操作类型，如图\
+  \ 5-15 所示。\n\n![](img/616843_1_En_5_Fig15_HTML.jpg)\n\n使用云触发器函数添加新事件日志文件的代码屏幕截图。\n\
+  \n图 5-15\n\n添加新文件事件日志\n\n## 使用 Bicep 预配事件网格\n\n要创建它，你可以使用一个 bicep 脚本。在预配订阅期间，你需要确保你的处理程序已存在并已部署。这将有助于简化流程，并确保不同环境之间的一致性。此外，请务必在预配过程中监视日志以查找任何错误或问题。\n\
+  \n```\nresource storageAccount 'Microsoft.Storage/storageAccounts@2023-01-01' =\
+  \ {\nname: 'eventadventurestorage'\nlocation: resourceGroup().location\nsku: {\n\
+  name: 'Standard_LRS'\n}\nkind: 'StorageV2'\nproperties: {\naccessTier: 'Hot'\n}\n\
+  }\nresource systemTopic 'Microsoft.EventGrid/systemTopics@2022-06-15' = {\nname:\
+  \ 'eventadventuresystemtopic'\nlocation: resourceGroup().location\nproperties: {\n\
+  source: storageAccount.id\ntopicType: 'Microsoft.Storage.StorageAccounts'\n}\n}\n\
+  resource eventSubscription 'Microsoft.EventGrid/systemTopics/eventSubscriptions@2022-06-15'\
+  \ = {\nparent: systemTopic\nname: 'eventadventureeventsubscription'\nproperties:\
+  \ {\ndestination: {\nproperties: {\nendpointUrl: 'https://eventadventurefunction5.azurewebsites.net/runtime/webhooks/EventGrid?functionName=CloudTrigger&code=secretcode'\n\
+  }\nendpointType: 'WebHook'\n}\nfilter: {\nincludedEventTypes: [\n'Microsoft.Storage.BlobRenamed'\n\
+  'Microsoft.Storage.BlobCreated'\n]\n}\n}\n}\n清单 5-5\n用于预配事件网格的 Bicep 脚本\n```\n\n\
+  清单 5-5 中的代码是一个 bicep 脚本示例，用于为事件驱动的应用程序创建和配置资源。该代码包含三个主要部分：\n\n*   第一部分创建一个存储帐户。有一个“name”属性，“location”设置为资源组的默认值。“sku”属性设置为“Standard_LRS”，“accessTier”设置为“Hot”选项，这适用于对\
+  \ Blob 的常见操作，并且 kind 设置为 StorageV2。最后一个属性很重要，必须使用；否则，将不会产生事件。\n\n*   第二部分创建一个系统主题，这是一个预定义的主题，代表\
+  \ Azure 中的事件源。系统主题具有名称、位置、源和主题类型。名称在资源组内必须唯一，位置必须与资源组位置匹配，源必须是事件源的有效资源 ID，主题类型必须与事件源类型匹配。\n\
+  \n*   第三部分创建一个事件订阅，这是一种配置，用于定义如何将系统主题中的事件传递到目标。事件订阅具有父级、名称和属性。父级必须是有效的系统主题资源，名称在系统主题内必须唯一，属性包括目标、筛选器和其他可选设置。目标指定事件的发送位置，例如\
+  \ Webhook 或 Azure 函数。筛选器根据事件类型或主题定义包含或排除哪些事件。\n\n## 总结\n\n在本章中，我们了解了事件网格是什么以及如何使用它。它可以帮助你使用实时应用程序在更大解决方案的组件之间路由事件。通过有效使用筛选器，你可以确保应用程序仅处理相关事件。它可以高效地处理大量事件。\n\
+  \n此服务在基于推送的架构中工作，并确保事件处理中的最小延迟。当你预配该服务时，处理程序必须已存在并已部署。\n\n在本章末尾，我们提供了一个如何使用 bicep\
+  \ 脚本实现自动化过程的示例。\n\n\n\n# 6. 服务总线\n\nAzure 服务总线是一种强大的云消息传递服务，支持跨各种应用程序和服务进行异步数据交换。通过利用其强大的消息队列和发布/订阅功能，开发人员可以构建可扩展且解耦的系统。它特别适用于集成异构环境、简化复杂的通信模式以及提高整体应用程序的弹性。\n\
+  \n与事件网格相比，使用服务总线，您可以控制消息的负载，并拥有更高级的路由功能。这将有助于确保消息高效可靠地传递到适当的端点。如果某些系统一次性接收过多消息，可能会发生限流。在这些情况下，服务总线可以通过管理消息流来帮助防止限流并优化性能。\n\
+  \n服务总线能够高效可靠地将大量消息传递到适当的端点。一条消息包含一个需要由接收系统处理的数据负载。该消息可以被存储，或者需要在另一个系统中进行进一步处理。服务总线允许您设置规则和过滤器，以便根据特定条件（例如消息内容或元数据）来路由消息。使用服务总线，您还可以对消息进行优先级排序，并安排它们在特定时间或间隔进行传递。通过利用这些功能，您可以确保关键或时间敏感的消息得到及时处理，同时防止系统过载。这种高效的消息传递系统有助于简化架构中不同组件之间的通信，并提升整体性能。\n\
+  \n服务总线具有一项名为 AMQP（高级消息队列协议）的功能。此功能通过提供标准化的消息传递协议，实现应用程序和服务之间更快、更可靠的通信。它是一种开放标准协议，可跨不同的编程语言和平台使用。\n\
+  \n此服务还可以检测消息重复，并确保每条消息仅被处理一次。这对于系统设计和应用程序的未来编码很有帮助，有助于避免此类问题并确保组件之间的高效通信。它还可能有助于应用程序更加优化，因为无需检查类似消息是否已被处理或是否被第二次处理。应用程序将能够更顺畅、更有效地运行。\n\
+  \n此服务是一个基于拉取的消息代理，可以显著提高应用程序的整体性能。这意味着应用程序本身能够在准备好处理消息时从代理中检索消息。这种类型的架构对于工作负载变化的应用程序特别有利。它允许应用程序根据需求动态扩展。通过在资源就绪时加以利用，可以优化成本。\n\
+  \n队列是服务总线提供的一项标准服务，用于实现组件之间的解耦，并允许它们进行异步通信。\n\n主题是服务总线提供的另一项功能，允许组件之间进行发布-订阅消息传递。它使多个订阅者能够接收来自单个发送者的消息。主题可用于扩展消息传递，以支持大量订阅者。\n\
+  \n发布者可以向主题发送消息，每个订阅者都可以收到该消息的一个副本。每个订阅者必须有一个订阅。可以根据特定条件对订阅进行过滤，以确保订阅者只接收与其相关的消息。\n\
+  \n服务总线的一个使用示例可以是用于接收来自商店应用程序订单的系统。服务总线可以作为一个系统，用于接收来自商店应用程序的订单，以高效地管理和处理传入请求。图 6-1\
+  \ 中的图表显示了此类流程的示例系统解决方案。SPA 应用程序连接到 Azure 函数。Azure 函数验证订单；如果产品可用，则支付处理正确，然后将订单转发到服务总线进行处理。然后，服务总线将处理后的订单发送到后端系统进行履行，发送到通知系统以发送电子邮件，并发送到快递服务提供商系统以创建订单的追踪号码。此系统解决方案允许不同组件之间无缝通信，确保高效的订单处理和客户满意度。可能存在不同的快递系统，并且消息可能包含诸如订单类型和所选快递类型等属性。系统可以按属性过滤消息，以便仅处理自己的订单。\n\
+  \n![](img/616843_1_En_6_Fig1_HTML.jpg)\n\n一个流程图。SPA 将订单发送到 Azure 函数。一条消息被传输到服务总线，较旧的消息由连接到后端服务和快递服务的通知服务拉取。\n\
+  \n图 6-1\n\n一个带有服务总线的商店示意图\n\n## 创建服务总线\n\n在我们开始使用队列和主题之前，我们必须创建一个服务总线资源。创建后，您可以通过\
+  \ Azure 门户或通过 Azure SDK 以编程方式管理您的服务总线命名空间、队列、主题和订阅。要通过 Azure 门户创建，请遵循以下步骤：\n\n*\
+  \   转到 Azure 资源。\n*   搜索“服务总线”。\n*   单击“创建”按钮，然后单击“服务总线”按钮。\n*   使用必需的值填写表单，例如命名空间名称、位置、定价层、订阅和资源组。如图\
+  \ 6-2 所示，选择“标准”层。\n\n    ![](img/616843_1_En_6_Fig2_HTML.jpg)\n\n    服务总线项目详细信息的屏幕截图，用于选择订阅和组织已部署的资源。详细信息包括订阅、资源组、实例详细信息、命名空间名称、位置和定价层。\n\
+  \n    图 6-2\n\n    创建服务总线资源\n\n*   跳过其他选项卡，因为我们不需要对它们进行任何额外的更改。\n\n当资源部署完成后，您将在信息表中找到有用的数据，包括一个包含\
+  \ URL 的主机名属性，该 URL 可用于连接、获取或发布消息。\n\n基本层仅提供队列供使用。基本层和标准层与其他服务总线资源共享容量。最大消息大小仅为 256KB。标准层和高级层也提供主题可供选择。\n\
+  \n只有高级层具有专用容量（这意味着它与其他资源（如较低层中的资源）是隔离的），最大消息大小增加到 100MB，并且支持区域冗余。\n\n在资源的左侧，您将看到指向主题和队列的链接。还会有为大多数资源创建的其他功能，例如访问策略、成本、网络等。\n\
+  \n\n\n## 创建队列\n\n在创建了可供操作的资源后，我们首先来熟悉一下服务总线上的基本队列。\n\n在顶部命令栏中，有两个按钮，分别用于创建新队列或新主题。\n\
+  \n当您点击创建新队列或新主题时，将打开如图 6-3 所示的窗格。请提供一个名称，其他选项保留默认值。\n\n![](img/616843_1_En_6_Fig3_HTML.jpg)\n\
+  \n创建队列服务总线的截图。其中列出了名称、最大队列大小（1 GB）、最大传递次数（10）、消息生存时间（14 天）、锁定持续时间（1 分钟），以及用于启用空闲队列自动删除、重复检测、分区、会话和消息到队列/主题的复选框。\n\
+  \n图 6-3\n在服务总线中创建新队列\n\n*   **消息生存时间**是指消息在过期前在队列或主题中保留的时间。\n\n*   **消息锁定持续时间**：当接收方拉取消息时，该消息会被锁定，以防止其他接收方同时处理。这确保了同一时间只有一个接收方可以处理该消息，从而避免重复处理。根据应用程序的具体需求，为消息生存时间和锁定持续时间设置合适的值非常重要。\n\
+  \n*   **启用重复检测**可确保消息不会被多次处理。\n\n*   **启用分区**可用于分散工作负载并提高可扩展性。\n\n*   **启用会话**可帮助您实现消息顺序处理。\n\
+  \n*   **将消息转发到同一服务总线资源内的队列或主题**可以简化您的架构并减少延迟。\n\n## 使用 Azure 函数消费队列\n\n为了从队列中消费消息，我们需要创建一个\
+  \ Azure 函数，该函数使用服务总线的队列触发器来监听和处理到达的消息。\n\n*   创建一个新的 Visual Studio 2022 项目。\n* \
+  \  选择 **Azure 函数**模板，然后点击“下一步”。\n*   输入新的项目名称，然后点击“下一步”。\n*   您可以选择**服务总线队列触发器**作为模板；不过，在本示例中，我们选择\
+  \ **HTTP 触发器**。\n\n然后，我们需要添加来自服务总线的连接字符串。要找到它，您可以进入资源中的“共享访问策略”设置，此时将打开一个新窗格，如图\
+  \ 6-3 所示。您可以复制主连接字符串，并将其粘贴到新项目的配置中，如代码清单 6-1 所示。我们还将为队列名称添加一个新变量。\n\n```\n{\n\"\
+  IsEncrypted\": false,\n\"Values\": {\n\"AzureWebJobsStorage\": \"UseDevelopmentStorage=true\"\
+  ,\n\"FUNCTIONS_WORKER_RUNTIME\": \"dotnet-isolated\",\n\"serviceBusConnectionString\"\
+  : \"{YourConnectionString}\",\n\"serviceBusQueueName\": \"azureadventure6queue\"\
+  \n}\n}\n代码清单 6-1\n服务总线项目的本地设置值\n```\n\n该项目将使用 Azure 库 `Azure.Messaging.ServiceBus`\
+  \ 来连接服务并接收或发送消息。通过项目的 NuGet 包管理器安装它。\n\n作为第一步，让我们使用代码清单 6-2 创建 `ServiceBusService`\
+  \ 类。它包含私有变量 `_queueName`、`_connectionString` 和 `_logger`。在构造函数中，我们注入 `IConfiguration`，并使用传入的配置设置\
+  \ `queueName` 和 `_connectionString` 的值。我们还注入并分配了日志记录器对象。在 `SendMessageAsync` 方法中，我们使用之前提供的连接字符串创建一个\
+  \ `ServiceBusClient`，并使用它通过提供的 `queueName` 创建一个 `ServiceBusSender`。通过客户端对象，我们可以管理队列或主题消息。创建\
+  \ `ServiceBusSender` 后，我们就可以使用客户端对象异步发送消息。消息将被发送到指定的队列，然后记录一条确认信息。\n\n```\nusing\
+  \ Azure.Messaging.ServiceBus;\nusing Microsoft.Extensions.Configuration;\nnamespace\
+  \ AzureAventure6_ServiceBus\n{\npublic interface IServiceBusService\n{\nTask SendMessageAsync();\n\
+  }\npublic class ServiceBusService : IServiceBusService\n{\nprivate readonly string\
+  \ _connectionString;\nprivate readonly string _queueName;\npublic ServiceBusService(IConfiguration\
+  \ configuration)\n{\n_connectionString = configuration[\"serviceBusConnectionString\"\
+  ];\n_queueName = configuration[\"serviceBusQueueName\"];\n}\npublic async Task SendMessageAsync()\n\
+  {\nawait using var client = new ServiceBusClient(_connectionString);\nServiceBusSender\
+  \ sender = client.CreateSender(_queueName);\nServiceBusMessage message = new ServiceBusMessage(\"\
+  Azure Adventure!\");\nawait sender.SendMessageAsync(message);\nConsole.WriteLine($\"\
+  Sent a single message to the queue: {_queueName}\");\n}\n}\n}\n代码清单 6-2\nServiceBusService\
+  \ 类代码\n```\n\n将新服务添加到依赖注入中，如代码清单 6-3 所示。\n\n```\nservices.AddSingleton();\n代码清单\
+  \ 6-3\nServiceBusService 类的依赖注入\n```\n\n修改 `QueueReceiver` 类，使其看起来像代码清单 6-4 所示。首先，将\
+  \ `IServiceBusService` 接口添加到构造函数中并注入，然后将其分配给一个私有字段。接着更新 `Run` 方法；将名称替换为对队列名称和连接字符串的配置引用。在该方法中，我们记录从队列接收到的消息正文，最后调用\
+  \ `CompleteMessageAsync` 来完成消息的处理并将其从队列中移除。在 `SendMessage` 方法（HTTP 触发器类型）中，我们使用\
+  \ `IServiceBusService` 的 `SendMessageAsync` 方法向指定队列发送一条消息。\n\n\n\n```\nusing System.Net;\n\
+  using Azure.Messaging.ServiceBus;\nusing Microsoft.Azure.Functions.Worker;\nusing\
+  \ Microsoft.Azure.Functions.Worker.Http;\nusing Microsoft.Extensions.Logging;\n\
+  namespace AzureAventure6_ServiceBus\n{\npublic class QueueReceiver\n{\nprivate readonly\
+  \ ILogger _logger;\nprivate readonly IServiceBusService _serviceBusService;\npublic\
+  \ QueueReceiver(ILogger logger, IServiceBusService serviceBusService)\n{\n_logger\
+  \ = logger;\n_serviceBusService = serviceBusService;\n}\n[Function(nameof(QueueReceiver))]\n\
+  public async Task Run(\n[ServiceBusTrigger(\"%serviceBusQueueName%\", Connection\
+  \ = \"serviceBusConnectionString\")]\nServiceBusReceivedMessage message,\nServiceBusMessageActions\
+  \ messageActions)\n{\n_logger.LogInformation($\"Received message: {message.Body.ToString()}\"\
+  );\nawait messageActions.CompleteMessageAsync(message);\n}\n[Function(nameof(SendMessage))]\n\
+  public async Task SendMessage([HttpTrigger(AuthorizationLevel.Function, \"get\"\
+  , \"post\")] HttpRequestData req)\n{\nawait _serviceBusService.SendMessageAsync();\n\
+  var response = req.CreateResponse(HttpStatusCode.OK);\nresponse.Headers.Add(\"Content-Type\"\
+  , \"text/plain; charset=utf-8\");\nawait response.WriteStringAsync(\"Message sent\
+  \ to queue\");\n}\n}\n}\n清单 6-4\n包含触发器的 QueueReceiver 类\n```\n\n如果你要将其部署到 Azure\
+  \ 函数资源中，则必须将这些变量添加到配置中。\n\n图 6-4 显示了应用程序的日志。第一条日志显示 HTTP 触发器正在向服务总线队列发送消息，然后该消息被队列触发器处理并消费。\n\
+  \n![](img/616843_1_En_6_Fig4_HTML.jpg)\n\n一个用于发送和接收日志的终端窗口截图。它突出显示了“向队列发送一条消息”和“收到的消息是\
+  \ Azure Adventure！”\n\n图 6-4\n\n发送和接收消息的日志\n\n在图 6-5 中，你可以使用服务总线资源管理器在网站上看到一条消息。要访问它，请转到你的资源，然后点击队列名称，在左侧菜单中你将找到服务总线资源管理器。\n\
+  \n![](img/616843_1_En_6_Fig5_HTML.jpg)\n\n服务总线资源管理器的截图。它列出了入队时间（2024 年 3 月 10 日周日）、投递计数（0）、活动状态、正文大小（16\
+  \ 字节）、标签/主题以及消息文本“Azure Adventure”。\n\n图 6-5\n\n服务总线资源管理器中的一条新消息\n\n## 创建主题和订阅\n\
+  \n在本节中，我们将创建一个主题，并让一个消费者订阅该主题。创建主题后，你可以为消费者添加订阅，以便从主题接收消息。要创建主题，请遵循以下步骤：\n\n![](img/616843_1_En_6_Fig7_HTML.jpg)\n\
+  \n在 Visual Studio 2022 中创建新触发器的截图。从新的 Azure 函数主题接收器下拉菜单中选择了服务总线主题触发器。它列出了连接字符串设置名称、主题名称和订阅名称。\n\
+  \n图 6-7\n\n在 Visual Studio 2022 中创建新触发器\n\n![](img/616843_1_En_6_Fig6_HTML.jpg)\n\
+  \n在服务总线中创建主题的截图。它列出了名称、最大主题大小（1 GB）、消息生存时间（14 天），以及用于启用空闲主题自动删除、重复检测、分区和支持排序的复选框。\n\
+  \n图 6-6\n\n创建新主题的表单\n\n*   转到资源。\n\n*   点击 + 主题按钮，输入主题名称；其他设置保留默认值，如图 6-6 所示。\n\n\
+  然后创建一个订阅，以便从主题接收消息：\n\n*   转到你的主题。\n\n*   点击 + 订阅按钮。\n\n*   将打开一个新窗格；输入 `azureadventure6subscription`\
+  \ 作为名称，其他值保留默认值。\n\n*   然后点击创建。\n\n## 使用 Azure 函数消费主题\n\n我们将使用之前创建的项目来发送和接收来自主题的消息。请遵循以下步骤在项目中创建一个新的函数类：\n\
+  \n*   添加一个新的 Azure 函数类，并将其命名为 `TopicReceiver`。\n\n*   选择服务总线主题触发器作为模板。\n\n*   输入主题名称、订阅名称和连接字符串，如图\
+  \ 6-7 所示。\n\n修改默认代码以处理来自主题的消息，如清单 6-5 所示。我们在 `Run` 方法中编写了将消息记录到控制台的代码。我们可以通过添加代码来处理消息或根据消息内容执行特定操作来进一步增强功能。还有一个名为\
+  \ `SendMessageToTopic` 的额外方法，它是一个 HTTP 触发器类型。当它被调用时，它将使用 `ServiceBusService` 类将消息发送到特定主题。我们在\
+  \ `ServiceBusTrigger` 函数中使用设置引用来访问主题名称、连接字符串和订阅名称。如果消息发送成功，将向用户返回文本“Message sent\
+  \ to topic”。\n\n```\nusing Azure.Messaging.ServiceBus;\nusing Microsoft.Azure.Functions.Worker;\n\
+  using Microsoft.Azure.Functions.Worker.Http;\nusing Microsoft.Extensions.Logging;\n\
+  using System.Net;\nnamespace AzureAventure6_ServiceBus\n{\npublic class TopicReceiver\n\
+  {\nprivate readonly ILogger _logger;\nprivate readonly IServiceBusService _serviceBusService;\n\
+  public TopicReceiver(ILogger logger, IServiceBusService serviceBusService)\n{\n\
+  _logger = logger;\n_serviceBusService = serviceBusService;\n}\n[Function(nameof(TopicReceiver))]\n\
+  public async Task Run(\n[ServiceBusTrigger(\"%serviceBusTopic%\", \"%serviceBusSubscription%\"\
+  , Connection = \"serviceBusConnectionString\")]\nServiceBusReceivedMessage message,\n\
+  ServiceBusMessageActions messageActions)\n{\n_logger.LogInformation($\"Received\
+  \ message {message.Body}\");\nawait messageActions.CompleteMessageAsync(message);\n\
+  }\n[Function(nameof(SendMessageToTopic))]\npublic async Task SendMessageToTopic([HttpTrigger(AuthorizationLevel.Function,\
+  \ \"get\", \"post\")] HttpRequestData req, FunctionContext context)\n{\nawait _serviceBusService.SendMessageToTopicWithPropertiesAsync(\"\
+  Adventure\");\nawait _serviceBusService.SendMessageToTopicWithPropertiesAsync(\"\
+  Walk\");\nvar response = req.CreateResponse(HttpStatusCode.OK);\nresponse.Headers.Add(\"\
+  Content-Type\", \"text/plain; charset=utf-8\");\nawait response.WriteStringAsync(\"\
+  Message sent to topic\");\n}\n}\n}\n清单 6-5\nTopicReceiver 类代码\n```\n\n向服务中添加一个新的私有变量，如清单\
+  \ 6-6 所示，该变量包含主题名称，并在构造函数中为其赋值。\n\n```\n// 为清晰起见省略了代码\nprivate readonly string _topicName;\n\
+  public ServiceBusService(IConfiguration configuration, ILogger logger)\n{\n// 为清晰起见省略了代码\n\
+  _topicName = configuration[\"serviceBusTopic\"];\n}\n清单 6-6\n添加新的私有变量\n```\n\n应该向服务中添加一个来自清单\
+  \ 6-7 的新方法，以处理向指定主题发送消息。此方法使用 `_topicName` 变量来确定将消息发送到哪个主题。与之前的方法类似，我们使用主题名称创建一个发送器，并使用该发送器发送消息。\n\
+  \n```\npublic interface IServiceBusService\n{\nTask SendMessageToTopicAsync();\n\
+  }\npublic class ServiceBusService : IServiceBusService\n{\n// 为清晰起见省略了代码\npublic\
+  \ async Task SendMessageToTopicAsync()\n{\nawait using var client = new ServiceBusClient(_connectionString);\n\
+  ServiceBusSender sender = client.CreateSender(_topicName);\nServiceBusMessage message\
+  \ = new ServiceBusMessage(\"Azure Adventure!\");\nawait sender.SendMessageAsync(message);\n\
+  _logger.LogInformation($\"Sent a single message to the topic: topicName\");\n}\n\
+  }\n清单 6-7\n向主题发送消息的方法\n```\n\n\n好的，作为高级文档工程师和翻译员，我将严格遵循您提供的注意事项和示例格式，将给定的英文文本翻译成中文。\n\
+  \n\n然后，向 `local.settings.json` 文件中添加一个带有值的新设置，如清单 6-8 所示。\n\n```\n\"serviceBusTopic\"\
+  : \"azureadventure6topic\",\n\"serviceBusSubscription\": \"azureadventure6subscription\"\
+  \n清单 6-8\n添加到设置中的新变量\n```\n\n当您运行代码时，它会向指定的主题发送一条消息。然后，服务总线触发器将运行并处理发送到该主题的消息。图\
+  \ 6-8 中的截图显示了在本地运行程序时，服务总线触发器处理消息的过程。\n\n![](img/616843_1_En_6_Fig8_HTML.jpg)\n\n\
+  一个终端窗口的截图，显示了程序运行的日志。向主题发送了一条消息：主题名称，并收到消息：Azure Adventure！\n\n图 6-8\n\n运行程序的日志\n\
+  \n## 在主题上使用筛选器\n\n我们可以使用主题上的筛选选项来指定触发器应处理哪些消息。这允许对正在处理的消息进行更多的自定义和控制。\n\n第一步是修改订阅以包含所需的筛选条件：\n\
+  \n*   转到服务总线资源。\n*   单击主题名称。\n*   单击左侧菜单中的“订阅”。\n*   单击您的订阅名称。\n*   编辑筛选器，如图 6-9\
+  \ 所示。将筛选器类型设置为 SQL 筛选器，并在文本字段中输入 “Category = ‘Adventure’”。\n\n    ![](img/616843_1_En_6_Fig9_HTML.jpg)\n\
+  \n    一个添加名称和筛选器类型的截图。选择了类别 Adventure 筛选器类型 S Q L 筛选器，并列出了类别 Adventure。下方提供了“保存更改”按钮。\n\
+  \n    图 6-9\n\n    订阅的筛选器\n\n*   单击“保存更改”按钮。\n\n我们可以使用 SQL 的 `like` 命令来进一步筛选数据。这将有助于确保您只在订阅中接收到最相关的信息。这个特定的\
+  \ SQL 查询将进行筛选，只允许属性 “Category” 等于 “Adventure” 的消息通过。\n\n然后，我们向 `ServiceBusService`\
+  \ 类添加一个新的方法 `SendMessageToTopicWithPropertiesAsync`，如清单 6-9 所示。此方法异步地向主题发送带有特定属性的消息。这些属性被添加到\
+  \ `ServiceBusMessage` 对象的 `ApplicationProperties` 属性中。\n\n```\npublic interface\
+  \ IServiceBusService\n{\nTask SendMessageToTopicWithPropertiesAsync(string category);\n\
+  }\npublic class ServiceBusService : IServiceBusService\n{\npublic async Task SendMessageToTopicWithPropertiesAsync(string\
+  \ category)\n{\nawait using var client = new ServiceBusClient(_connectionString);\n\
+  ServiceBusSender sender = client.CreateSender(_topicName);\nServiceBusMessage message\
+  \ = new ServiceBusMessage($\"Adventure from {category} category\");\nmessage.ApplicationProperties.Add(\"\
+  Category\", category);\nawait sender.SendMessageAsync(message);\n_logger.LogInformation($\"\
+  Sent a single message to the topic: {_topicName}\");\n}\n}\n清单 6-9\nServiceBusService\
+  \ 的新方法\n```\n\n现在，我们将修改 `TopicReceiver` 类中的 `SendMessageToTopic` 方法，以使用 `ServiceBusService`\
+  \ 类中的 `SendMessageToTopicWithPropertiesAsync` 方法发送多条消息。清单 6-10 中的代码显示了该类的更改。我们用新创建的方法替换了旧的\
+  \ `SendMessageToTopicAsync` 方法。我们提供不同的值，以便在主题中拥有多条消息。\n\n```\npublic class TopicReceiver\n\
+  {\n[Function(nameof(SendMessageToTopic))]\npublic async Task SendMessageToTopic([HttpTrigger(AuthorizationLevel.Function,\
+  \ \"get\", \"post\")] HttpRequestData req, FunctionContext context)\n{\nawait _serviceBusService.SendMessageToTopicWithPropertiesAsync(\"\
+  Adventure\");\nawait _serviceBusService.SendMessageToTopicWithPropertiesAsync(\"\
+  Walk\");\n}\n}\n清单 6-10\n修改后的 SendMessageToTopic 方法\n```\n\n图 6-10 中的截图显示了使用触发的\
+  \ HTTP 函数发送消息时运行程序的日志。您可以看到这两条消息已被发送，并且在第二条消息到达主题之前，第一条消息已被接收和处理。\n\n![](img/616843_1_En_6_Fig10_HTML.jpg)\n\
+  \n一个运行程序的日志截图，该程序使用触发的 H T T P 函数发送消息。日志显示了发送和接收消息的详细信息。\n\n图 6-10\n\n运行程序日志的截图\n\
+  \n## 使用 Bicep 部署资源\n\n为了自动化资源部署，您可以使用 Bicep 脚本。它将帮助您快速高效地设置新环境或无缝推出新配置，无需任何手动干预。清单\
+  \ 6-11 包含了本章中的所有资源，并且可以使用清单 6-12 中的命令轻松部署。\n\n`serviceBusNamespace` 资源在其所属资源组的同一位置定义了一个名为\
+  \ `azureadventure6` 的命名空间。该命名空间设置为使用标准层，这是一个中端产品，以合理的成本提供可靠的消息传递。\n\n`queue` 资源在已定义的命名空间中指定了一个队列。消息会一直保存，直到被应用程序接收和消费。该队列被命名为\
+  \ `azureadventure6queue`，表明它可能专用于 `azureadventure6` 命名空间内的特定功能或应用程序。\n\n`topic`\
+  \ 资源在命名空间中创建了一个名为 `azureadventure6topic` 的主题。主题类似于队列，但允许一对多通信。多个订阅可以与单个主题关联，每个订阅都会收到发送到该主题的消息副本。\n\
+  \n`subscription` 资源为名为 `azureadventure6subscription` 的主题建立了一个订阅。订阅用于接收发布到主题的消息。\n\
+  \n最后，`sqlFilter` 资源为订阅设置了一个名为 `azureadventure6sqlfilter` 的规则。此规则使用类似 SQL 的表达式来筛选消息。在这种情况下，只有属性\
+  \ `Category` 等于 `Adventure` 的消息才会被传递给订阅。\n\n```\naz deployment group create --resource-group\
+  \ Adventure6-servicebus --template-file .\\azureadventure6-servicebus.bicep\n清单\
+  \ 6-12\n部署 Bicep 脚本的命令\n```\n\n```\nresource serviceBusNamespace 'Microsoft.ServiceBus/namespaces@2022-10-01-preview'\
+  \ = {\nname: 'azureadventure6'\nlocation: resourceGroup().location\nsku: {\nname:\
+  \ 'Standard'\ntier: 'Standard'\n}\n}\nresource queue 'Microsoft.ServiceBus/namespaces/queues@2022-10-01-preview'\
+  \ = {\nparent: serviceBusNamespace\nname: 'azureadventure6queue'\n}\nresource topic\
+  \ 'Microsoft.ServiceBus/namespaces/topics@2022-10-01-preview' = {\nparent: serviceBusNamespace\n\
+  name: 'azureadventure6topic'\n}\nresource subscription 'Microsoft.ServiceBus/namespaces/topics/subscriptions@2022-10-01-preview'\
+  \ = {\nparent: topic\nname: 'azureadventure6subscription'\n}\nresource sqlFilter\
+  \ 'Microsoft.ServiceBus/namespaces/topics/subscriptions/rules@2022-10-01-preview'\
+  \ = {\nparent: subscription\nname: 'azureadventure6sqlfilter'\nproperties: {\nfilterType:\
+  \ 'SqlFilter'\nsqlFilter: {\nsqlExpression: 'Category = \\'Adventure\\''\n}\n}\n\
+  }\n清单 6-11\n包含服务总线资源的 Bicep 脚本\n```\n\n\n\n## 总结\n\n在本章中，我们学习了什么是 Azure Service\
+  \ Bus。我们介绍了该服务的主要功能，还学习了如何从队列或主题中消费消息以及如何发送消息。该服务以拉取模式运行，即接收方主动从队列或主题中获取消息。因此，当我们创建带有触发器的\
+  \ Azure 函数时，它会按指定的时间间隔在系统中检查新消息。\n\n它还支持用于消息队列和主题的 AMQP 开放标准。这有助于确保消息的传递，并确保系统组件之间的通信是可靠的。\n\
+  \nService Bus 在创建主题时为我们提供了许多选项，例如指定消息的生存时间、启用重复检测以及定义自定义消息属性。\n\n在本章末尾，我们学习了如何使用\
+  \ bicep 脚本来自动创建具有特定配置的资源。\n\n# 7. SQL Server\n\n在本章中，我们将使用 Azure 上的 SQL Server。建议在继续之前具备基本的\
+  \ SQL 知识。该数据库是一个功能强大的系统，用于存储具有关系能力的数据。Azure 上的 SQL Server 为企业提供了众多优势，例如可伸缩性和高可用性。\n\
+  \n在 Azure 平台上，每个 SQL Server 都可以拥有多个数据库。本章将指导您如何设置和使用 Azure 上的 SQL Server 来满足您的数据存储需求。了解\
+  \ SQL 基础知识将帮助您有效地导航和使用这个强大数据库系统的功能。\n\nSQL Server 在 Azure 上作为完全托管的平台即服务（PaaS）产品进行托管。我们不需要管理底层基础设施，但仍然可以调整服务器配置，例如虚拟网络、存储大小和性能级别，以满足我们的特定需求。\n\
+  \nSQL 数据库也可以托管在虚拟机上，此时用户需要提供 SQL Server 许可证并自行管理虚拟机。然而，此选项可能需要更多的技术专长和维护工作。\n\n\
+  另一种方案是使用 SQL 托管实例来简化访问管理和身份验证过程。此资源非常适合那些希望获得托管 SQL 数据库的好处，但又不想增加管理虚拟机的复杂性的用户。使用\
+  \ SQL 托管实例，用户可以根据需要轻松地向上或向下扩展资源，而无需担心服务器配置或维护任务。所有更新和维护都是自动完成的，无需用户参与。这可以为组织节省时间和资源。\n\
+  \n## 创建 SQL Server\n\n在本节中，我们将创建一个 SQL Server 实例并进行配置，以确保它能与我们的应用程序一起工作。我们还将设置用户权限和网络规则。请按照以下步骤创建和配置\
+  \ SQL Server：\n\n![](img/616843_1_En_7_Fig1_HTML.jpg)\n\n一个标题为“项目详细信息”的表单截图。表单包含订阅、资源组、数据库名称、服务器、是否使用\
+  \ SQL 弹性池、工作负载环境以及计算+存储等字段。\n\n图 7-1\n\nSQL 数据库表单\n\n*   点击“创建”。\n\n*   如图 7-1 所示填写表单。\n\
+  \n![](img/616843_1_En_7_Fig2_HTML.jpg)\n\n一个 SQL Server 创建窗口的截图。它显示了服务器名称、位置、身份验证方法以及管理员登录名和密码等详细信息。\n\
+  \n图 7-2\n\n创建 SQL Server\n\n*   点击“新建”按钮来创建和配置一个服务器，如图 7-2 所示。\n\n![](img/616843_1_En_7_Fig3_HTML.jpg)\n\
+  \n一个 SQL Server 的服务和计算层的截图。它有一个用于选择服务层级的下拉菜单和一个用于调整数据大小的拖动按钮。\n\n图 7-3\n\n计算层和配置的截图\n\
+  \n*   转到“服务和计算层”。图 7-3 中的截图显示了开发环境的可用选项和建议。\n\n![](img/616843_1_En_7_Fig4_HTML.jpg)\n\
+  \n一个 SQL Server 的网络选项截图。它包括连接方法和防火墙规则。“添加当前客户端 IP 地址”选项已开启。\n\n图 7-4\n\n服务器的网络选项\n\
+  \n*   在“网络”选项卡中，选择公共终结点，以便我们可以从本地计算机连接到数据库。\n\n*   同时，勾选“添加当前客户端 IP 地址”并允许 Azure\
+  \ 服务连接到服务器；否则，您将被阻止，无法连接到数据库。这些选项在图 7-4 中可见。\n\n*   点击“查看 + 创建”按钮，然后等待部署完成。\n\n\
+  当资源部署完成后，转到 SQL Server 资源。在“信息”部分，如图 7-5 所示，您可以看到服务器名称（这是一个 URL）、是否存在弹性池、定价层是什么、有关最后还原点的信息，以及数据库连接字符串的链接。\n\
+  \n![](img/616843_1_En_7_Fig5_HTML.jpg)\n\n一个关于 SQL Server 信息的截图。它包括服务器名称、弹性池状态和还原点信息。没有可用的还原点。\n\
+  \n图 7-5\n\nSQL Server 的信息部分\n\nDTU 作为衡量其能够提供的资源的一种度量。DTU 由 CPU、内存和读/写操作组成。可以根据应用程序的需求调整\
+  \ DTU 级别。DTU 对于企业确定 Azure SQL 数据库服务的成本也至关重要。调整 DTU 级别有助于优化在 Azure SQL 数据库上运行的应用程序的性能和成本效益。\n\
+  \n要更改或删除 Entra 管理员，请转到 Microsoft Entra ID 设置，如图 7-6 所示，点击“设置管理员”以更改或添加管理员，或点击“删除管理员”按钮以删除管理员。如果需要，您可以仅使用\
+  \ Entra ID 帐户连接到服务器，包括应用程序。这将在第 9 章中进一步讨论。\n\n![](img/616843_1_En_7_Fig6_HTML.jpg)\n\
+  \n一个 SQL Server 的 Microsoft Entra 管理员访问窗口的截图。左上方有一个搜索栏，以及一组用于管理员设置的选项。\n\n图 7-6\n\
+  \nSQL Server 的 Microsoft Entra 管理员访问\n\n要添加更多 IP 或删除旧 IP，请转到网络设置。您将看到如图 7-7 所示的防火墙规则。您可以使用标有“添加防火墙规则”的按钮来添加新的\
+  \ IP 或 IP 范围，或删除现有的 IP。它还会建议将您当前的 IP 添加到规则中。\n\n![](img/616843_1_En_7_Fig7_HTML.jpg)\n\
+  \n一个防火墙规则设置页面的截图。提供了添加 IP 地址和防火墙规则的选项。规则名称和 IP 地址在下面的字段中给出。\n\n图 7-7\n\n更改防火墙规则\n\
+  \n默认情况下，服务器对公众是禁用的。这就是为什么您必须添加您的 IP、虚拟网络或其他 IP 来授予对服务器的访问权限。\n\n在资源组视图中，您将看到该组内所有资源的列表，如图\
+  \ 7-8 所示。将有一个列出的名称的服务器，以及所有数据库，其服务器名称位于大括号内。\n\n![](img/616843_1_En_7_Fig8_HTML.jpg)\n\
+  \n一个包含两列（名称和类型）的表格。名称和类型在左侧带有复选框。它们未被勾选。\n\n图 7-8\n\n包含 SQL Server 和数据库的资源组视图\n\n\
+  \n\n## 准备数据\n\n为了准备数据，我们将通过 Azure 门户使用 SQL 编辑器登录。这是门户中的一个查询编辑器，允许我们在数据库上编写和执行查询。转到数据库资源，在左侧菜单中，单击“SQL\
+  \ 编辑器”选项。使用清单 7-1 中的脚本来创建一个新表。表名为 Book；它包含 Id 列（作为主键）和 Title 列（varchar 类型，限制长度为\
+  \ 255）。图 7-9 展示了在 SQL 查询中运行该脚本时的效果。\n\n![](img/616843_1_En_7_Fig9_HTML.jpg)\n\n\
+  Azure 门户中 SQL 编辑器的屏幕截图。它显示了用于创建包含 Id 和 Title 列的新表的脚本。\n\n图 7-9\n\n在 SQL 编辑器上运行的脚本\n\
+  \n```\nCREATE TABLE Book (\nID INT IDentity(1,1) PRIMARY KEY,\nTitle VARCHAR(255)\n\
+  );\n清单 7-1\n创建表的脚本\n```\n\n现在，您可以运行任何 SQL 查询，例如 `SELECT * FROM [dbo].[Book]`，以列出表中的所有行。\n\
+  \n图 7-10 展示了在门户提供的 SQL 编辑器中查看和选择 Book 表以查询数据的界面。\n\n![](img/616843_1_En_7_Fig10_HTML.jpg)\n\
+  \nSQL 编辑器表菜单的屏幕截图。它有一个包含列标题（Book、ID 和 Title）的列表。\n\n图 7-10\n\nSQL 编辑器中的表截图\n\n##\
+  \ 创建连接函数\n\n我们将创建一个具有 HTTP 触发器类型的函数，用于连接到 SQL 数据库，并从 Book 表中添加和检索数据。创建一个名为 `AzureAventure7_SQLDatabase`\
+  \ 的函数，函数名为 `SayHiSql`。\n\n首先，向项目添加一个 `Microsoft.Data.SqlClient` NuGet 包。然后，我们将创建一个\
+  \ `SQLService` 类（来自清单 7-2），它将处理所有数据库操作。在构造函数中，我们注入 `ILogger` 接口并将其赋值给私有变量，并使用 `IConfiguration`\
+  \ 接口从环境设置中获取连接字符串。\n\n我们有一个 `AddBook` 方法，它接受一个字符串作为参数，并将数据插入到 Book 表中。\n\n首先，我们创建一个\
+  \ `SqlConnection` 对象，并使用 `OpenAsync` 方法打开一个 SQL 连接。然后，我们创建一个 `SqlCommand` 对象，其中包含插入书名的查询，接着使用\
+  \ `AddWithValue` 方法添加一个属性；第一个参数是属性名称，第二个参数是值。然后，我们运行 `ExecuteNonQueryAsync` 方法来执行\
+  \ SQL 查询。最后，我们记录已添加书名的信息。\n\n我们还有一个 `GetBooks` 方法，它从表中检索所有书名，将它们连接起来，并作为一个字符串返回。我们使用检索查询创建一个\
+  \ SQL 命令。`ExecuteReaderAsync` 方法返回一个对象，我们对其使用 `Read` 方法读取到最后一行。每个书名都被追加到 `StringBuilder`\
+  \ 对象中，然后在方法末尾返回。\n\n```\nusing Microsoft.Data.SqlClient;\nusing Microsoft.Extensions.Configuration;\n\
+  using Microsoft.Extensions.Logging;\nusing System.Text;\nnamespace AzureAventure7_SQLDatabase\n\
+  {\npublic interface ISqlService\n{\nTask AddBook(string title);\nTask GetBooks();\n\
+  }\npublic class SqlService : ISqlService\n{\nprivate readonly string _connectionString;\n\
+  private readonly ILogger _logger;\npublic SqlService(IConfiguration configuration,\
+  \ ILogger logger)\n{\n_connectionString = configuration.GetValue(\"SQLConnectionString\"\
+  );\n_logger = logger;\n}\npublic async Task AddBook(string title)\n{\nusing var\
+  \ connection = new SqlConnection(_connectionString);\nawait connection.OpenAsync();\n\
+  var command = new SqlCommand(\"INSERT INTO Book (Title) VALUES (@title)\", connection);\n\
+  command.Parameters.AddWithValue(\"@title\", title);\nawait command.ExecuteNonQueryAsync();\n\
+  _logger.LogInformation(\"Added book to the database\");\n}\npublic async Task GetBooks()\n\
+  {\nusing var connection = new SqlConnection(_connectionString);\nawait connection.OpenAsync();\n\
+  var command = new SqlCommand(\"SELECT Title FROM Book\", connection);\nvar stringBuilder\
+  \ = new StringBuilder();\nvar reader = await command.ExecuteReaderAsync();\nwhile\
+  \ (reader.Read())\n{\nstringBuilder.Append(reader[\"Title\"]);\nstringBuilder.Append(\"\
+  , \");\n}\nreturn stringBuilder.ToString();\n}\n}\n}\n清单 7-2\nSQLService 类\n```\n\
+  \n清单 7-3 中的代码是一个用于管理 SQL 数据库的 C# 函数。它通过名为 `ISqlService` 的服务接口与 SQL 数据库进行交互。该函数由\
+  \ HTTP 请求触发，如 `HttpTrigger` 属性所示，该属性允许 GET 和 POST 方法，并且不需要身份验证。\n\n当函数被调用时，它通过 `ISqlService`\
+  \ 使用 `AddBook` 方法对 SQL 数据库执行两个操作：添加两本新书，书名分别为“Azure Adventure”和“History of hello\
+  \ worlds”。添加这些书后，它使用 `GetBooks` 方法检索数据库中所有书籍的列表。然后，该函数发送一个状态码为 OK 的 HTTP 响应，表示操作成功。\n\
+  \n```\nusing Microsoft.Azure.Functions.Worker;\nusing Microsoft.Azure.Functions.Worker.Http;\n\
+  using Microsoft.Extensions.Logging;\nusing System.Net;\nnamespace AzureAventure7_SQLDatabase\n\
+  {\npublic class SayHiSql\n{\nprivate readonly ISqlService _sqlService;\npublic SayHiSql(ISqlService\
+  \ sqlService)\n{\n_sqlService = sqlService;\n}\n[Function(nameof(SayHiSql)]\npublic\
+  \ async Task Run([HttpTrigger(AuthorizationLevel.Anonymous, \"get\", \"post\")]\
+  \ HttpRequestData req)\n{\nawait _sqlService.AddBook(\"Azure Adventure\");\nawait\
+  \ _sqlService.AddBook(\"History of hello worlds\");\nvar books = await _sqlService.GetBooks();\n\
+  return req.CreateResponse(HttpStatusCode.OK);\n}\n}\n}\n清单 7-3\nSQL 函数\n```\n\n\
+  ## 部署函数\n\n为了测试该函数，我们将其部署到 Azure 门户。在运行之前，我们需要设置必要的环境变量。从 SQL 数据库复制连接字符串，转到您的数据库资源，找到并单击“显示数据库连接字符串”，然后将其复制并粘贴到配置中，变量名为\
+  \ `SQLConnectionString`。\n\n要测试它，请转到您的函数，然后选择“测试并运行”；单击“测试”按钮。当程序运行时，您将在“日志”选项卡中看到输出，如图\
+  \ 7-11 所示。之后，您可以返回 SQL 编辑器并查询数据库以验证数据。\n\n![](img/616843_1_En_7_Fig11_HTML.jpg)\n\
+  \n函数日志的屏幕截图，文本显示“Connected!”，后面跟着五行文本。每行以日期和时间开头，后跟一条消息。\n\n图 7-11\n\n运行 SayHiSql\
+  \ 函数日志\n\n## 总结\n\n在本章中，我们介绍了 Azure 上的 SQL 数据库，如何创建它以及可用的其他选项。我们还讨论了如何创建一个简单的函数来管理数据库中的数据，以及如何在\
+  \ SQL Server 中管理网络以允许我们的应用程序访问。在下一章中，我们将学习如何在密钥保管库中隐藏连接字符串，使用托管标识进行授权，以及使用虚拟网络来增强安全性。\n\
+  \n\n\n# 8. 密钥保管库\n\n当我们在多个系统之间协作时，需要确保它们都能正确集成并有效通信。这对于保障无缝运行和避免潜在问题至关重要。另一个问题是安全性。为了提高安全性，我们必须使用机密、证书或其他方法来验证组件或系统之间的身份。这些字符串或文件非常重要，需要加以保护，防止未经授权的访问。这时，密钥保管库就能派上用场。\n\
+  \nAzure 密钥保管库是一项基于云的服务，为机密信息提供受保护的存储。它提供了一种安全的方式来存储和监管机密数据，例如密码、证书和加密密钥。该服务允许你通过实施访问限制和审计来管理对这些机密信息的访问，以确保符合法规要求。此外，它还提供监控功能，并能针对任何未经授权访问你存储的机密信息的行为发送通知。\n\
+  \n密钥用于加密、解密以及签名和验证过程等加密操作。\n\n机密可用于授权其他系统或服务。机密应安全存储，并且仅允许授权用户访问。机密可以是随机字符串、连接字符串或经过验证的令牌。\n\
+  \n证书可用作身份验证和授权目的的机密。\n\n总的来说，Azure 密钥保管库为管理密钥、机密和证书提供了一项安全服务。通过有效利用其功能，你可以增强应用程序和数据的安全性。\n\
+  \n## 创建密钥保管库\n\n要创建密钥保管库，我们可以使用 Azure 门户或 Bicep 模板：\n\n![](img/616843_1_En_8_Fig1_HTML.jpg)\n\
+  \n一张创建密钥保管库表单的截图。它包含以下选项：订阅、区域、定价层、恢复选项。\n\n图 8-1\n创建密钥保管库的表单\n\n*   搜索“密钥保管库”。\n\
+  *   点击“创建”按钮。\n*   填写名称值，其他值保留默认设置，如图 8-1 所示。将资源组更改为你的目标资源组。\n*   在“访问配置”中，更改保管库访问策略，如图\
+  \ 8-2 所示。基于角色的访问控制将在下一章讨论。\n\n    ![](img/616843_1_En_8_Fig2_HTML.jpg)\n\n    一张包含以下单选按钮的截图：Azure\
+  \ 基于角色的访问控制、保管库访问策略。\n\n    图 8-2\n    密钥保管库的权限\n\n*   默认情况下，你的帐户将被添加到访问列表中，并拥有管理密钥、机密和证书资源的所有权限。\n\
+  *   在网络和标签选项卡中，保留默认选项。确保启用了公共访问。\n*   点击“查看 + 创建”按钮，最后点击“创建”按钮来创建你的密钥保管库。\n\n部署资源后，你将收到保管库\
+  \ URI。你可以使用它从应用程序连接到该资源。在信息部分，你将看到 SKU/定价层，以及是否启用了软删除或清除保护的信息。\n\n软删除意味着已删除的资源在永久删除之前会保留一段时间，以便在需要时更容易恢复。\n\
+  \n清除保护可防止意外删除对基础设施至关重要的资源。它会强制将密钥在回收站中保留一段时间。\n\n## 创建机密\n\n在使用 C# 和 SDK 在应用程序中处理机密之前，让我们先在密钥保管库中创建一个机密：\n\
+  \n*   转到密钥保管库，在左侧菜单中选择“机密”。\n*   点击“生成/导入”按钮。\n*   将打开一个新表单，如图 8-3 所示。输入名称和机密值，出于安全目的，该值将用一系列星号屏蔽。其他值保留默认设置。\n\
+  \n    ![](img/616843_1_En_8_Fig3_HTML.jpg)\n\n    一张创建机密密钥保管库表单的截图。它包含以下字段：名称、内容类型、设置激活日期、设置过期日期。\n\
+  \n    图 8-3\n    创建机密的表单\n\n*   然后点击“创建”按钮来添加机密。\n\n还有其他可用选项。如果你希望为机密值设置时间限制，可以设置激活和过期日期，甚至可以添加标签来对机密进行分类和组织。\n\
+  \n\n\n## 创建函数\n\n应用程序中最常见的操作是检索机密值。在本节中，我们将学习如何使用 C# 代码检索、删除和创建机密，并在需要更新时替换它们。\n\
+  \n当你创建 HTTP 触发器类型的函数时，请从 NuGet 库安装以下包：\n\n*   `Azure.Security.KeyVault.Secrets`\
+  \ – 包含用于管理密钥保管库中机密的对象。\n*   `Azure.Identity` – 可用于从代码向密钥保管库进行身份验证。\n\n从信息资源中获取你的密钥保管库\
+  \ URI，并在 `local.settings.json` 中创建一个变量，使其看起来像清单 8-1 中的代码。\n\n```\n\"KeyVaultUri\"\
+  : \"YourKeyVaultUri\"\n清单 8-1\n密钥保管库变量\n```\n\n让我们创建一个 `VaultService` 类。使用清单 8-2\
+  \ 中的代码。它包含一个私有的只读字段 `_keyVaultUri`，用于存储密钥保管库的 URI。该 URI 从应用程序的配置中获取。`VaultService`\
+  \ 的构造函数接受一个 `IConfiguration` 对象，并用它来初始化 `_keyVaultUri` 字段。`VaultService` 类中的 `GetSecretAsync`\
+  \ 方法创建一个 `SecretClient` 对象，该对象是 Azure SDK 的一部分，负责与密钥保管库通信。`SecretClient` 使用密钥保管库\
+  \ URI 和一个 `DefaultAzureCredential` 对象进行初始化，后者处理与 Azure 服务的身份验证。然后，该方法在 `SecretClient`\
+  \ 上调用 `GetSecretAsync`，并传入 `secretName`。等待此调用的结果，提取机密的值并返回。\n\n```\nusing Azure.Identity;\n\
+  using Azure.Security.KeyVault.Secrets;\nusing Microsoft.Extensions.Configuration;\n\
+  namespace AzureAventure8_KeyVault\n{\npublic interface IVaultService\n{\nTask GetSecretAsync(string\
+  \ secretName);\n}\npublic class VaultService : IVaultService\n{\nprivate readonly\
+  \ string _keyVaultUri;\npublic VaultService(IConfiguration configuration)\n{\n_keyVaultUri\
+  \ = configuration[\"KeyVaultUri\"];\n}\npublic async Task GetSecretAsync(string\
+  \ secretName)\n{\nvar keyVaultClient = new SecretClient(new Uri(_keyVaultUri), new\
+  \ DefaultAzureCredential());\nreturn (await keyVaultClient.GetSecretAsync(secretName)).Value.Value;\n\
+  }\n}\n}\n清单 8-2\nVaultService 类\n```\n\n然后，修改 HTTP 函数，使其看起来像清单 8-3 中的代码。我们将 `IVaultService`\
+  \ 注入到构造函数中，然后可以在方法中使用 `GetSecretAsync` 方法访问机密值，随后该值会显示在函数的日志中。\n\n```\nusing Microsoft.AspNetCore.Http;\n\
+  using Microsoft.AspNetCore.Mvc;\nusing Microsoft.Azure.Functions.Worker;\nusing\
+  \ Microsoft.Extensions.Logging;\nnamespace AzureAventure8_KeyVault\n{\npublic class\
+  \ VaultFunction\n{\nprivate readonly ILogger _logger;\nprivate readonly IVaultService\
+  \ _vaultService;\npublic VaultFunction(ILogger logger, IVaultService vaultService)\n\
+  {\n_logger = logger;\n_vaultService = vaultService;\n}\n[Function(nameof(ReadSecret))]\n\
+  public async Task ReadSecret([HttpTrigger(AuthorizationLevel.Anonymous, \"get\"\
+  , \"post\")] HttpRequest req)\n{\nvar secretName = \"AdventureSecret\";\nvar secret\
+  \ = await _vaultService.GetSecretAsync(secretName);\n_logger.LogInformation($\"\
+  Secret: {secret}\");\nreturn new OkResult();\n}\n}\n}\n清单 8-3\n调用保管库服务获取机密的函数代码\n\
+  ```\n\n确保你已向依赖注入（DI）的服务集合中添加了一个新服务，如清单 8-4 所示。\n\n```\nservices.AddSingleton();\n\
+  清单 8-4\n为 VaultService 设置依赖注入\n```\n\n在运行函数之前，请确保你已在 Visual Studio 中登录到 Azure 云。请按照以下步骤操作以确保登录：\n\
+  \n*   转到“工具”。\n*   然后选择“选项”。\n*   在搜索栏中输入“Azure”一词，然后选择“Azure 服务身份验证”选项，如图 8-4 所示。\n\
+  \n![](img/616843_1_En_8_Fig4_HTML.jpg)\n\n一张标题为“选项”的截图，突出显示了以下选项：Azure 服务身份验证。\n\
+  \n图 8-4\nVisual Studio 中的 Azure 身份验证\n\n*   如果你的帐户未显示或出现错误，请输入你的凭据以验证你的帐户。\n\n如果你运行程序并请求\
+  \ API，系统将使用你的 Azure 帐户自动进行身份验证。然后你应该会在日志控制台中看到显示的机密。为了将来的安全，请不要在日志中记录机密、密钥或证书指纹。\n\
+  \n让我们从清单 8-5 中向服务类添加两个新方法：删除和更新机密。在这两个方法中，我们都使用 URI 和一个 `DefaultAzureCredential`\
+  \ 对象创建了一个 `SecretClient` 对象。然后，我们使用 `StartDeleteSecretAsync` 方法启动删除机密的过程，或使用 `SetSecretAsync`\
+  \ 方法更新机密。\n\n同时将这些方法添加到接口中。\n\n```\npublic async Task DeleteSecretAsync(string secretName)\n\
+  {\nvar keyVaultClient = new SecretClient(new Uri(_keyVaultUri), new DefaultAzureCredential());\n\
+  await keyVaultClient.StartDeleteSecretAsync(secretName);\n}\npublic async Task UpdateSecretAsync(string\
+  \ secretName, string secretValue)\n{\nvar keyVaultClient = new SecretClient(new\
+  \ Uri(_keyVaultUri), new DefaultAzureCredential());\nawait keyVaultClient.SetSecretAsync(secretName,\
+  \ secretValue);\n}\n清单 8-5\nVaultService 类的新方法\n```\n\n修改函数的代码，使其看起来像清单 8-6 中的代码，以创建一个管理机密的流程。该流程首先使用\
+  \ `UpdateSecretAsync` 方法更新一个机密，其中 `secretName` 是机密的标识符，`\"Adventure\"` 是分配的新值。更新之后，`GetSecretAsync`\
+  \ 方法检索更新后的机密以确认更改，并使用 `LogInformation` 记录结果。\n\n随后，代码尝试使用 `DeleteSecretAsync` 删除该机密。删除后，它尝试检索已删除的机密以确保其已被移除。如果机密仍然可检索，则记录该信息。但是，如果未找到机密（这是删除后的预期结果），则使用\
+  \ `LogError` 记录错误。此错误处理至关重要，因为它确认了机密的删除，并确保敏感信息不会被遗留访问。\n\n```\nawait _vaultService.UpdateSecretAsync(secretName,\
+  \ \"Adventure\");\nvar secretUpdated = await _vaultService.GetSecretAsync(secretName);\n\
+  _logger.LogInformation($\"Secret updated with {secretUpdated}\");\nawait _vaultService.DeleteSecretAsync(secretName);\n\
+  try\n{\nvar secretDeleted = await _vaultService.GetSecretAsync(secretName);\n_logger.LogInformation($\"\
+  Secret deleted: {secretDeleted}\");\n} catch\n{\n_logger.LogError(\"Secret not found\"\
+  );\n}\n清单 8-6\nHTTP 函数的新代码流程\n```\n\n\n\n## 添加应用程序权限\n\n现在我们将为访问 Key Vault 授予权限。添加应用程序权限将使代码能够安全地访问和管理\
+  \ Key Vault 中的机密。此步骤对于维护数据安全和防止未经授权访问敏感信息至关重要。\n\n在将 Azure Function 的访问权限添加到 Key\
+  \ Vault 之前，你需要启用标识。这将在下一章关于托管标识的内容中详细讨论。\n\n![](img/616843_1_En_8_Fig5_HTML.jpg)\n\
+  \n一张标题为“key vault app adventure”的截图突出显示了以下选项：标识、系统分配。\n\n图 8-5\n\n为 Azure Function\
+  \ 启用的标识\n\n*   转到你的 Azure Function。\n*   转到“标识”设置。\n*   将按钮切换到“开”，如图 8-5 所示。\n\n\
+  现在，在 Entra ID 中，将注册一个新的应用；你可以前往那里搜索它并检查其属性。\n\n为了授予对该服务的访问权限，请遵循以下步骤：\n\n*   转到\
+  \ Key Vault 服务。\n*   单击“访问策略”。\n*   单击“创建”按钮。\n*   你可以从模板中选择一个配置。但是，限制权限是一个好建议。现在，按图\
+  \ 8-6 所示选择权限。\n\n    ![](img/616843_1_En_8_Fig6_HTML.jpg)\n\n    权限选项卡的快照。它包括密钥权限、机密权限和证书权限。\n\
+  \n    图 8-6\n\n    Key Vault 的权限\n\n*   在“主体”选项卡中，选择你的帐户。\n*   在“应用程序”选项卡中，搜索你的应用注册，如图\
+  \ 8-7 所示。\n\n    ![](img/616843_1_En_8_Fig7_HTML.jpg)\n\n    一张标题为“创建访问策略”的截图包含以下选项：权限、主体、应用程序。\n\
+  \n    图 8-7\n\n    搜索应用程序\n\n*   单击“下一步”，然后单击“创建”按钮完成。\n\n如果你部署应用程序并运行程序，你应该会看到如图\
+  \ 8-8 所示的日志。消息指示机密是否被正确读取、更新或删除，以及读取失败的情况。\n\n![](img/616843_1_En_8_Fig8_HTML.jpg)\n\
+  \n一张包含运行程序日志的截图。\n\n图 8-8\n\n运行程序的日志\n\n## 恢复机密\n\n要恢复机密，你可以通过 UI 进行操作，如图 8-9 所示。转到你的\
+  \ Key Vault 中的机密，然后单击“恢复”按钮。现在你可以选择已删除的机密，并单击“恢复”按钮将其移回。另一种方法是使用 `SecretClient`\
+  \ 对象中的 `StartRecoverDeletedSecret` 方法。\n\n![](img/616843_1_En_8_Fig9_HTML.jpg)\n\
+  \n一张标题为“恢复或清除已删除的机密”的截图启用了以下文本：名称、Adventure Secret。\n\n图 8-9\n\n恢复已删除的机密\n\n## 创建证书\n\
+  \n让我们看看在 Azure Key Vault 中生成或导入证书是多么简单：\n\n![](img/616843_1_En_8_Fig10_HTML.jpg)\n\
+  \n一张标题为“创建证书”的快照包含以下选项：证书创建方法、证书名称、证书颁发机构类型、使用者、DNS 名称、有效期、内容类型、生命周期操作类型、生命周期百分比。\n\
+  \n图 8-10\n\n生成证书\n\n*   转到该服务。\n*   转到“证书”部分。\n*   单击“导入/生成”按钮。\n*   在图 8-10 中，你可以看到如何填写字段以生成新证书。将“生命周期操作类型”字段设置为在证书过期前自动续订。然后单击“创建”以生成新证书。\n\
+  \n在高级策略配置中，如果需要，你可以设置其他选项，我们将设置默认值。你还可以设置标签以将证书分组，便于管理。\n\n创建证书后，它应该会显示在证书列表中。将\
+  \ `Azure.Security.KeyVault.Certificates` 包安装到项目中，以便在 Azure Key Vault 中对证书进行操作。安装包后，你就可以开始安全地管理证书了。\n\
+  \n我们从清单 8-7 中添加了两个方法。`GetSecretCertificateAsync` 是一个方法，它使用指定的名称从 Key Vault 检索机密证书，并将其作为\
+  \ `X509Certificate2` 返回。在方法内部，它创建了一个 `SecretClient`。当我们使用 `GetSecretAsync` 方法获取证书的\
+  \ base64 字符串时，它通过 `FromBase64String` 方法转换为字符串，这样我们就可以使用此字符串创建一个新的 `X509Certificate2`\
+  \ 对象。这个新对象随后可用于身份验证目的。`GetCertificateAsync` 方法返回一个 `KeyVaultCertificateWithPolicy`\
+  \ 类型的对象，该对象包含证书及其策略详细信息。在此方法中，我们创建 `CertificateClient` 对象，然后使用 `CertificateClient`\
+  \ 对象的 `GetCertificateAsync` 方法来检索证书信息。\n\n```\npublic async Task GetSecretCertificateAsync(string\
+  \ certificateName)\n{\nvar keyVaultClient = new SecretClient(new Uri(_keyVaultUri),\
+  \ new DefaultAzureCredential());\nvar secret = await keyVaultClient.GetSecretAsync(certificateName);\n\
+  return new X509Certificate2(Convert.FromBase64String(secret.Value.Value));\n}\n\
+  public async Task GetCertificateAsync(string certificateName)\n{\nvar keyVaultClient\
+  \ = new CertificateClient(new Uri(_keyVaultUri), new DefaultAzureCredential());\n\
+  var certificate = await keyVaultClient.GetCertificateAsync(certificateName);\nreturn\
+  \ certificate.Value;\n}\n清单 8-7\n管理证书的方法\n```\n\n清单 8-8 包含一个流程，该流程使用先前创建的方法从安全保管库服务中检索并记录有关数字证书的信息。首先，声明一个变量\
+  \ `certificateName`，其值为“adventurecertificate”，这大概是我们想要检索的证书的标识符。然后，代码异步调用对象 `_vaultService`\
+  \ 上的方法 `GetCertificateAsync`，并将证书名称作为参数传递。此方法调用返回一个证书对象，该对象包含证书的各种属性，例如其名称和生效日期（NotBefore）。\n\
+  \n```\nvar certificateName = \"adventurecertificate\";\nvar certificate = await\
+  \ _vaultService.GetCertificateAsync(certificateName);\n_logger.LogInformation($\"\
+  Certificate name {certificate.Name}, expiry date {certificate.Properties.NotBefore}\"\
+  );\nvar certificateDownloaded = await _vaultService.DownloadCertificateAsync(certificateName);\n\
+  _logger.LogInformation($\"Certificate2: {certificateDownloaded.Thumbprint}\");\n\
+  清单 8-8\n使用这些方法的新流程\n\n图 8-11 显示了使用我们之前创建的流程运行程序的日志。你可以看到它显示了证书对象及其我们希望它展示的属性。\n\n\
+  ![](img/616843_1_En_8_Fig11_HTML.jpg)\n\n一个 Windows 终端包含运行程序的日志，其中显示了证书对象。\n\n图\
+  \ 8-11\n\n检索证书的日志记录\n\n\n\n## 用于部署的 Bicep 脚本\n\n清单 8-9 是一个脚本，用于自动部署一个**标准**层级的 Key\
+  \ Vault 资源，并使用对象中提供的名称。**标准**层级仅使用软件密钥进行加密。要使用 HSM（硬件安全模块），你必须使用**高级**层级。属性名称设置为\
+  \ `adventure-keyvault`；这就是我们的资源在全局范围内的命名方式。该脚本使用你默认选择的订阅、租户和资源组。\n\n```\nresource\
+  \ keyVault 'Microsoft.KeyVault/vaults@2023-07-01' = {\nname: 'adventure-keyvault'\n\
+  location: resourceGroup().location\nproperties: {\ntenantId: subscription().tenantId\n\
+  sku: {\nfamily: 'A'\nname: 'Standard'\n}\n}\n}\n清单 8-9\n用于部署 Key Vault 服务的 Bicep\
+  \ 脚本\n```\n\n## 本章小结\n\nAzure Key Vault 是一个非常实用的服务，用于存储和管理敏感信息，例如机密、证书和连接字符串。学完本章后，你应该知道如何创建机密或生成带有自动续订选项的证书。我们提供了如何在函数中使用它们的示例代码清单，以及用于自动化部署的\
+  \ Bicep 脚本示例。\n\n最佳实践是仅限授权和受信任的用户访问 Key Vault 以管理敏感数据。这样，我们可以限制可用于获取内部系统访问权限的信息泄露的可能性。\n\
+  \n"
+- '# 9. 托管标识与 RBAC
+
+
+  在 Azure 中处理许多服务时，我们通常使用机密或连接字符串来进行连接和身份验证。这样，我们就有了安全保障。如果我们能放弃连接字符串，直接调用数据呢？这时，托管标识就派上用场了。托管标识允许服务无需机密或连接字符串即可向
+  Azure 服务进行身份验证。这是从 Azure 服务访问数据的一种更安全、更便捷的方式。这对于需要在 Azure 中运行并安全访问其他 Azure 资源的应用程序尤其有用。它消除了在代码库或
+  Key Vault 中存储敏感信息的需要。
+
+
+  这个过程很简单：当一个具有托管标识的资源尝试访问另一个服务时，它会向 Entra ID 请求一个令牌。然后，Entra ID 会验证该标识并返回一个令牌，资源可以使用该令牌向它试图访问的服务证明其身份。这种基于令牌的方法是一种安全的身份验证和授权方法，确保凭据不会存储在代码或配置文件中，从而降低了凭据泄露的风险。
+
+
+  系统分配标识仅为单个资源创建，因此不能在多个服务之间共享。它会在 Entra ID 中自动创建一个标识。当资源被删除时，该标识也会被删除。这是一个缺点，因为之后你必须重新设置权限才能访问其他资源。
+
+
+  用户分配标识是为多个资源创建的。它可以分配给 Azure 中的多个资源。一个资源也可以分配多个标识。
+
+
+  托管标识还简化了权限和访问控制的管理。通过使用 Azure 的基于角色的访问控制 (RBAC)，你可以定义该标识可以访问哪些资源以及访问级别。这种细粒度的控制允许创建更安全、更易于管理的环境，因为可以在不更改应用程序代码的情况下调整权限。这有助于降低未经授权访问和潜在安全漏洞的风险。
+
+
+  ## Azure Functions 中的托管标识
+
+
+  在本章中，我们将探讨如何在 Azure Functions 中使用托管标识，无需在代码中存储凭据即可安全地访问 Azure 资源。我们还将展示如何在不使用 API
+  密钥或其他机密的情况下安全地调用其他函数。
+
+
+  首先，按照第 2 章概述的步骤创建一个 Azure 函数。然后，按照以下步骤在函数中启用标识：
+
+
+  *   转到 Azure Function 资源。
+
+  *   在左侧菜单中，选择“标识”。
+
+  *   将开关更改为“开”，然后单击“保存”按钮。
+
+
+  它将在 Entra ID 中自动为此函数创建一个标识。然后，按照第 2 章所示，创建另一个具有应用身份验证的函数。
+
+
+  如果应用程序已通过 Azure 应用程序注册进行身份验证，则可以在应用程序中使用此标识进行身份验证和授权。
+
+
+  要允许应用程序从身份验证应用程序获取访问令牌，我们必须创建一个角色，并将调用方应用程序注册添加到身份验证应用程序。
+
+
+  第一步是在身份验证应用程序注册中创建一个“Customer”角色。
+
+
+  ![](img/616843_1_En_9_Fig1_HTML.jpg)
+
+  编辑应用程序角色窗口的屏幕截图。它显示了一个应用程序的详细信息。详细信息包括显示名称、允许的成员类型和值。
+
+
+  图 9-1
+
+  添加新的应用程序角色
+
+
+  *   转到 Entra ID；使用名称或 ID 在应用程序注册中找到它。
+
+  *   转到角色设置。
+
+  *   单击“创建应用角色”按钮。
+
+  *   如图 9-1 所示，输入 `Consumer` 作为值。
+
+
+  完成后，复制身份验证应用程序的标识并获取使用者角色的标识。要分配调用方应用程序注册到身份验证应用程序注册，请使用清单 9-1 中的脚本。在运行之前，请安装带有
+  Azure AD 模块的 Azure PowerShell 包。这将使你能够成功地将调用方应用程序注册分配给身份验证应用程序注册。脚本的第一个命令将打开一个浏览器以登录
+  Azure。然后，我们提供函数名称以获取其应用程序注册。接着，我们获取身份验证应用程序的服务主体。最后，我们使用使用者角色将调用方应用程序注册分配给身份验证应用程序注册。
+
+
+  ```
+
+  Connect-AzureAD
+
+  $clientAppReg = Get-AzureADServicePrincipal -SearchString ''adventure-caller''
+
+  $authenticationAppRegistration = Get-AzureADServicePrincipal -ObjectId {enter-auth-app-object-id}
+
+  $consumerRoleId = ''{enter-consumer-role-id}''
+
+  New-AzureADServiceAppRoleAssignment -ObjectId $clientAppReg.ObjectId -PrincipalId
+  $clientAppReg.ObjectId -ResourceId $authenticationAppRegistration.ObjectId -id $consumerRoleId
+
+  清单 9-1
+
+  用于分配使用者角色的 PowerShell 脚本
+
+  ```
+
+
+  创建一个 Visual Studio 函数项目；将默认的 HTTP 触发器类更改为具有一个简单的返回对象，如清单 9-2 所示。
+
+
+  ```
+
+  using Microsoft.AspNetCore.Http;
+
+  using Microsoft.AspNetCore.Mvc;
+
+  using Microsoft.Azure.Functions.Worker;
+
+  namespace AzureAdventure8_Identity
+
+  {
+
+  public class HelloFunctionHttpTrigger
+
+  {
+
+  [Function("HelloFunction")]
+
+  public IActionResult HelloFunction([HttpTrigger(AuthorizationLevel.Anonymous, "get",
+  "post")] HttpRequest req)
+
+  {
+
+  return new OkObjectResult("Hello from the other side!");
+
+  }
+
+  }
+
+  }
+
+  清单 9-2
+
+  Hello 函数代码
+
+  ```
+
+
+  在第二个函数中，我们返回消息 `"Hello from the other side!"` 作为 `OkObjectResult`。
+
+
+
+
+  现在我们来创建第二个函数来调用 API。首先，将 Azure.Identity NuGet 包添加到项目中。这个包可以帮助程序员轻松、安全地通过 Azure 服务进行身份验证。我们将添加
+  GetDataService 服务类，该类包含从标识获取访问权限的逻辑，然后调用函数来获取数据。清单 9-3 展示了该服务的类。GetDataAsync 方法异步处理
+  API 调用。在该方法内部，我们使用私有方法 GetAccessToken 来检索 API 调用的访问令牌，该方法利用 Azure 的 DefaultAzureCredential
+  类来简化针对各种 Azure 服务的身份验证。获取令牌后，它会创建一个 HttpClient 实例，向指定的 URL（httpFunctionApiUrl）发送
+  HTTP GET 请求。如果请求成功，它会将响应内容读取为字符串并记录信息。如果失败，它会记录包含状态码的错误信息。
+
+
+  GetAccessToken 方法特别值得关注，因为它演示了如何获取特定资源的 Azure Entra ID 令牌，在本例中由占位符 <function-api-guid>
+  表示。然后，该令牌用于验证 HttpClient 发出的 HTTP 请求。令牌通过请求的 Authorization 标头传递，以确保正确的身份验证和授权。<function-api-guid>
+  占位符是应用程序标识设置中的一个 GUID。
+
+
+  ```
+
+  using Azure.Core;
+
+  using Azure.Identity;
+
+  using Microsoft.Extensions.Logging;
+
+  namespace AzureAdventure8_Caller
+
+  {
+
+  public interface IGetDataService
+
+  {
+
+  Task GetDataAsync();
+
+  }
+
+  public class GetDataService : IGetDataService
+
+  {
+
+  private readonly ILogger _logger;
+
+  public GetDataService(ILogger logger)
+
+  {
+
+  _logger = logger;
+
+  }
+
+  public async Task GetDataAsync()
+
+  {
+
+  try
+
+  {
+
+  var token = GetAccessToken();
+
+  using var httpClient = new HttpClient();
+
+  httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {token}");
+
+  var response = await httpClient.GetAsync("httpFunctionApiUrl");
+
+  if (response.IsSuccessStatusCode)
+
+  {
+
+  var content = await response.Content.ReadAsStringAsync();
+
+  _logger.LogInformation($"Function response: {content}");
+
+  }
+
+  else
+
+  {
+
+  _logger.LogError($"Error calling the function. Status code: {response.StatusCode}");
+
+  }
+
+  }
+
+  catch (Exception ex)
+
+  {
+
+  _logger.LogError($"Error: {ex.Message}");
+
+  }
+
+  return "";
+
+  }
+
+  private string GetAccessToken()
+
+  {
+
+  var credential = new DefaultAzureCredential();
+
+  var resource = "api:///.default";
+
+  var token = credential.GetToken(new TokenRequestContext(new[] { resource }));
+
+  return token.Token;
+
+  }
+
+  }
+
+  }
+
+  清单 9-3
+
+  GetDataService 类代码
+
+  ```
+
+
+  将服务注入添加到 HTTP 触发器函数中，如清单 9-4 所示，并调用 GetDataAsync 方法从另一个 API 获取数据。不要忘记将服务添加到 Program
+  类中的注入服务中，如清单 9-5 所示。
+
+
+  ```
+
+  services.AddScoped();
+
+  清单 9-5
+
+  将服务类添加到注入配置
+
+  ```
+
+
+  ```
+
+  using Microsoft.AspNetCore.Http;
+
+  using Microsoft.Azure.Functions.Worker;
+
+  namespace AzureAdventure8_Caller
+
+  {
+
+  public class CallerFunctionHttpTrigger
+
+  {
+
+  private readonly IGetDataService _getDataService;
+
+  public CallerFunctionHttpTrigger(IGetDataService getDataService)
+
+  {
+
+  _getDataService = getDataService;
+
+  }
+
+  [Function("Caller")]
+
+  public async Task Caller([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post")]
+  HttpRequest req)
+
+  {
+
+  await _getDataService.GetDataAsync();
+
+  }
+
+  }
+
+  }
+
+  清单 9-4
+
+  在函数中使用该类获取数据
+
+  ```
+
+
+  要进行测试，我们需要将两个函数都部署到各自的资源中。然后转到监视器，使用测试和运行函数功能，确保集成正常运行。在日志中，您应该会看到函数的输出，表明集成成功。
+
+
+  ## 使用托管标识进行存储
+
+
+  通过为 Azure 函数启用托管标识，您可以授予其直接访问和管理存储资源的权限，从而无需管理存储密钥或连接字符串。在本章中，我们将举例说明如何在 Azure 函数中使用它来访问存储资源。
+
+
+  存储帐户可以使用多种角色；对我们来说，最重要的角色如下：
+
+
+  *   **存储 Blob 数据参与者** – 允许对存储容器和 Blob 进行读取、写入和删除访问
+
+  *   **存储 Blob 数据所有者** – 允许完全控制存储容器和 Blob，包括分配角色
+
+  *   **存储 Blob 数据读取者** – 允许对存储容器和 Blob 进行只读访问
+
+  *   **存储队列数据参与者** – 允许对存储队列进行读取、添加和更新访问
+
+  *   **存储队列数据消息处理器** – 允许对存储队列进行读取、添加、更新和删除访问
+
+  *   **存储队列数据消息发送者** – 允许对存储队列进行读取、添加和发送访问
+
+  *   **存储队列数据读取者** – 允许对存储队列进行读取访问
+
+  *   **存储表数据参与者** – 允许对存储表进行读取、写入和删除访问
+
+  *   **存储表数据读取者** – 允许对存储表进行读取访问
+
+
+  要为应用程序分配角色，我们必须先在设置中启用标识。然后，您可以根据应用程序所需的访问级别分配相应的角色。转到资源，找到并进入访问控制 (IAM)，点击“添加角色分配”，选择角色，然后选择应用程序。
+
+
+  要进行身份验证，请使用清单 9-6 中的代码。在提供的代码片段中，Azure.Identity 是一个命名空间，包含用于管理跨 Azure 服务身份验证的类。DefaultAzureCredential
+  类属于此命名空间，用于简化与 Azure 服务交互时的身份验证过程。它通过按特定顺序尝试多种身份验证方法，提供无缝的身份验证体验，适用于从本地开发到在 Azure
+  中部署的各种开发环境。
+
+
+  该代码定义了一个接口 IStorageService，其中概述了访问不同 Azure 存储服务（Blob、表和队列）的三种方法。StorageService 类实现了此接口，提供了获取这些服务客户端的具体方法。通过使用
+  DefaultAzureCredential，代码会根据环境自动选择最佳的身份验证方法。所有创建的客户端将根据应用程序在资源中分配的角色拥有不同的权限。
+
+
+  ```
+
+  using Azure.Data.Tables;
+
+  using Azure.Identity;
+
+  using Azure.Storage.Blobs;
+
+  using Azure.Storage.Queues;
+
+  namespace AzureAdventure8_Storage
+
+  {
+
+  public interface IStorageService
+
+  {
+
+  BlobContainerClient GetBlobContainerClient();
+
+  TableClient GetCloudTableClient();
+
+  QueueClient GetQueueClient();
+
+  }
+
+  public class StorageService : IStorageService    {
+
+  public BlobContainerClient GetBlobContainerClient()
+
+  {
+
+  var blobServiceClient = new BlobServiceClient(new Uri("https://storageName.blob.core.windows.net"),
+
+  new DefaultAzureCredential());
+
+  return blobServiceClient.GetBlobContainerClient("container");
+
+  }
+
+  public QueueClient GetQueueClient()
+
+  {
+
+  return new QueueClient(new Uri("https://storageAccountName.queue.core.windows.net/queueName"),
+  new DefaultAzureCredential());
+
+  }
+
+  public TableClient GetCloudTableClient()
+
+  {
+
+  return new TableClient(new Uri("https://accountName.table.core.windows.net/"), "tableName",
+  new DefaultAzureCredential());
+
+  }
+
+  }
+
+  }
+
+  清单 9-6
+
+  使用托管标识创建客户端
+
+  ```
+
+
+  为了在触发器中使用托管标识，您需要按照以下模式设置变量：
+
+
+  *   **AdventureConnection_blobServiceUri** – 例如，[`https://adventurestorage.blob.core.windows.net`](https://adventurestorage.blob.core.windows.net)
+
+
+
+
+  *   `AdventureConnection_queueServiceUri` – 例如，[`https://adventurestorage.queue.core.windows.net`](https://adventurestorage.queue.core.windows.net)
+
+
+  然后，在函数队列触发器属性中，为连接字符串设置名称。这将是一个前缀，其值与变量名相同，如清单 9-7 所示。
+
+
+  ```
+
+  public void Run([QueueTrigger("incoming-reports", Connection = "AzureAdventure")]
+  string message)
+
+  清单 9-7
+
+  带连接的队列触发器
+
+  ```
+
+
+  ## 使用托管标识的服务总线
+
+
+  托管标识也可以与具有以下角色的服务总线一起使用：
+
+
+  *   Service Bus Data Owner – 允许对主题、队列和消息进行完全访问
+
+  *   Service Bus Data Sender – 允许向队列和主题发送消息
+
+  *   Service Bus Data Receiver – 允许从队列和主题接收消息
+
+
+  清单 9-8 包含了 `GetClient` 方法，该方法返回用于与 Azure 服务总线交互的 `ServiceBusClient` 对象实例。它使用 `DefaultAzureCredential`
+  来对客户端进行身份验证。
+
+
+  ```
+
+  using Azure.Identity;
+
+  using Azure.Messaging.ServiceBus;
+
+  namespace AzureAdventure8_ServiceBus
+
+  {
+
+  public interface IServiceBusService
+
+  {
+
+  ServiceBusClient GetClient();
+
+  }
+
+  public class ServiceBusService : IServiceBusService
+
+  {
+
+  public ServiceBusClient GetClient()
+
+  {
+
+  return new ServiceBusClient("busname.servicebus.windows.net", new DefaultAzureCredential());
+
+  }
+
+  }
+
+  }
+
+  清单 9-8
+
+  ServiceBusService 类
+
+  ```
+
+
+  ## 使用托管标识的 Key Vault
+
+
+  默认情况下，我们无法使用连接字符串或机密连接到 Key Vault。我们需要使用 Azure 托管标识来连接到 Key Vault。与之前的示例一样，我们使用
+  `DefaultAzureCredential` 类来轻松地对客户端进行身份验证。使用默认凭据的代码如清单 9-9 所示。要改用 RBAC，请转到“访问配置”设置，然后选择“Azure
+  基于角色的访问控制”，并单击“保存”按钮。
+
+
+  清单 9-10 展示了我们如何在配置设置中添加对 Key Vault 的引用，以安全地存储敏感信息，例如连接字符串或 API 机密。这有助于确保只有授权用户才能访问这些敏感信息，因为他们无法看到值本身。然后，在应用程序中，我们不必使用
+  `SecretClient` 类。相反，我们可以使用 `IConfiguration` 接口并从环境中读取变量。我们必须记住始终为应用程序添加角色。
+
+
+  ```
+
+  @Microsoft.KeyVault(SecretUri=https://adventurevault.vault.azure.net/secrets/mysecret/)
+
+  清单 9-10
+
+  Azure 函数配置中的 Key Vault 变量引用
+
+  ```
+
+
+  ```
+
+  using Azure.Identity;
+
+  using Azure.Security.KeyVault.Secrets;
+
+  namespace AzureAdventure8_KeyVault
+
+  {
+
+  public interface IKeyVaultService
+
+  {
+
+  SecretClient GetSecretClient();
+
+  }
+
+  public class KeyVaultService : IKeyVaultService
+
+  {
+
+  public SecretClient GetSecretClient()
+
+  {
+
+  return new SecretClient(new Uri("https://adventurevault.vault.azure.net/"), new
+  DefaultAzureCredential());
+
+  }
+
+  }
+
+  }
+
+  清单 9-9
+
+  KeyVaultService
+
+  ```
+
+
+  以下是在 Key Vault 中使用并分配给其他应用程序或用户的有用角色：
+
+
+  *   Key Vault Administrator – 允许访问和管理机密、密钥和证书
+
+  *   Key Vault Reader – 授予对机密、密钥和证书的只读权限
+
+  *   Key Vault Certificates Officer – 允许管理证书
+
+  *   Key Vault Certificate User – 仅授予使用证书的权限
+
+  *   Key Vault Secrets Officer – 允许管理机密
+
+  *   Key Vault Secrets User – 仅授予使用机密的权限
+
+
+  ## 总结
+
+
+  在本章中，我们介绍了如何使用托管标识的示例，以便在不使用机密或连接字符串的情况下获得更安全的资源。这些示例展示了利用托管标识来增强应用程序内安全措施的重要性。我们还讨论了常用的角色，我们可以使用这些角色为应用程序内的资源或用户授予不同级别的访问权限。
+
+
+  '
+- '# 10. 虚拟网络
+
+
+  在本章中，我们将添加一个虚拟网络作为资源的额外安全层。这将有助于确保只有授权的流量才能访问我们的资源。此外，设置虚拟网络将有助于防止未经授权的访问并保护敏感数据。通过为资源之间的通信创建边界和规则，我们可以更有效地控制流量。
+
+
+  虚拟网络不是物理网络，而是一个软件定义的网络，它允许更大的灵活性和安全措施。这一额外的安全层将让我们高枕无忧，因为知道我们的资源能更好地免受潜在威胁。它本质上是自己在云中的网络表示，包含一系列
+  IP 地址、子网以及相关的网络设备，例如网络安全组 (NSG)。虚拟网络提供资源、Internet 和本地网络之间的安全通信。
+
+
+  网络安全组包含允许或阻止来自特定 IP 地址、端口或虚拟网络的流量的规则。每条规则都有自己的优先级。优先级设置得越高，它相对于其他规则的优先级就越高。
+
+
+  图 10-1 展示了我们如何使用虚拟网络连接存储帐户和 Azure 函数。它们通过使用服务端点进行连接。服务端点是进出虚拟网络通信的入口点。现在它们可以安全地相互通信，而无需穿越公共
+  Internet。但是，服务对于虚拟网络外部的资源仍然是可见的。
+
+
+  ![](img/616843_1_En_10_Fig1_HTML.jpg)
+
+
+  一个图表说明了带有服务端点的虚拟网络。它包括存储帐户和 Azure 函数。
+
+
+  图 10-1
+
+  带有服务端点的虚拟网络
+
+
+  图 10-2 展示了虚拟网络内私有端点之间通信流的可视化表示。在这种情况下，私有端点能够安全地交换数据，而不会暴露于公共 Internet。传输的数据通过加密隧道发送，以确保隐私和安全。此解决方案非常适合需要严格数据安全措施的组织。但是，它比其他解决方案消耗更多资源，并且可能需要更多维护。
+
+
+  ![](img/616843_1_En_10_Fig2_HTML.jpg)
+
+
+  一个图表说明了带有私有端点的虚拟网络。它包括存储帐户和 Azure 函数。
+
+
+  图 10-2
+
+  带有私有端点的虚拟网络
+
+
+
+
+  ## 使用 Bicep 部署虚拟网络
+
+
+  在清单 10-1 的 ARM 模板中，“networkSecurityGroup”资源被定义为名称“adventure-nsg”，并带有一个空的“securityRules”数组，这表明此时尚未设置任何特定的流量规则。“location”属性通常指代部署网络安全组（NSG）的
+  Azure 区域，并假定该属性已在模板的其他位置定义。
+
+
+  “vnet”资源被命名为“adventure-vnet”，并且也被分配了一个“location”。“addressSpace”属性定义了虚拟网络将使用的 IP
+  范围。“subnets”数组包含一个名为“adventure-subnet”的独立子网，该子网使用了与虚拟网络相同的地址前缀。该网络子网通过“networkSecurityGroup”字段（其中包含网络安全组的
+  ID）链接到之前指定的网络安全组（NSG）。此外，还为多个服务端点设置了“serviceEndpoints”，允许它们使用该子网。
+
+
+  ```
+
+  param location string = resourceGroup().location
+
+  resource networkSecurityGroup ''Microsoft.Network/networkSecurityGroups@2023-09-01''
+  = {
+
+  name: ''adventure-nsg''
+
+  location: location
+
+  properties: {
+
+  securityRules: []
+
+  }
+
+  }
+
+  resource vnet ''Microsoft.Network/virtualNetworks@2023-09-01'' = {
+
+  name: ''adventure-vnet''
+
+  location: location
+
+  properties: {
+
+  addressSpace: {
+
+  addressPrefixes: [
+
+  ''10.0.0.0/24''
+
+  ]
+
+  }
+
+  subnets: [
+
+  {
+
+  name: ''adventure-subnet''
+
+  properties: {
+
+  addressPrefix: ''10.0.0.0/24''
+
+  networkSecurityGroup: {
+
+  id: networkSecurityGroup.id
+
+  }
+
+  serviceEndpoints: [
+
+  {
+
+  service: ''Microsoft.AzureActiveDirectory''
+
+  locations: [
+
+  ''*''
+
+  ]
+
+  }
+
+  {
+
+  service: ''Microsoft.Sql''
+
+  locations: [
+
+  *
+
+  ]
+
+  }
+
+  {
+
+  service: ''Microsoft.KeyVault''
+
+  locations: [
+
+  ''*''
+
+  ]
+
+  }
+
+  {
+
+  service: ''Microsoft.Storage''
+
+  locations: [
+
+  ''*''
+
+  ]
+
+  }
+
+  {
+
+  service: ''Microsoft.Web''
+
+  locations: [
+
+  ''*''
+
+  ]
+
+  }
+
+  ]
+
+  delegations: [
+
+  {
+
+  name: ''Microsoft.Web.serverFarms''
+
+  properties: {
+
+  serviceName: ''Microsoft.Web/serverFarms''
+
+  }
+
+  }
+
+  ]
+
+  }
+
+  }
+
+  ]
+
+  }
+
+  }
+
+  清单 10-1
+
+  虚拟网络脚本
+
+  ```
+
+
+  ### 连接 Azure Functions
+
+
+  清单 10-2 是上一个虚拟网络脚本的延续。它展示了如何将虚拟网络连接到 Azure Functions。这种集成允许 Azure Functions 在同一网络内安全地与其他
+  Azure 服务通信。这是在“properties”设置中完成的，我们在其中提供了之前创建的 vnet 对象中的子网 ID。
+
+
+  ```
+
+  resource functionApp ''Microsoft.Web/sites@2023-01-01'' = {
+
+  name: ''adventure-network''
+
+  kind: ''functionapp''
+
+  location: location
+
+  properties: {
+
+  virtualNetworkSubnetId: vnet.properties.subnets[0].id
+
+  }
+
+  // 为简洁起见，省略了其他属性
+
+  }
+
+  清单 10-2
+
+  用于函数的虚拟网络
+
+  ```
+
+
+  ### 连接 Key Vault
+
+
+  清单 10-3 展示了如何将虚拟网络与 Key Vault 资源集成。这是在“networkAcls”属性中完成的。我们将默认操作设置为拒绝所有网络流量，然后指定了包含子网
+  ID 的 virtualNetworkRules 属性以绕过此规则。如果你打算通过门户访问该保管库，请记得在脚本中添加你当前的公共 IP，或者在资源的“网络”选项卡中添加。
+
+
+  ```
+
+  resource keyVault ''Microsoft.KeyVault/vaults@2023-07-01'' = {
+
+  name: ''adventure-kv''
+
+  location: location
+
+  properties: {
+
+  tenantId: subscription().tenantId
+
+  sku: {
+
+  family: ''A''
+
+  name: ''standard''
+
+  }
+
+  networkAcls: {
+
+  bypass: ''None''
+
+  defaultAction: ''Deny''
+
+  ipRules: []
+
+  virtualNetworkRules: [
+
+  {
+
+  id: vnet.properties.subnets[0].id
+
+  ignoreMissingVnetServiceEndpoint: false
+
+  }
+
+  ]
+
+  }
+
+  accessPolicies: []
+
+  }
+
+  }
+
+  清单 10-3
+
+  带有虚拟网络的 Key Vault 资源
+
+  ```
+
+
+  ### 连接存储帐户
+
+
+  清单 10-4 展示了如何与存储帐户集成。我们将“allowBlobPublicAccess”标志设置为 false，以便只有授权用户才能访问 Blob。在“networkAcls”对象属性中，我们拒绝所有操作，并在“virtualNetworkRules”属性中添加了一条虚拟网络规则，以仅允许来自特定虚拟网络的访问。
+
+
+  ```
+
+  resource storageAccount ''Microsoft.Storage/storageAccounts@2023-01-01'' = {
+
+  name: ''adventurestorage''
+
+  location: location
+
+  sku: {
+
+  name: ''Standard_LRS''
+
+  }
+
+  kind:''StorageV2''
+
+  properties: {
+
+  supportsHttpsTrafficOnly: true
+
+  allowBlobPublicAccess: false
+
+  networkAcls: {
+
+  bypass: ''None''
+
+  virtualNetworkRules: [
+
+  {
+
+  id: vnet.properties.subnets[0].id
+
+  action: ''Allow''
+
+  }
+
+  ]
+
+  defaultAction: ''Deny''
+
+  }
+
+  minimumTlsVersion: ''TLS1_2''
+
+  }
+
+  // 为简洁起见，省略了其他属性
+
+  }
+
+  清单 10-4
+
+  用于存储帐户的虚拟网络
+
+  ```
+
+
+  ### 连接 SQL Server
+
+
+  默认情况下，SQL Server 禁止公共访问，你需要启用“允许 Azure 服务连接到服务器”选项。这可以通过创建虚拟网络并将其添加到其中来改进。
+
+
+  最后，在清单 10-5 中，我们将虚拟网络与 SQL Server 集成。在“property”对象中，我们将“virtualNetworkSubnetId”属性设置为虚拟网络子网
+  ID。在此示例中，我们使用 resourceId 函数来拼接资源 ID。
+
+
+  ```
+
+  resource server ''Microsoft.Sql/servers@2020-11-01-preview'' = {
+
+  name: ''adventure-server''
+
+  location: location
+
+  // 为简洁起见，省略了其他属性
+
+  }
+
+  resource serverName_subnet ''Microsoft.Sql/servers/virtualNetworkRules@2021-02-01-preview''
+  = {
+
+  parent: server
+
+  name: ''adventure-subnet''
+
+  properties: {
+
+  virtualNetworkSubnetId: resourceId(''Microsoft.Network/virtualNetworks/subnets'',
+  ''adventure-vnet'', ''adventure-subnet'')
+
+  ignoreMissingVnetServiceEndpoint: false
+
+  }
+
+  }
+
+  清单 10-5
+
+  用于 SQL Server 的虚拟网络
+
+  ```
+
+
+  部署脚本后，你可以转到 Azure 门户中的“网络”选项卡查看虚拟网络配置。每个资源都可能有一组不同的可用选项供查看和修改。在 Key Vault 和 SQL
+  Server 资源中，你必须将你的 IP 地址添加到防火墙规则中，以便它们可以被访问。
+
+
+
+
+  ## 手动创建和配置
+
+
+  虚拟网络的创建也可以通过用户界面完成。要创建虚拟网络，请遵循以下步骤：
+
+
+  ![](img/616843_1_En_10_Fig3_HTML.jpg)
+
+
+  虚拟网络创建页面的截图。第一部分包含虚拟网络的描述。第二部分包含订阅和资源组的下拉菜单。第三部分包含区域和虚拟网络名称的下拉菜单。
+
+
+  图 10-3
+
+
+  创建虚拟网络
+
+
+  *   在市场中搜索“虚拟网络”。
+
+  *   点击“创建”按钮。
+
+  *   输入所需的值，例如名称、区域、订阅和资源组，如图 10-3 所示。
+
+  *   转到“查看 + 创建”，然后点击“创建”按钮。
+
+
+  现在，我们需要将你的虚拟网络连接到 Azure Functions：
+
+
+  ![](img/616843_1_En_10_Fig4_HTML.jpg)
+
+
+  出站流量配置的截图。
+
+
+  图 10-4
+
+
+  Azure Functions 的出站配置
+
+
+  *   转到你的 Azure Functions 资源。
+
+  *   在“设置”部分中，转到“网络”。
+
+  *   点击“虚拟网络集成”旁边的“未配置”，如图 10-4 所示。
+
+
+  ![](img/616843_1_En_10_Fig5_HTML.jpg)
+
+
+  虚拟网络集成页面的截图。它包含一个用于选择虚拟网络的下拉菜单和一个用于输入子网的文本框。
+
+
+  图 10-5
+
+
+  向 Azure Functions 添加虚拟网络
+
+
+  *   点击“添加”按钮。
+
+  *   如图 10-5 所示，选择你的虚拟网络并保存。
+
+
+  要将虚拟网络连接到你的存储帐户：
+
+
+  *   转到该资源。
+
+  *   转到“网络”选项卡。
+
+  *   选择“启用来自所选虚拟网络和 IP 地址的公共访问”选项。
+
+  *   点击“添加”按钮，选择你的虚拟网络，然后保存。
+
+
+  现在，你的存储帐户已禁止从公共互联网访问，但仍可被你的 Azure Functions 使用。
+
+
+  ## 使用其他服务配置网络
+
+
+  虚拟网络主题是一个广泛而复杂的课题，需要仔细关注细节。遵循文档中概述的正确步骤对于确保成功集成至关重要。PaaS 中可用的大多数资源都可以轻松地与虚拟网络集成。
+
+
+  如果你打算使用专用链接（使用专用终结点），你还需要使用其他 Azure 服务来为你的 Azure Functions 提供互联网访问。对于更复杂的解决方案，例如与本地网络集成，你可能需要使用
+  Express Route。你可以使用 Azure VPN 解决方案将访问权限限制为仅限特定的 IP 地址，但这需要在客户端的 PC 上安装软件。
+
+
+  ## 总结
+
+
+  学完本章后，你将清楚地了解如何在虚拟网络配置中管理和保护资源。你可以利用这一额外层来增强安全性并更好地控制对资源的访问。你还学习了如何实施和执行适当的防火墙规则以确保资源的可访问性。你始终可以在
+  Microsoft 官方文档中搜索更高级的解决方案。
+
+
+  索引 A AcquireLeaseOnBlob 方法 Application Insights 警报 应用程序映射 Bicep 失败 指标 项目集成 读取日志
+  资源搜索 日志 服务事务搜索 工作簿 工作区 App Service 环境 (ASE) Azure CLI 组件 数据备份策略 定价 资源 安全性 Azure
+  Functions Always On 功能 异步处理 身份验证 优势 数据处理/转换 部署应用程序 持久函数 事件处理 示例 外部服务 第一个函数 函数链 托管计划
+  中间件函数 门户 程序类 读取参数 实时数据流 请求对象 资源 资源可视化工具 响应对象 REST API 结果/检查状态 路由 缩放 Azure 门户 Bicep
+  CLI 自定义自动缩放 基础设施 实例 手动 计划任务 标签 计时器触发器 Azure 门户 Azure 资源管理器 (ARM) B Bicep Blob 访问密钥
+  应用程序设置 Azurite 构造函数/CreateBlobContainer 方法 删除 下载 环境变量 HTTP 函数 接口 本地设置文件 管理 名称 释放方法
+  资源类型 SAS 令牌 UploadBlob 方法 C 云计算 优势 SaaS/PaaS/IaaS 命令行界面 (CLI) CreateBlobContainer
+  方法 D DownloadTo 方法 持久函数 链式模式 扇出/扇入模式 人机交互模式 监控模式 E 事件网格 Azure 服务 bicep，预配事件 CloudEvent
+  云事件，接收 组件 创建 创建事件处理程序 传递机制 开发者 示例 运行 事件订阅，创建 EventTrigger 方法 F 先进先出 (FIFO) 原则 G,
+  H GetAccessToken 方法 GetBlobClient 方法 GetCertificateAsync 方法 GetDataAsync 方法 GetEntityAsync
+  方法 “获取共享访问签名” 方法 图形用户界面 (GUI) I, J 基础设施即服务 (IaaS) Invoke 方法 K 密钥保管库 应用权限 bicep 脚本，部署
+  合规性 创建证书 创建函数 创建机密 创建 恢复机密 机密 Kusto 查询语言 (KQL) L 本地冗余存储 (LRS) M 托管标识/RBAC Entra
+  ID 密钥保管库 托管标识，Azure Functions 服务总线 存储资源 系统分配标识 用户分配标识 N, O 网络安全组 (NSG) NuGet 包 P
+  平台即服务 (PaaS) Q 队列 R 基于角色的访问控制 (RBAC) S SendEventGridEventAsync 方法 SendEventGridEvent
+  方法 SendingNotification Activity 方法 SendMessageAsync 方法 SendMessage 方法 服务总线 AMQP
+  应用程序和服务 bicep，部署资源 使用队列 使用主题 创建 创建队列 筛选选项 消息属性 按顺序 发布者 队列 主题/订阅 SetPermissions 方法
+  单页应用程序 (SPA) 软件即服务 (SaaS) SQL Server 优势 创建函数 创建数据库 部署函数 准备数据 存储帐户 优势 Blob 数据结构 部署资源管理器
+  队列 FIFO HTTP 触发器 incoming-reports incoming-message QueuesService 类 触发器 表 构造函数 定义
+  HTTP 触发器函数 IAdventureTable 接口 键值结构 方法 ReportModel 类 T TryGetValue 方法 U UpdateEntityAsync
+  方法 UploadBlob 方法 V, W, X, Y 虚拟网络 bicep 连接 Azure Functions 密钥保管库，连接 脚本 SQL Server，连接
+  存储帐户 vnet 资源 配置网络，其他服务 创建/配置，手动 定义 专用终结点 规则 服务终结点 Z 区域冗余存储 (ZRS)
+
+  '

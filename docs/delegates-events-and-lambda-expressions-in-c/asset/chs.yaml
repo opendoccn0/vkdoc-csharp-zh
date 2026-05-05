@@ -1,0 +1,2871 @@
+- '
+
+
+  '
+- '# Apress 口袋指南
+
+
+  *Apress 口袋指南* 系列丛书以简洁的篇幅，呈现整个科技行业的前沿发展与工作实践。该系列书籍篇幅较短，旨在提供易于吸收的快速阅读指南，非常适合时间紧迫的专业人士。
+
+
+  本系列涵盖了与现代行业相关的全谱系主题，从安全、人工智能、机器学习、云计算、Web 开发、产品设计，到编程技巧和商业话题。
+
+
+  典型主题可能包括：
+
+
+  *   针对特定主题、方法、函数或框架的简明指南
+
+  *   专业最佳实践与行业趋势
+
+  *   热门或新兴主题的概览
+
+  *   行业案例研究
+
+  *   适合学生及有意进入科技行业人士的核心概念简明介绍
+
+  *   概述“必备”概念与实践的简短参考指南
+
+
+  关于本系列的更多信息，请访问 [`https://link.springer.com/bookseries/17385`](https://link.springer.com/bookseries/17385)。
+
+
+  ISSN 3004-927X e-ISSN 3004-9288 Apress 口袋指南 ISBN 979-8-8688-2092-2 e-ISBN 979-8-8688-2093-9
+  [`doi.org/10.1007/979-8-8688-2093-9`](https://doi.org/10.1007/979-8-8688-2093-9)
+  © Vaskaran Sarcar 2025 本作品受版权保护。所有权利，无论是全部还是部分材料，均独家授权给出版商，具体包括翻译、重印、重用插图、朗诵、广播、以缩微胶片或任何其他物理方式复制、传输或信息存储与检索、电子改编、计算机软件，或使用目前已知或未来开发的类似或不同方法。本出版物中使用通用描述性名称、注册商标名称、商标、服务标志等，即使没有明确声明，也不意味着这些名称不受相关保护法律和法规的约束，因此可供公众自由使用。出版商、作者和编辑可以安全地假设，本书中的建议和信息在出版之日是真实准确的。出版商、作者或编辑均不对本书所含材料或可能存在的任何错误或遗漏提供明示或暗示的保证。出版商对已出版地图中的管辖权主张和机构归属保持中立。
+
+
+  本 Apress 印记由注册公司 APress Media, LLC（Springer Nature 的一部分）出版。
+
+
+  注册公司地址为：1 New York Plaza, New York, NY 10004, U.S.A.
+
+
+  *献给那些，无论是否可见，其存在助我渡过难关、滋养我成长的人们。*
+
+
+  '
+- '# 引言
+
+
+  委托、事件和 Lambda 表达式是现代 C# 开发的核心。一旦理解了它们，你就能在代码中解锁全新的灵活性、强大功能和优雅性。这本紧凑的指南使这些基本概念变得易于理解、实用，甚至充满学习乐趣。在本书中，你将发现：
+
+
+  *   **互动式学习风格**，让你感觉就像在真实的课堂中——提问、获得答案，并与学习材料互动。
+
+  *   **大量的复习题和练习**，以巩固你的理解并增强你的信心。
+
+  *   **简洁、清晰的示例**，剥离复杂性，让你专注于掌握最重要的概念。
+
+
+  ## 本书面向的读者？
+
+
+  本书假设你已经具备 **C#**（和/或 **.NET**）的实用知识，并且知道如何在 **Visual Studio** 中编译和运行 C# 应用程序。本书不涵盖诸如安装
+  Visual Studio 或编写基本“Hello World”程序等初级主题——这些内容在其他地方随处可见。这本口袋指南直奔主题——**委托、事件和 Lambda
+  表达式**——不会在初学者设置或基础知识上花费时间。
+
+
+  **简而言之，如果你能对以下所有问题回答“是”，那么你已经准备好阅读本书：**
+
+
+  *   你是否熟悉 .NET、C# 和基本的面向对象概念？
+
+  *   你是否知道如何设置你的编码环境？
+
+  *   你是否能在 Visual Studio 中编译和运行 C# 程序？
+
+
+  **如果你对以下任一问题回答“是”，你可能想跳过本书：**
+
+
+  *   你是否在寻找一本详细涵盖所有 C# 功能的教程或参考书？
+
+  *   你是否避免使用 Windows、Visual Studio 或 .NET，并且更喜欢在没有它们的情况下编码？
+
+
+  ## 本书是如何组织的？
+
+
+  以下是本书结构的简要概述：
+
+
+  **第** **1** **章**讨论委托。它从自定义委托及其在程序中的使用开始，然后转向多播委托、内置委托（Func 和 Action）以及匿名方法。本章最后提供了一些实用说明，以加深你对委托的理解。
+
+
+  **第** **2** **章**专注于事件。它从一个简单的发布者-订阅者模型开始，然后根据标准事件指南逐步完善。你还将学习如何链接事件，随后是一组有效使用事件的有用技巧。
+
+
+  **第** **3** **章**涵盖 Lambda 表达式、它们的各种类型以及它们在不同上下文中的应用方式。
+
+
+  **第** **4** **章**提供了一些补充材料，以提升你的编程技能。它探讨了与委托和事件相关的高级主题，包括协变和逆变、事件访问器以及接口事件。本章以一个
+  GUI 应用程序示例结束，分析了一个内置的 Click 事件。
+
+
+  **附录** **A** 推荐了一些有用的参考资料，以帮助你扩展 C# 知识。
+
+
+  **附录** **B** 提供了我出版书籍的完整列表，这些书籍可以进一步支持你作为开发者的成长。
+
+
+  ## 源代码
+
+
+  你可以从出版商的网站 ([`https://github.com/Apress/Delegates-Events-and-Lambda-Expressions-in-C`](https://github.com/Apress/Delegates-Events-and-Lambda-Expressions-in-C))
+  获取所有示例的源代码。所有章节都提供了一个完整的 Visual Studio 解决方案。图 1 显示了它在 Windows 11 机器上的 **Visual Studio
+  Community 2022 (64-bit)—Preview Version 17.14.11 Preview 1.0** 中的外观。
+
+
+  ![Visual Studio 界面的屏幕截图，显示了一个使用委托和 Lambda 表达式的 C# 程序代码。代码包括变量声明、Lambda 函数和匿名方法。右侧的解决方案资源管理器列出了项目中的文件，突出显示了“Ch3_Demo1_IntroducingLambdas”下的“Program.cs”。界面显示了典型的
+  Visual Studio 元素，如工具栏、菜单和状态栏。](img/670469_1_En_BookFrontmatter_Fig1_HTML.jpg)
+
+
+  图 1 
+
+
+  Visual Studio Community 2022 中的示例代码（第 3 章演示 1）
+
+
+  ## 使用本书的指南
+
+
+  为了充分利用你的阅读时间，我有以下建议：
+
+
+  *   **遵循顺序**——按顺序阅读章节将帮助你学得更快，因为一些相关主题会在前面介绍，后面不再重复。
+
+  *   **匹配环境**——虽然代码示例应该能在 C# 和 Visual Studio 的未来版本中工作，但软件可能不可预测。为了获得一致的结果，请尽量模仿本书中使用的相同设置。
+
+  *   **通过打字练习**——所有源代码都可以在出版商的网站上找到。如果你使用的是数字版，请自己输入代码，而不是复制粘贴——这是学习并避免意外错误的最佳方式。
+
+
+
+
+
+  ## 实用软件
+
+
+  我使用 **Visual Studio Community 2022** 配合 C# 13 和 .NET 9 来执行我的程序。你也可以选择 Visual Studio
+  Code，这是微软免费、跨平台的源代码编辑器，支持 Windows、macOS 和 Linux。如果你更喜欢 JetBrains Rider 等第三方工具，那也完全没问题——选择权完全在你手中。
+
+
+  通常情况下，本书编写期间软件更新会持续推出。我不断更新我的开发环境，最终切换到了**预览版**。在后期阶段，我使用了 **.NET 10**，并将 <LangVersion>
+  设置为 preview，以尝试特定的 **C# 14** 功能。完成初稿时，我的环境运行的是 .NET SDK 版本 **10.0.100-preview.4.25258.110**。
+
+
+  **作者注：** 官方链接（[配置语言版本——C# 参考 | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/configure-language-version)^(¹)）介绍了如何在项目文件中设置语言版本。
+
+
+  好消息是，Visual Studio 社区版是免费的。你可以从 [Visual Studio IDE 预览版——下载并测试新功能](https://visualstudio.microsoft.com/zh-cn/vs/preview/%2523download-preview)
+  下载并安装 Visual Studio 预览版。^(²)
+
+
+  注意
+
+
+  当你拿到本书时，Visual Studio Community 2026 很可能已经发布了。在撰写本文时，此链接有效且信息准确。但链接和相关政策未来可能会发生变化。此说明适用于本书中提到的所有链接。
+
+
+  ## 本书使用的约定
+
+
+  在本书中，你会遇到大量的 **“问答环节”** 和**练习**。问答环节中的每个问题都使用格式 Q<章节号>.<问题号> 进行标记。例如，**Q2.5** 指的是*第
+  2 章中的第 5 个问题*。练习采用类似的格式——例如，**E3.2** 指的是*第 3 章中的练习 2*。
+
+
+  本书中的所有程序、输出和重要说明都遵循一致的字体和格式样式。在某些情况下，重要文本会以**粗体**突出显示以引起你的注意。例如，考虑以下代码片段（来自第 3 章）：
+
+
+  ```
+
+  using static System.Console;
+
+  Publisher publisher = new();
+
+  // 附加一个事件处理程序
+
+  publisher.ValueChanged += Subscriber.HandleFlagValueChanged;
+
+  // 创建一个新变量并将其附加为事件处理程序
+
+  EventHandler FlagChanged = (sender, e) =>
+
+  {
+
+  WriteLine($"第二个处理程序：标志值已更改为 { e.Flag} ");
+
+  };
+
+  publisher.ValueChanged += FlagChanged;
+
+  // 其余代码此处未显示
+
+  ```
+
+
+  我还想让你注意，在很多地方，我提供了微软的文档链接。为什么？因为对我来说，作为创作者，这些是描述某个功能的权威信息来源。
+
+
+  ## 结语
+
+
+  你听说过**欧几里得**和埃及统治者**托勒密**的古老故事吗？当托勒密问是否有更简单的方法学习数学时，欧几里得回答说：*“通往几何学没有皇家大道。”* 同样的道理也适用于此——掌握编程没有捷径。阅读、实验，并**编写你自己的代码**。你面临的每一个挑战都是成长的机会。你解决的每一个问题都会让你作为开发者变得更强大、更自信。
+
+
+  **勘误**
+
+
+  尽管我已尽力确保准确性，但没有任何一本书是完美的。因此，我维护了一个勘误页面，你可以在其中找到任何更正或更新。请不时查看。
+
+
+  **恳请**
+
+
+  撰写一本高质量的书籍需要数月甚至数年的时间。像我这样的作者依赖于读者的支持。如果你发现本书的非法副本，请在此处告知我或 Apress 团队：[`https://www.apress.com/gp/services/rights-permission/piracy`](https://www.apress.com/gp/services/rights-permission/piracy)。你的帮助意义重大。
+
+
+  **分享你的反馈**
+
+
+  当你读完本书后，我很想听听你的意见。你在亚马逊或其他平台上的评论不仅能鼓励我，还能帮助其他读者判断这本书是否适合他们。
+
+
+  脚注 1   2  
+
+
+  作者在本书中引用的任何源代码或其他补充材料均可供读者在 GitHub (https://github.com/Apress/Delegates-Events-and-Lambda-Expressions-in-C)
+  上获取。如需更详细信息，请访问 https://www.apress.com/gp/services/source-code。
+
+
+  '
+- '# 关于作者
+
+
+  脚注 3   4   5
+
+
+  '
+- '# 关于技术审校者
+
+
+  '
+- '# 1. 委托
+
+
+  理解委托将帮助你成为一名出色的 C# 开发者。本章旨在简化这一主题。
+
+
+  ## 概念
+
+
+  委托帮助你像对待对象一样对待方法。让我们回顾一下类和对象的基础知识。要从 `Calculator` 类（注意 C 是大写）创建一个对象，比如 `calculator`，你可以编写如下代码：
+
+
+  ```
+
+  Calculator calculator = new();
+
+  ```
+
+
+  这里，对象引用 `calculator` 指向一个 `Calculator` 类型的对象。**类似地，委托是引用类型，但它们不是指向对象，而是指向方法。** 官方文档
+  [使用委托 - C# | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/delegates/using-delegates)^(⁶)
+  对委托的描述如下：
+
+
+  > *委托*是一种安全封装方法的类型，类似于 C 和 C++ 中的函数指针。与 C 函数指针不同，委托是面向对象的、类型安全的并且是安全的。
+
+
+  我假设你知道如何使用点 (.) 运算符执行方法。例如，当你使用 `Console.WriteLine` 这行代码时，你指示 `Console` 类型调用 `WriteLine`
+  方法。**委托提供了执行方法的另一种方式。**
+
+
+  注意要点
+
+
+  “delegate”的字典定义是“代表或代理人”。C# 编程中的委托也代表具有兼容签名的方法。
+
+
+  ## 自定义委托
+
+
+  在 C# 编程中，你会看到自定义委托和内置委托。一旦你熟悉了内置委托，你会希望尽可能使用它们。然而，熟悉自定义委托将巩固你的理解。因此，让我们从自定义委托开始讨论。
+
+
+  ### 定义委托
+
+
+  以下代码声明了一个名为 `ProcessNumbersDelegate` 的委托，它可以封装一个接受两个 `int` 参数并返回 `void` 的方法。
+
+
+  ```
+
+  delegate void ProcessNumbersDelegate(int num1, int num2);
+
+  ```
+
+
+  注意要点
+
+
+  声明委托的一般形式如下：
+
+
+  **<修饰符> delegate <返回类型> <委托名>(参数列表);**
+
+
+  你可以看到，这类似于定义一个没有方法体的方法。
+
+
+  创建委托相当于声明：“这种类型的委托可以定位/使用任何具有这些参数类型和此返回类型的方法。”
+
+
+
+
+  ### 分配委托变量
+
+
+  为了说明，假设有一个名为 `Calculator` 的类。假设该类包含以下方法：
+
+
+  ```
+
+  public void DisplaySum(int num1, int num2)
+
+  {
+
+  Console.WriteLine($"The sum of {num1} and {num2} is {num1 + num2}");
+
+  }
+
+  ```
+
+
+  由于 `DisplaySum` 方法的签名（返回类型和参数类型）与委托 `ProcessNumbersDelegate` 的签名匹配，你可以通过将方法分配给委托变量来创建委托实例，如下所示：
+
+
+  ```
+
+  ProcessNumbersDelegate processNumbers = calculator.DisplaySum;
+
+  ```
+
+
+  **作者注：** 在这行代码中，`calculator` 是一个 `Calculator` 对象。
+
+
+  请注意，我创建了一个委托类型（`ProcessNumbersDelegate`）的变量（`processNumbers`），并为其分配了一个值，该值正是与委托匹配的方法的名称。这种灵活性提供了有用的好处，例如在运行时更改方法调用，或将新代码插入到现有类中。
+
+
+  你可能还会注意到，在此代码段中，我将一个实例方法分配给了委托变量（`numberProcessorDelegate`）。但是，如果需要，你也可以分配一个静态方法（前提是该方法是可访问的）。
+
+
+  **作者注：**
+
+
+  以下几行是等效的：
+
+
+  ```
+
+  ProcessNumbersDelegate processNumbers = calculator.DisplaySum;
+
+  ProcessNumbersDelegate processNumbers = new(calculator.DisplaySum);
+
+  ProcessNumbersDelegate processNumbers = newProcessNumbersDelegate
+
+  (calculator.DisplaySum);
+
+  ```
+
+
+  ### 调用委托
+
+
+  你可以像调用方法一样调用委托实例。以下是一个示例：
+
+
+  ```
+
+  processNumbers(12, 3);
+
+  ```
+
+
+  执行此代码后，你将看到以下输出：
+
+
+  ```
+
+  The sum of 12 and 3 is 15
+
+  ```
+
+
+  让我们看一个完整的程序，它涵盖了到目前为止讨论的所有关键点。
+
+
+  #### 演示 1
+
+
+  以下程序向你展示了一个静态方法（`DisplayTwoTimesTotal`）和两个实例方法（`DisplaySum` 和 `DisplayDifference`）。让我们使用一个自定义委托类型（`ProcessNumbersDelegate`）实例来调用这些方法。
+
+
+  **注意要点**
+
+
+  本书大量使用了顶级语句。使用此语法，你可以将可执行代码放在文件顶部，即从第 1 行开始。因此，这些是“顶级”语句。因此，你可以通过移除 Main 方法及其关联的类来减少代码量。如果你对此不熟悉，我建议你通过以下在线链接了解更多信息：[顶级语句教程
+  - C# | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/tutorials/top-level-statements)^(⁷)。
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  Calculator calculator = new();
+
+  // 将委托变量分配给实例方法
+
+  ProcessNumbersDelegate processNumbers = calculator.DisplaySum;
+
+  processNumbers(a, b); // 调用委托
+
+  // 将委托变量分配给实例方法
+
+  processNumbers = calculator.DisplayDifference;
+
+  processNumbers(a, b); // 调用委托
+
+  // 将委托变量分配给静态方法
+
+  processNumbers= DisplayTwoTimesTotal;
+
+  processNumbers(a, b); // 调用委托
+
+  static void DisplayTwoTimesTotal(int num1, int num2)
+
+  {
+
+  WriteLine($"The result of ({num1} + {num2}) * 2 is {(num1 + num2) * 2}");
+
+  }
+
+  delegate void ProcessNumbersDelegate(int num1, int num2);
+
+  class Calculator
+
+  {
+
+  public void DisplaySum(int num1, int num2)
+
+  {
+
+  WriteLine($"The sum of {num1} and {num2} is {num1 + num2}");
+
+  }
+
+  public void DisplayDifference(int num1, int num2)
+
+  {
+
+  WriteLine($"The difference of {num1} and {num2} is {num1 - num2}");
+
+  }
+
+  }
+
+  ```
+
+
+  注意
+
+
+  顶级语句必须位于命名空间和类型声明之前。因此，你会看到委托声明和 Calculator 类位于此程序的底部。
+
+
+  #### 输出
+
+
+  执行此程序后，你将获得以下输出：
+
+
+  ```
+
+  The sum of 12 and 3 is 15
+
+  The difference of 12 and 3 is 9
+
+  The result of (12 + 3) * 2 is 30
+
+  ```
+
+
+  #### 分析
+
+
+  此程序演示了以下几点：
+
+
+  *   在程序运行时，我可以在三个不同的方法之间切换。有趣的是，其中两个是实例方法，一个是静态方法。你看到委托实例成功调用了这两种类型的方法。
+
+
+  *   尽管我每次都用相同的参数调用 `processNumbers`，但输出却不同。这是如何实现的？我动态地更改了目标方法。
+
+
+
+
+  #### 问答环节
+
+
+  **问题 1.1 在匹配委托和方法的签名时，是否需要考虑返回类型？**
+
+
+  是的。官方文档 [在 C# 中使用委托类型 - C# | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/delegates/)^(⁸)
+  对此进行了确认：
+
+
+  > *在方法重载的上下文中，方法的签名不包含返回值。然而，在委托的上下文中，签名确实包含返回值。换句话说，方法必须具有与委托声明的返回类型兼容的返回类型。*
+
+
+  **问题 1.2 在上一条微软引用中，我看到的是“兼容的返回类型”而非“匹配的返回类型”。这有什么特殊原因吗？**
+
+
+  是的。当你了解了变体（variance）后，就会明白“兼容”一词在此上下文中比“匹配”更合适。许多读者在学习初期会觉得这个概念难以理解。因此，我将相关讨论放在了第
+  4 章。现阶段，你只需记住官方文档中的以下信息即可（参见 [委托中的变体 - C# | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/concepts/covariance-contravariance/variance-in-delegates)^(⁹)）：
+
+
+  > *.NET Framework 3.5 引入了对变体的支持，用于在 C# 的所有委托中将方法签名与委托类型进行匹配。这意味着，你不仅可以向委托分配具有匹配签名的方法，还可以分配那些返回更多派生类型（**协变**）或接受比委托类型指定的更少派生类型参数（**逆变**）的方法。*
+
+
+  因此，你可以看到：
+
+
+  *   协变涉及的是**返回类型的兼容性。**
+
+  *   逆变处理的是**参数的兼容性。**
+
+
+  现在你明白了，在此上下文中，“兼容”一词比“匹配”更合适。
+
+
+  **问题 1.3 委托如何提升类型安全性？**
+
+
+  假设 `Calculator` 类（如演示 1 所示）还有另一个方法，如下所示：
+
+
+  ```
+
+  public void int DummyMethod()
+
+  {
+
+  return 5;
+
+  }
+
+  ```
+
+
+  然而，委托变量 `processNumbers` 无法指向此方法。为什么？请注意，方法签名和委托签名是不同的。因此，下面这行代码：
+
+
+  ```
+
+  processNumbers = calculator.DummyMethod; // 错误 CS0123
+
+  ```
+
+
+  将导致以下错误：
+
+
+  ```
+
+  CS0123 “DummyMethod”没有与委托“ProcessNumbersDelegate”匹配的重载
+
+  ```
+
+
+  这表明委托也能帮助你提升类型安全性。
+
+
+  **作者注：** 这就是为什么委托常被称为*类型安全的函数指针*。你可以下载项目 Ch1_Q&A_On_Demo1 来验证 问题 1.3 和 问题 1.4（下一个问题）的答案。
+
+
+  **问题 1.4 在演示** 1 **中，你使用了以下代码行：**
+
+
+  ```
+
+  ProcessNumbersDelegate processNumbers = calculator.DisplaySum;
+
+  ```
+
+
+  **现在我有点担心。如果我在 Calculator 类中重载 DisplaySum 方法会发生什么？**
+
+
+  这没关系。委托就像类型安全的函数指针，因为它们能精确地跟踪完整的方法签名（例如，参数数量、参数类型和方法的返回类型）。因此，在使用委托时，如果你有重载的方法，编译器可以为你绑定正确的方法。要探究这一点，你可以在
+  `Calculator` 类中包含一个重载版本的 `DisplaySum` 方法，如下所示：
+
+
+  ```
+
+  public void DisplaySum(int num1, int num2,int num3)
+
+  {
+
+  WriteLine($"{num1}、{num2} 和 {num2} 的和是 {num1 + num2 + num3}");
+
+  }
+
+  ```
+
+
+  现在，如果你再次执行程序，你会发现输出没有变化。
+
+
+  因此，同样明显的是，如果你没有正确的重载版本，将会收到编译时错误。例如，如果 `Calculator` 类如下所示（注意正确的重载方法现在已被注释掉）：
+
+
+  ```
+
+  class Calculator
+
+  {
+
+  // public void DisplaySum(int num1, int num2)
+
+  // {
+
+  //    WriteLine($"{num1} 和 {num2} 的和是 {num1 + num2}");
+
+  // }
+
+  // 用于问答环节
+
+  public void DisplaySum(int num1, int num2, int num3)
+
+  {
+
+  WriteLine($"{num1}、{num2} 和 {num2} 的和是 {num1 + num2 + num3}");
+
+  }
+
+  public void DisplayDifference(int num1, int num2)
+
+  {
+
+  WriteLine($"{num1} 和 {num2} 的差是 {num1 – num2}");
+
+  }
+
+  }
+
+  ```
+
+
+  你将收到以下编译错误：
+
+
+  ```
+
+  CS0123 “DisplaySum”没有与委托“ProcessNumbersDelegate”匹配的重载
+
+  ```
+
+
+  ## 多播
+
+
+  每个委托实例都具有多播能力。这意味着你可以使用一个委托实例来调用多个方法。让我们在本节中练习这个特性。
+
+
+  ### 处理调用列表
+
+
+  为了调用多个方法，运行时维护了一个列表。**当调用多播委托时，列表中的委托会按顺序执行。**
+
+
+  如何向委托的调用列表中添加方法？你需要使用 +（或 +=）运算符。在这种情况下，委托将按照你添加到链中的顺序被调用。如何减少链？你可以使用 -（或 -=）运算符来移除委托方法调用。
+
+
+  #### 演示 2
+
+
+  多播委托实例通常针对具有 `void` 返回类型的方法。为了演示多播委托的使用，让我们修改演示 1 如下：
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  Calculator calculator = new();
+
+  // 用三个委托方法调用形成链
+
+  ProcessNumbersDelegate processNumbers = calculator.DisplaySum;
+
+  processNumbers += calculator.DisplayDifference;
+
+  processNumbers += DisplayTwoTimesTotal;
+
+  processNumbers(a, b);
+
+  // 其余代码没有变化
+
+  ```
+
+
+  **作者注：** 由于你已经在之前的演示中看到了 `Calculator` 类和 `ProcessNumbersDelegate`，我在此不再重复。你可以从 Apress
+  网站下载 *Ch1_Demo2_MulticastDelegate* 项目来查看完整程序。
+
+
+  #### 输出
+
+
+  执行此程序后，你将看到以下输出：
+
+
+  ```
+
+  12 和 3 的和是 15
+
+  12 和 3 的差是 9
+
+  (12 + 3) * 2 的结果是 30
+
+  ```
+
+
+  你可以看到，这与执行演示 1 时看到的输出相同。
+
+
+  如前所述，你可以通过移除一个委托来减少链，如下所示：
+
+
+  ```
+
+  processNumbers -= calculator.DisplayDifference;
+
+  ```
+
+
+  为了验证这一点，将以下代码段添加到此演示中：
+
+
+  ```
+
+  // 之前的代码没有变化
+
+  WriteLine("现在减少链。");
+
+  processNumbers -= calculator.DisplayDifference;
+
+  processNumbers(a, b);
+
+  // 其余代码没有变化
+
+  ```
+
+
+  如果你现在执行程序，你将看到以下输出（新行以粗体显示）：
+
+
+  ```
+
+  12 和 3 的和是 15
+
+  12 和 3 的差是 9
+
+  (12 + 3) * 2 的结果是 30
+
+  现在减少链。
+
+  12 和 3 的和是 15
+
+  (12 + 3) * 2 的结果是 30
+
+  ```
+
+
+  注意
+
+
+  在使用多播委托定位多个方法时，你需要小心。如果你的调用列表中的某个方法抛出异常，其他方法将没有机会处理该异常。
+
+
+
+
+  ### 替代代码
+
+
+  在演示 2 中，我将多个**方法**链接到了一个委托的调用列表中。以下是一段替代代码，其中我也组合了多个**委托实例**。例如，在这个程序（演示 2）中，我可以将以下代码（注意，我使用了一个委托变量来指向三个不同的方法）：
+
+
+  ```
+
+  ProcessNumbersDelegate processNumbers = calculator.DisplaySum;
+
+  processNumbers += calculator.DisplayDifference;
+
+  processNumbers += DisplayTwoTimesTotal;
+
+  processNumbers(a, b);
+
+  ```
+
+
+  替换为以下代码（可以看到，现在我使用了三个委托变量来指向三个不同的方法，然后使用另一个变量将它们链接起来）：
+
+
+  ```
+
+  ProcessNumbersDelegate sum, diff, customCalculate, multidel;
+
+  sum = calculator.DisplaySum;
+
+  diff = calculator.DisplayDifference;
+
+  customCalculate = DisplayTwoTimesTotal;
+
+  multidel = sum + diff + customCalculate;
+
+  multidel(a, b);
+
+  ```
+
+
+  **要点提醒**
+
+
+  只有当委托类型相同时，才能进行组合。
+
+
+  再次强调，执行这段代码后，你将看到相同的输出。你可以看到，每个方法都是按照委托实例添加到链中的顺序被调用的。
+
+
+  **作者注：** 你可以从 Apress 网站下载 *Ch1_Demo2_MulticastDelegate_Alternative* 项目来练习这段新代码。
+
+
+  ## 内置委托
+
+
+  有趣的是，C# 有许多内置委托，其中一些非常常见。现在让我来谈谈 `Func` 和 `Action` 委托。
+
+
+  要定位那些接受零个或多个输入参数（实际上参数数量是合理的）并且有返回值的方法，你可以使用 `Func` 委托。如果你要定位返回类型为 `void` 的方法，则使用
+  `Action` 委托。
+
+
+  ### Func 委托
+
+
+  在撰写本文时，`Func` 委托有十七个重载版本。它们可以接受 0 到 16 个输入参数，但始终只有一个返回类型。请参见以下内容：
+
+
+  ```
+
+  Func
+
+  Func
+
+  Func
+
+  ……
+
+  Func
+
+  ```
+
+
+  **注意点**
+
+
+  `out` 参数代表**协变返回类型**，而 `in` 参数代表**逆变参数类型**。
+
+
+  #### 演示 3
+
+
+  为了理解其用法，让我们考虑以下委托：
+
+
+  ```
+
+  delegate string PerformCalculationDelegate(int num1, int num2);
+
+  ```
+
+
+  你明白这个委托可以指向一个接受两个 `int` 参数并返回 `string` 的方法。因此，无需声明这个自定义委托，你就可以在程序中使用内置的 `Func<int,
+  int, string>` 委托。
+
+
+  为了更清楚说明，以下程序演示了自定义委托及其等效的 `Func` 委托的用法：
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  // 使用自定义委托
+
+  PerformCalculationDelegate calculate = GetTotal;
+
+  string result = calculate(a, b);
+
+  WriteLine(result);
+
+  // 使用内置的 Func 委托
+
+  Func<int, int, string> funcCalculate = GetTotal;
+
+  result = funcCalculate(a, b);
+
+  WriteLine(result);
+
+  string GetTotal(int x, int y)
+
+  {
+
+  return $"{x} + {y} is {x + y}";
+
+  }
+
+  delegate string PerformCalculationDelegate(int num1, int num2);
+
+  ```
+
+
+  #### 输出
+
+
+  执行此程序后，你将看到以下输出：
+
+
+  ```
+
+  12 + 3 is 15
+
+  12 + 3 is 15
+
+  ```
+
+
+  ### Action 委托
+
+
+  在撰写本文时，`Action` 委托有十六个重载版本。它们可以接受 1 到 16 个输入参数，但没有返回类型。重载版本如下：
+
+
+  ```
+
+  Action
+
+  Action
+
+  Action
+
+  ….
+
+  Action
+
+  ```
+
+
+  为了说明用法，你可以重构演示 1 中的代码。例如，在该演示中，你看到了以下委托：
+
+
+  ```
+
+  delegate void ProcessNumbersDelegate(int num1, int num2);
+
+  ```
+
+
+  由于该委托的返回类型是 `void`，因此在演示 1 中，你可以不使用以下代码行：
+
+
+  ```
+
+  // 将委托变量分配给一个实例方法
+
+  ProcessNumbersDelegate numberProcessorDelegate = new Calculator().DisplaySum;
+
+  ```
+
+
+  而是像下面这样使用内置的 `Action<int, int>` 委托：
+
+
+  ```
+
+  Action<int, int> numberProcessorDelegate = calculator.DisplaySum;
+
+  ```
+
+
+  **注意点**
+
+
+  现在你知道了内置委托如何帮助你。请注意，`Func` 和 `Action` 委托本质上就是泛型委托。由于 C# 最初引入时没有泛型，因此在早期版本中并不存在这些内置的泛型委托。
+
+
+  虽然理解自定义委托非常有价值，但在完成本书后，你可能会倾向于尽可能使用内置委托（以及 lambda 表达式）。官方文档 [.​NET 编码约定 - C# | Microsoft
+  Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)^(¹⁰)
+  也建议使用内置的 `Func` 和 `Action` 委托，而不是定义委托类型。
+
+
+  然而，在某些情况下，你确实可以使用自定义委托，但无法使用等效的 `Func` 或 `Action` 委托。
+
+
+
+
+  #### 问答环节
+
+
+  **问题 1.5 “多播委托实例通常针对返回类型为 void 的方法”——这背后的原因是什么？**
+
+
+  多播委托确实可以在其调用列表中包含多个方法。然而，如果这些方法具有非 void 的返回类型，委托将只返回列表中**最后一个方法**的值。其他方法仍会被调用，但它们的返回值会被丢弃。
+
+
+  **问题 1.6 我理解多播委托对于非 void 返回类型的方法可能用处不大，因为中间返回值会被丢弃。但我认为没有人阻止我存储这些值并以不同方式使用它们。这种理解正确吗？**
+
+
+  是的。尽管你可以收集这些值并按需使用，但很少需要这样做。此外，在撰写本文时，C# 中还没有直接的语法快捷方式来实现这一点。如果你对非 void 返回类型的方法使用多播委托，中间返回值将会丢失（即，部分功能不会自动保留）。
+
+
+  例如，执行以下代码：
+
+
+  ```
+
+  using static System.Console;
+
+  Func del = GetOne;
+
+  del += GetTwo;
+
+  int result=del();
+
+  WriteLine($"最终值为 { result}。");
+
+  static int GetOne()
+
+  {
+
+  WriteLine("GetOne 已执行。");
+
+  return 1;
+
+  }
+
+  static int GetTwo()
+
+  {
+
+  WriteLine("GetTwo 已执行。");
+
+  return 2;
+
+  }
+
+  ```
+
+
+  你将看到以下输出：
+
+
+  ```
+
+  GetOne 已执行。
+
+  GetTwo 已执行。
+
+  最终值为 2。
+
+  ```
+
+
+  可以看到，调用列表中的两个方法都被调用了，但最终返回的值是 2，来自 `GetTwo` 方法。
+
+
+  **作者注：** 下载 **Ch1_Q1.6_Explanations** 项目来练习此程序。
+
+
+  **问题 1.7 我看到委托类型可以包含泛型类型参数。然而，您没有讨论任何自定义泛型委托。这是有意为之吗？**
+
+
+  泛型通常被视为高级主题。因此，我从非泛型自定义委托开始讨论。随后，我讨论了 `Func` 和 `Action` 委托，它们是最常见的内置泛型委托，使编程变得简单。然而，没有人限制你使用自定义泛型委托。遵循内置泛型委托的结构，你可以轻松创建自定义泛型委托。
+
+
+  例如，在演示 3 中，我使用了 `Func` 委托，如下所示：
+
+
+  ```
+
+  Func funcCalculate= GetTotal;
+
+  ```
+
+
+  如果将鼠标悬停在 `Func` 上，你将看到以下内容（见图 1-1）：
+
+
+  ![一个 C# 中定义委托的代码片段截图。该委托为 `TResult System.Func<in T1, in T2, out TResult>(T1 arg1,
+  T2 arg2)`，约束条件为 `where T1`、`T2` 和 `TResult` 允许 `ref struct`。它描述了一个带有两个参数的方法，返回由
+  `string` 参数指定的值。返回值是该方法的封装结果。下方指定了 `T1` 和 `T2` 为 `int`，`TResult` 为 `string`。](img/670469_1_En_1_Fig1_HTML.jpg)
+
+
+  图 1-1
+
+
+  从 Visual Studio 中检索 `Func<int,int,string>` 的详细信息
+
+
+  根据此定义，你可以按如下方式定义自定义泛型委托：
+
+
+  ```
+
+  delegate string CustomFuncDelegate (T1 num1, T2 num2);
+
+  ```
+
+
+  现在你可以这样使用它：
+
+
+  ```
+
+  // 使用自定义泛型委托
+
+  CustomFuncDelegate customFuncCalculate = GetTotal;
+
+  result = customFuncCalculate(a, b);
+
+  WriteLine(result);
+
+  ```
+
+
+  **问题 1.8 在我看来，您本可以直接使用内置的 `Func` 和 `Action` 委托来开始讨论委托。这种理解正确吗？**
+
+
+  首先，你会在很多地方看到自定义委托的使用。如前所述，C# 在引入时并没有泛型。因此，在遗留代码中不存在内置的泛型委托（如 `Func` 和 `Action`）。此外，在某些情况下，你可以使用自定义委托，但不能使用内置委托。
+
+
+  **问题 1.9 “在某些情况下，你可以使用自定义委托，但不能使用内置委托。”能举个例子吗？**
+
+
+  这些典型场景包括使用 `ref`、`out` 和指针参数。例如，考虑以下代码，它可以正常工作：
+
+
+  ```
+
+  using static System.Console;
+
+  TryParseInt tryParseInt = IsValidInteger;
+
+  bool result = tryParseInt("10", out int num);
+
+  WriteLine($"转换成功了吗？{result}");
+
+  WriteLine($"数字是 {num}");
+
+  bool IsValidInteger(string inputString, out int number)
+
+  {
+
+  bool flag = int.TryParse(inputString, out number);
+
+  if (flag)
+
+  {
+
+  WriteLine($"已将 ''{inputString}'' 转换为 {number}。");
+
+  }
+
+  else
+
+  {
+
+  WriteLine($"不是有效的数字。");
+
+  }
+
+  return flag;
+
+  }
+
+  delegate bool TryParseInt(string value1, out int value2);
+
+  ```
+
+
+  并输出结果：
+
+
+  ```
+
+  已将 ''10'' 转换为 10。
+
+  转换成功了吗？True
+
+  数字是 10
+
+  ```
+
+
+  然而，如果你尝试使用内置委托而不是自定义委托，如下所示：
+
+
+  ```
+
+  // 以下代码行将引发编译时错误
+
+  Func  parseFunction=IsValidInteger;
+
+  ```
+
+
+  **这段代码将无法编译。** 这个例子展示了一种情况：你可以使用自定义委托，但无法用相应的内置 `Func` 委托替代。
+
+
+  **作者注：** 你可以下载名为 **Ch1_Q1.9_CustomVsBuiltInDelegates** 的项目来查看此程序。
+
+
+  ## 匿名方法
+
+
+  无需显式声明和命名委托方法，你可以创建一个匿名方法。通常，匿名方法是一个小型的内联函数。你可以使用它们来提高代码的可读性。
+
+
+
+
+  ### 处理匿名方法
+
+
+  让我们看一个示例。首先，像之前一样声明委托。接着，无需编写命名函数并将其赋值给委托变量，而是直接内联声明一个没有名称的函数。
+
+
+  #### 演示 4
+
+
+  以下是关键部分以粗体显示的示例演示：
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  // 内联定义函数
+
+  CalculateSumDelegate calculateSumDelegate = delegate (int x, int y)
+
+  {
+
+  return $"The sum of {x} and {y} is {x + y}";
+
+  };
+
+  string result = calculateSumDelegate(a, b);
+
+  WriteLine(result);
+
+  delegate string CalculateSumDelegate(int num1, int num2);
+
+  ```
+
+
+  #### 输出
+
+
+  执行此程序后，你将得到以下输出：
+
+
+  ```
+
+  The sum of 12 and 3 is 15
+
+  ```
+
+
+  使用内置的 `Func` 委托，你可以将程序简化如下：
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  // 内联定义函数
+
+  Func calculateSumDelegate = delegate (int x, int y)
+
+  {
+
+  return $"The sum of {x} and {y} is {x + y}";
+
+  };
+
+  string result = calculateSumDelegate(a, b);
+
+  WriteLine(result);
+
+  ```
+
+
+  **要点说明**
+
+
+  有趣的是，Lambda 表达式提供了一种更简洁、更具表现力的方式来创建匿名函数。完成第 3 章后，你可能会希望将之前的代码简化为如下形式：
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  // 内联定义函数
+
+  Func calculateSumDelegate = (x, y) => $"The sum of {x} and {y} is {x + y}";
+
+  string result = calculateSumDelegate(a, b);
+
+  WriteLine(result);
+
+  ```
+
+
+  #### 问答环节
+
+
+  **问 1.10 匿名方法对我有何帮助？**
+
+
+  考虑这样一种情况：你的目标方法位于源文件的不同位置（或者极端情况下，位于不同的源文件中）。这种分离的代码难以理解、调试和维护。在这种情况下，匿名方法就很有用，因为你可以在需要的地方直接定义一个“内联”的、没有名称的方法来达到目的。
+
+
+  **问 1.11 “本章开头提到：‘理解委托将帮助你成长为一名 C# 开发者。’我想了解更多相关信息。”**
+
+
+  是的，理解委托有助于你掌握和使用 C# 中许多其他强大的功能。例如，委托常用于回调方法（特别是在异步编程中）。在下一章（第 2 章）中，你将学习事件处理，并且会了解到事件是建立在委托之上的。你还看到了一个示例，其中我将委托变量与
+  Lambda 表达式一起使用（关于此主题的详细讨论包含在第 3 章中），以使代码更简短。在处理 LINQ 查询（本书不讨论）时，你也会发现这些知识很有用。
+
+
+  ## 实用笔记
+
+
+  在结束本章之前，让我们分析以下信息。
+
+
+  ### 你使用了密封类
+
+
+  官方文档 [使用委托 - C# | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/delegates/using-delegates)^(¹¹)
+  指出：
+
+
+  > *委托类型派生自 .NET 中的* [*Delegate*](https://learn.microsoft.com/zh-cn/dotnet/api/system.delegate)
+  *类。委托类型是* [*sealed*](https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/keywords/sealed)*（密封）的，它们不能被继承，并且无法从*
+  [*Delegate*](https://learn.microsoft.com/zh-cn/dotnet/api/system.delegate) *派生自定义类。*
+
+
+  现在让我们研究一下演示 1 的中间语言（IL）代码（也称为公共语言运行时或 CIL）。以下是部分截图（见图 1-2）：
+
+
+  ![代码编辑器截图，左侧显示 C# 代码，右侧显示对应的 IL（中间语言）代码。C# 代码定义了一个委托 `ProcessNumbersDelegate` 和一个包含
+  `DisplaySum` 和 `DisplayDifference` 方法的 `Calculator` 类。IL 代码将 `ProcessNumbersDelegate`
+  的结构显示为 `MulticastDelegate`，并包含构造函数和调用操作的方法定义。关键字包括 `delegate`、`class`、`public`、`void`、`int`
+  和 `WriteLine`。该图突出了高级 C# 代码与其编译后的 IL 表示之间的关系。](img/670469_1_En_1_Fig2_HTML.jpg)
+
+
+  图 1-2
+
+
+  演示 1 的 IL 代码
+
+
+  **作者注：** 你可以通过不同方式查看 IL 代码。我经常使用 [`https://sharplab.io/`](https://sharplab.io/)
+  来研究 IL 代码。
+
+
+  按照箭头指示，你可以看到 C# 编译器将委托转换成了一个名为 `MulticastDelegate` 的 `sealed` 类。因此，如果你编写如下代码：
+
+
+  ```
+
+  class Sample : MulticastDelegate // 错误
+
+  {
+
+  // 一些代码
+
+  }
+
+  ```
+
+
+  你会看到编译时错误：
+
+
+  ```
+
+  ''Sample'' cannot derive from special class ''MulticastDelegate''
+
+  ```
+
+
+  **这意味着自定义类同样不能从 MulticastDelegate 类派生。**
+
+
+  让我们继续研究 `MulticastDelegate` 类。通过在 Visual Studio 中查看该类的定义，你可以看到以下内容：
+
+
+  ```
+
+  public abstract class MulticastDelegate : Delegate
+
+  {
+
+  // 其余代码未显示
+
+  ```
+
+
+  你可以看到 `MulticastDelegate` 类派生自 `Delegate` 类。这意味着虽然**你不能创建直接派生自** `Delegate` **类（或
+  MulticastDelegate 类）的自定义类，但编译器可以这样做。**
+
+
+  ### 你使用了简写代码
+
+
+  你可以在图 1-2 中看到 `Invoke` 方法的存在。此方法与委托的签名匹配。有趣的是，以下两行代码是等价的：
+
+
+  ```
+
+  processNumbers(a, b); // 调用委托
+
+  processNumbers.Invoke(a,b); // 调用委托的另一种方式
+
+  ```
+
+
+  现在你明白了，`processNumbers(a, b);` 只不过是 `processNumbers.Invoke(a, b);` 的简写形式。
+
+
+  同样地，如果你研究演示 2 的 IL 代码，你会看到 C# 将对委托执行的 `+=` 和 `-=` 操作编译为 `System.Delegate` 类的静态 `Combine`
+  和 `Remove` 方法。这暗示了以下程序也能编译通过：
+
+
+  ```
+
+  using static System.Console;
+
+  int a = 12, b = 3;
+
+  Calculator calculator = new();
+
+  // 使用三个委托方法调用形成链
+
+  ProcessNumbersDelegate sum, diff, customCalculate, multidel;
+
+  sum = calculator.DisplaySum;
+
+  diff = calculator.DisplayDifference;
+
+  customCalculate = DisplayTwoTimesTotal;
+
+  // multidel = sum + diff + customCalculate;
+
+  multidel= (ProcessNumbersDelegate)Delegate.Combine(sum,diff,customCalculate);
+
+  multidel(a, b);
+
+  WriteLine("现在减少链。");
+
+  // multidel -= diff; // 可以
+
+  multidel = (ProcessNumbersDelegate)Delegate.Remove(multidel, diff); // 也可以
+
+  multidel(a, b);
+
+  static void DisplayTwoTimesTotal(int num1, int num2)
+
+  {
+
+  WriteLine($"The result of ({num1} + {num2}) * 2 is {(num1 + num2) * 2}");
+
+  }
+
+  // Calculator 类、DisplayTwoTimesTotal 方法
+
+  // 以及你在演示 1 和演示 2 中看到的 ProcessNumberDelegate 声明没有变化
+
+  ```
+
+
+  并输出以下内容：
+
+
+  ```
+
+  The sum of 12 and 3 is 15
+
+  The difference of 12 and 3 is 9
+
+  The result of (12 + 3) * 2 is 30
+
+  Reducing the chain now.
+
+  The sum of 12 and 3 is 15
+
+  The result of (12 + 3) * 2 is 30
+
+  ```
+
+
+  **作者注：** 你可以从 Apress 网站下载 *Ch1_Demo2_UsefulNotes* 项目来查看完整程序。
+
+
+  注意
+
+
+  你将在第 4 章中找到关于委托的更多讨论。
+
+
+
+
+  ## 摘要
+
+
+  实例化的委托是一个对象。你可以将其存储在变量中、作为方法参数传递、分配给属性，或从方法中返回。当你使用委托调用方法时，从高层次来看，整个过程可以分为两部分。第一部分，你（调用者）调用委托；第二部分，委托调用你的目标方法。这种机制将调用者与目标方法解耦。简而言之，完成本章学习后，你将能够轻松回答以下问题：
+
+
+  *   什么是委托？如何在程序中使用它？
+
+  *   如何链接委托？
+
+  *   如何使用自定义委托？
+
+  *   如何使用内置的 Func 和 Action 委托？
+
+  *   何时应使用自定义委托而非内置委托？
+
+  *   匿名方法有何帮助？
+
+  *   委托如何帮助你未来的学习？
+
+
+  ## 练习 1
+
+
+  让我们完成以下练习。
+
+
+  注意
+
+
+  对于本书中的所有练习，你可以假设以下代码行：**using static System.Console;** 已添加至每个代码段的顶部。
+
+
+  **E1.1 以下代码段中缺少一行代码，该代码段输出：The square of 5 is 25。**
+
+
+  ```
+
+  ProcessNumberDelegate squareMaker = MakeSquare;
+
+  WriteLine($"The square of 5 is {squareMaker(5)}");
+
+  int MakeSquare(int x)
+
+  {
+
+  return x * x;
+
+  }
+
+  // 缺少的代码行在此处
+
+  ```
+
+
+  **你能通过添加缺失的代码行来填补空白吗？**
+
+
+  **E1.2 你能编译以下代码吗？**
+
+
+  ```
+
+  Func calculate = delegate (int x, int y)
+
+  {
+
+  WriteLine( $"{x} + {y} is {x + y}");
+
+  };
+
+  calculate(10, 2);
+
+  ```
+
+
+  **E1.3 预测输出：**
+
+
+  ```
+
+  int a = 2, b = 3;
+
+  Calculate calculate = Add;
+
+  calculate += Multiply;
+
+  calculate(a, ref b);
+
+  void Add(int x, ref int y)
+
+  {
+
+  x++;
+
+  y++;
+
+  WriteLine($"{x} + {y} is {x + y}");
+
+  }
+
+  void Multiply(int x, ref int y)
+
+  {
+
+  WriteLine($"{x} * {y} is {x * y}");
+
+  }
+
+  delegate void Calculate(int a, ref int b);
+
+  ```
+
+
+  **E1.4 你能预测输出吗？**
+
+
+  ```
+
+  CongratulateDelegate congratulate = PraiseSomeone;
+
+  PrintMessage("Kate", congratulate);
+
+  void PrintMessage( string name, CongratulateDelegate cdel)
+
+  {
+
+  cdel(name);
+
+  }
+
+  void PraiseSomeone(string name)
+
+  {
+
+  WriteLine($"Hello, {name}! Congratulations.");
+
+  }
+
+  delegate void CongratulateDelegate(string name);
+
+  ```
+
+
+  **E1.5 你能预测输出吗？**
+
+
+  ```
+
+  var converter = GetConverter();
+
+  WriteLine(converter(23));
+
+  int MakeDouble(int number)
+
+  {
+
+  return number * 2;
+
+  }
+
+  int MakeTriple(int number)
+
+  {
+
+  return number * 3;
+
+  }
+
+  Func GetConverter()
+
+  {
+
+  int random = new Random().Next(1, 10);
+
+  Func makeFold= MakeDouble;
+
+  if (random % 2 != 0)
+
+  {
+
+  makeFold = MakeTriple;
+
+  }
+
+  return makeFold;
+
+  }
+
+  ```
+
+
+  **E1.6 你能编译以下代码吗？**
+
+
+  ```
+
+  Func initialize = delegate ()
+
+  {
+
+  return new Sample();
+
+  };
+
+  _ = initialize();
+
+  class Sample
+
+  {
+
+  public Sample()
+
+  {
+
+  WriteLine("Initializing the Sample class.");
+
+  }
+
+  }
+
+  ```
+
+
+  **E1.7 你能编译以下代码吗？**
+
+
+  ```
+
+  Action combineStrings = delegate ( string s1, string s2 )
+
+  {
+
+  WriteLine(s1+s2);
+
+  };
+
+  Action addNumbers = delegate (int i1,int i2)
+
+  {
+
+  WriteLine(i1+i2);
+
+  };
+
+  combineStrings += addNumbers;
+
+  ```
+
+
+  **E1.8 你知道，在一家典型的公司里，有不同的员工，他们的收入档次也不同。税率也根据他们的年收入而变化。假设这样一家公司获得了巨额利润，管理层决定将利润作为奖金分配给员工。由于奖金也是年收入的一部分，每位员工也需要为这笔额外收入纳税。让我们创建一个应用程序，员工可以查看因这笔奖金收入而产生的纳税义务。**
+
+
+  **创建这样的应用程序有多种方法。既然你在本章中学习了如何使用委托，我希望你在应用程序中使用委托。为简化问题，我们假设公司只包含三种类型的员工：初级、中级和高级，他们分别按其净收入的
+  10%、20% 和 30% 纳税。**
+
+
+  **为了使问题陈述更清晰，以下是我的实现中的一些示例输出：**
+
+
+  **示例输出 1：**
+
+
+  ```
+
+  Enter employee category (junior, intermediate, or senior):
+
+  intermediate
+
+  Enter the bonus amount (in USD):
+
+
+  The employee needs to pay $300.0 in tax on the bonus income.
+
+  ```
+
+
+  **示例输出 2：**
+
+
+  ```
+
+  Enter employee category (junior, intermediate, or senior):
+
+  junior
+
+  Enter the bonus amount (in USD):
+
+
+  The employee needs to pay $150.0 in tax on the bonus income.
+
+  ```
+
+
+  如果你愿意，也可以处理无效或负数的输入。让我们再看看我的实现中的另外两个示例输出：
+
+
+  **示例输出 3：**
+
+
+  ```
+
+  Enter employee category (junior, intermediate, or senior):
+
+  abc
+
+  Enter the bonus amount (in USD):
+
+
+  Invalid employee type.
+
+  ```
+
+
+  **示例输出 4：**
+
+
+  ```
+
+  Enter employee category (junior, intermediate, or senior):
+
+  junior
+
+  Enter the bonus amount (in USD):
+
+  xchh
+
+  The input string ''xchh'' was not in a correct format.
+
+  ```
+
+
+  **你能创建这个应用程序吗？**
+
+
+  ### 练习 1 答案
+
+
+  以下是本章练习的参考答案集。
+
+
+  #### E1.1
+
+
+  代码段中缺少了委托声明。声明如下：
+
+
+  ```
+
+  delegate int ProcessNumberDelegate(int n);
+
+  ```
+
+
+  #### E1.2
+
+
+  不能。你会看到以下错误：
+
+
+  ```
+
+  CS1547 Keyword ''void'' cannot be used in this context
+
+  ```
+
+
+  注意该方法具有 `void` 返回类型。因此，你可以使用 `Action` 委托，如下所示（注意粗体部分的更改）：
+
+
+  ```
+
+  using static System.Console;
+
+  Action calculate = delegate (int x, int y) // 正确
+
+  {
+
+  WriteLine( $"{x} + {y} is {x + y}");
+
+  };
+
+  calculate(10, 2);
+
+  ```
+
+
+  #### E1.3
+
+
+  输出如下：
+
+
+  ```
+
+  3 + 4 is 7
+
+  2 * 4 is 8
+
+  ```
+
+
+  **附加说明**：注意委托接受一个 `ref` 参数，并且 `b` 是作为引用变量传递的。因此，`b` 的更改值在乘法操作之前得以保留。
+
+
+  #### E1.4
+
+
+  输出如下：
+
+
+  ```
+
+  Hello, Kate! Congratulations.
+
+  ```
+
+
+  注意，你将委托变量作为方法参数传递了。
+
+
+  #### E1.5
+
+
+  输出取决于生成的随机数。如果是偶数，你将得到 46（即 23*2）。否则，你将得到 69（即 23*3）。
+
+
+  注意，在此示例中，`GetConverter` 方法返回了一个委托实例。
+
+
+  #### E1.6
+
+
+  可以。此代码将产生以下输出：
+
+
+  ```
+
+  Initializing the Sample class.
+
+  ```
+
+
+  #### E1.7
+
+
+  不能。你只能组合相同类型的委托。在这种情况下，你会看到以下错误：
+
+
+  ```
+
+  CS0029    Cannot implicitly convert type ''System.Action'' to ''System.Action''
+
+  ```
+
+
+  #### E1.8
+
+
+  以下是示例实现：
+
+
+  ```
+
+  using static System.Console;
+
+  try
+
+  {
+
+  WriteLine("Enter employee category (junior, intermediate, or senior):");
+
+  string type = ReadLine();
+
+  WriteLine("Enter the bonus amount (in USD):");
+
+  decimal bonusAmount = decimal.Parse(ReadLine());
+
+  GetTaxInfo(type, bonusAmount);
+
+  }
+
+  catch(Exception e)
+
+  {
+
+  WriteLine(e.Message);
+
+  }
+
+  void GetTaxInfo(string empType, decimal income)
+
+  {
+
+  bool flag = true;
+
+  Func getTaxInfo = null;
+
+  if (empType == "junior")
+
+  {
+
+  getTaxInfo = CalculateJuniorEmployeeTax;
+
+  }
+
+  else if (empType == "intermediate")
+
+  {
+
+  getTaxInfo = CalculateIntermediateEmployeeTax;
+
+  }
+
+  else if (empType == "senior")
+
+  {
+
+  getTaxInfo = CalculateSeniorEmployeeTax;
+
+  }
+
+  else
+
+  {
+
+  WriteLine("Invalid employee type.");
+
+  flag = false;
+
+  }
+
+  if (flag)
+
+  {
+
+  WriteLine($"The employee needs to pay ${getTaxInfo(income)}
+
+  in tax on the bonus income.");
+
+  }
+
+  }
+
+  #region Calculate tax for different employees
+
+  decimal CalculateJuniorEmployeeTax(decimal income)
+
+  {
+
+  return income * 0.1m;
+
+  }
+
+  decimal CalculateIntermediateEmployeeTax(decimal income)
+
+  {
+
+  return income * 0.2m;
+
+  }
+
+  decimal CalculateSeniorEmployeeTax(decimal income)
+
+  {
+
+  return income * 0.3m;
+
+  }
+
+  #endregion
+
+  ```
+
+
+  脚注 1   2   3   4   5   6
+
+
+
+
+  '
+- "# 2. 事件\n\nC# 有一个令人兴奋的特性叫做事件。有趣的是，事件的核心是委托。既然你已经学习了委托，那么就可以开始使用事件了。本章通过易于理解的示例来简化这一概念。\n\
+  \n## 概念\n\n我假设你已经熟悉各种在线表单。考虑这样一种情况：你开始填写在线税务表格，或者从组织者的网站上检索考生在竞争性考试中的表现详情。在这些情况下，当你点击一个按钮或选择一个单选按钮时，你可能会注意到\
+  \ UI 布局发生了有意义的变化。这种功能可以通过事件来实现。\n\n**事件是如何工作的？** 这里，你会注意到一种发布者-订阅者模型，其中一个类（或对象）引发一个通知（事件），一个或多个类（或对象）监听该通知。引发事件的对象称为**发布者**（或发送者、广播者），接收事件的对象称为**订阅者**（或接收者）。\n\
+  \n发布者可能不关心接收者如何解释事件（或通知）。订阅者也可以决定何时开始监听事件，或何时停止监听事件。（用编程术语来说，你可以说何时注册事件，以及何时注销事件）。\n\
+  \n注意点\n\n你可以将此与 Facebook 或 Twitter 联系起来。如果你关注某人，当那个人发布更新时，你可以收到通知。如果你不想收到通知，随时可以取消订阅。\n\
+  \n**作者注：** 在事件驱动架构中，你不允许订阅者之间相互通信。通过这样做，你可以构建一个松散耦合的系统。\n\n### 设计发布者-订阅者模型\n\n让我们设计一个发布者-订阅者模型并处理事件。在开始之前，我先说明，Visual\
+  \ Studio IDE 可以让你在处理事件时更加轻松。不过，最好还是从基础学起。\n\n让我们从一个简单的程序开始。我列出了步骤以便于理解：\n\n*   步骤\
+  \ 1：创建一个委托。按照惯例，选择一个名称带有后缀 `EventHandler` 的委托，如下所示：\n\n    ```\n    delegate void\
+  \ ValueChangedEventHandler(int x);\n    ```\n\n注意点\n\n通常，用于事件的委托都具有 `void` 返回类型。你可以通过检查专门为处理事件而设计的内置委托\
+  \ `EventHandler` 或 `EventHandler<TEventArgs>` 来验证这一点。你还可以在 [c# - 为什么事件处理程序的返回类型总是\
+  \ void？​ - Stack Overflow](https://stackoverflow.com/questions/3325396/why-do-event-handlers-always-have-a-return-type-of-void)^(¹²\
+  \ 上看到关于此主题的有趣讨论。\n\n*   步骤 2：按照惯例，你可以从委托名称中删除后缀 `EventHandler`，并按如下方式设置事件名称（你可能注意到我没有将委托设为\
+  \ `public`。因此，其他类只能通过事件本身来订阅该事件，而不能直接通过委托类型来订阅）。\n\n    ```\n    public event ValueChangedEventHandler\
+  \ ValueChanged;\n    ```\n\n*   步骤 3：声明一个包含事件的类。这个类还包含引发事件的代码。**有趣的是，要触发事件，你可以像调用任何其他函数一样调用该事件**。以下是即将展示的程序中的示例代码：\n\
+  \n    ```\n    class Publisher\n    {\n    int flag = 0;\n    // 声明事件\n    public\
+  \ event ValueChangedEventHandler ValueChanged;\n    public int Flag\n    {\n   \
+  \ get { return flag; }\n    set\n    {\n    flag = value;\n    // 引发事件\n    if (ValueChanged\
+  \ != null)\n    {\n    ValueChanged(flag);\n    }\n    }\n    }\n    }\n    ```\n\
+  \n    **作者注：** 你可以看到我在引发事件之前执行了空值检查。稍后，你将看到关于此主题的讨论。\n\n*   步骤 4：你可以使用匿名方法或 lambda\
+  \ 表达式来处理事件。不过，让我们遵循常见的方法：创建一个名为 `Subscriber` 的类，其中包含一个处理事件的方法。此方法应与事件的委托签名匹配。示例如下：\n\
+  \n    ```\n    class Subscriber\n    {\n    internal static void HandleFlagValueChanged(int\
+  \ value)\n    {\n    WriteLine($\"标志值已更改为 {value}\");\n    }\n    }\n    ```\n\n\
+  *   步骤 5：现在，你可以按如下方式将事件处理程序附加到发布者的事件上：\n\n    ```\n    publisher.ValueChanged +=\
+  \ Subscriber.HandleFlagValueChanged;\n    ```\n\n    **作者注：** 如果处理程序的签名与事件的委托签名不匹配，你将收到编译时错误。\n\
+  \n*   步骤 6：类似地，你可以按如下方式从发布者的事件中分离事件处理程序：\n\n    ```\n    publisher.ValueChanged\
+  \ -= Subscriber.HandleFlagValueChanged;\n    ```\n\n需要记住的要点\n\n发布者是包含委托的类型。订阅者通过使用\
+  \ += 在发布者的委托上注册自己，并通过使用 -= 在该委托上注销自己。对于事件，这些运算符会调用事件的 `add` 和 `remove` 访问器（关于事件访问器的讨论将在第\
+  \ 4 章中添加）。外部代码不能直接读取或赋值事件；只有发布者才能引发它。因此，当我们对事件应用 += 或 -= 时，它们具有特殊含义（换句话说，在这些上下文中，它们不是简单赋值的快捷方式）。\n\
+  \n#### 演示 1\n\n让我们在以下演示中验证所有讨论的步骤：\n\n```\nusing static System.Console;\nPublisher\
+  \ publisher = new();\n// 附加事件处理程序\npublisher.ValueChanged += Subscriber.HandleFlagValueChanged;\n\
+  publisher.Flag = 1;\npublisher.Flag = 2;\n// 分离事件处理程序\npublisher.ValueChanged -=\
+  \ Subscriber.HandleFlagValueChanged;\npublisher.Flag = 3;\ndelegate void ValueChangedEventHandler(int\
+  \ x);\nclass Publisher\n{\nint flag = 0;\n// 声明事件\npublic event ValueChangedEventHandler?\
+  \ ValueChanged;\npublic int Flag\n{\nget { return flag; }\nset\n{\nflag = value;\n\
+  // 引发事件\nif (ValueChanged != null)\n{\nValueChanged(flag);\n}\n// 简化形式：\n// ValueChanged?.Invoke(flag);\n\
+  }\n}\n}\nclass Subscriber\n{\ninternal static void HandleFlagValueChanged(int value)\n\
+  {\nWriteLine($\"标志值已更改为 {value}\");\n}\n}\n```\n\n#### 输出\n\n运行此程序时，你将收到以下输出：\n\n\
+  ```\n标志值已更改为 1\n标志值已更改为 2\n```\n\n#### 分析\n\n当 `Publisher` 类中的值更改为 1 或 2 时，订阅者收到了通知，因为它订阅了该事件。但是，订阅者在将标志值重置为\
+  \ 3 之前取消注册了自己。因此，当标志值更改为 3 时，没有收到通知。\n\n\n\n#### 问答环节\n\n**问 2.1 为什么在触发事件之前要进行空值检查？**\n\
+  \n这是必要的，因为在没有处理程序的情况下触发事件会导致 `NullReferenceException`。\n\n**问 2.2 你可以编写简洁的代码来简化空值检查，不是吗？**\n\
+  \n说得好。实际上，如果你像这样进行多次空值检查，会使代码变得笨拙。因此，你可以使用以下代码来避免使用 **if** 块，从而使程序更简洁：\n\n```\n\
+  ValueChanged?.Invoke(flag);\n```\n\n**问 2.3 为什么一开始没有使用这种简洁的代码？**\n\n空条件运算符在早期版本中不可用，它是在\
+  \ C# 6 中引入的。因此，你可能需要处理没有此功能的旧代码。其次，在解释演示 1 中的步骤时，我告诉过你，触发事件就像调用其他函数一样。为了演示这一点，我使用了代码\
+  \ `ValueChanged(flag);`。然而，如果你不熟悉 `Invoke` 函数，代码 `ValueChanged?.Invoke(flag);` 可能会在讨论时让你感到困惑。\n\
+  \n**问 2.4 发布者可以发送自我通知吗？**\n\n可以。从技术上讲，你可以使用任何与委托签名匹配的方法作为事件处理程序。为了说明这一点，让我在演示 1\
+  \ 的 `Publisher` 类中添加两个方法，如下所示：\n\n```\nclass Publisher\n{\n// 之前的/现有代码没有变化\n// 用于问答环节\n\
+  public void NotifySelf(int newFlag)\n{\nWriteLine($\"自我通知：新的标志值为：{newFlag}\");\n\
+  }\npublic void NotifySelfAgain()\n{\nWriteLine($\"自我通知：标志值已更改。\");\n}\n}\n```\n\n\
+  由于 `NotifySelf` 方法的签名与委托（`ValueChangedEventHandler`）的签名匹配，你可以编写以下代码：\n\n```\npublisher.ValueChanged\
+  \ += publisher.NotifySelf; // 正确\n```\n\n然而，`NotifySelfAgain` 方法的签名与委托签名不匹配。因此，以下代码行：\n\
+  \n```\npublisher.ValueChanged += publisher.NotifySelfAgain; // 错误\n```\n\n将引发以下编译时错误：\n\
+  \n```\nCS0123 “NotifySelfAgain”的重载与委托“ValueChangedEventHandler”不匹配\n```\n\n**作者注：**\
+  \ 你可以下载项目 **Ch2_Q2.4** 来验证所讨论的代码段。\n\n## 标准事件指南\n\n你确实可以编写任何你希望的事件。开发者遵循各自的编码风格。如果代码简单明了，就不会产生混淆。然而，在某些方面，个人编码风格可能会造成混淆。有趣的是，事件正是属于这样一个领域，因此，理解事件编程对许多人来说可能很困难（我也曾面临这个挑战）。**这就是为什么我将遵循标准指南，逐步改进之前的实现（演示**\
+  \ 1**），并解释特定实现中的更改**。我相信，一旦你通读这些实现，许多困惑将会消除，你会发现事件编程真的很有趣。让我们开始吧。\n\n官方链接 [处理和引发事件\
+  \ - .​NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/events/)^(¹³)\
+  \ 指出：\n\n*   通常，要引发事件，你需要添加一个标记为 `protected` 和 `virtual`（在 C# 中）或 `Protected` 和\
+  \ `Overridable`（在 Visual Basic 中）的方法。该方法的命名约定为 On<事件名称>，例如 `OnDataReceived`。</事件名称>\n\
+  *   该方法应接受一个参数，该参数指定一个事件数据对象，该对象是 [`EventArgs`](https://learn.microsoft.com/en-us/dotnet/api/system.eventargs)\
+  \ 类型或其派生类型的对象。\n\n### 第一次更新\n\n让我们遵循官方指南对之前的演示进行修改。由于我还没有讨论 `EventArgs`，现在让我们先关注第一点。作为第一步，让我们按如下方式更新\
+  \ `Publisher` 类：\n\n```\nclass Publisher\n{\nint flag = 0;\n// 声明事件\npublic event\
+  \ ValueChangedEventHandler? ValueChanged;\npublic int Flag\n{\nget { return flag;\
+  \ }\nset\n{\nflag = value;\nOnValueChanged(flag);\n}\n}\nprotected virtual void\
+  \ OnValueChanged(int currentValue)\n{\nif (ValueChanged != null)\n{\nValueChanged(currentValue);\n\
+  }\n//// 简化形式\n// ValueChanged?.Invoke(currentValue);\n}\n}\n```\n\n**作者注：** 如果你使用此更新版本的\
+  \ `Publisher` 类运行应用程序，你将看到相同的输出。你可以下载项目 **Ch2_Demo1_FirstUpdate** 来测试此版本的代码。\n\n\
+  ### 第二次更新\n\n通过遵循微软的一项指南，你已经在 `Publisher` 类中引入了一些更改。如果你希望组件与 .NET 兼容，你还需要遵循另一项建议。在之前的实现中，`OnValueChanged`\
+  \ 方法有一个 `int` 参数。**根据官方指南，此方法应接受一个** [**EventArgs**](https://learn.microsoft.com/en-us/dotnet/api/system.eventargs)\
+  \ **类型或其派生类型的参数。**\n\n如果你在 Visual Studio 中查看 `EventArgs`，你会看到以下内容：\n\n```\nusing\
+  \ System.Runtime.CompilerServices;\nnamespace System\n{\n// 所有事件类的基类。\n[Serializable]\n\
+  [TypeForwardedFrom(\"mscorlib, Version=4.0.0.0,\nCulture=neutral, PublicKeyToken=b77a5c561934e089\"\
+  )]\npublic class EventArgs\n{\npublic static readonly EventArgs Empty = new EventArgs();\n\
+  public EventArgs()\n{\n}\n}\n}\n```\n\n你可以看到它是一个包含名为 `Empty` 的 `static readonly`\
+  \ 字段的类。如果你不希望传递任何数据，可以传递 **EventArgs.Empty**。然而，在之前的示例中，当事件被触发时，你看到了 `flag` 变量的更改值。因此，在此实现中我们不能传递\
+  \ `EventArg.Empty`。为了传递数据，让我们创建一个 `EventArgs` 的派生类，名为 `FlagChangedEventArgs`，如下所示：\n\
+  \n```\nclass FlagChangedEventArgs : EventArgs\n{\npublic int Flag { get; }\npublic\
+  \ FlagChangedEventArgs(int flag)\n{\nFlag = flag;\n}\n}\n```\n\n使代码更简洁\n\n如果你想使用**主构造函数特性**（C#\
+  \ 12 及更高版本），你可以将之前的代码编写如下：\n\n```\nclass FlagChangedEventArgs(int flag) : EventArgs\n\
+  {\npublic int Flag { get; } = flag;\n}\n```\n\n**作者注：** `EventArgs` 的子类通常根据其提供的信息命名（而不是根据为其创建的事件）。因此，如果你将来重用此类，就不会对其用途产生混淆。此外，请注意在此代码段中\
+  \ `Flag` 属性没有 setter，即它是只读的。这是因为这类数据通常作为属性或只读字段公开。\n\n现在是时候看看引入更改后的 `Publisher`\
+  \ 类了：\n\n```\nclass Publisher\n{\nint flag = 0;\n// 声明事件\npublic event ValueChangedEventHandler\
+  \ ValueChanged;\npublic int Flag\n{\nget { return flag; }\nset\n{\nflag = value;\n\
+  OnValueChanged(new FlagChangedEventArgs(flag));\n}\n}\nprotected virtual void OnValueChanged(FlagChangedEventArgs\
+  \ e)\n{\nif (ValueChanged != null)\n{\nValueChanged(e.Flag);\n}\n// 简化形式：\n// ValueChanged?.Invoke(e.Flag);\n\
+  }\n}\n```\n\n**作者注：** 你可以下载项目 **Ch2_Demo1_SecondUpdate** 来测试此版本的代码。\n\n\n\n### 第三次更新\n\
+  \n.NET 事件处理程序具有特定的形式。大多数情况下，你会看到使用 `EventHandler` 和 `EventHandler<TEventArgs>` 来覆盖事件场景。让我们从\
+  \ Visual Studio 中研究内置泛型委托 `EventHandler<TEventArgs>` 的细节：\n\n```\nnamespace System\n\
+  {\n//\n// 摘要:\n//     表示当事件提供数据时将处理该事件的方法。\n//\n//\n// 参数:\n//   sender:\n//   \
+  \  事件源。\n//\n//   e:\n//     包含事件数据的对象。\n//\n// 类型参数:\n//   TEventArgs:\n//    \
+  \ 事件生成的事件数据的类型。\npublic delegate void EventHandler(object? sender, TEventArgs e);\n\
+  }\n```\n\n该方法的摘要不言自明。看到这个委托签名，你可以了解到 .NET 中的事件处理程序具有以下形式：\n\n```\nvoid EventHandlerMethod\
+  \ (object? sender, TEventArgs e) {\n// 一些代码\n}\n```\n\n**注意要点**\n\n在前面的方法中，**第一个参数用于标识事件源，并且它始终是\
+  \ object 类型。** 通常，调用代码会为 `sender` 参数传递 `this`。你已经了解到**第二个参数用于传递事件数据。** 如果你不希望传递任何数据，可以传递\
+  \ **EventArgs.Empty**。\n\n为了制作该程序的 .NET 兼容版本，让我们改进之前的实现。\n\n#### 演示 2\n\n到目前为止，我一直在修改最初的实现。因此，之前的程序只显示更改后的值。从这次开始，让我们也打印通知的来源。以下是之前演示的更新实现：\n\
+  \n```\nusing static System.Console;\nPublisher publisher = new();\n// 附加事件处理程序\n\
+  publisher.ValueChanged += Subscriber.HandleFlagValueChanged;\npublisher.Flag = 1;\n\
+  publisher.Flag = 2;\n// 分离事件处理程序\npublisher.ValueChanged -= Subscriber.HandleFlagValueChanged;\n\
+  publisher.Flag = 3;\ndelegate void ValueChangedEventHandler(object? sender, FlagChangedEventArgs\
+  \ e);\nclass FlagChangedEventArgs : EventArgs\n{\npublic int Flag { get; }\npublic\
+  \ FlagChangedEventArgs(int flag)\n{\nFlag = flag;\n}\n}\nclass Publisher\n{\nint\
+  \ flag = 0;\n// 声明事件\npublic event ValueChangedEventHandler? ValueChanged;\npublic\
+  \ int Flag\n{\nget { return flag; }\nset\n{\nflag = value;\nOnValueChanged(new FlagChangedEventArgs(flag));\n\
+  }\n}\nprotected virtual void OnValueChanged(FlagChangedEventArgs e)\n{\nif (ValueChanged\
+  \ != null)\n{\nValueChanged(this, e);\n}\n//// 简化形式：\n// ValueChanged?.Invoke(this,\
+  \ e);\n}\n}\nclass Subscriber\n{\ninternal static void HandleFlagValueChanged(object?\
+  \ sender, FlagChangedEventArgs e)\n{\n// WriteLine($\"标志值已更改为 {value}\");\n// 同时打印通知来源\n\
+  WriteLine($\"标志值在 {sender} 中已更改为 {e.Flag}\");\n}\n}\n```\n\n#### 输出\n\n运行此程序时，你将看到以下输出，这并不意外：\n\
+  \n```\n标志值在 Publisher 中已更改为 1\n标志值在 Publisher 中已更改为 2\n```\n\n**作者注：** 我提醒你，由于订阅者在将标志值重置为\
+  \ 3 之前已取消注册，因此当标志值更改为 3 时没有收到通知。\n\n### 最终更新\n\n.NET Framework 中的许多事件确实遵循非泛型自定义委托模式以支持向后兼容性。然而，官方文档\
+  \ [处理和引发事件 - .​NET | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/events/)^(¹⁴)\
+  \ 现在建议如下：\n\n> *对于所有不包含事件数据的事件，请使用* [*EventHandler*](https://learn.microsoft.com/en-us/dotnet/api/system.eventhandler)\
+  \ *委托。对于包含事件数据的事件，请使用* [*EventHandler<TEventArgs>*](https://learn.microsoft.com/en-us/dotnet/api/system.eventhandler-1)\
+  \ *委托。*\n\n#### 演示 3\n\n如果你想遵循此建议，则需要将之前程序中的自定义事件委托替换为名为 `EventHandler<TEventArgs>`\
+  \ 的内置泛型委托。要实现这个想法，你只需要对 `Publisher` 类进行更改。让我们看看以下程序，关键更改已用粗体标出：\n\n```\nusing static\
+  \ System.Console;\nPublisher publisher = new();\n// 附加事件处理程序\npublisher.ValueChanged\
+  \ += Subscriber.HandleFlagValueChanged;\npublisher.Flag = 1;\npublisher.Flag = 2;\n\
+  // 分离事件处理程序\npublisher.ValueChanged -= Subscriber.HandleFlagValueChanged;\npublisher.Flag\
+  \ = 3;\n// 不再需要自定义委托\n// FlagChangedEventArgs 类也没有变化\nclass Publisher\n{\nint flag\
+  \ = 0;\n// 声明事件\n// public event ValueChangedEventHandler? ValueChanged;\npublic\
+  \ event EventHandler? ValueChanged;\npublic int Flag\n{\nget { return flag; }\n\
+  set\n{\nflag = value;\nOnValueChanged(new FlagChangedEventArgs(flag));\n}\n}\nprotected\
+  \ virtual void OnValueChanged(FlagChangedEventArgs e)\n{\nif (ValueChanged != null)\n\
+  {\nValueChanged(this, e);\n}\n//// 简化形式：\n// ValueChanged?.Invoke(this, e);\n}\n\
+  }\n// 你在之前的演示（演示 2）中看到的 Subscriber 类没有变化。\n```\n\n**作者注：** 要执行完整程序，你可以从 Apress 网站下载项目\
+  \ **Ch2_Demo3_UsingEventHandler**。\n\n#### 输出\n\n再次执行程序时，你将看到与演示 2 中相同的输出。因此，我在此不再重复。\n\
+  \n**注意要点**\n\n在引发事件时，你可能不需要传递任何额外信息。在这种情况下，你可以使用非泛型委托 `EventHandler`。练习 2 的 E2.3\
+  \ 将演示其用法。\n\n#### 问答环节\n\n**Q2.5 我看到你总是在关闭程序之前分离事件处理程序。这是必要的吗？**\n\n如果你订阅了一个事件，你也应该在关闭应用程序之前取消订阅它，以避免内存泄漏。在简单的应用程序中，你可能看不到影响。然而，在企业级应用程序中，内存泄漏是最大的问题之一。\n\
+  \n## 链接事件\n\n多个对象可能响应一个事件通知。这意味着你可能需要处理多播事件。与委托类似，你可以使用 += 运算符链接事件。\n\n### 添加更多处理程序\n\
+  \n为了验证这一点，让我们在之前的程序中添加两个处理程序。其中一个处理程序添加到 `Subscriber` 类中，另一个作为**匿名委托**添加。\n\n**作者注：**\
+  \ 在添加第三个处理程序作为匿名委托时，我将两个代码段标记为“推荐做法”和“不良做法”。目前，标记为“推荐部分”的代码段被有意注释掉了。稍后，你将看到关于这些代码段的深入讨论。\n\
+  \n\n\n#### 演示 4\n\n让我们看看以下程序，关键更改已用粗体标出：\n\n```\nusing static System.Console;\n\
+  Publisher publisher = new();\n// 附加一个事件处理程序\npublisher.ValueChanged += Subscriber.HandleFlagValueChanged;\n\
+  // 附加第二个事件处理程序\npublisher.ValueChanged += Subscriber.SecondHandlerForFlagValueChanged;\n\
+  #region 不良实践\n// 附加第三个事件处理程序\npublisher.ValueChanged += delegate (object? sender,\
+  \ FlagChangedEventArgs e)\n{\nWriteLine($\"收到通知：{sender} 的标志值已更改为 {e.Flag}\");\n\
+  };\n#endregion\n#region 推荐实践\n//// 附加第三个事件处理程序\n// EventHandler temp = delegate\
+  \ (object?\n// sender, FlagChangedEventArgs e)\n// {\n//    WriteLine($\"收到通知：{sender}\
+  \ 的标志值已更改为 {e.Flag}\");\n// };\n// publisher.ValueChanged += temp;\n#endregion\n\
+  publisher.Flag = 1;\npublisher.Flag = 2;\n// 分离事件处理程序\npublisher.ValueChanged -=\
+  \ Subscriber.HandleFlagValueChanged;\npublisher.ValueChanged -= Subscriber.SecondHandlerForFlagValueChanged;\n\
+  publisher.Flag = 3;\nclass FlagChangedEventArgs : EventArgs\n{\npublic int Flag\
+  \ { get; }\npublic FlagChangedEventArgs(int flag)\n{\nFlag = flag;\n}\n}\nclass\
+  \ Publisher\n{\nint flag = 0;\n// 声明事件\npublic event EventHandler? ValueChanged;\n\
+  public int Flag\n{\nget { return flag; }\nset\n{\nflag = value;\nOnValueChanged(new\
+  \ FlagChangedEventArgs(flag));\n}\n}\nprotected virtual void OnValueChanged(FlagChangedEventArgs\
+  \ e)\n{\nif (ValueChanged != null)\n{\nValueChanged(this, e);\n}\n}\n}\nclass Subscriber\n\
+  {\ninternal static void HandleFlagValueChanged(object? sender, FlagChangedEventArgs\
+  \ e)\n{\n// 同时打印通知来源\nWriteLine($\"在 {sender} 中的标志值已更改为 {e.Flag}\");\n}\ninternal\
+  \ static void SecondHandlerForFlagValueChanged(object? sender, FlagChangedEventArgs\
+  \ e)\n{\nWriteLine($\"第二个处理程序：在 {sender} 中的标志值已更改为 { e.Flag} \");\n}\n}\n```\n\n\
+  #### 输出\n\n执行该程序后，您将看到以下输出：\n\n```\nThe flag value in Publisher is changed to 1\n\
+  Second Handler: the flag value in Publisher is changed to 1\nGot notification: Publisher's\
+  \ flag value is changed to 1\nThe flag value in Publisher is changed to 2\nSecond\
+  \ Handler: the flag value in Publisher is changed to 2\nGot notification: Publisher's\
+  \ flag value is changed to 2\nGot notification: Publisher's flag value is changed\
+  \ to 3\n```\n\n#### 分析\n\n您可以看到，当标志值更改为 1 或 2 时，所有处理程序都收到了通知。然而，在将标志值更改为 3 之前，有两个订阅者取消了自己的注册。因此，当标志值更改为\
+  \ 3 时，只有第三个处理程序（参见匿名委托）收到了通知。\n\n#### 问答环节\n\n**问 2.6 我发现委托和事件之间有很多相似之处。例如，两者都具有单播和多播能力，并且使用相似的语法来添加和移除处理程序。最重要的是，调用委托和引发事件非常相似。我说得对吗？**\n\
+  \n感谢您的观察。您说得对。\n\n委托与事件\n\n委托和事件之间有很多相似之处。这就是为什么在设计应用程序时，新开发人员常常难以决定是选择基于委托的设计还是基于事件的设计。如果您也有同样的疑问，我建议您通过以下链接阅读官方文档：[委托与事件\
+  \ - C# | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/distinguish-delegates-events)^(¹⁵)。微软承认这些并非硬性规定，但它们会为您提供一些有意义的见解。\n\
+  \n## 实用说明\n\n在结束本章之前，我希望您记住以下几点。\n\n### 使用匿名方法前请谨慎\n\n前一个程序的输出并不令人意外。让我提醒您，为了避免内存泄漏，一旦您订阅了某个事件，在关闭应用程序之前也应该取消订阅该事件。因此，在演示\
+  \ 4 中也移除第三个事件处理程序是合理的。现在的问题是：如何做到这一点？\n\n假设您在之前的演示中将标志值设置为 3 之前，引入了以下代码（以粗体显示）：\n\
+  \n```\n// 之前的代码没有变化\n// 分离事件处理程序\npublisher.ValueChanged -= Subscriber.HandleFlagValueChanged;\n\
+  publisher.ValueChanged -= Subscriber.SecondHandlerForFlagValueChanged;\n// 无法保证以下代码会分离该处理程序\n\
+  publisher.ValueChanged -= delegate (object? sender, FlagChangedEventArgs e)\n{\n\
+  WriteLine($\"正在取消订阅事件\");\n};\npublisher.Flag = 3;\n// 其余代码没有变化\n```\n\n**然而，无法保证编译器会取消订阅此处理程序**。例如，在我的计算机上执行此修改后的程序时，我仍然可以看到以下输出，**其中最后一行本应不存在**：\n\
+  \n```\nThe flag value is changed to 1\nThe second handler notices that the flag\
+  \ value is changed to 1\nGot notification: Publisher's flag value is changed to\
+  \ 1\nThe flag value is changed to 2\nThe second handler notices that the flag value\
+  \ is changed to 2\nGot notification: Publisher's flag value is changed to 2\nGot\
+  \ notification: Publisher's flag value is changed to 3\n```\n\n为了避免这种情况，您可以将匿名方法存储在一个委托变量中。这样，在附加（或分离）事件处理程序时，您可以对其进行跟踪。以下是附加处理程序的示例代码：\n\
+  \n```\n#region 推荐实践\n// 附加第三个事件处理程序\nEventHandler temp = delegate (object? sender,\
+  \ FlagChangedEventArgs e)\n{\nWriteLine($\"收到通知：{sender} 的标志值已更改为 {e.Flag}\");\n\
+  };\npublisher.ValueChanged += temp;\n#endregion\n```\n\n现在您可以按照常规流程将其分离：\n\n```\n\
+  publisher.ValueChanged -= temp;\n```\n\n如果您执行这些代码段，一切似乎又恢复正常了。现在您明白为什么我在演示 4 中将此代码区域标记为“推荐实践”了吧。\n\
+  \n### 事件修饰符\n\n官方链接 [`event` 关键字 - C# 参考 | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/keywords/event)^(¹⁶)\
+  \ 确认您可以将 `public`、`private`、`protected`、`internal`、`protected internal` 或 `private\
+  \ protected` 修饰符应用于事件。同样值得注意的是，事件也可以是 `virtual`、`abstract`、`sealed` 或 `static` 的。\n\
+  \n注意\n\n您将在第 4 章中找到关于事件的更多讨论。\n\n## 总结\n\n事件是高级 C# 中令人兴奋的特性之一。使用事件，您可以将通知从代码的一部分发送到另一部分。本章向您展示了多种实现方式，并讨论了事件编程的标准指南。简而言之，本章讨论了以下内容：\n\
+  \n*   什么是事件？如何在程序中使用它？\n*   如何在程序中使用内置的 `EventHandler` 和 `EventHandler<TEventArgs>`？\n\
+  *   如何在发送事件时传递数据？\n*   如何链接事件？\n*   如何将匿名方法用作事件处理程序？\n\n以及更多……\n\n\n\n## 练习 2\n\n\
+  让我们来解决以下练习。\n\n**E2.1 在演示** 1 **中，你看到了自定义委托的使用。你能使用内置委托编写一个等效的程序吗？**\n\n**E2.2 在演示**\
+  \ 3 **中，你按如下方式声明了事件：**\n\n```\npublic event EventHandler? ValueChanged;\n```\n\n\
+  **你能使用 `Action` 委托编写等效的代码吗？**\n\n**E2.3 你能预测以下代码的输出吗？**\n\n```\nusing static System.Console;\n\
+  Publisher publisher = new();\n// 附加一个事件处理程序\npublisher.ValueChanged += delegate\
+  \ (object? sender, EventArgs e)\n{\nWriteLine($\"The flag value is changed in {sender}\"\
+  );\n};\npublisher.Flag = 1;\nclass Publisher\n{\nint flag = 0;\n// 声明事件\npublic\
+  \ event EventHandler? ValueChanged;\npublic int Flag\n{\nget { return flag; }\n\
+  set\n{\nflag = value;\nOnValueChanged();\n}\n}\nprotected virtual void OnValueChanged()\n\
+  {\nif (ValueChanged != null)\n{\nValueChanged(this, EventArgs.Empty);\n}\n}\n}\n\
+  ```\n\n**E2.4 判断正误：**\n\n**i) 事件依赖委托来完成任务。**\n\n**ii) 你可以将任何方法附加到特定事件上。**\n\n**E2.5\
+  \ 许多私营银行为其精英客户提供特殊服务。然而，客户必须保持健康的余额才能成为精英客户。让我们用一个玩具应用程序来模拟这个场景，该银行仅将 500 美元视为标记某人成为精英客户的最低余额。你知道任何客户都可以进行任意次数的存款（或取款）。假设每次金融交易后，如果账户余额达到\
+  \ 500 美元或以上，银行将通知客户他/她是否是精英客户。**\n\n**以下是一个示例输出，供你参考：**\n\n```\nEnter amount (Type\
+  \ exit to quit application):\n235.5\nCurrent balance is 235.5\nEnter amount (Type\
+  \ exit to quit application):\n\nCurrent balance is 360.5\nEnter amount (Type exit\
+  \ to quit application):\n303.7\nCurrent balance is 664.2\nCurrently, you are an\
+  \ elite customer for us.\nEnter amount (Type exit to quit application):\n\nCurrent\
+  \ balance is 430.2\nEnter amount (Type exit to quit application):\n120.35\nCurrent\
+  \ balance is 550.55\nCurrently, you are an elite customer for us.\nEnter amount\
+  \ (Type exit to quit application):\nexit\n```\n\n**你能制作这样一个应用程序吗？**\n\n**作者注：**\
+  \ 为简单起见，你无需过多强调异常处理场景。此外，你可以使用单个方法（例如 `UpdateBalance`）来代替为存款和取款分别使用不同的方法，在取款时传入一个负值即可。不过，这两个假设对你来说都是可选的。\n\
+  \n### 练习 2 答案\n\n以下是本章练习的示例解答集。\n\n#### E2.1\n\n通过查看自定义委托的签名，你会发现使用 `Action<int>`\
+  \ 替换其用法很容易。让我展示代码片段（注意旧代码已被注释掉，新代码以粗体显示）：\n\n```\n// 前面的代码没有变化\npublisher.Flag =\
+  \ 3;\n// delegate void ValueChangedEventHandler(int x);\nclass Publisher\n{\nint\
+  \ flag = 0;\n// 声明事件\n// public event ValueChangedEventHandler ValueChanged;\npublic\
+  \ event Action? ValueChanged;\n// 其余代码没有变化\n```\n\n**作者注：** 下载项目 Ch3_Ex1.1_UsingGenericActionDelegate\
+  \ 以查看/执行完整程序。\n\n#### E2.2\n\n以下是等效的一行代码：\n\n```\npublic event Action? ValueChanged;\n\
+  ```\n\n#### E2.3\n\n以下是输出结果：\n\n```\nThe flag value is changed in Publisher\n```\n\
+  \n**作者注：** 此代码示例展示了非泛型 `EventHandler` 的用法。注意在调用事件时，你传递了 `EventArgs.Empty`。\n\n####\
+  \ E2.4\n\n请查看内联答案。\n\ni) 事件依赖委托来完成任务。[**正确**]\n\nii) 你可以将任何方法附加到特定事件上。[**错误**]\n\
+  \n#### E2.5\n\n以下是一个示例应用程序：\n\n```\nusing static System.Console;\nBank bank = new();\n\
+  bank.BalanceChanged += BalanceChecker.MarkElite;\nstring input;\n#region 用户输入\n\
+  try\n{\ndo\n{\nWriteLine(\"Enter amount (Type exit to quit application):\");\ninput\
+  \ = ReadLine();\nif (input != \"exit\")\n{\nbank.UpdateBalance(decimal.Parse(input));\n\
+  }\n} while (input != \"exit\");\n}\ncatch(Exception e)\n{\nWriteLine($\"Error: {e}\"\
+  );\n}\nfinally\n{\n// 分离事件\nbank.BalanceChanged -= BalanceChecker.MarkElite;\n}\n\
+  #endregion\nclass BalanceChecker\n{\npublic static void MarkElite(object? sender,\
+  \ BalanceChangedEventArgs e)\n{\nWriteLine($\"Current balance is {e.CurrentBalance}\"\
+  );\nif (e.CurrentBalance >= 500.0m)\n{\nWrite($\"Currently, you are an elite customer\
+  \ for us.\\n\");\n}\n}\n}\nclass BalanceChangedEventArgs : EventArgs\n{\npublic\
+  \ decimal CurrentBalance;\n}\nclass Bank\n{\nprivate decimal _balance = 0.0m;\n\
+  public event EventHandler? BalanceChanged;\n// 对于取款，传入负值\npublic void UpdateBalance(decimal\
+  \ amount)\n{\n_balance += amount;\nOnBalanceChanged(_balance);\n}\nprotected virtual\
+  \ void OnBalanceChanged(decimal currentBalance)\n{\nBalanceChangedEventArgs data\
+  \ = new()\n{\nCurrentBalance = currentBalance\n};\nBalanceChanged?.Invoke(this,\
+  \ data);\n}\n}\n```\n\n脚注 1   2   3   4   5\n\n"
+- "# 3. Lambda 表达式\n\nLambda 表达式（通常简称为 lambda）的引入增强了 C# 编程语言。它们是匿名方法的强大替代方案。C# 2.0\
+  \ 引入了匿名方法，C# 3.0 引入了 lambda 表达式。如今，lambda 表达式比匿名方法更受欢迎。为什么？因为它们通常非常适合内联声明，更具表现力，并且更易于阅读。在处理委托、事件和\
+  \ LINQ 时，你经常会看到 lambda 表达式。由于这本口袋书侧重于委托和事件，本章将分析 lambda 表达式在这些场景中的用途。\n\n注意要点\n\n\
+  Lambda 表达式和匿名方法统称为***匿名函数。***\n\n## 概念\n\n“lambda”这个名字来源于 lambda 演算，它可以用来模拟图灵机。你用希腊字母\
+  \ lambda (λ) 来拼写它，但你的键盘上没有这个字母。因此，为了表示 lambda 运算符，你使用符号 =>。运算符的左侧指定输入参数（如果有的话），右侧指定一个表达式或语句块。=>\
+  \ 是右结合的，其优先级与 = 相同。在阅读包含 lambda 运算符的代码时，你将 lambda 运算符替换为“**goes to**”或“**go to**”或“**arrow**”或“**become(s)**”。例如，你将\
+  \ `x=> x+5` 读作 `x` goes to `x+5`。类似地，你将 `(x,y)=>x+y;` 读作 `x` 和 `y` go to `x+y`。\n\
+  \n### 编写 Lambda 表达式\n\n在定义委托签名后，你可以创建一个委托类型的变量，并使用箭头运算符（等号加右尖括号）编写 lambda 表达式。\n\
+  \n#### 演示 1\n\n以下是一个示例程序：\n\n```\nusing static System.Console;\nint a = 12, b =\
+  \ 3;\nProcessNumbersDelegate processNumbers = (x, y) => x + y;\nint result=processNumbers(a,b);\n\
+  WriteLine($\"{a} + {b} is {result}\");\ndelegate int ProcessNumbersDelegate(int\
+  \ num1, int num2);\n```\n\n#### 输出\n\n运行此程序时，你将收到以下输出：\n\n```\n12 + 3 is 15\n```\n\
+  \n\n\n#### 分析\n\n既然你熟悉内置委托，就能理解我可以编写如下等效程序：\n\n```\nusing static System.Console;\n\
+  int a = 12, b = 3;\nFunc sum = (x, y) => x + y;\nint result2 = sum(12, 3);\nWriteLine($\"\
+  {a} + {b} is {result2}\");\n```\n\n为什么在前面的代码段中我使用了 `Func` 委托？请注意目标方法具有返回类型。如果方法没有返回类型，你可以使用\
+  \ `Action` 委托。让我们看看下面的程序：\n\n```\nusing static System.Console;\nint a = 12, b =\
+  \ 3;\nAction result3 = (x, y) => { WriteLine($\"{x} + {y} is {x + y}\"); };\nresult3(a,\
+  \ b);\n```\n\n**作者注：** 下载 **Ch3_Demo1_IntroducingLambdas** 项目后，你将看到所有这些程序片段。毫无疑问，每个程序都会输出：`12\
+  \ + 3 is 15.`\n\n注意要点\n\n当 lambda 表达式转换为委托类型时，结果取决于输入参数和返回类型。如果 lambda 表达式没有返回类型，它可以转换为某个\
+  \ `Action` 委托类型。如果它有返回类型，则可以转换为某个 `Func` 委托类型。`Func` 和 `Action` 是泛型委托，你在第 2 章中已经学习过。\n\
+  \n#### 问答环节\n\n**问 3.1 我可以使用一个输入参数列表为空的 lambda 表达式吗？**\n\n可以。请看下面的示例：\n\n```\nusing\
+  \ static System.Console;\nAction say = () => WriteLine(\"Hello, reader!\");\nsay();\n\
+  ```\n\n执行此程序后，你将看到输出：\n\n`Hello, reader!`\n\n**作者注**：在演示 1 中，你看到了接受两个参数的 lambda\
+  \ 表达式，在那里你看到我使用了如下括号：\n\n```\n(x, y) => x + y;\n```\n\n如果你使用只有一个参数的 lambda 表达式，可以省略括号。例如，下面这行代码也是有效的（参见不带括号的\
+  \ lambda 表达式）：\n\n```\nFunc square = x => x * x;\n```\n\n使用委托运算符可以灵活地省略参数列表。因此，如果你编写如下代码，也没有问题：\n\
+  \n```\nAction say = delegate { WriteLine(\"Hello, reader!\"); };\n```\n\n然而，lambda\
+  \ 表达式没有这个功能。例如，虽然你可以使用下面这行代码编写等效代码：\n\n```\nAction say = () => WriteLine(\"Hello,\
+  \ reader!\");\n```\n\n但你不能省略空的参数列表。**这是匿名方法唯一不被 lambda 表达式支持的功能**。\n\n**问 3.2 什么是图灵机？**\n\
+  \n图灵机是一种抽象机器，可以根据某些规则操作磁带上的符号。它为计算提供了数学基础，而计算是现代编程语言的基础。它由艾伦·麦席森·图灵于 1936 年发明。\n\
+  \n**作者注：** ACM A. M. 图灵奖通常被认为是计算机科学领域的最高荣誉^(¹⁷)；它以艾伦·麦席森·图灵的名字命名。\n\n**问 3.3 在我看来，我可以在\
+  \ lambda 表达式中省略类型声明。这是正确的吗？**\n\n如果你不提供参数，编译器会尝试推断类型。然而，有时编译器无法推断这些类型。在这种情况下，你需要提供参数。在此上下文中，请记住输入参数必须全部是隐式或全部是显式的。\n\
+  \n**问 3.4 “输入参数必须全部是隐式或全部是显式的。”这是什么意思？**\n\n让我们举个例子。考虑以下代码：\n\n```\nAction printInfo\
+  \ = (name, age) => WriteLine($\"Hello {name}. You are\nnow {age}.\");\nprintInfo(\"\
+  Kate\", 25);\n```\n\n或者以下代码：\n\n```\nvar printInfo = (string name, int age) => WriteLine($\"\
+  Hello {name}. You are now {age}.\");\nprintInfo(\"Kate\", 25);\n```\n\n这些代码段中的每一个都可以输出：\n\
+  \n```\nHello Kate. You are now 25.\n```\n\n**然而，如果你尝试执行以下代码：**\n\n```\nvar printInfo\
+  \ = (name, age) => WriteLine($\"Hello {name}. You are now {age}.\");\nprintInfo(\"\
+  Kate\", 25);\n```\n\n**你将看到编译时错误：**\n\n```\nCS8917 The delegate type could not be\
+  \ inferred.\n```\n\n所以，你明白了输入参数必须全部是隐式或全部是显式的。\n\n**作者注：** 你可以下载 *Ch3_LambdaExp_Q&A*\
+  \ 项目来验证 问 3.1 和 问 3.4 中讨论的代码片段。\n\n## Lambda 的类型\n\n有两种类型的 lambda 表达式：\n\n**表达式\
+  \ lambda**：它具有以下形式：\n\n```\n(input-parameters) => expression\n```\n\n**语句 lambda：**\
+  \ 对于语句 lambda，你可能会注意到使用了花括号、分号和 return 语句。语句 lambda 可以包含任意数量的语句，但通常包含两到三个语句。语句 lambda\
+  \ 可能如下所示：\n\n```\n(input-parameters) =>\n{\nStatement-1;\nStatement-2;\n...\n};\n\
+  ```\n\n### 执行不同的 Lambda\n\n让我们执行一个同时使用两种 lambda 的示例程序。\n\n#### 演示 2\n\n这是一个示例程序，展示了表达式\
+  \ lambda 和语句 lambda 的用法。这两个 lambda 在功能上是等效的：\n\n```\nusing static System.Console;\n\
+  // 使用表达式 lambda\nFunc expr_processor = x => x + 5;\nWriteLine(expr_processor(3));\n\
+  // 使用语句 lambda\nFunc stmt_processor = x =>\n{\nint temp = x + 5;\nreturn temp;\n\
+  };\nWriteLine(stmt_processor(3));\n```\n\n#### 输出\n\n执行此程序后，你将看到两个 lambda 表达式都将\
+  \ 5 加到 3 上，产生最终结果 8，如下所示：\n\n```\n\n```\n\n#### 问答环节\n\n**问 3.5 什么是表达式？**\n\n官方链接\
+  \ [`https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-specification/expressions)\
+  \ 指出，表达式是运算符和操作数的序列。\n\n通常，你可以将表达式计算为单个值、方法、对象或命名空间。表达式还可以包括方法调用、带有操作数的运算符、字面量值（字面量是没有名称的常量值），或者仅仅是变量、类型成员、方法参数、命名空间或类型的名称。考虑以下语句：\n\
+  \n```\nint flag=1;\n```\n\n这里，`flag` 是一个简单名称，`1` 是字面量值。字面量和简单名称是两种最简单的表达式类型。\n\n\
+  **问 3.6 在我看来，与普通方法类似，语句 lambda 可以包含任意数量的语句。这是正确的吗？**\n\n正确。然而，典型的语句 lambda 通常不超过三行。这是因为在\
+  \ lambda 表达式中使用太多行可能会使理解变得复杂，在这些情况下，你应该优先使用普通方法而不是 lambda 表达式。\n\n要点记忆\n\n在撰写本文时，你不能将语句\
+  \ lambda 用于表达式主体方法，但在这些上下文中你可以使用表达式 lambda。除此之外，当你学习表达式树（一个与 LINQ 相关的功能）时，你会看到那里只能使用表达式\
+  \ lambda，而不能使用语句 lambda。表达式树的讨论超出了本书的范围。\n\n## Lambda 表达式的用途\n\n你可以在各种场景中使用 lambda\
+  \ 表达式。让我们探讨其中一些。\n\n\n\n### 事件订阅\n\nLambda 表达式可用于处理事件通知。为了说明这一点，让我在上一章的演示 3 中再添加一个处理程序。不过，这次我们不在\
+  \ `Subscriber` 类中创建新方法（或创建新的订阅者类），而是使用 lambda 表达式来处理事件通知。\n\n#### 演示 3\n\n以下是完整的程序，关键更改以粗体显示：\n\
+  \n```\nusing static System.Console;\nPublisher publisher = new();\n// 附加一个事件处理程序\n\
+  publisher.ValueChanged += Subscriber.HandleFlagValueChanged;\n// 创建一个新变量并将其附加为事件处理程序\n\
+  EventHandler FlagChanged = ( sender, e) =>\n{\nWriteLine($\"第二个处理程序：标志值已更改为 { e.Flag}\
+  \ \");\n};\npublisher.ValueChanged += FlagChanged;\npublisher.Flag = 1;\npublisher.Flag\
+  \ = 2;\n// 分离事件处理程序\npublisher.ValueChanged -= Subscriber.HandleFlagValueChanged;\n\
+  publisher.ValueChanged -= FlagChanged;\npublisher.Flag = 3;\n// FlagChangedEventArgs、Publisher\
+  \ 和 Subscriber 类没有变化。\n// 为避免重复，此处未显示。\n```\n\n**作者注：** 你可以下载 *Ch3_Demo3_EventSubscriptionUsingLambda*\
+  \ 项目，在计算机上执行完整程序。\n\n#### 输出\n\n请注意以下输出中以粗体显示的变化：\n\n```\nThe flag value is changed\
+  \ to 1\nThe second handler: The flag value is changed to 1\nThe flag value is changed\
+  \ to 2\nThe second handler: The flag value is changed to 2\n```\n\n#### 问答环节\n\n\
+  **Q3.7 你为什么要使用 FlagChanged 变量？在我看来，你可以直接使用以下代码来处理事件通知：**\n\n```\npublisher.ValueChanged\
+  \ += (sender, e) =>\n{\nWriteLine($\"第二个处理程序：标志值已更改为 {e.Flag} \");\n};\n```\n\n\
+  问得好，但这是必要的。在上一章（参见实用说明）中，你看到我将匿名方法存储在一个委托变量中，以便能够正确地取消订阅它。这里也存在同样的问题。如果你按照你提出的模式编写代码，如下所示：\n\
+  \n```\npublisher.ValueChanged -= (sender,e) =>\n{\nWriteLine($\"正在取消订阅事件\");\n};\n\
+  ```\n\n则无法保证事件会被取消订阅。***因此，专家建议，在这种情况下，你应该将匿名方法/lambda 表达式存储在一个合适的变量中，然后用它来订阅事件。这样，你就可以跟踪它，并在必要时取消订阅。***\n\
+  \n**作者注：** 你可以下载 *Ch3_DiscussionOnDemo3* 项目，在计算机上验证这些代码片段。\n\n要点牢记\n\n为避免实际应用中出现内存泄漏，一旦你订阅了某个事件，就应在预期任务完成后取消订阅该事件。\n\
+  \n### 替换匿名方法\n\nLambda 表达式可以替换匿名方法。例如，以下程序\n\n```\nusing static System.Console;\n\
+  int a = 12, b = 3;\nFunc process = delegate (int x, int y) { return x + y; };\n\
+  int result = process(12, 3);\nWriteLine($\"{a} + {b} 是 {result}\");\n```\n\n可以成功执行并打印：\n\
+  \n```\n12 + 3 是 15\n```\n\n如果你将匿名方法替换为如下 lambda 表达式：\n\n```\nFunc process = (x,\
+  \ y) => x + y;\n```\n\n你将得到相同的输出。\n\n**作者注：** 你可以下载 *Ch3_UseOfLambdas* 项目，验证本节及接下来两节中介绍的代码片段，我将介绍\
+  \ lambda 在并行编程和函数式编程中的使用。\n\n### 并行编程\n\nLambda 表达式在并行编程中有所应用。以下是一个并行执行两个任务的示例程序：\n\
+  \n```\nTask task1 = Task.Run(\n() =>\n{\nWriteLine(\"任务-1 开始执行...\");\nfor (int\
+  \ i = 0; i \n{\nWriteLine(\"任务-2 开始执行...\");\n// 模拟一些延迟\nThread.Sleep(10);\nWriteLine(\"\
+  任务-2 已完成。\");\n}\n);\nTask.WaitAll(task1, task2);\n```\n\n以下是我计算机上的示例输出（你的系统输出可能有所不同）：\n\
+  \n```\n任务-2 开始执行...\n任务-1 开始执行...\n\n任务-2 已完成。\n\n任务-1 已完成。\n```\n\n### 函数式编程\n\n\
+  Lambda 表达式在函数式编程中也有所应用。在线链接 [函数式转换的概念和术语 - LINQ to XML - .​NET | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/standard/linq/concepts-terminology-functional-transformation)^(¹⁸)\
+  \ 指出：\n\n> *从历史上看，通用函数式编程语言，如 ML、Scheme、Haskell 和 F#，主要引起学术界的兴趣。虽然一直可以在 C# 和 Visual\
+  \ Basic 中编写纯函数式转换，但这样做的难度使其对大多数程序员来说不是一个有吸引力的选择。然而，在这些语言的最新版本中，新的语言构造（如 lambda 表达式和类型推断）使函数式编程变得更加容易和高效。*\n\
+  \n前面的引用不言自明。让我补充几点，帮助你更好地理解它。\n\n在函数式编程中，函数是一等公民。这意味着什么？这表明你可以像使用任何其他类型一样使用它们。例如，你可以将函数赋值给变量，将其作为参数传递给另一个函数，或将其用作返回类型。也可以将它们存储在数据结构中。\n\
+  \n在 C# 中，委托类型可以表示函数。因此，**你可以使用 lambda 表达式将函数视为一等公民**。\n\n**Lambda 常用于 LINQ 查询，而\
+  \ LINQ 的声明式特性也促进了函数式编程。** 让我给你举个例子。考虑一个数字列表：\n\n```\nList numbers= [10,25,102,62,97,505,233];\n\
+  ```\n\n现在，你可以使用 LINQ 方法语法（也称为流畅语法）来检索大于 100 的数字，如下所示：\n\n```\nnumbers\n.Where(x\
+  \ => x > 100)\n.ToList()\n.ForEach((WriteLine));\n```\n\n如果你检查前面代码段中的 `Where` 函数，你会看到以下内容：\n\
+  \n```\npublic static IEnumerable Where(this\nIEnumerable source, Func predicate);\n\
+  ```\n\n你可以看到 `Where` 函数接受一个 `Func<TSource, bool>` 作为参数。这意味着它是一个**高阶函数**。创建或识别高阶函数是函数式编程中的另一项常见活动。前面的代码段表明，**你可以将\
+  \ lambda 传递到高阶函数内部**，以在 C# 中实践函数式编程。\n\n#### 问答环节\n\n**Q3.8 什么是高阶函数？**\n\n高阶函数是具有以下任一特征的函数：\n\
+  \n*   它接受一个或多个函数作为输入\n*   它返回一个函数作为输出\n*   它可以同时做到以上两点\n\n## 实用说明\n\n记住以下几点对你会有帮助。\n\
+  \n\n\n### Token => 的多种用途\n\n你之前见过我将 => 用作**lambda 运算符**。你也可以在具有以下语法的**表达式主体定义**中使用此标记：\n\
+  \n```\nmember => expression;\n```\n\n为了说明，考虑一个示例局部函数：\n\n```\nstring Average(double\
+  \ x,double y)\n{\ndouble temp = (x + y) / 2;\nreturn temp.ToString();\n}\n```\n\n\
+  使用表达式主体方法（C# 6.0 及更高版本）语法，你可以编写等效代码如下：\n\n```\nstring Average1(double x, double\
+  \ y) => ((x + y) / 2).ToString();\n```\n\n你可能注意到，表达式主体方法仅包含单个表达式。因此，如果你编写如下内容：\n\
+  \n```\n// 你不能使用像下面这样的语句 lambda：\nstring Average2(double x, double y) =>\n{\ndouble\
+  \ temp = (x + y) / 2;\nreturn temp.ToString();\n};\n```\n\n你会看到编译时错误。\n\n**作者注：**\
+  \ 下载 *Ch3_UsingExpressionBodiedMethod* 项目以验证这些代码片段。\n\n**要点记忆**\n\n用于定义非 lambda\
+  \ 方法的表达式语法不适用于*语句 lambda*。你只能将其用于表达式 *lambda*。\n\n### C# 编译器如何转换 Lambda？\n\n让我们分析本章中演示\
+  \ 1 的 IL 代码。以下是部分截图，你可以看到 C# 代码（我编写的）及其反编译版本（也是 C#）：\n\n![C# 代码编辑器截图，显示一个使用委托处理数字的程序。左侧面板显示定义了两个整数\
+  \ `a` 和 `b` 的代码，以及一个将两个数相加的委托 `ProcessNumbersDelegate`。结果使用 `WriteLine` 打印。右侧面板显示编译后的代码版本，包含内部方法和变量。箭头指向两个面板中代码的对应部分。顶部的\
+  \ URL 是 \"sharplab.io\"。](img/670469_1_En_3_Fig1_HTML.jpg)\n\n图 3-1\n\n分析演示 1 的\
+  \ IL 代码\n\n图 3-1 显示（跟随箭头提示）lambda 表达式：(x, y) => x + y; 被反编译成一个方法，该方法接受两个 `int` 参数并返回总和（也是一个\
+  \ `int`），如下所示：\n\n```\ninternal int $>b__0_0(int x, int y)\n{\nreturn x + y;\n}\n\
+  ```\n\n如果你使用类似的 lambda 表达式，你会看到 **C# 编译器大多数时候（但并非总是）会将这些 lambda 表达式转换成类似这样的方法**（不必担心方法名——因为你没有给它命名，C#\
+  \ 有完全的自由度为该匿名方法选择任何名称）。\n\n然而，如果你将委托包装为类型参数，如下所示：\n\n```\nExpression> expr = (x,\
+  \ y) => x + y;\n```\n\n**C# 编译器将不会执行类似的转换。这次，编译器将构建一个表示该 lambda 表达式的表达式树**。\n\n\
+  ### 最新特性\n\n我们都知道，在任何流行的编程语言中，功能增强可能会在最新版本中出现。这些增强简化了你的编码体验。lambda 表达式也是如此。\n\n\
+  **作者注：** 你可以从 [C# 14 的新增功能 | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/whats-new/csharp-14%2523simple-lambda-parameters-with-modifiers)\
+  \ 了解 C# 14 的最新特性。^(¹⁹)\n\n为了说明，让我重新引入我在第 1 章 Q1.9 中使用的代码：\n\n```\nusing static System.Console;\n\
+  TryParseInt tryParseInt = IsValidInteger;\nbool result = tryParseInt(\"10\", out\
+  \ int number);\nWriteLine($\"转换成功了吗？{result}\");\nWriteLine($\"数字是 {num}\");\nbool\
+  \ IsValidInteger(string inputString, out int number)\n{\nbool flag = int.TryParse(inputString,\
+  \ out number);\nif (flag)\n{\nWriteLine($\"已将 '{inputString}' 转换为 {number}。\");\n\
+  }\nelse\n{\nWriteLine($\"不是有效的数字。\");\n}\nreturn flag;\n}\ndelegate bool TryParseInt(string\
+  \ value1, out int value2);\n```\n\n现在你了解了 lambda 表达式。因此，你可以按如下方式重构此代码（注意粗体中的关键变化）：\n\
+  \n```\nusing static System.Console;\nint number;\nTryParseInt tryParseInt = (string\
+  \ inputString, out int number) =>\n{\nbool flag = int.TryParse(inputString, out\
+  \ number);\nif (flag)\n{\nWriteLine($\"已将 '{inputString}' 转换为 {number}。\");\n}\n\
+  else\n{\nWriteLine($\"不是有效的数字。\");\n}\nreturn flag;\n};\nbool result = tryParseInt(\"\
+  10\", out int num);\nWriteLine($\"转换成功了吗？{result}\");\nWriteLine($\"数字是 {num}\"\
+  );\ndelegate bool TryParseInt(string value1, out int value2);\n```\n\nC# 14 现在允许**带有修饰符的简单\
+  \ lambda 参数**。这允许你编写以下内容（注意，我使用了 `out` 关键字作为参数修饰符，但我没有指定 `number` 的参数类型）：\n\n```\n\
+  using static System.Console;\nTryParseInt tryParseInt = (inputString, out number)\
+  \ =>\n{\n// 你在上一段中看到的其余代码没有变化\n```\n\n如果你仍在使用 C# 13，则上述代码将无法编译，并且你会看到以下错误：\n\n```\n\
+  CS8652 功能“简单 lambda 参数修饰符”当前处于预览状态且*不受支持*。要使用预览功能，请使用“preview”语言版本。\n```\n\n**作者注：**\
+  \ 下载 *Ch3_TestingC#14Features* 项目以验证程序片段。\n\n酷炫的功能确实非常诱人。但是，在使用这些功能时，你不应牺牲代码的可读性和可理解性。\n\
+  \n### 延伸阅读\n\n我希望你已经对 C# 中的 lambda 表达式有了相当的了解。随着你更多地使用它们，你可能会发现一些语法限制/约束。如果需要，你随时可以从官方文档中阅读这些内容\
+  \ [Lambda 表达式警告 - C# 参考 | Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/compiler-messages/lambda-expression-errors)。^(²⁰)\n\
+  \n## 总结\n\n本章讨论了以下内容：\n\n*   什么是 lambda 表达式？它有什么帮助？\n*   C# 中有哪些不同类型的 lambda 表达式？\n\
+  *   lambda 表达式的一些常见用途是什么？\n*   => 标记的不同用途是什么？\n*   C# 编译器如何处理 lambda 表达式？\n\n以及更多...\n\
+  \n## 练习 3\n\n让我们解决以下练习。\n\n**提醒**\n\n对于本书中的所有练习，你可以假设以下行：**using static System.Console;**\
+  \ 已添加到每个代码段的顶部。\n\n**E3.1 你能预测以下代码的输出吗？**\n\n```\nvar greet = x => WriteLine($\"\
+  你好 {x}！你好吗？\");\ngreet(\"Joe\");\n```\n\n**E3.2 你能预测以下代码的输出吗？**\n\n```\nvar a =\
+  \ \"22\";\nvar b = \"28\";\ndouble c = 2.5;\nFunc calculate = (x, y, z) =>\n{\n\
+  var temp1 = int.Parse(x) + int.Parse(y);\nvar temp2 = temp1 * z;\nreturn temp2.ToString();\n\
+  };\nvar result = calculate(a, b, c);\nWriteLine($\"计算值为 {result}\");\n```\n\n**E3.3\
+  \ 你能使用自定义委托和匿名方法编写一个与 E3.2 等效的程序吗？**\n\n**E3.4 你能预测以下代码的输出吗？**\n\n```\nFunc show\
+  \ = ((details) => $\"{details.Item1} 现在\n{details.Item2} 岁了。\");\nstring result=show((\"\
+  Kate\", 25));\nWriteLine(result);\n```\n\n**E3.5 在上一章的 Ex2.5 中，你应该处理一个银行应用程序。如果客户至少有\
+  \ 500 美元，该应用程序会将其标记为精英客户。在实现解决方案时，你看到我注册和注销事件时没有使用 lambda 表达式。现在你了解了 lambda 表达式。你能使用\
+  \ lambda 表达式重写该解决方案吗？**\n\n\n\n### 练习 3 的答案\n\n以下是本章练习的参考解答集。\n\n#### E3.1\n\n代码无法编译。你会看到以下错误：\n\
+  \n```\nCS8917 无法推断委托类型。\n```\n\n要修复此错误，可以将给定代码段中的**第一行**替换为以下代码行：\n\n```\nvar greet\
+  \ = (string x) => WriteLine($\"Hello {x}! How are you?\");\n```\n\n或者，你也可以使用下面这行代码：\n\
+  \n```\nAction greet = x => WriteLine($\"Hello {x}! How are you?\");  // OK\n```\n\
+  \n修复代码后，如果执行程序，你将看到以下输出：\n\n```\nHello Joe! How are you?\n```\n\n#### E3.2\n\n以下是输出结果：\n\
+  \n```\nThe calculated value is 125\n```\n\n**提示：** (22 + 28) * 2.5 = 125\n\n####\
+  \ E3.3\n\n以下是另一种程序实现：\n\n```\nusing static System.Console;\nvar a = \"22\";\nvar\
+  \ b = \"28\";\ndouble c = 2.5;\nCalculateDelegate calculate = delegate (string x,\
+  \ string y, double z)\n{\nvar temp1 = int.Parse(x) + int.Parse(y);\nvar temp2 =\
+  \ temp1 * z;\nreturn temp2.ToString();\n};\nvar result = calculate(a, b, c);\nWriteLine($\"\
+  The calculated value is: {result}\");\ndelegate string CalculateDelegate(string\
+  \ x, string y, double z);\n```\n\n#### E3.4\n\n以下是输出结果：\n\n```\nKate is now 25 years\
+  \ old.\n```\n\n**作者注：** 此程序使用元组和字符串作为委托参数。如果你不熟悉元组，建议访问在线页面 [元组类型 - C# 参考 | Microsoft\
+  \ Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/builtin-types/value-tuples)。\n\
+  \n#### E3.5\n\n以下是一个示例实现，其中 `BalanceChangedEventArgs` 和 `Bank` 类没有变化。因此，为避免重复，这两个类未展示。此外，引入\
+  \ lambda 后，`BalanceChecker` 类不再需要。我将之前的代码保留在注释中，以便你也能对比变化。让我们看看修改后的实现：\n\n```\n\
+  using static System.Console;\nBank bank = new();\n// bank.BalanceChanged += BalanceChecker.MarkElite;\n\
+  EventHandler BalanceChanged= (sender, e) =>\n{\nWriteLine($\"Current balance is\
+  \ {e.CurrentBalance}\");\nif (e.CurrentBalance >= 500.0m)\n{\nWrite($\"Currently,\
+  \ you are an elite customer for us.\\n\");\n}\n};\nbank.BalanceChanged +=BalanceChanged;\n\
+  string input;\n#region user input\ntry\n{\ndo\n{\nWriteLine(\"Enter amount (Type\
+  \ exit to quit application5):\");\ninput = ReadLine();\nif (input != \"exit\")\n\
+  {\nbank.UpdateBalance(decimal.Parse(input));\n}\n} while (input != \"exit\");\n\
+  }\ncatch (Exception e)\n{\nWriteLine($\"Error: {e}\");\n}\nfinally\n{\n// Detaching\
+  \ the event\n// bank.BalanceChanged -= BalanceChecker.MarkElite;\nbank.BalanceChanged\
+  \ -= BalanceChanged;\n}\n#endregion\n// The BalanceChecker class is no longer needed\n\
+  // class BalanceChecker\n// {\n//    public static void MarkElite(object? sender,\
+  \ BalanceChangedEventArgs e)\n//    {\n//        WriteLine($\"Current balance is\
+  \ {e.CurrentBalance}\");\n//        if (e.CurrentBalance >= 500.0m)\n//        {\n\
+  //            Write($\"Currently, you are an elite customer for us.\\n\");\n// \
+  \       }\n//    }\n// }\n// There is no change in the BalanceChangedEventArgs and\
+  \ Bank classes.\n// So, these are not shown to avoid repetitions\n```\n\n**作者注：**\
+  \ 你可以下载 **Ex3.5_BankingApp** 项目来执行完整的实现。\n\n脚注 1   2   3   4\n\n"
+- "# 4. 补充内容\n\n在完成本书前三章后，我假设你对在 C# 编程中使用委托、事件和 lambda 表达式有了相当的了解。本章提供一些补充材料，并进一步探讨委托和事件。此外，还针对你之前看到的一些演示提供了深入的讨论和替代实现。让我们开始吧。\n\
+  \n## 关于委托的更多内容\n\n当委托实例指向一个方法时，委托类型的签名和目标方法的签名不必完全匹配。要理解委托的兼容性，了解其底层概念至关重要。在回答第一章的\
+  \ Q1.​2 时，我提到了协变和逆变。让我们详细探讨它们。\n\n### 协变\n\n官方文档 [委托中的变体 - C# | Microsoft Learn](https://learn.microsoft.com/zh-cn/dotnet/csharp/programming-guide/concepts/covariance-contravariance/variance-in-delegates)^(²¹)\
+  \ 指出：\n\n> *……你不仅可以向委托分配签名匹配的方法，还可以分配返回更多派生类型的方法……*\n\n这就是协变。你可以看到它讨论的是**返回类型兼容性**。让我们通过一个简单的程序来检验协变。\n\
+  \n在接下来的演示中，你将看到一个 `Vehicle` 类，它有一个名为 `GetVehicle` 的方法，如下所示：\n\n```\nclass Vehicle\n\
+  {\npublic Vehicle GetVehicle()\n{\nWriteLine(\"Returning a vehicle.\");\nreturn\
+  \ this;\n}\n}\n```\n\n由于 `GetVehicle` 方法的返回类型是 `Vehicle`，以下赋值不会引起任何问题：\n\n```\n\
+  Func vehicleDelegate = vehicle.GetVehicle;\n```\n\n**作者注**：在这行代码中，`vehicle` 是一个\
+  \ `Vehicle` 对象。\n\n现在，假设有另一个名为 `Bus` 的类，它派生自 `Vehicle` 类。其结构如下：\n\n```\nclass Bus:Vehicle\n\
+  {\npublic Bus GetBus()\n{\nWriteLine(\"Returning a bus.\");\nreturn this;\n}\n}\n\
+  ```\n\n你可以看到 `GetBus` 方法的返回类型是 `Bus`，而不是 `Vehicle`。但是，由于 `Bus` 类派生自 `Vehicle` 类，协变允许你进行以下赋值：\n\
+  \n```\nvehicleDelegate = bus.GetBus;\n```\n\n**作者注：** 在这行代码中，`bus` 是一个 `Bus` 对象。\n\
+  \n#### 演示 1\n\n现在是时候看一个完整的程序了，如下所示：\n\n```\nusing static System.Console;\nVehicle\
+  \ vehicle = new();\nBus bus = new();\n// Assigning a method with a matching signature\n\
+  Func vehicleDelegate = vehicle.GetVehicle;\n_ = vehicleDelegate();\n// Covariance\
+  \ allows the following assignment\nvehicleDelegate = bus.GetBus;\n_=vehicleDelegate();\n\
+  // The vehicle class and the Bus class are placed here\n// These are not shown to\
+  \ avoid repetitions.\n```\n\n**作者注：** 你可以下载 Ch4_Demo1_Covariance 项目来执行完整的程序。\n\n\
+  #### 输出\n\n执行此程序后，你将看到以下输出：\n\n```\nReturning a vehicle.\nReturning a bus.\n```\n\
+  \n**作者注：** 我在本例中使用了内置的 `Func` 委托。你也可以使用自定义委托来检验协变。我已将替代代码注释在 Ch2_Demo1_Covariance\
+  \ 项目中，你可以从 Apress 网站下载。\n\n#### 问答环节\n\n**Q4.1 当我在 Visual Studio 中检查 Func<Vehicle>\
+  \ 时，我看到以下内容：**\n\n```\npublic delegate TResult Func() where TResult : allows ref\
+  \ struct;\n```\n\n**这里的 \"out\" 参数起什么作用？**\n\n`out` 关键字可以在两种不同的上下文中使用：\n\n*   它可以作为参数修饰符使用。\n\
+  *   它可以用于接口和委托的泛型类型参数声明中。这种情况确认了类型参数是协变的。\n\n现在你明白了，在我们的示例中，返回类型是协变的。\n\n**作者注：**\
+  \ 官方链接 [`https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/keywords/out`](https://learn.microsoft.com/zh-cn/dotnet/csharp/language-reference/keywords/out)\
+  \ 总结了 `out` 参数的有用场景和限制。\n\n\n\n### 逆变\n\n你已了解可以将签名匹配的方法分配给委托。你也学习了协变允许你分配返回更多派生类型的方法。现在你将学习逆变，它允许你分配接受更少派生类型参数的方法。让我们来探讨这一点。\n\
+  \n在接下来的示例中，你将看到两个类，其中 `ElectricCar` 类派生自 `Car` 类。`Car` 类有一个名为 `Describe` 的方法，如下所示：\n\
+  \n```\npublic void Describe(Car car)\n{\nWriteLine($\"这辆 {car} 能以 100 英里/小时的速度行驶。\"\
+  );\n}\n```\n\n`ElectricCar` 类有一个名为 `DisplayFeature` 的方法，如下所示：\n\n```\npublic void\
+  \ DisplayFeature(ElectricCar ecar)\n{\nWriteLine($\"这是一辆 {ecar}\");\n}\n```\n\n\
+  由于 `DisplayFeature` 方法的返回类型是 `void`，你可以毫无问题地执行以下赋值（`electricCar` 是一个 `ElectricCar`\
+  \ 实例）：\n\n```\nAction vehicleDelegate = electricCar.DisplayFeature;\n```\n\n然而，你能将\
+  \ `Car` 类的 `Describe` 方法赋值给 `vehicleDelegate` 吗？**答案是肯定的。** 尽管 `Describe` 方法接受一个比\
+  \ `ElectricCar` 派生程度更低的 `Car` 参数，但逆变允许这种赋值。因此，你会发现以下赋值没有问题（`car` 是一个 `Car` 实例）：\n\
+  \n```\nvehicleDelegate = car.Describe; // 正确\n```\n\n#### 演示 2\n\n让我们看一个完整的程序，如下所示：\n\
+  \n```\nusing static System.Console;\nCar car = new();\nElectricCar electricCar =\
+  \ new();\n// 分配一个签名匹配的方法\nAction vehicleDelegate = electricCar.DisplayFeature;\n\
+  vehicleDelegate(electricCar);\n// 逆变允许以下赋值\nvehicleDelegate = car.Describe; // 正确\n\
+  class Car\n{\npublic void Describe(Car car)\n{\nWriteLine($\"这辆 {car} 能以 100 英里/小时的速度行驶。\"\
+  );\n}\npublic override string ToString()\n{\nreturn \"汽车\";\n}\n}\nclass ElectricCar\
+  \ : Car\n{\npublic void DisplayFeature(ElectricCar ecar)\n{\nWriteLine($\"这是一辆 {ecar}\"\
+  );\n}\npublic override string ToString()\n{\nreturn \"电动汽车\";\n}\n}\n```\n\n####\
+  \ 输出\n\n执行此程序后，你将看到以下输出：\n\n```\n这是一辆 电动汽车\n这辆 电动汽车 能以 100 英里/小时的速度行驶。\n```\n\n\
+  #### 分析\n\n请注意，在以下代码中：\n\n```\n// 逆变允许以下赋值\nvehicleDelegate = car.Describe; // 正确\n\
+  vehicleDelegate(electricCar);\n```\n\n`Action<ElectricCar>` 实例（`vehicleDelegate`）期望一个接受\
+  \ `ElectricCar` 实例的方法。然而，它被分配了 `Describe` 方法，该方法接受一个更通用的 `Car` 类型（换句话说，`Describe`\
+  \ 方法接受一个基类型参数）。为什么编译器允许这样做？这是安全的。由于 `Describe` 可以处理任何 `Car` 实例，因此它处理 `ElectricCar`\
+  \ 实例时不会有任何困难。\n\n你理解 `car.Describe(Car car)` 匹配 `Action<Car>`。但我们将其赋值给了 `Action<ElectricCar>`。然而，这段代码能够编译，**因为\
+  \ Action<T> 在 T 上是逆变的（in T）**。\n\n**注意事项**\n\n如果你仔细分析委托中的协变和逆变，你会理解这些要点让你想起了普通的多态行为。例如，在面向接口编程时，你经常调用一个方法并返回一个比你预期更具体的类型。同样常见的是，在调用方法时，你可以提供比方法参数类型更具体的参数。因此，委托支持这一概念也就不足为奇了。\n\
+  \n#### 问答环节\n\n**Q4.2 当我在 Visual Studio 中检查 `Action<ElectricCar>` 时，我看到以下内容：**\n\
+  \n```\npublic delegate void Action(T obj) where T : allows ref struct;\n```\n\n\
+  **这里的 \"in\" 参数起什么作用？**\n\n`in` 关键字可以在许多不同的上下文中使用（例如作为参数修饰符、在 `foreach` 语句中、在 LINQ\
+  \ 查询中，以及作为泛型委托和接口中的泛型类型参数）。然而，在此示例中，`in` 关键字用于指示参数类型是逆变的。\n\n**作者注：** 官方链接 [`https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/in`](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/in)\
+  \ 总结了 `in` 参数的用法。\n\n**Q4.3 在检查协变和逆变时，你在两个演示中都使用了内置的 Func 和 Action 委托。这是有意为之吗？**\n\
+  \n通过使用内置委托，我可以避免声明自定义委托并缩短代码。\n\n**Q4.4 如果我将它们替换为自定义委托，会看到相同的结果吗？**\n\n是的，使用自定义委托，你会看到相同的输出。我将这些替代代码保留在注释中。如果你下载项目——**Ch4_Demo1_Covariance**\
+  \ 和 **Ch2_Demo2_Contravariance**，你也可以看到替代实现。\n\n**要点记忆**\n\nC# 为引用类型提供变体支持，但不为值类型提供。这就是为什么当类型参数是引用类型时，泛型类型、委托和数组之间的隐式转换是可能的。\n\
+  \n## 关于事件的更多内容\n\n你已在第 2 章学习了事件处理。在第 3 章中，你还使用 lambda 表达式订阅了事件。现在你将学习更多关于它们的内容。\n\
+  \n\n\n### 事件访问器\n\n在第 2 章中，你已看到我在每个演示中声明事件。不妨以第 2 章的演示 2 为例，我在 Publisher 类中声明事件如下：\n\
+  \n```\npublic event ValueChangedEventHandler? ValueChanged;\n```\n\n为了详细探究这行代码，让我们查看\
+  \ IL 代码（注意以粗体显示的关键部分）。\n\n**作者注：** 为了展示 IL 代码，我使用了在线工具 SharpLab（[`https://sharplab.io/`](https://sharplab.io/)）。\n\
+  \n```\n// 部分代码\ninternal class Publisher\n{\nprivate int flag;\n[CompilerGenerated]\n\
+  private ValueChangedEventHandler m_ValueChanged;\n// 其他代码\npublic event ValueChangedEventHandler\
+  \ ValueChanged\n{\n[CompilerGenerated]\nadd\n{\nValueChangedEventHandler valueChangedEventHandler\
+  \ = this.ValueChanged;\nwhile (true)\n{\nValueChangedEventHandler valueChangedEventHandler2\
+  \ =\nvalueChangedEventHandler;\nValueChangedEventHandler value2 = (ValueChangedEventHandler)\n\
+  Delegate.Combine(valueChangedEventHandler2, value);\nvalueChangedEventHandler =\
+  \ Interlocked.CompareExchange(ref\nthis.ValueChanged, value2, valueChangedEventHandler2);\n\
+  if ((object)valueChangedEventHandler == valueChangedEventHandler2)\n{\nbreak;\n\
+  }\n}\n}\n[CompilerGenerated]\nremove\n{\nValueChangedEventHandler valueChangedEventHandler\
+  \ = this.ValueChanged;\nwhile (true)\n{\nValueChangedEventHandler valueChangedEventHandler2\
+  \ =\nvalueChangedEventHandler;\nValueChangedEventHandler value2 = (ValueChangedEventHandler)\n\
+  Delegate.Remove(valueChangedEventHandler2, value);\nvalueChangedEventHandler = Interlocked.CompareExchange(ref\n\
+  this.ValueChanged, value2, valueChangedEventHandler2);\nif ((object)valueChangedEventHandler\
+  \ == valueChangedEventHandler2)\n{\nbreak;\n}\n}\n}\n// 其他代码\n```\n\n这段 IL 代码表明，当你编写：\n\
+  \n```\npublic event ValueChangedEventHandler? ValueChanged;\n```\n\n时，会发生以下情况：\n\
+  \n*   编译器会创建一个私有委托字段和一对名为`add`和`remove`的公共事件访问器。\n\n*   它确保你操作的是多播委托（参见`Combine`和`Remove`方法的存在）。\n\
+  \n*   编译器确保线程安全（参见`Interlocked`类的使用）。\n\n注意要点\n\n使用属性时，你会用到`get`和`set`访问器。现在你可以看到，使用事件时，会用到`add`和`remove`访问器。\n\
+  \n了解这些信息后，你可以通过显式实现事件访问器和锁定机制，为第 2 章的演示 2 编写替代实现。让我们在下面的演示中看看这段替代代码。\n\n#### 演示\
+  \ 3\n\n以下是第 2 章演示 2 的替代程序，关键更改以粗体显示（我将旧代码保留在注释中）：\n\n```\nusing static System.Console;\n\
+  Publisher publisher = new();\n// 附加事件处理程序\npublisher.ValueChanged += Subscriber.HandleFlagValueChanged;\n\
+  publisher.Flag = 1;\npublisher.Flag = 2;\n// 分离事件处理程序\npublisher.ValueChanged -=\
+  \ Subscriber.HandleFlagValueChanged;\npublisher.Flag = 3;\ndelegate void ValueChangedEventHandler(object?\
+  \ sender, FlagChangedEventArgs e);\nclass FlagChangedEventArgs : EventArgs\n{\n\
+  public int Flag { get; }\npublic FlagChangedEventArgs(int flag)\n{\nFlag = flag;\n\
+  }\n}\nclass Publisher\n{\nint flag = 0;\n// 声明事件\n// 以下行曾用于第 2 章的演示 2\n// public\
+  \ event ValueChangedEventHandler? ValueChanged;\n#region 使用显式访问器的替代代码\nprivate readonly\
+  \ object _lockObject = new();\nprivate event ValueChangedEventHandler? _valueChanged;\n\
+  public event ValueChangedEventHandler? ValueChanged\n{\nadd\n{\nlock (_lockObject)\n\
+  {\n_valueChanged += value;\n}\n}\nremove\n{\nlock (_lockObject)\n{\n_valueChanged\
+  \ -= value;\n}\n}\n}\n#endregion\npublic int Flag\n{\nget { return flag; }\nset\n\
+  {\nflag = value;\nOnValueChanged(new FlagChangedEventArgs(flag));\n}\n}\nprotected\
+  \ virtual void OnValueChanged(FlagChangedEventArgs e)\n{\n// if (ValueChanged !=\
+  \ null)\n// {\n//    ValueChanged(this, e);\n// }\n// 简化形式：\n// ValueChanged?.Invoke(this,\
+  \ e);\n_valueChanged?.Invoke(this, e);\n}\n}\nclass Subscriber\n{\ninternal static\
+  \ void HandleFlagValueChanged(object? sender, FlagChangedEventArgs e)\n{\nWriteLine($\"\
+  The flag value in {sender} is changed to {e.Flag}\");\n}\n}\n```\n\n#### 输出\n\n\
+  再次运行此程序时，你将看到以下输出：\n\n```\nThe flag value in Publisher is changed to 1\nThe flag\
+  \ value in Publisher is changed to 2\n```\n\n#### 问答环节\n\n**问 4.5 使用用户定义事件访问器的主要好处是什么？**\n\
+  \n在一些典型的边界情况中，例如提供自定义行为或实现显式接口事件时，你会发现它的用处。本章的演示 4 对此进行了典型案例分析。\n\n### 接口事件\n\n\
+  接口可以声明事件。让我给你看一个例子。在前一个演示中，我向你展示了第 2 章演示 2 的替代程序。这次，让我修改第 2 章的演示 3，并仅向你展示更改部分（以粗体显示）：\n\
+  \n```\n// 程序前面的部分没有变化\ninterface IPublisher\n{\nevent EventHandler? ValueChanged;\n\
+  }\nclass Publisher:IPublisher\n{\nint flag = 0;\n// 声明事件\npublic event EventHandler?\
+  \ ValueChanged;\n// 程序的其余部分没有变化\n```\n\n运行此修改后的程序后，你将看到相同的输出：\n\n```\nThe flag value\
+  \ in Publisher is changed to 1\nThe flag value in Publisher is changed to 2\n```\n\
+  \n**作者注：** 你可以下载项目**Ch4_InterfaceEvents**来执行完整程序。\n\n**有时你的类可能继承自多个接口。在典型情况下，每个接口可能包含同名的事件。在这种情况下，你可以显式实现这些接口。**\
+  \ 然而，在为事件编写显式接口实现时，你必须为`add`和`remove`访问器提供实现。让我们看看下面的演示。\n\n**作者注：** 由于编译器通常会自动提供`add`和`remove`访问器，你无需自行定义。但是，如果你自行定义，编译器将不会生成它们。\n\
+  \n\n好的，作为一名高级文档工程师和翻译员，我将严格遵循您提供的注意事项和示例格式，将给定的英文文本翻译成中文。\n\n\n#### 演示 4\n\n该程序具有以下特点：\n\
+  \n*   有两个接口，分别名为 `IBefore` 和 `IAfter`。每个接口都声明了一个名为 `ValueChanged` 的事件。\n\n*   这两个事件需要在不同的时间触发。一个事件应在更改值（名为\
+  \ `flag`）之前触发，另一个事件应在 `Publisher` 类内部更改值之后触发。\n\n*   `Publisher` 类同时实现了 `IBefore`\
+  \ 和 `IAfter` 接口。\n\n*   如前所述，在这种情况下，你需要为**至少一个事件**提供显式接口实现。因此，我任意决定显式实现 `IBefore`\
+  \ 接口。\n\n*   `Subscriber` 类中有两个方法来处理这些事件。\n\n现在让我们看一下示例实现。\n\n```\nusing System.Text;\n\
+  using static System.Console;\nPublisher publisher = new();\nIBefore before = publisher;\n\
+  IAfter after = publisher;\n// 附加事件处理程序\nbefore.ValueChanged += Subscriber.HandleFlagValueChangedBefore;\n\
+  after.ValueChanged += Subscriber.HandleFlagValueChangedAfter;\npublisher.Flag =\
+  \ 1;\npublisher.Flag = 2;\n// 分离事件处理程序\nbefore.ValueChanged -= Subscriber.HandleFlagValueChangedBefore;\n\
+  after.ValueChanged -= Subscriber.HandleFlagValueChangedAfter;\npublisher.Flag =\
+  \ 3;\n// 使用主构造函数特性（C#12 及更高版本）\nclass FlagChangedEventArgs(int flag) : EventArgs\n\
+  {\npublic int Flag { get; } = flag;\n}\ninterface IBefore\n{\nevent EventHandler?\
+  \ ValueChanged;\n}\ninterface IAfter\n{\nevent EventHandler? ValueChanged;\n}\n\
+  class Publisher : IBefore, IAfter\n{\nint flag = 0;\nprivate readonly object _lockObject\
+  \ = new();\n// 需要处理每个接口的事件\n// 在这种情况下，你需要为至少一个事件提供显式接口\n// 实现。\n// 我任意决定为 IBefore\
+  \ 接口执行此操作\nprivate event EventHandler? _beforeValueChanged;\npublic event EventHandler?\
+  \ ValueChanged;\nevent EventHandler? IBefore.ValueChanged\n{\nadd\n{\nlock (_lockObject)\n\
+  {\n_beforeValueChanged += value;\n}\n}\nremove\n{\nlock (_lockObject)\n{\n_beforeValueChanged\
+  \ -= value;\n}\n}\n}\npublic int Flag\n{\nget { return flag; }\nset\n{\nOnBeforeValueChanged(new\
+  \ FlagChangedEventArgs(flag));\nflag = value;\nOnAfterValueChanged(new FlagChangedEventArgs(flag));\n\
+  }\n}\nprotected virtual void OnBeforeValueChanged(FlagChangedEventArgs e)\n{\n_beforeValueChanged?.Invoke(this,\
+  \ e);\n}\nprotected virtual void OnAfterValueChanged(FlagChangedEventArgs e)\n{\n\
+  ValueChanged?.Invoke(this, e);\n}\n}\nclass Subscriber\n{\ninternal static void\
+  \ HandleFlagValueChangedBefore(object? sender, FlagChangedEventArgs e)\n{\nWriteLine($\"\
+  The flag value in {sender} is about to be changed from {e.Flag}\");\n}\ninternal\
+  \ static void HandleFlagValueChangedAfter(object? sender, FlagChangedEventArgs e)\n\
+  {\nWriteLine($\"The flag value in {sender} is changed to {e.Flag}\");\n}\n}\n```\n\
+  \n#### 输出\n\n执行程序后，你应该会看到以下输出：\n\n```\nThe flag value in Publisher is about to be\
+  \ changed from 0\nThe flag value in Publisher is changed to 1\nThe flag value in\
+  \ Publisher is about to be changed from 1\nThe flag value in Publisher is changed\
+  \ to 2\n```\n\n### GUI 应用程序中的事件\n\n图形用户界面（GUI）易于交互。GUI 应用程序可以包含按钮、文本框、菜单和标签（以及更多项目）等图形元素，以简化用户体验。这些应用程序是高度事件驱动的。\n\
+  \n有许多常见的框架可用于创建 GUI 应用程序，例如 Windows Forms (WinForms)、Windows Presentation Foundation\
+  \ (WPF) 和 Multi-platform App UI (MAUI)。你可能熟悉其中一种或多种。由于 GUI 应用程序是高度事件驱动的，让我们创建一个\
+  \ WinForms 应用程序并分析其代码。\n\n#### 演示 5\n\n为简化讨论，我们假设应用程序将显示一个包含单个按钮的表单，当你单击该按钮时，将出现一个消息框，其中包含文本“Hello,\
+  \ reader!”。如果你是 WinForms 新手，以下是步骤的快速摘要（如果你已经熟悉，可以跳过此部分）：\n\n![软件开发环境中按钮属性窗口的截图。该按钮名为“button1”，类型为“System.Windows.Forms.Button”。属性包括\
+  \ DataBindings，名称设置为“button1”，AccessibleRole 设置为“Default”。Size 为“112, 34”，TabIndex\
+  \ 为“0”，TabStop 为“True”，Text 属性设置为“Test”，TextAlign 设置为“MiddleCenter”。](img/670469_1_En_4_Fig1_HTML.jpg)\n\
+  \n图 4-1\n\n添加到表单的按钮的 Name 和 Text 属性\n\n*   使用“Windows Forms App”模板创建一个新项目。为项目命名，选择存储位置，并选择合适的框架。例如，我将项目命名为\
+  \ **Ch4_Demo5_WinFormApp**，将其存储在与本章其他项目相同的位置，并在构建此应用程序时选择了 **.NET 10.0 (Preview)**。\n\
+  \n*   从工具箱中，将一个按钮拖到表单上。将控件名称保留为 **button1**，但将其 Text 属性更改为 **“Test”**。为方便你快速参考，我从\
+  \ Visual Studio 中截取了上述设置，并在下图中显示（图 4-1）：\n\n![一个基本应用程序窗口的截图，标题为“Form1”，中心有一个包含单词“Test”的小文本框。窗口右上角有标准的最小化、最大化和关闭按钮。界面简单，背景为浅灰色。](img/670469_1_En_4_Fig2_HTML.jpg)\n\
+  \n图 4-2\n\n在 Form1 上放置“Test”按钮\n\n*   现在表单可能看起来像下面这样（**参见** **图** **4-2**）：\n\n\
+  ![开发环境中 Windows Forms 应用程序的截图。左侧显示一个标有“Form1”的表单，上面有一个标有“Test”的按钮。右侧显示解决方案资源管理器和属性面板。解决方案资源管理器列出了项目和文件，突出显示了“Ch4_Demo4”。属性面板显示了“Button1”的详细信息，包括一个标有“TestBtnClickHandler”的操作。一个箭头从按钮指向处理程序名称，表示单击事件关联。](img/670469_1_En_4_Fig3_HTML.jpg)\n\
+  \n图 4-3\n\n将 Click 事件名称设置为 `TestBtnClickHandler`\n\n*   选择此按钮，打开 **Properties**\
+  \ 窗口，然后单击 **Events** 按钮。将 Click 事件命名为 `TestBtnClickHandler`（按照下图中箭头提示操作）。**现在它可能看起来像下面这样（**参见\
+  \ **图** **4-3**）：\n\n*   双击 **‘Test’** 按钮，这将打开 **Form1.cs** 文件，你会看到方法模板已为你准备好。让我们为事件处理程序编写以下代码（以粗体显示）。\n\
+  \n    ```\n    private void TestBtnClickHandler(object sender, EventArgs e)\n  \
+  \  {\n    MessageBox.Show(\"Hello, reader!\");\n    }\n    ```\n\n*   保存更改。\n\n\
+  #### 输出\n\n现在运行应用程序时，如果你单击 **Test** 按钮，你将看到消息框中的消息：Hello, reader! 如图 **4-4** 所示。\n\
+  \n![一个简单应用程序窗口的截图，标题为“Form1”，中心有一个标有“Test”的按钮。一个弹出消息框显示文本“Hello, reader!”，并带有一个“OK”按钮。背景显示了一个开发环境界面，带有“Call\
+  \ Stack”面板和“No issues found”消息。](img/670469_1_En_4_Fig4_HTML.jpg)\n\n图 4-4\n\n单击\
+  \ Test 按钮时来自 Visual Studio 的输出快照\n\n\n\n#### 分析\n\n如果分析代码，你会发现声明了以下事件：\n\n```\n\
+  public event EventHandler? Click;\n```\n\n并且完成了事件注册：\n\n```\nbutton1.Click += TestBtnClickHandler;\n\
+  ```\n\n可以看到，事件处理的基本步骤也在这个 GUI 应用程序中实现了。\n\n本书到此结束。祝你编码愉快！\n\n## 总结\n\n本章讨论了以下内容：\n\
+  \n*   C# 如何在委托中支持协变和逆变？\n\n*   如何使用自定义事件访问器，以及它们在何时有用？\n\n*   如何实现接口事件？\n\n*   事件在\
+  \ WinForms 应用程序中如何工作？\n\n以及更多内容……\n\n## 练习 4\n\n让我们来解决以下练习。\n\n提醒\n\n你可以假设在每个代码片段之前都添加了以下代码行：**using\
+  \ static System.Console;**\n\n**E4.1 你能编译以下代码吗？**\n\n```\nFunc add = Sum;\nWriteLine(add(12,\
+  \ 13));\nstring Sum(int a, int b) => $\"{a} + {b} = {a+b}\";\n```\n\n**E4.2 你能编译以下代码吗？**\n\
+  \n```\nFunc display = PrintInfo;\nWriteLine(display(\"Hi\"));\nstring PrintInfo(object\
+  \ o)\n{\nreturn $\"'{o}' is of type: {o.GetType().Name}\";\n}\n```\n\n**E4.3 你能编译以下代码吗？**\n\
+  \n```\nFunc display = PrintInfo;\n// 其他代码（如果有）\nstring PrintInfo(object o)\n{\n\
+  return $\"'{o}' is of type: {o.GetType().Name}\";\n}\n```\n\n**E4.4 你能编译以下代码吗？**\n\
+  \n```\nusing static System.Console;\nFunc display = PrintInfo1;\ndisplay += PrintInfo2;\n\
+  WriteLine(display(\"hello\"));\nstring PrintInfo1(string s)\n{\nreturn \"This is\
+  \ a beautiful day\";\n}\nstring PrintInfo2(object o)\n{\nreturn $\"{o} is of type:\
+  \ {o.GetType().Name}\";\n}\n```\n\n**E4.5** 通常，在执行长时间运行的方法时，我们希望监控其进度。你能实现这样一个应用程序吗？当然可以！要构建它，你可以同时使用委托和事件。既然你已经完成了本书的学习，我希望你使用**委托**来报告进度，并使用**事件**来发出完成信号。当执行完成时，应用程序应通过调用一个事件来向调用者表示祝贺。试试看！\n\
+  \n以下是我示例实现的一个输出，你将在本章末尾看到：\n\n```\n20% of the work is done.\n40% of the work is\
+  \ done.\n60% of the work is done.\n80% of the work is done.\n100% of the work is\
+  \ done.\nCongratulations on your success! You have completed 100% of the work.\n\
+  ```\n\n**作者注：** 我选择在完成至少 20% 后报告进度。如果你愿意，可以改变百分比区间。\n\n### 练习 4 答案\n\n以下是本章练习的示例解答集。\n\
+  \n#### E4.1\n\n可以。在这段代码中，`Sum` 方法返回一个字符串，但委托期望返回一个对象。然而，`string` 类隐式继承自 `System.Object`\
+  \ 类，并且你知道 `object` 类型是 .NET 中 `System.Object` 的别名。因此，由于 C# 支持协变，以下赋值没有问题：\n\n```\n\
+  Func add = Sum;\n```\n\n因此，执行代码后，你将看到以下输出：\n\n```\n12 + 13 = 25\n```\n\n#### E4.2\n\
+  \n可以。在这段代码中，`PrintInfo` 方法接受一个 `object` 作为参数，但 `Func<string, string>` 实例期望一个具有 `string`\
+  \ 参数的方法。然而，你知道 `string` 类隐式继承自 `object` 类。因此，由于 C# 支持逆变，以下赋值没有问题：\n\n```\nFunc display\
+  \ = PrintInfo;\n```\n\n因此，执行代码后，你将看到以下输出：\n\n```\n'Hi' is of type: String\n```\n\
+  \n#### E4.3\n\n不可以。在这段代码中，`PrintInfo` 方法接受一个 `object` 作为参数，但 `Func<int, string>`\
+  \ 实例期望一个具有 `int` 参数的方法。**尽管** **int** **类隐式继承自** **object** **类**，**但在此示例中你并未看到对逆变的支持**。**这是因为**\
+  \ **int** **是值类型而非引用类型。** 因此，以下赋值：\n\n```\nFunc display = PrintInfo;\n```\n\n将引发编译时错误，提示：\n\
+  \n```\nCS0123 No overload for 'PrintInfo(object)' matches delegate 'Func'\n```\n\
+  \n#### E4.4\n\n该程序将产生以下输出：\n\n```\nhello is of type: String\n```\n\n此示例演示了多播。但是，请注意目标方法具有非\
+  \ void 返回类型。这就是为什么在此多播委托调用中，你看到的是调用列表中最后一个方法的返回值。尽管其他方法也被调用了，但它们的返回值在中间被丢弃了。\n\n\
+  #### E4.5\n\n以下是一个示例实现：\n\n```\nusing static System.Console;\nPublisher publisher\
+  \ = new();\nEventHandler ProgressStatus = (sender, e) =>\n{\nWriteLine($\"Congratulations\
+  \ on your success! You have completed\n{e.CompletePercentage}% of the work.\");\n\
+  };\npublisher.ProgressChanged += ProgressStatus;\ntry\n{\nAction progress = DisplayProgress;\n\
+  publisher.PerformLengthyWork(progress);\nstatic void DisplayProgress(int completePercentage)\n\
+  {\nWriteLine($\"{completePercentage}% of the work is done.\");\n}\n}\ncatch (Exception\
+  \ e)\n{\nWriteLine($\"Error: {e}\");\n}\nfinally\n{\n// 分离事件\npublisher.ProgressChanged\
+  \ -= ProgressStatus;\n}\nclass PercentageCompleteEventArgs : EventArgs\n{\npublic\
+  \ int CompletePercentage { get; }\npublic PercentageCompleteEventArgs(int completePercentage)\n\
+  {\nCompletePercentage = completePercentage;\n}\n}\nclass Publisher\n{\npublic event\
+  \ EventHandler? ProgressChanged;\npublic void PerformLengthyWork(Action doWork)\n\
+  {\nfor (int i = 1; i <= 5; i++)\n{\n// 模拟长时间工作\nThread.Sleep(100);\nint percentage\
+  \ = i * 20;\n// 调用委托\ndoWork(percentage);\n// 你也可以引发事件来显示进度\n// OnProgressChanged(new\
+  \ PercentageCompleteEventArgs\n// (percentage));\nif (i == 5)\n{\n// 工作完成。引发事件。\n\
+  OnProgressChanged(new PercentageCompleteEventArgs(percentage));\n}\n}\n}\nprotected\
+  \ virtual void OnProgressChanged(PercentageCompleteEventArgs e)\n{\nProgressChanged?.Invoke(this,\
+  \ e);\n}\n}\n```\n\n脚注 1\n\n"
+- '# 附录 A 下一步做什么？
+
+
+  现在你已经探索了委托、事件和 Lambda 表达式——这些是高级 C# 编程核心的强大工具。这些概念不仅仅是特性；它们是编写更简洁、更智能、更灵活代码的垫脚石。然而，我们都知道精通并非仅来自阅读——它来自**实践**。不断尝试。构建小型项目。搞砸并修复它们。你编写的每一行代码都将磨练你的技能并加深你的理解。在我自己的旅程中，我了解到成长来自于好奇心、实践和向他人学习的循环。我会重新查阅官方文档（[`https://learn.microsoft.com/en-us/dotnet/csharp/`](https://learn.microsoft.com/en-us/dotnet/csharp/)），广泛阅读不同作者的作品，参加在线课程，并从社区讨论中学习。你也可以这样做——甚至做得更多。成为一名杰出开发者的道路永无止境，但你迈出的每一步都会让你变得更强大。带着耐心、坚持和热情，继续走下去吧。
+
+
+
+
+  '
+- '# 推荐书籍
+
+
+  以下书目涵盖了 C# 的广泛主题，将帮助你持续提升技能：
+
+
+  *   *《C# 12 精要》*，作者：Joseph Albahari（O’Reilly Media，第 1 版，2023 年 12 月）
+
+
+  *   *《专业 C#》*，作者：Christian Nagel（Wrox，第 8 版，2021 年 8 月）
+
+
+  *   *《C# 玩家指南》*，作者：RB Whitaker（Starbound Software，第 5 版，2022 年 1 月）
+
+
+  *   *《C# 13 与 .NET 9 – 现代跨平台开发基础》*，作者：Mark J. Price（Packt Publishing，2024 年 11 月）
+
+
+  *   *《C# 4.0 完全参考手册》*，作者：Herbert Schildt（McGraw Hill，2010 年 5 月）
+
+
+  **作者注：** 列表中的最后一本书可能已过时，但它提供了独特的见解和代码解释，仍然值得你花时间阅读。这就是我将其保留在推荐书单中的原因。
+
+
+  '
+- '# 其他资源
+
+
+  尽管如今在线文章层出不穷，但在依赖这些信息之前，验证其准确性非常重要。我强烈建议你在需要澄清某个概念或解决疑问时，查阅官方的 Microsoft 文档（前面已提及）。它始终是你最可靠的信息来源。
+
+
+  你还会发现许多在线课程可以帮助你巩固理解。选择适合你风格的课程。作为起点，我推荐这门 LinkedIn Learning 课程，它清晰简洁地介绍了委托、事件和
+  Lambda 表达式：[C# 委托、事件和 Lambda – LinkedIn Learning](https://www.linkedin.com/learning/c-sharp-delegates-events-and-lambdas-14503458/using-c-sharp-delegates-events-and-lambdas-23315218)。^(²²)
+
+
+  脚注 1
+
+
+  '
+- '# 附录 B 作者的其他著作
+
+
+  以下列表包含了作者在 Apress 出版的其他书籍：
+
+
+  *   *《Python 训练营》*（Apress，2025 年）
+
+
+  *   *《Java 创建型设计模式》*（Apress，即将出版）
+
+
+  *   *《C# 创建型设计模式》*（Apress，2025 年）
+
+
+  *   *《C# 与 .NET 任务编程》*（Apress，2025 年）
+
+
+  *   *《C# 与 .NET 并行编程》*（Apress，2024 年）
+
+
+  *   *《使用 C# 的函数式编程入门》*（Apress，2023 年）
+
+
+  *   *《C# 高效简洁编程（第二版）》*（Apress，2022 年）
+
+
+  *   *《C# 编程技能测试》*（Apress，2022 年）
+
+
+  *   *《Java 设计模式（第三版）》*（Apress，2022 年）
+
+
+  *   *《C# 高效简洁编程》*（Apress，2021 年）
+
+
+  *   *《C# 设计模式（第二版）》*（Apress，2020 年）
+
+
+  *   *《高级 C# 入门》*（Apress，2020 年）
+
+
+  *   *《Java 交互式面向对象编程（第二版）》*（Apress，2019 年）
+
+
+  *   *《Java 设计模式（第二版）》*（Apress，2019 年）
+
+
+  *   *《C# 设计模式》*（Apress，2018 年）
+
+
+  *   *《交互式 C#》*（Apress，2017 年）
+
+
+  *   *《Java 交互式面向对象编程》*（Apress，2016 年）
+
+
+  *   *《Java 设计模式》*（Apress，2016 年）
+
+
+  **以下列表包含他在非 Apress 出版的书籍：**
+
+
+  *   *《Python 编程营》*（Amazon，2021 年）
+
+
+  *   *《操作系统：计算机科学面试系列》*（Createspace，2014 年）
+
+
+  要了解更多关于这些书籍的信息，你可以参考以下任一链接：
+
+
+  *   [`https://amazon.com/author/vaskaran_sarcar`](https://amazon.com/author/vaskaran_sarcar)
+
+
+  *   [`https://link.springer.com/search?newsearch=true&query=vaskaran+sarcar&content-type=book&dateFrom=&dateTo=&sortBy=newestFirst`](https://link.springer.com/search%253Fnewsearch%253Dtrue%2526query%253Dvaskaran%252Bsarcar%2526content-type%253Dbook%2526dateFrom%253D%2526dateTo%253D%2526sortBy%253DnewestFirst)
+
+  '
