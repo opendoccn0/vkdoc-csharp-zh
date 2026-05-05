@@ -1,0 +1,2009 @@
+- "```markdown\n\n![](img/978-1-4842-7771-3_CoverFigure.jpg)\n\nISBN 978-1-4842-7770-6\
+  \ 电子版 ISBN 978-1-4842-7771-3 [`doi.org/10.1007/978-1-4842-7771-3`](https://doi.org/10.1007/978-1-4842-7771-3)\n\
+  \n© Louis Salin and Rami Morrar 2022 标准 Apress 声明：本书中可能出现的商标名称、标识和图片，仅用于编辑目的且为了商标所有者的利益，并非有意侵犯商标权。本书中使用的商品名称、商标、服务标记及类似术语，即使未明确标注，也不应视为对其是否受专有权利保护的判断依据。出版方、作者及编辑确信，本书中的建议和信息在出版之日是真实准确的。出版方、作者及编辑不对其中可能存在的任何错误或遗漏提供任何明示或暗示的担保。出版方对已出版地图中的司法管辖权主张保持中立。\n\
+  \n本 Apress 印记由隶属于 Springer Nature 的注册公司 APress Media, LLC 出版。\n\n注册公司地址：1 New York\
+  \ Plaza, New York, NY 10004, USA。\n\n*谨以此书献给我的家人和朋友，是你们一直推动我前进。*\n\n*——拉米·莫拉尔*\n\
+  \n# 引言\n\n本书是原版《MonoGame Mastery》的续作。如果你还没有读过原版，我强烈建议你在阅读本书之前先去看看。本书涵盖更多进阶技术，从在游戏中集成不同语言到设置调试环境。最后，我们还将讨论一些有助于在\
+  \ MonoGame 中简化开发的知名库。\n\n读完本书后，你将更深入地掌握 MonoGame 编程，并更高效地利用内容管道工具。在本书前半部分，你将回顾之前的\
+  \ 2D 射击游戏，并使用关卡编辑器对其进行改进。后半部分，你将制作一个小型 2D 平台游戏，其中使用纹理着色器和粒子引擎。你还将了解一些知名库（附其 GitHub\
+  \ 链接），查看它们的源代码及其功能。希望你会发现本书对你的编程工作有所帮助。\n\n# 致谢\n\n我必须感谢 MonoGame 论坛和 Discord 服务器上的朋友们，他们为本书提供了知识和帮助。没有他们的帮助，我无法完成这本书。\n\
+  \n还要感谢我的密友和家人，他们一直督促我坚持完成。如果没有他们的支持，我想我坚持不下来。\n\n> ——拉米·莫拉尔\n\n## 关于作者 关于技术审稿人\n\
+  \n# 1. 游戏性能\n\n将游戏概念转变为有趣且令人愉悦的游戏的第一步是审视并改进游戏性能。在开发游戏时，应始终将游戏性能放在心上。原因是运行缓慢的游戏会对玩家的游戏体验产生灾难性影响。从丢帧（阻碍玩家瞄准武器和射击敌人）到游戏卡顿（导致游戏无法正常游玩），糟糕的游戏性能是必须不惜一切代价避免的。\n\
+  \n作为起点，请使用 Apress 出版的《MonoGame Mastery》一书中开发的游戏。在该书中，我们创建了一个游戏引擎和核心循环。在本书中，你将把它们提升到新的水平。该游戏的代码位于：[`https://github.com/Apress/monogame-mastery`](https://github.com/Apress/monogame-mastery)。\n\
+  \n在本章中，你将学习：\n\n* 如何测量游戏性能\n* 如何处理丢帧\n* 如何使用游戏对象池管理内存\n\n## 测量游戏性能\n\n为了在屏幕上连续显示的一系列图像中无缝检测运动（如动画或电子游戏），必须以足够快的速度连续显示图像，以欺骗人眼。如果速度慢于阈值，眼睛将有时间单独看清每张图像，而无法将它们连贯成流畅的动画。想象一下手翻书动画，书中的每一页都有一张单独的图像。如果你用大拇指控制速度快速翻页，当速度足够快时，大脑会将所有图像融合成运动的错觉。手翻书中的每一张图像称为一帧，而这些帧的显示速度以每秒帧数来衡量。\n\
+  \n专家普遍认为，当每秒帧数（简称为 FPS）在 30 到 60 之间时，人眼会感知到运动。任何低于 30 FPS 的速度都会导致游戏延迟或卡顿的感觉。另一方面，高于\
+  \ 60 FPS 并不会改善动画的流畅度。总之，你的游戏理想情况下应每秒在屏幕上显示 30 到 60 帧。\n\n然而，事情远不止于此。使用 MonoGame\
+  \ 时，每当一帧被绘制到屏幕上，框架都会同时调用游戏的 `Update()` 和 `Draw()` 方法，这意味着两者都必须及时执行才能达到所需的每秒帧数。如你所知，`Update()`\
+  \ 方法用于计算游戏状态的变化并考虑玩家输入，例如扣动扳机射击敌人。`Update()` 方法的调用频率决定了游戏对玩家的响应速度。也可以说，每秒调用 `Update()`\
+  \ 方法更频繁的玩家将比帧速率较慢的玩家更具优势。在一些竞技游戏中，更高的帧率已被证明能提高玩家的击杀死亡比（KDR）——这是一个衡量玩家在一场比赛中死亡次数与其击杀次数相比的指标。因此，更高的\
+  \ FPS 更好，即使人眼在屏幕上感知不到太大差异。\n\n除非你购买了高端游戏显示器，否则你的电脑屏幕很可能具有 60 赫兹（Hz）的刷新率，这衡量的是显示器每秒能够刷新屏幕图像的次数。如果这听起来与\
+  \ FPS 相似，那是因为它们确实相似！对于 60 Hz 的显示器，每隔 1/60 秒屏幕就会显示一幅图像，从上到下快速绘制。这种显示图像的方法很重要。显卡告诉显示器要绘制什么，但绘制它需要一定的时间，因为每个像素（从上到下）都会在显示器上被点亮。如果在绘制过程中显卡告诉显示器绘制另一幅图像，显示器不会回到顶部重新点亮像素。相反，它会从上次停止绘制图像的位置开始绘制新图像。如果两帧略有不同（因为玩家在游戏中移动了），就会导致画面撕裂，如图\
+  \ 1-1 所示，图中正在绘制的图像有两个撕裂点，表明在一次刷新期间显示器被要求绘制三幅图像，每幅从三个不同的视角显示——这可能是由于游戏角色横向移动造成的。\n\
+  \n![../images/508651_1_En_1_Chapter/508651_1_En_1_Fig1_HTML.jpg](img/508651_1_En_1_Fig1_HTML.jpg)\n\
+  \n**图 1-1** 具有两个撕裂点的图像\n\n```\n\n为了避免任何画面撕裂效应，游戏中的 `FPS` 理想情况下应与显示器的刷新率相匹配，这样新图像总能从显示器顶部开始绘制。你不需要关心图像发送到显示器的时机是否匹配，因为\
+  \ `MonoGame` 和显卡会处理这些细节。不过，你需要确保游戏能够以预期的每秒帧数运行，或者优雅地降低游戏计算量，使其能在可接受的速度下运行。请注意，在\
+  \ 60 Hz 的显示器上以 30 `FPS` 运行也是可行的，因为显示器可以在游戏发送新图像之前，将同一图像绘制两次。但这意味着玩家会感觉游戏的响应性有所下降。\n\
+  \n为什么这些都很重要？因为 `MonoGame` 默认以 60 `FPS` 运行，它会尝试每秒调用 `Update()` 方法 60 次，并至少尝试以相同的频率调用\
+  \ `Draw()` 方法。最后这一点很重要。`MonoGame` 会尽力每秒调用 `Update()` 60 次，但如果由于计算量过大或绘制时间过长导致帧率下降，它可能会跳过\
+  \ `Draw()` 调用。相比始终如一地绘制屏幕，维护正确的游戏状态并处理玩家输入更为重要。例如，假设一个游戏对象每帧移动 10 个单位，并且其位置在每次调用\
+  \ `Update()` 时都会更新，那么你希望该位置能够稳定地每秒更新 60 次。如果没有这种保证，你就需要基于当前帧与前一帧之间经过的时间来计算游戏对象的新位置，否则当游戏变慢时，不同机器上的游戏对象移动速度就会不一致。当游戏速度变慢时，`MonoGame`\
+  \ 会假定是因为 `Draw()` 方法执行缓慢，并会跳过它以试图追赶上来。\n\n正如你将在下文看到的，你可以控制框架与显示器刷新率同步的能力，也可以更改游戏的\
+  \ `FPS`。\n\n### 检查游戏性能\n\n有几种方法可以衡量游戏的性能。最简单的方法是使用开发环境中自带的集成诊断工具（如果有的话）。本项目代码使用\
+  \ Visual Studio 编写，它包含了 CPU 和内存监视器，在调试模式下运行游戏时会实时更新。图 1-2 显示了游戏仅执行五秒后的内存概况。这个工具对于检测内存泄漏（即对象被创建后留在内存中的时间超出预期）以及检测\
+  \ .Net Framework 的垃圾回收运行（这会破坏游戏性能并导致运行卡顿）非常有用。在图 1-2 中，可以通过内存图表顶部的倒置子弹头形状图标看到垃圾回收。\n\
+  \n![../images/508651_1_En_1_Chapter/508651_1_En_1_Fig2_HTML.jpg](img/508651_1_En_1_Fig2_HTML.jpg)\n\
+  \n图 1-2\n\n游戏执行 5 秒后的内存使用情况\n\n另一种衡量游戏性能的方法是随时间计算统计数据。如前所述，在运行时显示游戏每秒生成多少帧是很有用的。但由于该指标变化很快，你还可以通过记录过去六十帧的\
+  \ `FPS` 测量值来跟踪其滚动平均值。其他有用的跟踪指标可以是滚动窗口内的最小和最大 `FPS`，以及 `Draw()` 和 `Update()` 方法的调用次数，因为在理想情况下它们应该被调用相同的次数。\n\
+  \n为了跟踪这些指标，你需要更新现有游戏代码库，并添加一个新的游戏对象，该对象负责跟踪每秒帧数以及 `Update()` 和 `Draw()` 的调用次数。然后，将该新对象添加到\
+  \ `MainGameState` 类中，并在 `BaseGameState` 类的 `_debug` 标志为 true 时将其显示在屏幕上。\n\n首先，我们来创建这个类：\n\
+  \n```\npublic class StatsObject : BaseTextObject\n{\npublic const int ROLLING_SIZE\
+  \ = 60;\nprivate Queue _rollingFPS = new Queue();\npublic float FPS { get; set;\
+  \ }\npublic float MinFPS { get; private set; }\npublic float MaxFPS { get; private\
+  \ set; }\npublic float AverageFPS { get; private set; }\npublic bool IsRunningSlowly\
+  \ { get; set; }\npublic int NbUpdateCalled { get; set; }\npublic int NbDrawCalled\
+  \ { get; set; }\npublic StatsObject(SpriteFont font) : base(font)\n{\nNbUpdateCalled\
+  \ = 0;\nNbDrawCalled = 0;\n}\npublic void Update(GameTime gameTime)\n{\nNbUpdateCalled++;\n\
+  FPS = 1.0f / (float) gameTime.ElapsedGameTime.TotalSeconds;\n_rollingFPS.Enqueue(FPS);\n\
+  if (_rollingFPS.Count > ROLLING_SIZE)\n{\n_rollingFPS.Dequeue();\nvar sum = 0.0f;\n\
+  MaxFPS = int.MinValue;\nMinFPS = int.MaxValue;\nforeach (var fps in _rollingFPS.ToArray())\n\
+  {\nsum += fps;\nif (fps > MaxFPS)\n{\nMaxFPS = fps;\n}\nif (fps < MinFPS)\n{\nMinFPS\
+  \ = fps;\n}\n}\nAverageFPS = sum / _rollingFPS.Count;\n}\nelse\n{\nAverageFPS =\
+  \ FPS;\nMinFPS = FPS;\nMaxFPS = FPS;\n}\n}\npublic override void Render(SpriteBatch\
+  \ spriteBatch)\n{\nNbDrawCalled++;\nbase.Render(spriteBatch);\n}\n}\n```\n\n上面的类是一个游戏对象，意味着它可以被绘制到屏幕上。每次通过主游戏循环中的\
+  \ `Draw()` 方法调用 `Render()` 方法时，计数器 `NbDrawCalled` 就会递增。类似地，每次调用 `Update()` 方法时，`NbUpdateCalled`\
+  \ 计数器都会递增，并计算你关心的统计数据。首先，它会用 1.0 除以 `gameTime.ElapsedGameTime.TotalSeconds` 来计算当前的\
+  \ FPS 值，`gameTime.ElapsedGameTime.TotalSeconds` 是自上次调用 `Update()` 以来经过的秒数。这个值由 `MonoGame`\
+  \ 提供，应该小于 1。由于你的目标是每秒 60 帧，你期望 `gameTime.ElapsedGameTime.TotalSeconds` 大约等于 1.0\
+  \ 除以 60，即 0.01667。用 1 除以 0.01667 就得到 60 FPS。然后，你将 FPS 存储到一个队列中，该队列会不断填充直到包含 60 个元素。一旦达到这个数量，代码就会持续向队列中添加一个新的\
+  \ FPS 值，并弹出最旧的那个元素，这样队列里只保留最近的 60 个 FPS 值。接着，它会计算最近 60 次测量中的平均 FPS、最小 FPS 值和最大 FPS\
+  \ 值。最后，它复用基类的 `Text` 属性，生成最终要显示在屏幕上的字符串。效果如下：\n\n```\nFPS: 60.000237\nAvg FPS: 60.000168\n\
+  Running Slowly: false\nNb Updates: 1701\nNb Draws: 1700\n```\n\n变量 `IsRunningSlowly`\
+  \ 也由 `MonoGame` 提供，当框架检测到你的游戏跟不上节奏时，它会被设为 true。另外请注意，你在观察时 `NbUpdateCalled` 和 `NbDrawCalled`\
+  \ 可能相差 1，因为测量很可能是发生在一次更新之后、一次绘制调用之前，或者相反。\n\n`StatsObject` 类可以添加到游戏引擎中以便在后续项目里使用，它派生自引擎的\
+  \ `BaseTextObject` 类，后者具备在屏幕上绘制文本的能力，但需要一个 `SpriteFont` —— 一种用于渲染字体的特殊资源。游戏中已经包含了两个\
+  \ `SpriteFont`，但这些字体的尺寸对你来说太大了，所以让我们新建一个 `SpriteFont`。\n\n在内容管道工具中，在 `Fonts` 文件夹下新建一个名为\
+  \ `Stats` 的 `SpriteFont`，如图 1-3 所示。\n\n![../images/508651_1_En_1_Chapter/508651_1_En_1_Fig3_HTML.png](img/508651_1_En_1_Fig3_HTML.png)\n\
+  \n图 1-3\n\n添加新的 SpriteFont\n\n现在打开由这个 `SpriteFont` 生成的文件来编辑字体大小。在内容管道工具中右键单击该 `SpriteFont`，选择“打开所在文件夹”（Open\
+  \ Containing Directory），如图 1-4 所示。这会打开 Windows 资源管理器并定位到该文件的位置。然后编辑生成的 `Stats.spritefont`\
+  \ 文件。将字体大小改为 10，如下所示：\n\n```\n\n```\n\n保存并关闭文件，然后生成资产内容管道。\n\n![../images/508651_1_En_1_Chapter/508651_1_En_1_Fig4_HTML.jpg](img/508651_1_En_1_Fig4_HTML.jpg)\n\
+  \n图 1-4\n\n打开所在文件夹\n\n现在你需要将新的游戏对象添加到你的游戏中。打开 `MainGameState.cs` 文件，并向类中添加以下私有变量：\n\
+  \n```\nprivate const string StatsFont = \"Fonts/Stats\";\nprivate StatsObject _statsText;\n\
+  ```\n\n然后在 `LoadContent()` 方法中实例化 `StatsObject` 类：\n\n```\n_statsText = new StatsObject(LoadFont(StatsFont));\n\
+  _statsText.Position = new Vector2(10, 10);\nif (_debug)\n{\nAddGameObject(_statsText);\n\
+  }\n```\n\n这将创建游戏对象并将其放置在屏幕左上角附近。只有当基类的 `_debug` 标志设为 true 时，你才会把它添加到要渲染的游戏对象列表中。\n\
+  \n最后，在 `UpdateGameState()` 方法中添加以下代码：\n\n```\nif (_debug)\n{\n_statsText.Update(gameTime);\n\
+  }\n```\n\n这将在 `_debug` 标志为 true 时调用 `Update()` 方法。将该标志设为 true 并运行游戏。图 1-5 展示了你应该看到的效果。\n\
+  \n![../images/508651_1_En_1_Chapter/508651_1_En_1_Fig5_HTML.png](img/508651_1_En_1_Fig5_HTML.png)\n\
+  \n图 1-5\n\n屏幕上显示的游戏统计数据\n\n### GameTime 类\n\n如你所知，`MonoGame` 会调用 `Update()` 和 `Draw()`\
+  \ 方法，并传入一个 `GameTime` 参数。任何继承自 `Game` 类的类都会重写这两个函数：\n\n```\nprotected virtual void\
+  \ Draw(GameTime gameTime);\nprotected virtual void Update(GameTime gameTime);\n\
+  ```\n\n正如你已经看到的，这个 `GameTime` 类因其提供的以下参数而对调试非常有用：\n\n*   `TotalGameTime`\n*   `ElapsedGameTime`\n\
+  *   `IsRunningSlowly`\n\n`TotalGameTime` 记录游戏已运行的时间，它是一个 `TimeSpan`，包含两组可供检查的属性。第一组是以“Total”开头的属性，例如\
+  \ `TotalMinutes` 和 `TotalSeconds`。它们会将整个时间跨度转换为所需的单位。例如，一个小时的时长将得到 60 `TotalMinutes`。同样，一分钟的时长将得到\
+  \ 0.01667 `TotalHours`。第二组属性是 `Days`、`Hours`、`Minutes`、`Seconds` 和 `Milliseconds`。它们会给出时间跨度的特定部分。例如，总游戏时间为\
+  \ 1 小时 47 分 10 秒时，将得到 0 `Days`、1 `Hours`、47 `Minutes`、10 `Seconds` 和 0 `Milliseconds`。\n\
+  \n`ElapsedGameTime` 也是一个时间跨度，但用于计算两次 `Update()` 调用或两次 `Draw()` 调用之间所花费的时间。\n\n最后，`IsRunningSlowly`\
+  \ 是由 `MonoGame` 设置的参数，用于指示框架正在跳过帧以试图追赶并维持所需的 FPS 设置。作为开发者，你可以利用这个标志来保护游戏中资源密集的部分，例如关闭某些粒子效果。\n\
+  \n接下来你将使用 `GameTime` 对象来学习控制游戏 FPS 的各种策略。\n\n\n## 控制游戏的帧率设置\n\n默认情况下，MonoGame 会尝试以\
+  \ 60 帧/秒运行游戏。但它并非总能做到这一点，或者游戏开发者可能希望自行控制帧率设置。总而言之，你有几个选项可供选择，并且可以相互配合使用：\n\n*  \
+  \ 让 MonoGame 默认以 60 FPS 运行。\n*   告诉 MonoGame 与显示器的刷新率同步。\n*   告诉 MonoGame 不与显示器的刷新率同步。\n\
+  *   告诉 MonoGame 使用固定时间步长，即每一帧所花费的时间。如果一帧的更新和绘制提前完成，MonoGame 会暂停以填充剩余的时间。\n*   告诉\
+  \ MonoGame 尽可能快地运行。\n\n要让 MonoGame 与显示器的刷新率同步，你需要将 `GraphicsDeviceManager` 的 `SynchronizeWithVerticalRetrace`\
+  \ 标志设置为 true 或 false，如 `MainGame.cs` 中所示。\n\n```\nprotected override void Initialize()\n\
+  {\ngraphics.PreferredBackBufferWidth = _DesignedResolutionWidth;\ngraphics.PreferredBackBufferHeight\
+  \ = _DesignedResolutionHeight;\ngraphics.IsFullScreen = false;\ngraphics.SynchronizeWithVerticalRetrace\
+  \ = false;\ngraphics.ApplyChanges();\n}\n```\n\n另一方面，MonoGame 的固定时间步长用于强制游戏每帧花费完全相同的时间。因此，如果出于某种原因你想强制游戏以\
+  \ 50 FPS 运行，可以告诉 MonoGame 使用 0.02 秒的固定时间步长，这样每秒就会过去 50 帧。这通过将 `MainGame` 类的 `IsFixedTimeStep`\
+  \ 设置为 true、`TargetElapsedTime` 设置为 0.02 来实现，如下所示在 `Program.cs` 文件中：\n\n```\ngame.IsFixedTimeStep\
+  \ = true;\ngame.TargetElapsedTime = TimeSpan.FromSeconds(1.0f / 50);\n```\n\n将 `IsFixedTimeStep`\
+  \ 设置为 false 会导致 MonoGame 连续调用 `Update()` 和 `Draw()` 方法而不暂停，这可能会产生 2000 FPS，除非 `SynchronizeWithVerticalRetrace`\
+  \ 设置为 true，此时游戏的帧率将与显示器的刷新率匹配。\n\n你正在深入研究的那款游戏的作者发现，关闭与显示器的垂直同步并强制游戏以 60 FPS 运行，会使游戏运行得更加流畅，尽管这存在屏幕撕裂的风险。目前游戏编写方式的一个缺点是，所有游戏对象的速度都假设游戏以\
+  \ 60 FPS 运行。你可以尝试更改游戏的 FPS 并观察其表现。任何低于 60 的值都会导致所有游戏对象（包括玩家的战斗机）移动得慢得多。同样，在更高的 FPS\
+  \ 值下，游戏运行得更快！考虑到你希望能够在不同的 FPS 值下运行游戏，你将对该游戏进行的一项改进是在速度计算中使用 `GameTime` 对象。例如，不要假设\
+  \ 60 FPS 并且让 `PlayerSprite` 的 `PlayerHorizontalSpeed` 为每帧 10.0，而应该以每秒为单位设置速度，即每秒\
+  \ 600 个单位（10.0 乘以 60）。然后在移动计算中，你使用 `600 * gameTime.ElapsedGameTime.TotalSeconds`\
+  \ 进行移动。这应该能确保飞机在 30 FPS 或 120 FPS 下以相同的速度移动。\n\n## 使用对象池\n\n导致游戏性能下降的最大潜在因素之一是垃圾回收器，它会在\
+  \ .Net Framework 认为有必要释放一些内存并清理不再被引用的对象时运行。这种对未使用对象的回收可能会非常频繁，也可能根本不发生，具体取决于程序的设计方式。垃圾回收器运行得越频繁，它占用本应用于执行\
+  \ `Update()` 方法的 CPU 时间就越多，从而影响游戏性能。\n\n避免垃圾回收器运行的一种技术是确保你的对象始终被游戏中的另一个对象引用。例如，当子弹飞出屏幕不再需要时，你可以将它们添加到一个非活动对象列表中。由于它们仍然被非活动列表引用，因此不会触发垃圾回收器将它们从内存中清理掉。然而，这种策略并不是一个好的解决方案。非活动对象列表会随着时间的推移不断增长。在弹幕类游戏中，会产生成千上万颗子弹，然后存储在列表中，导致内存使用无限增长。\n\
+  \n相反，你应该找到一种方法来重用非活动对象。当游戏需要子弹时，你可以查看非活动子弹列表，看看是否有可用的子弹，重置它们的变量和属性，然后重用它们。你基本上是在使用翻新过的子弹！你也可以预创建子弹。如果你知道一次需要多少颗子弹，就可以创建那么多颗子弹，并立即将它们放入非活动对象列表中，随时准备被游戏重用。这种技术称为池化，只不过非活动对象列表改称为池。\n\
+  \n让我们为游戏引擎中的游戏对象实现一个通用的池：\n\n```\npublic class GameObjectPool where T : BaseGameObject\n\
+  {\nprivate LinkedList _activePool = new LinkedList();\nprivate LinkedList _inactivePool\
+  \ = new LinkedList();\n}\n```\n\n`GameObjectPool` 是类型 `T` 的池，其中 `T` 必须是 `BaseGameObject`。这意味着你将能够创建\
+  \ `BulletSprite` 对象或任何其他继承自 `BaseGameObject` 的类实例的池。该池有两个列表：一个活动列表和一个非活动列表。该类中的策略是在两个列表之间移动对象。注意，这些列表是链表。这是因为在链表中插入和删除对象是非常快的操作。让我们逐一查看该类的其余部分。\n\
+  \n```\npublic List ActiveObjects\n{\nget\n{\nvar list = new List();\nforeach (var\
+  \ gameObject in _activePool)\n{\nlist.Add(gameObject);\n}\nreturn list;\n}\n}\n\
+  ```\n\n访问 `ActiveObjects` 属性会将链表中的元素复制到一个列表中，然后返回该列表。\n\n```\npublic T GetOrCreate(Func\
+  \ createNbObjectFn)\n{\nT activatedObject;\nif (_inactivePool.Count > 0)\n{\nvar\
+  \ gameObject = _inactivePool.First.Value;\ngameObject.Initialize();\ngameObject.Activate();\n\
+  activatedObject = gameObject;\n_activePool.AddLast(gameObject);\n_inactivePool.RemoveFirst();\n\
+  }\nelse\n{\nvar gameObject = createNbObjectFn();\ngameObject.Activate();\nactivatedObject\
+  \ = gameObject;\n_activePool.AddLast(gameObject);\n}\nreturn activatedObject;\n\
+  ```\n\n当游戏需要一个新对象时，会调用 `GetOrCreate()` 函数。它首先查看非活动列表，看是否有可用的未使用对象。如果有，它会将其从非活动列表中移除，重新初始化，调用其\
+  \ `Activate()` 方法，将其添加到活动对象列表，并返回该对象。如果没有可用对象，那么它将需要实例化一个新对象。但是，由于该函数不知道如何实例化类型\
+  \ `T` 的对象，它必须使用调用者传入的一个 lambda 函数，该函数将返回所需类型的新实例。然后这个新对象被激活，添加到活动对象列表，最后返回。\n\n\n\
+  ```csharp\npublic void DeactivateObject(T gameObject, Action postDeactivateFn)\n\
+  {\n    var activeObject = _activePool.Find(gameObject);\n    if (activeObject !=\
+  \ null)\n    {\n        gameObject.Deactivate();\n        _activePool.Remove(gameObject);\n\
+  \        _inactivePool.AddLast(gameObject);\n    }\n    postDeactivateFn(gameObject);\n\
+  }\n```\n\n`DeactivateObject` 方法用于当游戏不再需要某个对象时。它接收一个需要被停用的对象参数，以及一个 lambda 表达式，用于执行任何游戏所需的后停用步骤。首先，代码在活动对象列表中查找该对象。如果找到，则停用该对象，将其从活动对象列表中移除，并添加到非激活池中。最后，调用后停用\
+  \ lambda。\n\n最后，还有一些便利方法，使调用更加方便。\n\n```csharp\npublic void DeactivateObject(T gameObject)\n\
+  {\n    DeactivateObject(gameObject, _ => { });\n}\n\npublic void DeactivateAllObjects(Action\
+  \ postDeactivateFn)\n{\n    foreach (var gameObject in ActiveObjects)\n    {\n \
+  \       DeactivateObject(gameObject, postDeactivateFn);\n    }\n}\n\npublic void\
+  \ DeactivateAllObjects()\n{\n    foreach (var gameObject in ActiveObjects)\n   \
+  \ {\n        DeactivateObject(gameObject);\n    }\n}\n```\n\n有了 `GameObjectPool`，你现在可以用它来池化游戏中的子弹，避免触发垃圾回收。在\
+  \ `GameplayState` 类中，下面的代码实现了这一点。\n\n首先，子弹列表被更新为游戏对象池：\n\n```csharp\nprivate GameObjectPool\
+  \ _bulletList = new GameObjectPool();\n```\n\n进一步，游戏使用下面的代码创建子弹。大部分代码类似于该方法的老版本，关键区别在于你调用了子弹池的\
+  \ `GetOrCreate()` 函数，传入一个 lambda 表达式，该表达式知道如何创建新的 `BulletSprite` 对象，以防子弹池中没有可复用的非激活子弹。有趣的是，向游戏添加对象或从中移除对象（稍后你会看到）并不是\
+  \ `GameObjectPool` 的职责。\n\n```csharp\nprivate void CreateBullets()\n{\n    var bulletY\
+  \ = _playerSprite.Position.Y + 30;\n    var bulletLeftX = _playerSprite.Position.X\
+  \ + _playerSprite.Width / 2 - 40;\n    var bulletRightX = _playerSprite.Position.X\
+  \ + _playerSprite.Width / 2 + 10;\n    var bullet1 = _bulletList.GetOrCreate(()\
+  \ => new BulletSprite(_bulletTexture));\n    var bullet2 = _bulletList.GetOrCreate(()\
+  \ => new BulletSprite(_bulletTexture));\n    bullet1.Position = new Vector2(bulletLeftX,\
+  \ bulletY);\n    bullet2.Position = new Vector2(bulletRightX, bulletY);\n    AddGameObject(bullet1);\n\
+  \    AddGameObject(bullet2);\n}\n```\n\n然后，`UpdateGameState()` 方法被更新为只更新池中的活动子弹：\n\
+  \n```csharp\npublic override void UpdateGameState(GameTime gameTime)\n{\n    foreach\
+  \ (var bullet in _bulletList.ActiveObjects)\n    {\n        bullet.MoveUp();\n \
+  \   }\n}\n```\n\n在下面的代码中，`DetectCollisions()` 方法使用活动子弹进行计算，当子弹击中其他对象时，该对象被停用，然后从游戏中移除。\n\
+  \n```csharp\nprivate void DetectCollisions()\n{\n    var bulletCollisionDetector\
+  \ = new AABBCollisionDetector(_bulletList.ActiveObjects);\n    bulletCollisionDetector.DetectCollisions(_enemyList.ActiveObjects,\
+  \ (bullet, chopper) =>\n    {\n        _bulletList.DeactivateObject(bullet, b =>\
+  \ RemoveGameObject(b));\n    });\n}\n```\n\n当游戏重置（玩家死亡后）时，所有子弹会一次性被停用：\n\n```csharp\n\
+  private void ResetGame()\n{\n    _bulletList.DeactivateAllObjects(obj => RemoveGameObject(obj));\n\
+  }\n```\n\n## 总结\n\n在本章中，你了解了为什么游戏性能应该在游戏开发早期就加以考虑。你将 FPS 作为游戏性能的度量单位，并了解了当游戏逻辑无法在期望的时间片内完成，导致跳帧时会发生什么。你还探讨了每秒帧数与计算机显示器刷新率之间的关系。最后，你讨论了如何创建对象池以最小化触发垃圾回收器的机会——垃圾回收器是导致游戏性能下降的主要元凶之一。\n\
+  \n还有其他提高游戏性能的方法，本书不会讨论。仅提另一种技术：游戏不一定需要在每次 `Update()` 调用中都执行所有的更新逻辑，就像你现在做的那样。虽然读取玩家输入和在屏幕上移动对象应该尽可能频繁地发生，但\
+  \ AI 代理或网络代码不必每秒执行六十次。想象一个敌人在碎砾中寻找路径。一旦找到路径，可以每秒只更新四次，而不是六十次。\n\n这是你针对本章开头提到的游戏进行性能改进的首次尝试。下一步将是扩展内容管道工具，使关卡作为资源被读取，而不是与源代码一起构建的嵌入资源。\n\
+  \n"
+- "# 2. 内容管道工具\n\n有时改进游戏概念意味着改进游戏的一些结构组件，这可能不会带来任何视觉上的提升。例如，如果你希望艺术家为游戏做贡献并创建 2D 动画来装饰游戏，那么如果艺术家能够定义每个动画帧在精灵表单上的位置和尺寸，将为每个人节省时间。目前，这些信息是在代码中定义的，因此修改精灵表单可能需要更改代码。如果你将动画细节移到内容管道工具中，艺术家就可以在不更改任何代码的情况下更改动画。\n\
+  \n注意\n\n如第 [1] 章所述，你将继续改进《MonoGame Mastery》一书中开发的游戏。\n\n在本章中，你将学习：\n\n*   如何扩展内容管道工具以处理自定义资源\n\
+  *   如何将玩家的动画迁移为由管道工具管理的资源\n*   如何为游戏添加文本翻译\n\n\n## 内容管道工具\n\n首先，我们先快速回顾一下内容管道工具为我们做了什么。它对\
+  \ MonoGame 开发者的主要作用是预处理资源，使其能够在游戏中使用。它接收由图形艺术家、音乐家、关卡设计师甚至程序员产出的资源，并对其进行转换，以便游戏代码能够直接使用，无需在代码更改和重新编译时再次处理。一旦转换完成，资源就不需要再次转换，并以转换后的新状态保存为\
+  \ `.xnb` 文件。额外的好处是，它还会被压缩以占用更少的空间。\n\n内容管道通过四个独立的步骤完成其工作。首先，它调用一个导入器对象，该对象将资源从磁盘加载到内存中。然后调用一个处理器，将内存中的数据转换为游戏可用的数据结构。最后，由于你不希望在游戏运行时重新处理资源，管道会使用一个写入器对象将数据结构存回磁盘，保存为\
+  \ `.xnb` 文件。当游戏启动并需要该资源时，MonoGame 会在内部调用一个读取器对象，直接按原样加载数据结构，从而无需进一步转换即可立即使用。图 2-1\
+  \ 展示了 `.png` 图片资源的这一过程，它可以通过管道转换为 `Texture2D` 对象。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig1_HTML.png](img/508651_1_En_2_Fig1_HTML.png)\n\
+  \n图 2-1\n\n内容管道工具的工作原理\n\n有两种方式可以启动内容管道工具。一种是通过其图形用户界面。另一种是在构建项目时通过 Visual Studio\
+  \ 启动。当使用可用的 Visual Studio 模板创建新的 MonoGame 项目时，会生成一个 `Content.mgcb` 文件，并将其包含在项目的\
+  \ `Content` 目录中。右键单击该文件并选择属性时，你会看到如图 2-2 所示的内容。`Content.mgcb` 有一个名为 `MonoGameContentReference`\
+  \ 的自定义生成操作，它会在编译代码时调用内容管道工具来处理所有资源。该生成操作定义在已安装的 MonoGame NuGet 包中，位于你主目录下的 `.nuget`\
+  \ 文件夹内。例如，我的路径是 `C:\\Users\\LouisSalin\\.nuget\\packages\\monogame.content.builder.task\\\
+  3.8.0.1641\\build\\MonoGame.Content.Builder.Task.targets`。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig2_HTML.png](img/508651_1_En_2_Fig2_HTML.png)\n\
+  \n图 2-2\n\n`Content.mgcb` 的生成操作\n\n让我们分别看看内容管道所需的四种对象类型，并了解管道是如何将图像导入并处理为 `Texture2D`\
+  \ 对象的。\n\n### 内容导入器\n\n内容导入器是一个用于从磁盘加载资源的类。该类必须继承自 `ContentImporter<T>`，并使用 `ContentImporter`\
+  \ 特性进行标记。这将允许内容管道工具发现该导入器，并将其作为导入器下拉列表中的一个选项。图 2-3 显示了内容管道工具中可用的导入器列表，其中纹理导入器已被选中。\n\
+  \n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig3_HTML.png](img/508651_1_En_2_Fig3_HTML.png)\n\
+  \n图 2-3\n\n内容管道工具中可用的导入器列表\n\n在 MonoGame 框架中，纹理导入器的定义如下：\n\n```\n[ContentImporter(\n\
+  \".bmp\", // Bitmap Image File\n// ... there are a lot of image file types defined,\
+  \ most of which\n// ... was edited out for reading purposes\n\".jng\", \".jpg\"\
+  , \".jpeg\", \".jpe\", \".jif\", \".jfif\", \".jfi\", // JPEG\n\".png\", //Portable\
+  \ Network Graphics\nDisplayName = \"Texture Importer - MonoGame\",\nDefaultProcessor\
+  \ = \"TextureProcessor\")]\npublic class TextureImporter : ContentImporter\n```\n\
+  \n上述代码声明了一个 `TextureImporter` 类，它继承自泛型类型为 `TextureContent` 的 `ContentImporter`，`TextureContent`\
+  \ 是一个类类型，用于在资源加载后保存图像数据。`TextureImporter` 使用了 `ContentImporter` 类特性进行标记，该特性定义了这个代码可以导入哪些文件类型、在内容管道工具的下拉选择中显示什么名称，以及加载后处理该资源所需的内容处理器类。\n\
+  \n导入器的工作很简单：打开文件流，读取文件内容，并将数据存储到一个专门用于保存这些数据的对象实例中。这项工作在导入器的 `Import()` 函数中完成。加载完成后，内容管道会获取数据并将其传递到管道的下一阶段，在那里进行数据处理。\n\
+  \n在本节中，你将继续了解内容管道如何处理纹理，因此需要特别注意：`TextureImporter` 在加载图像时实际上创建了一个 `Texture2DContent`\
+  \ 的实例，这是可行的，因为 `Texture2DContent` 继承自 `TextureContent`，而后者正是导入器所使用的泛型类型。这一点在后续理解中很重要。\n\
+  \n\n\n### 内容处理器\n\n与上文提到的导入器类似，内容处理器同样可以通过内容管道工具（Content Pipeline Tool）中的下拉列表进行选择，如图\
+  \ 2-4 所示。管道工具可用的处理器必须继承自 `ContentProcessor<TInput, TOutput>` 抽象类，并使用 `ContentProcessor`\
+  \ 特性进行标记，该特性用于指定处理器在下拉列表中显示的名称。处理器的设计思路是：接收一个 `TInput` 类型的对象，将其转换为 `TOutput` 类型的对象，然后再传递到管道的下一个阶段。\n\
+  \n我们继续来看图像是如何被处理为纹理的。`TextureProcessor` 的定义如下：\n\n```\n[ContentProcessor(DisplayName=\"\
+  Texture - MonoGame\")]\npublic class TextureProcessor : ContentProcessor\n```\n\n\
+  此处，`TextureProcessor` 类的设计目的是将 `TextureContent` 类型的对象转换为同类型的新对象。由于上文看到的导入器会创建 `Texture2DContent`\
+  \ 对象（它继承自 `TextureContent`），因此 `TextureProcessor` 的输出也是一个 `Texture2DContent` 实例。处理器执行的操作之一就是生成\
+  \ mipmap（如果需要的话）。\n\n内容处理器可以拥有参数，这些参数会显示在内容管道工具属性面板的“处理器参数”（Processor Parameters）区域。这些参数从内容处理器类中读取。内容处理器类中任何具有公共\
+  \ getter 和 setter 的类属性，都会被内容管道工具显示出来，用户可以修改它们的值。图 2-4 恰好展示了 `TextureProcessor` 提供的处理器参数：\n\
+  \n*   `ColorKeyColor`\n*   `ColorKeyEnabled`\n*   `GenerateMipmaps`\n*   `PremultiplyAlpha`\n\
+  *   `MakeSquare`\n*   `ResizeToPowerOfTwo`\n*   `TextureFormat`\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig4_HTML.png](img/508651_1_En_2_Fig4_HTML.png)\n\
+  \n图 2-4\n\n内容管道工具中可用的处理器列表及可用的处理器参数\n\n如果你希望更改处理器参数的默认值（默认值基于参数的类型），可以使用 `DefaultValueAttribute`\
+  \ 对这些参数进行标记。\n\n让我们看看 `TextureProcessor` 是如何定义所有这些参数的：\n\n```\n[DefaultValueAttribute(typeof(Color),\
+  \ \"255,0,255,255\")]\npublic virtual Color ColorKeyColor { get; set; }\n[DefaultValueAttribute(true)]\n\
+  public virtual bool ColorKeyEnabled { get; set; }\npublic virtual bool GenerateMipmaps\
+  \ { get; set; }\n[DefaultValueAttribute(true)]\npublic virtual bool PremultiplyAlpha\
+  \ { get; set; }\npublic virtual bool ResizeToPowerOfTwo { get; set; }\npublic virtual\
+  \ bool MakeSquare { get; set; }\npublic virtual TextureProcessorOutputFormat TextureFormat\
+  \ { get; set; }\n```\n\n现在，你已经导入并处理好了纹理，接下来需要将它们保存回磁盘。\n\n### 内容写入器\n\n将处理后的资源以\
+  \ `.xnb` 格式保存回磁盘是内容写入器的职责。当内容管道工具需要保存某种特定类型的已处理数据时，它会在运行时发现内容写入器。因此，要保存类型为 T 的数据，代码库中必须有一个继承自\
+  \ `ContentTypeWriter<T>` 并使用 `ContentTypeWriter` 特性标记的类。否则，将找不到任何写入器类，管道工具也就无法成功生成\
+  \ `.xnb` 文件。\n\n我们来看看管道是如何将 `Texture2DContent` 类的实例保存为 `.xnb` 文件的。在框架内部，定义了一个满足有效内容写入器条件的类：\n\
+  \n```\n[ContentTypeWriter]\nclass Texture2DWriter : BuiltInContentWriter\n```\n\n\
+  注意，`BuiltInContentWriter<T>` 继承自 `ContentTypeWriter<T>`，因此这是可行的。`BuiltInContentWriter`\
+  \ 类是内部类，仅用于框架内置的内容类型。\n\n管道工具会调用指定内容写入器的 `Write()` 方法，并传入两个参数：一个输出对象（其接口允许使用者将多种不同类型的值以二进制数据形式写入磁盘），以及需要保存的内容对象。\n\
+  \n内容写入器的次要职责是：指明需要哪个内容读取器来将 `.xnb` 文件重新加载回内存。内容对象序列化完成后，管道会调用输出对象的 `Flush()` 方法。这会导致在\
+  \ `.xnb` 文件的起始位置附近写入一个头部，而头部中的元素之一就是内容读取器的完整类名——该读取器将被实例化以从磁盘加载数据。这个类名通过调用内容读取器的\
+  \ `GetRuntimeReader()` 函数获得。在 `Texture2DWriter` 中你不会看到这个函数，因为它在其基类 `BuiltInContentWriter`\
+  \ 中被重写了，基类将内容读取器的类名设置为与内容写入器相同的名称（此处为 `Texture2DWriter`），只是将“Writer”替换为“Reader”。按照此逻辑，加载\
+  \ `Texture2DContent` 对象将需要 `Texture2DReader` 的实例，我们接下来就会讨论它。\n\n### 内容读取器\n\n内容读取器是一个必须继承自\
+  \ `ContentTypeReader<T>` 的类。与内容管道工具使用的其他三个类不同，这个类不需要用特性进行标记。这是因为 MonoGame 框架不会自动发现这个类。相反，当从磁盘加载\
+  \ `.xnb` 文件时，文件头部之一包含了加载该文件所需的完整类名。一旦从文件头部读取出类名，MonoGame 就会创建该类的实例，并调用其 `Read()`\
+  \ 函数，该函数会加载与内容写入器写入磁盘相同的二进制数据。这一切都发生在调用内容管理器的 `Load<T>()` 函数将资源加载到游戏中的时候。\n\n以下是框架中\
+  \ `Texture2DReader` 的定义：\n\n```\ninternal class Texture2DReader : ContentTypeReader\n\
+  ```\n\n至此，你终于走完了一个完整的循环。`Texture2DReader` 继承自类型为 `Texture2D` 的 `ContentTypeReader`，而这正是你在游戏引擎中调用\
+  \ `LoadTexture` 时所需要的：\n\n```\nprotected Texture2D LoadTexture(string textureName)\n\
+  {\nreturn _contentManager.Load(textureName);\n}\n```\n\n总结一下，一张图像被处理为纹理需要经过以下步骤：\n\
+  \n*   `TextureImporter` 加载一个 `.png` 文件（或其他支持的文件格式），并创建一个 `Texture2DContent` 对象。\n\
+  *   `TextureProcessor` 对 `Texture2DContent` 对象进行处理和丰富。\n*   然后，`Texture2DWriter`\
+  \ 将丰富后的 `Texture2DContent` 对象保存为 `.xnb` 文件，并将 `.xnb` 文件的某个头部设置为 `Texture2DReader`\
+  \ 类的完整类名，以便从磁盘读取。\n*   最后，MonoGame 读取 `.xnb` 文件，确定需要一个 `Texture2DReader` 实例，并使用它将该文件读取为游戏可用的\
+  \ `Texture2D` 对象。\n\n我们在这里介绍了不少内部细节，但如果你希望开发自己的导入器、处理器、写入器和读取器，这些知识将非常重要。扩展内容管道工具以处理自定义数据类型并不罕见，你现在就可以做到。\n\
+  \n\n## 扩展内容管道工具\n\n你可以对游戏做的一项改进是：将关卡文本文件从解决方案中提取出来（目前 `Levels\\LevelData\\level1.txt`\
+  \ 被设置为嵌入资源），改为将其作为游戏资源处理。这样关卡设计师就可以为游戏做贡献，而无需在每次修改时都打开代码并重新编译。他们只需在自己喜欢的文本编辑器中打开文本文件，编辑关卡，然后运行内容管道工具即可。\n\
+  \n但由于内容管道不知道如何将关卡文本文件转换为游戏可用的 `Level` 对象，你需要告诉它如何使用 `LevelReader` 来创建 `Level` 对象的实例。\n\
+  \n快速回顾一下游戏中关卡是如何加载的：`LevelReader` 读取文本文件，该文件是由逗号分隔的数字组成的网格，其中 `0` 表示空格，`1` 表示存在一个射击炮塔。每行末尾的最后一个元素表示一个事件。下划线表示无事件，而字母\
+  \ `g` 后跟一个数字则告诉游戏生成相应数量的直升机。这个机制非常简单，将在第 [4]（#508651_1_En_4_Chapter.xhtml）章中加以改进。现在，你将专注于让关卡文本文件成为由管道管理的资源。\n\
+  \n如前所述，要创建你自己的管道扩展，你需要创建一个关卡导入器、一个关卡处理器、一个关卡写入器和一个关卡读取器。一旦它们编译成库 DLL，你就告诉内容管道工具引用该\
+  \ DLL，它就能扫描该 DLL 并为你提供新的导入器和处理器。\n\n### 创建管道扩展\n\nMonoGame 提供了一个用于创建管道扩展的模板。在 Visual\
+  \ Studio 中，新建一个项目，选择 MonoGame 管道扩展模板，如图 2-5 所示。将项目命名为 `PipelineExtensions`。\n\n\
+  ![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig5_HTML.png](img/508651_1_En_2_Fig5_HTML.png)\n\
+  \n图 2-5  \nMonoGame 管道扩展模板\n\n这将在你的解决方案中创建一个 .Net 2.0 C# 库项目，其中包含两个初始文件：`Importer1.cs`\
+  \ 和 `Processor1.cs`。编译项目之前，在解决方案中将其设置为以 Release 模式编译，如图 2-6 所示。要配置解决方案属性，请右键单击解决方案并选择“属性”。\n\
+  \n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig6_HTML.png](img/508651_1_En_2_Fig6_HTML.png)\n\
+  \n图 2-6  \n将你的管道扩展项目设置为以 Release 模式生成\n\n编译解决方案，然后打开内容管道工具应用程序。在资产树视图中单击顶层的 Content\
+  \ 项以查看其属性。其中一项位于最底部，即导入到工具中的引用列表。它应该如图 2-7 所示。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig7_HTML.png](img/508651_1_En_2_Fig7_HTML.png)\n\
+  \n图 2-7  \nContent 根项的属性\n\n单击 References 属性，将弹出一个窗口，如图 2-8 所示。单击 Add 按钮，导航到你的管道扩展项目\
+  \ DLL 的生成位置。它应该在 `PipelineExtensions\\bin\\Release\\netstandard2.0\\` 文件夹中。选择 `PipelineeExtensions.DLL`\
+  \ 文件，单击 OK 关闭弹出窗口。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig8_HTML.png](img/508651_1_En_2_Fig8_HTML.png)\n\
+  \n图 2-8  \n向内容管道工具添加引用\n\n现在，在为资产选择处理器和导入器时，你应该能在下拉选项中看到 Importer1 和 Processor1。示例见图\
+  \ 2-9。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig9_HTML.png](img/508651_1_En_2_Fig9_HTML.png)\n\
+  \n图 2-9  \nImporter1 现在是一个可选项\n\n请注意，从此刻起，当你对 `PipelineExtensions` 项目进行更改时，需要关闭内容管道工具应用程序，因为它正在使用该\
+  \ DLL 文件，Visual Studio 将无法覆盖它。现在关闭它，因为你即将进行更改。\n\n#### 为扩展添加逻辑\n\n让我们创建四个管道构建块。首先，删除\
+  \ `Importer1.cs` 和 `Processor1.cs`。这两个文件不再需要。然后，创建以下四个类：\n\n*   `LevelImporter`\n\
+  *   `LevelProcessor`\n*   `LevelWriter`\n*   `LevelReader`\n\n你的关卡导入器将读取关卡文本文件并将其转换为单个字符串。然后你的关卡处理器接收该字符串并输出一个\
+  \ `Level` 对象，该对象将由关卡写入器保存为 `.xnb` 文件。最后，关卡读取器负责读取 `.xnb` 关卡文件，并为你的游戏提供一个可用的 `Level`\
+  \ 对象。\n\n这将改变游戏代码访问和交互关卡资源的方式。虽然本章不会涉及这部分代码，但请参阅本书的源代码，了解游戏代码如何修改以适应新的管道扩展的完整细节。本章只介绍扩展的代码。可以说，将关卡文本文件作为字符串读入并转换为关卡事件列表的职责已经移到了管道扩展项目的\
+  \ `Level.cs` 文件中。\n\n\n##### 加载与保存资产\n\n说到这里，我们来看看你的 `LevelImporter` 类：\n\n```\n\
+  [ContentImporter(\".txt\", DisplayName = \"LevelImporter\",\nDefaultProcessor =\
+  \ \"LevelProcessor\")]\npublic class LevelImporter : ContentImporter<string>\n{\n\
+  \    public override string Import(string filename, ContentImporterContext context)\n\
+  \    {\n        return File.ReadAllText(filename);\n    }\n}\n```\n\n该类继承自 `ContentImporter<string>`，意味着它将加载资产文件并输出一个字符串。它还标记有\
+  \ `ContentImporter` 特性，该特性指定关卡资产文件将是 `.txt` 文件，内容管道工具应用程序将在下拉选项中使用名称 `LevelImporter`，并且管道会将输出字符串传递给\
+  \ `LevelProcessor` 类。\n\n然后你重写 `Import()` 函数，并使用基础的 `IO.File.ReadAllText()` 函数将整个\
+  \ `.txt` 文件（由内容管道在调用扩展时提供的 `filename` 参数所引用）作为字符串读取。\n\n虽然这里没有使用 `context` 参数，但它对调试很有用。它的属性可用于检查当前处理器的中间目录和输出目录，而\
+  \ `Logger` 属性则提供了一个记录器，你可以在运行内容管道工具时使用它输出消息。\n\n接下来，你的 `LevelProcessor` 将如下所示：\n\
+  \n```\n[ContentProcessor(DisplayName = \"LevelProcessor\")]\npublic class LevelProcessor\
+  \ : ContentProcessor<string, Level>\n{\n    public override Level Process(string\
+  \ input, ContentProcessorContext context)\n    {\n        return new Level(input);\n\
+  \    }\n}\n```\n\n`LevelProcessor` 继承自 `ContentProcessor<string, Level>`，这意味着其重写的\
+  \ `Process()` 函数接受一个字符串作为输入，并输出一个 `Level` 对象。它还标记有 `ContentProcessor` 特性，其 `DisplayName`\
+  \ 为 `LevelProcessor`。请注意，在本书的源代码中，**PipelineExtensions** 项目中有一个 `Level` 类，这里代码所指的正是这个类，而不是游戏项目的\
+  \ `Level` 类。将字符串转换为 `Level` 的过程在 `MonoGame Mastery` 一书中有详细描述，其代码已迁移到扩展的 `Level`\
+  \ 类中。\n\n现在来看看你的 `LevelWriter`，以便创建 `.xnb` 文件，该文件将简单地把关卡输出为一个字符串，即从原始资产文件读取的相同字符串。本可以更精确地输出关卡网格的尺寸，然后输出每行的每个值，但考虑到你将在第[4]章(#508651_1_En_4_Chapter.xhtml)中修改关卡资产，此时保存字符串本身更灵活。\n\
+  \n```\n[ContentTypeWriter]\npublic class LevelWriter : ContentTypeWriter<Level>\n\
+  {\n    public override string GetRuntimeReader(TargetPlatform targetPlatform)\n\
+  \    {\n        return \"PipelineExtensions.LevelReader, PipelineExtensions\";\n\
+  \    }\n    protected override void Write(ContentWriter output, Level value)\n \
+  \   {\n        output.Write(value.LevelStringEncoding);\n    }\n}\n```\n\n当需要将处理后的输出保存到\
+  \ `.xnb` 文件时，内容管道会发现 `LevelWriter`，因为它标记有 `ContentTypeWriter` 特性。此时框架为你完成了大量工作，比如创建\
+  \ `.xnb` 文件并写入其头信息。你在这里需要提供的只是一个重写的 `GetRuntimeReader()` 函数，该函数返回用于读回 `.xnb` 文件的\
+  \ `LevelReader` 类的完整类名，以及一个重写的 `Write()` 方法，用以将 `Level` 值作为二进制文件写入磁盘。\n\n最后，这里是你的\
+  \ `LevelReader` 类：\n\n```\npublic class LevelReader : ContentTypeReader<Level>\n\
+  {\n    protected override Level Read(ContentReader input, Level existingInstance)\n\
+  \    {\n        return new Level(input.ReadString());\n    }\n}\n```\n\n`LevelReader`\
+  \ 继承自 `ContentTypeReader<Level>`，这表明其 `Read()` 函数将返回 `Level` 类的一个实例。`Read()` 接受两个参数：一个\
+  \ `ContentReader` 对象（它知道如何读取不同的二进制值并将其转换为基本类型），以及一个你要创建的对象的 `existingInstance`（这可能会让人困惑）。在调用\
+  \ `Read()` 函数之前，管道会创建一个所需对象的默认实例，并将其作为 `existingInstance` 传入。这里，你忽略了该参数，并自行创建了一个新的关卡实例。\n\
+  \n现在各个部分都已就位，你可以将关卡文件移出代码库，并像处理其他资产一样对待它们。在本书的源代码中，`level1.txt` 文件被移到了 `assets\\\
+  levels\\level1.txt`，与音效、音乐和纹理资产放在一起。然后它被添加到内容管道工具的 `Levels` 文件夹中，如图 2-10 所示。\n\n\
+  ![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig10_HTML.png](img/508651_1_En_2_Fig10_HTML.png)\n\
+  \n**图 2-10**  \n`level1.txt` 现在是一个资产\n\n\n## 将动画添加到内容管道\n\n动画是另一项可以移出代码并交给内容管道工具管理的功能。游戏已经将动画精灵表单作为资产进行管理，但动画的具体细节（如每个动画帧的位置、尺寸和持续时间）仍写在代码中。在原版游戏中，`PlayerSprite`\
+  \ 的动画是通过以下代码定义的：\n\n```\nAnimation _turnRightAnimation = new Animation(false);\n\
+  _turnLeftAnimation.AddFrame(\nnew Rectangle(348, 0, AnimationCellWidth, AnimationCellHeight),\n\
+  AnimationSpeed);\n_turnLeftAnimation.AddFrame(\nnew Rectangle(232, 0, AnimationCellWidth,\
+  \ AnimationCellHeight),\nAnimationSpeed);\n_turnLeftAnimation.AddFrame(\nnew Rectangle(116,\
+  \ 0, AnimationCellWidth, AnimationCellHeight),\nAnimationSpeed);\n_turnLeftAnimation.AddFrame(\n\
+  new Rectangle(0, 0, AnimationCellWidth, AnimationCellHeight),\nAnimationSpeed);\n\
+  ```\n\n每个动画只需定义四个帧，但对于更复杂的动画（包含更多帧），在代码中逐一指定会很快变得繁琐。更好的做法是将所有这些信息移到一个 XML 文件中，并将其作为资产与对应的精灵表单资产放在一起。虽然你也可以将信息存储为\
+  \ JSON 或 YAML 等其他格式，但内容管道工具自带了内置的 XML 导入器，可以直接使用，从而避免再构建额外的扩展。\n\n不过，在构建 XML 资产之前，你需要先在代码中定义用于存储动画数据的数据结构，然后基于它创建\
+  \ XML 文件。这个数据结构必须被内容管道工具引用，以便工具能够访问它。当工具解析 XML 文件时，会自动实例化该数据结构并填充其公共属性。这意味着该数据结构必须位于一个库中，且该库的\
+  \ DLL 需要被内容管道工具引用，就像你之前做的那样。\n\n你可以直接在 `PipelineExtensions` 项目中添加一个新类，因为它已经被引用了，但这样就会错过改进游戏引擎的机会。动画本来就是引擎的一部分，定义动画帧的位置、尺寸和持续时间理应属于引擎的职责。因此，引擎也需要引用你的数据结构。优雅处理这种情况的唯一方法是在解决方案中新建一个\
+  \ MonoGame `PipelineExtension` 项目，专门供引擎使用，而不是供游戏使用。像上一节那样创建项目，并将其命名为 `Engine2DPipelineExtensions`。将来，当引擎准备从游戏中分离出来成为独立库时，它会自带自己的一套管道扩展，其中就包括从\
+  \ XML 文件读取动画数据的能力。\n\n在新项目中，创建一个名为 `AnimationData.cs` 的类：\n\n```\npublic class AnimationData\n\
+  {\npublic int AnimationSpeed;\npublic bool IsLooping;\npublic List Frames;\n}\n\
+  public class AnimationFrameData\n{\npublic int X;\npublic int Y;\npublic int CellWidth;\n\
+  public int CellHeight;\n}\n```\n\n上面的数据结构模仿了代码中的内容。首先，创建一个动画，并用一个标志指示它是否为循环动画。另外，你将动画速度放在动画层级而非每一帧中，因为动画的所有帧通常使用相同的速度。然后，你有一个动画帧数据的列表，包含帧在精灵表单上的位置及其尺寸。\n\
+  \n当读取 XML 资产时，会创建一个 `AnimationData` 对象，其中包含执行动画所需的所有帧。但这个 XML 长什么样？又该如何创建它？一个快速技巧是：编写一段代码，创建一个\
+  \ `AnimationData` 对象并将其保存为 XML，然后用生成的 XML 文件作为模板来构建资产。\n\n### 创建 XML 模板\n\n`Program.cs`\
+  \ 是启动游戏的代码入口，我们暂时在那里生成 XML 模板。首先，将 `MonoGame.Framework.Content.Pipeline` 安装到 Game\
+  \ 项目中，它将用于将 `AnimationData` 对象序列化为 XML 文件。然后，打开 `Program.cs`，在 `Main()` 方法的开头添加以下代码。请记住，这全是临时性的。一旦你获得了\
+  \ XML 模板，就需要撤销所有这些代码。\n\n```\n// using Microsoft.Xna.Framework.Content.Pipeline.Serialization.Intermediate;\n\
+  // using System.Xml;\nAnimationData data = new AnimationData();\nAnimationFrameData\
+  \ frame1 = new AnimationFrameData();\nAnimationFrameData frame2 = new AnimationFrameData();\n\
+  frame1.X = 1;\nframe1.Y = 1;\nframe1.CellHeight = 1;\nframe1.CellWidth = 1;\nframe2.X\
+  \ = 2;\nframe2.Y = 2;\nframe2.CellHeight = 2;\nframe2.CellWidth = 2;\ndata.AnimationSpeed\
+  \ = 1;\ndata.IsLooping = true;\ndata.Frames = new System.Collections.Generic.List\
+  \ {\nframe1, frame2 };\nXmlWriterSettings settings = new XmlWriterSettings();\n\
+  settings.Indent = true;\nusing (XmlWriter writer = XmlWriter.Create(\"animation.xml\"\
+  , settings))\n{\nIntermediateSerializer.Serialize(writer, data, null);\n}\n```\n\
+  \n这段代码开头有两行注释，指明了需要导入的命名空间（如果你不依赖 Visual Studio 自动发现的话）。\n\n这里先创建一个包含虚拟数据的简单 `AnimationData`\
+  \ 对象，然后使用 `XmlWriter` 和内容管道的序列化器，将该数据转换为 XML 文件。当你运行游戏时，它会在加载游戏之前为你生成模板 XML 文件。你现在需要做的就是找到那个\
+  \ XML 文件，并删除刚刚写的所有代码。该文件位于 `Game\\bin\\Debug\\net5.0`（或类似路径，具体取决于你使用的 .Net 版本），内容如下：\n\
+  \n```\n\ntrue\n\n```\n\nXML 文件以 `XnaContent` 标签开头，指明包含要写入数据的类的程序集。接着是 `Asset` 标签，用于将下面的数据映射到接收它的具体类。此后的每个标签对应类中的一个公共变量，而像\
+  \ `Frames` 这样的列表则包含一系列 `Item` 标签，用于填充列表中的每一帧。有了这些信息，你就可以将 `PlayerSprite` 的动画数据迁移到一个资产中。\n\
+  \n### 创建 TurnLeft 动画资源\n\n在 `assets\\animations\\Player` 文件夹中新建一个名为 `turn_left.xml`\
+  \ 的文件：\n\n```\nfalse\n```\n\n该文件遵循与模板相同的格式，但填充了原始游戏代码中用于创建 `_turnLeftAnimation`\
+  \ 动画所使用的数据。现在将此文件添加到内容管道工具中，将导入器设置为 `Xml Importer – MonoGame`，处理器设置为 `No Processing\
+  \ Required`，然后生成资源，此时应为动画生成对应的 `.xnb` 文件。接下来你只需要将其作为游戏内容加载，并通过 `AnimationData` 对象构建动画即可。\n\
+  \n在 `BaseGameState` 类中添加一个新函数以加载你的 `AnimationData`：\n\n```\nprotected AnimationData\
+  \ LoadAnimation(string animationName)\n{\n    return _contentManager.Load<AnimationData>(animationName);\n\
+  }\n```\n\n在 `GameplayState` 类中添加以下私有常量：\n\n```\nprivate const string PlayerAnimationTurnLeft\
+  \ = \"Sprites/Animations/FighterSpriteTurnLeft\";\n```\n\n然后通过调用来加载动画，并通过一个新的构造函数参数将其传递给\
+  \ `PlayerSprite` 对象：\n\n```\nvar turnLeftAnimation = _contentManager.Load<AnimationData>(animationName);\n\
+  ```\n\n```\npublic PlayerSprite(Texture2D texture, AnimationData turnLeftAnimation)\n\
+  \    : base(texture)\n{\n    // …… 已编辑的代码\n    _turnLeftAnimation = new Animation(turnLeftAnimation);\n\
+  }\n```\n\n接着你需要创建一个新的 `Animation` 构造函数，该构造函数可接收一个 `AnimationData` 对象：\n\n```\npublic\
+  \ Animation(AnimationData data)\n{\n    _isLoop = data.IsLooping;\n    foreach (var\
+  \ frame in data.Frames)\n    {\n        AddFrame(new Rectangle(frame.X, frame.Y,\
+  \ frame.CellWidth, frame.CellHeight), data.AnimationSpeed);\n    }\n}\n```\n\n最后，在对\
+  \ `turnRightAnimation` 执行相同操作之后，运行游戏应当得到与原始游戏完全一致的行为。尽管你并未改进游戏本身，但你为自己的游戏资源构建方式增加了灵活性，并将动画细节与代码解耦。\n\
+  \n## 游戏文本国际化\n\n本章中你将处理的最后一件事是如何使用内容管道工具自动生成 `SpriteFonts`，以便能够绘制任何语言的文本。你所改进的游戏原本没有任何国际化支持，屏幕上显示的文本只有英文。你将通过以下两个步骤来改进它：\n\
+  \n* 为游戏将要支持的每种语言使用字符串资源，并让 .Net Framework 适当地本地化你的游戏。\n* 使用 `Localized Font Processor`\
+  \ 生成 Unicode 的 `SpriteFonts`。\n\n原始游戏的内容管道工具在构建资源时只会为所有英文字符生成 `SpriteFonts`。对于英文中的每个字符，内容管道会生成一个用于在屏幕上绘制该字符的纹理。但为什么不针对所有现有的\
+  \ Unicode 字符都创建纹理呢？因为这会耗费非常长的时间。因此，你需要一种不同的策略：仅针对游戏中实际使用的字符构建 Unicode 纹理。这可以通过为你的字体使用\
+  \ `Localized Font Processor` 来实现，如图 2-11 所示。该处理器的作用是查找 `SpriteFont` XML 文件中的 `ResourceFiles`\
+  \ 标签，该标签列出了项目中所有的 .Net 资源文件。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig11_HTML.png](img/508651_1_En_2_Fig11_HTML.png)\n\
+  \n图 2-11\n\n选择 Localized Font Processor\n\n对于每个资源文件，它会查看文件中的所有字符串，并仅为这些字符串中的字符创建纹理。\n\
+  \n那么，让我们从创建资源文件并引入 .Net 本地化系统开始。如图 2-12 所示，在游戏项目的 `Content` 文件夹上右键单击，添加一个名为 `Strings.resx1`\
+  \ 的新资源项。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig12_HTML.png](img/508651_1_En_2_Fig12_HTML.png)\n\
+  \n图 2-12\n\n添加你的第一个资源\n\n添加资源后，双击它并编辑该资源文件，使其内容如图 2-13 所示。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig13_HTML.png](img/508651_1_En_2_Fig13_HTML.png)\n\
+  \n图 2-13\n\n英文文本\n\n你可以看到这里包含了游戏目前为止所需的所有文本。现在修改代码，使用该资源文件，而不是代码中硬编码的字符串。将资源文件中的文本实例替换为对应的资源。例如，将\
+  \ `GameplayState.cs` 中的这行：\n\n```\n_levelStartEndText.Text = \"Good Luck, Player\
+  \ 1!\";\n```\n\n改为：\n\n```\n_levelStartEndText.Text = Strings.GoodLuckPlayer1;\n\
+  ```\n\n然后，编辑 `Program.cs`，在 `Main()` 方法的开头添加以下代码：\n\n```\nStrings.Culture = CultureInfo.CurrentCulture;\n\
+  ```\n\n这将把应用程序的区域性设置为运行该游戏的机器的当前区域性。\n\n现在你需要添加一些文本翻译。在 `Content` 文件夹中创建两个新的资源文件：\n\
+  \n* `Strings.fr.resx`\n* `Strings.ja.resx`\n\n通过使用这种命名格式，.Net Framework 会根据为游戏设置的区域性自动选择正确的\
+  \ `Strings` 资源文件。法语和日语区域性分别由代码 `fr` 和 `ja` 表示，因此如果你将游戏设置为这些区域性，.Net 将使用这些代码找到正确的资源文件。如果某个代码对应的资源文件未找到，.Net\
+  \ 会默认使用 `Strings.resx` 文件（即英文文本）。\n\n法语和日语资源文件的内容分别参见图 2-14 和图 2-15。请注意，我不会说日语，因此我使用了谷歌翻译来获取日语字符串。\n\
+  \n```markdown\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig15_HTML.png](img/508651_1_En_2_Fig15_HTML.png)\n\
+  \n图 2-15\n\n日文文本\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig14_HTML.png](img/508651_1_En_2_Fig14_HTML.png)\n\
+  \n图 2-14\n\n法文文本\n\n现在回到 `Program.cs`，你可以通过将游戏区域强制设置为这些语言来让游戏使用法语或日语。例如，将设置当前区域的那行代码替换为以下代码：\n\
+  \n```\nStrings.Culture = CultureInfo.GetCultureInfo(JAPANESE);\n```\n\n生成并运行游戏，你会发现多了一个问题：日文字符变成了空框，如图\
+  \ 2-16 所示。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig16_HTML.png](img/508651_1_En_2_Fig16_HTML.png)\n\
+  \n图 2-16\n\n空白字体\n\n这是因为你使用的是 Arial 字体，而我的 Windows 机器上安装的 Arial 字体不包含日文字符。当内容管道工具构建字体纹理时，它会在构建机上将找到的字体光栅化为纹理。但如果该字体没有所需的字符，纹理中就会渲染出一个空框。\n\
+  \n最简单的解决方法是在 `SpriteFont` 文件中将字体从 Arial 改成 MS Gothic，后者包含日文字符。不过遗憾的是，它的英文字符不太美观。更好的方法是从网上下载一款更合适的字体。Noto\
+  \ Serif JP 字体可以在此处免费获取：[`https://fonts.google.com/specimen/Noto+Serif+JP`](https://fonts.google.com/specimen/Noto%252BSerif%252BJP)。下载并安装后，将\
+  \ `Game\\Content\\Fonts` 下所有 `SpriteFonts` 中的 Arial 字体更改为这个新字体：\n\n```\nNoto Serif\
+  \ JP\n```\n\n重新生成项目，你应该就能看到日文文本了，如图 2-17 所示。\n\n![../images/508651_1_En_2_Chapter/508651_1_En_2_Fig17_HTML.png](img/508651_1_En_2_Fig17_HTML.png)\n\
+  \n图 2-17\n\n屏幕上正确渲染的日文文本\n\n## 小结\n\n在本章中，你深入了解了内容管道工具以及它的四个构建块（`内容导入器`、`内容处理器`、`内容编写器`\
+  \ 和 `内容读取器`）如何协同工作，将资源文件转换为可复用的游戏资产。然后你扩展了内容管道工具，使其能够将关卡文件和动画细节作为正确的游戏资产进行处理。最后，你使用\
+  \ `本地化字体处理器` 和资源字符串将游戏设置为可翻译成多种不同语言。\n\n# 3. 摄像机与图层\n\n在将游戏对象组织进游戏世界方面，你可以对游戏进行一些改进。目前游戏直接使用屏幕坐标将对象放置到屏幕上，然后简单地在原地渲染对象，除了某些精灵对象过大时应用简单的缩放效果外，无需进一步的变换。虽然这对于简单游戏来说足够合理，但随着游戏的演进，将对象带入屏幕会变得复杂。例如，直升机和炮塔必须在屏幕外生成，然后移动到指定位置，以模拟玩家不断向上移动关卡的错觉。此外，如果你增加了更改游戏渲染分辨率的能力，在屏幕外生成对象会变得更加困难：当屏幕分辨率为\
+  \ 1280×720 时，x=1500 的轴线可能在屏幕外，但若分辨率为 1920×1080，则可能位于屏幕内。\n\n在改进游戏的过程中，你也会彻底把它弄坏。\n\
+  \n在本章中，你将：\n\n*   了解摄像机的工作原理及其带来的可能性。\n*   向游戏中添加摄像机。\n*   创建一个新的游戏状态，让玩家和摄像机持续向上移动。\n\
+  \n## 摄像机\n\n为游戏添加摄像机作为从不同角度和位置观察游戏世界的方式，是最具冲击力的改动之一。想象你是一位电影导演，正在室外拍摄一条繁忙的街道，人们来来往往，而摄像机沿着街道中间缓缓推进，营造出有趣的视觉冲击。在电子游戏中，摄像机的工作原理与此相同。游戏对象被放置在世界中，摄像机的任务是在游戏世界中移动，并将其“看到”的内容捕捉到屏幕上。炮塔不再是通过人为向下移动来制造移动的假象，而是固定在世界中的某个位置，摄像机随玩家一起移动。\n\
+  \n当然，你的摄像机是一种抽象概念。它们并不会真正“看到”世界。相反，它们抽象了一系列变换，这些变换会在所有游戏对象渲染到屏幕时应用。这些变换会获取游戏对象在世界中的坐标和尺寸，并将它们转换为最终绘制对象所用的屏幕坐标。图\
+  \ 3-1 展示了同一游戏世界被两个不同位置的摄像机“看到”的效果，以及这如何影响世界中的对象在屏幕上的位置。如你所见，在游戏世界中移动摄像机会导致世界的不同部分被绘制到屏幕上。使用摄像机\
+  \ A 时，只绘制了房子的左下部分，而树木被完全忽略；而使用位于后方并向右移动了一点的摄像机 B，则可以将整个场景绘制到屏幕上。这一切都无需移动任何游戏对象。\n\
+  \n![../images/508651_1_En_3_Chapter/508651_1_En_3_Fig1_HTML.png](img/508651_1_En_3_Fig1_HTML.png)\n\
+  \n图 3-1\n\n不同的摄像机位置展示不同的世界\n\n在游戏中使用摄像机将带来一些新的可能性，并简化事情。你将在后续章节中做的一件事是构建一个关卡编辑器，让你可以将炮塔放置在远离屏幕的地方，并使用摄像机来模拟游戏过程。如果没有摄像机，在关卡设计器中放置炮塔就必须转换为当玩家到达合适位置时生成炮塔，这样更复杂且容易出错。\n\
+  ```\n\n\n### 相机的工作原理\n\n游戏开发中有两种类型的相机：透视相机和正交相机。我们都熟悉透视相机的工作原理：物体离相机或眼睛越远，看起来就越小。这对于\
+  \ 3D 游戏非常有用，因为场景会被真实地渲染出来。然而，透视相机对于 2D 游戏就不那么有用了，因为除了偶尔的缩放之外，实际上并不需要透视效果——而且缩放也并不常见。相反，你应该使用正交相机，它的工作方式与透视相机完全相同，只是它不关心物体离相机的距离。无论物体就在相机正前方还是在一千英里之外，它们都会以相同的尺寸被绘制在屏幕上。\n\
+  \n如图 3-2 所示，物体在游戏中使用世界坐标放置，并且可能具有不同的坐标系，其原点和坐标轴方向与 MonoGame 2D 渲染目标不同。相机的工作是接收世界坐标并将其转换为屏幕坐标，它通过不同的变换来实现这一点，即平移、旋转和缩放。\n\
+  \n![../images/508651_1_En_3_Chapter/508651_1_En_3_Fig2_HTML.png](img/508651_1_En_3_Fig2_HTML.png)\n\
+  \n图 3-2\n\n将世界坐标转换为屏幕坐标\n\n不过，在你的游戏中，你会保持简单，使用与 MonoGame 相同的 X 轴和 Y 轴，因此不需要任何变换。另外，由于你没有使用任何透视效果，你也不需要创建所谓的投影（即离相机更近的物体投影到屏幕上时，看起来比远处的物体更大）。然而，你的相机将直接位于视口的正中央，也就是游戏屏幕的正中心。你的相机还能够旋转和缩放，因此在将世界物体转换为屏幕物体时，你需要考虑到这一点。\n\
+  \n首先，你需要处理这样一个事实：你拥有两个不同原点的坐标系：世界原点和相机原点。为了营造相机放大、缩小或旋转的错觉，你需要基于相机的原点（而不是世界原点）来变换物体。\n\
+  \n在 MonoGame 中，如果你想围绕一个物体的中心点旋转它，你必须先将该物体的中心点（即物体的原点）移动到世界原点，执行旋转，再将该物体移回它原本的位置。否则，物体会围绕世界原点而不是自身原点旋转，很可能会飞出屏幕。\n\
+  \n类似地，为了营造相机在旋转的错觉，你需要将相机的原点连同世界中的所有物体一起移动到世界原点，然后旋转世界中的所有物体，最后将所有物体移回原位。要营造相机在放大和缩小的错觉，你也可以采用类似的操作：相机的原点必须与世界原点重合，然后缩放物体，再将所有物体移回原位。幸运的是，你可以同时进行旋转和缩放。\n\
+  \n处理好相机的旋转和缩放之后，你只需要根据物体相对于相机原点的位置，将它们放置在屏幕上即可。要做到这一点，你只需将世界原点移动到相机原点，在此过程中平移所有世界物体。\n\
+  \n因此，对于每个游戏物体，你需要执行以下步骤：\n\n1.  通过从相机原点到世界原点的平移，从相机空间移动到世界空间。\n2.  缩放并旋转物体。\n3.\
+  \  通过平移与第 1 步中的向量相反的向量，将物体移回它原本在世界中的位置。\n4.  通过一个由相机位置表示的向量进行平移，将物体移动到相机的坐标系中。\n\
+  \n图 3-3 展示了这一过程。\n\n![../images/508651_1_En_3_Chapter/508651_1_En_3_Fig3_HTML.png](img/508651_1_En_3_Fig3_HTML.png)\n\
+  \n图 3-3\n\n使用相机生成图像所需的所有步骤\n\n### 为你的游戏添加相机\n\n有了正确的线性代数知识，再加上互联网上关于这个主题的各种教程，实现一个相机系统并不太难。不过，MonoGame\
+  \ 已经有现成的库，其中包含了很好的相机实现。在本节中，你将了解 [`MonoGame.Extended`](https://www.monogameextended.net/)\
+  \ NuGet 库，并使用它提供的正交相机类。\n\n首先，打开解决方案的 NuGet 包管理器（位于“工具 ➤ NuGet 包管理器 ➤ 管理解决方案的 NuGet\
+  \ 包”），搜索 `MonoGame.Extended`，然后选择该包，如图 3-4 所示。\n\n![../images/508651_1_En_3_Chapter/508651_1_En_3_Fig4_HTML.jpg](img/508651_1_En_3_Fig4_HTML.jpg)\n\
+  \n图 3-4\n\nMonoGame.Extended NuGet 包\n\n将该库安装到解决方案中的 Game 项目中。\n\n接下来，我们为游戏创建一个新的\
+  \ `GameState`。你正在改进的这个游戏使用一个自定义引擎，该引擎会加载 `GameState` 类的实例来运行游戏。每个游戏状态对象拥有自己的输入处理器和游戏命令。这允许你创建测试用的游戏状态，以便试验引擎并尝试新功能。在这里，你在\
+  \ `Game\\States\\Dev` 文件夹中创建一个新的 `TestCameraState.cs` 文件。\n\n```\npublic class TestCameraState\
+  \ : BaseGameState\n{\n    private const string PlayerAnimationTurnLeft = \"Sprites/Animations/FighterSpriteTurnLeft\"\
+  ;\n    private const string PlayerAnimationTurnRight = \"Sprites/Animations/FighterSpriteTurnRight\"\
+  ;\n    private const string PlayerFighter = \"Sprites/Animations/FighterSpriteSheet\"\
+  ;\n    private PlayerSprite _playerSprite;\n    private OrthographicCamera _camera;\n\
+  \n    public override void LoadContent()\n    {\n        var viewportAdapter = new\
+  \ DefaultViewportAdapter(_graphicsDevice);\n        _camera = new OrthographicCamera(viewportAdapter);\n\
+  \        _playerSprite = new PlayerSprite(LoadTexture(PlayerFighter),\n        \
+  \    LoadAnimation(PlayerAnimationTurnLeft),\n            LoadAnimation(PlayerAnimationTurnRight));\n\
+  \        _playerSprite.Position = new Vector2(0, 0);\n    }\n}\n```\n\n这个 `TestCameraState`\
+  \ 的目标是测试相机，因此你至少需要一个游戏物体显示在屏幕上，而 `PlayerSprite` 对象是一个理想的测试对象。初始化 `PlayerSprite`\
+  \ 需要我们在第 2 章中讨论过的两个动画定义。\n\n该类还包含一个来自 `MonoGame.Extended` 的 `OrthographicCamera`，通过以下两条\
+  \ import 语句导入：\n\n```\nusing MonoGame.Extended;\nusing MonoGame.Extended.ViewportAdapters;\n\
+  ```\n\n相机在 `LoadContent()` 方法中实例化，当需要加载特定游戏状态类所需的资源时，引擎和 MonoGame 会调用该方法。`PlayerSprite`\
+  \ 的创建方式与 `GamePlayState` 类中的相同。相机通过传入一个视口适配器来实例化，但这是可选的。在底层，`MonoGame.Extended`\
+  \ 会在未指定适配器时创建一个默认的视口适配器。\n\n视口适配器是对视口概念的一个简单包装，视口基本上就是你屏幕上看到的内容。它有一个边界矩形、高度和宽度。`DefaultViewportAdapter`\
+  \ 会查看所提供图形设备的视口，以设置其内部的宽度和高度。从这个意义上说，它与游戏自身的视口是一样的。\n\n然后实例化正交相机。在内部，`MonoGame.Extended`\
+  \ 使用以下构造函数：\n\n```\npublic OrthographicCamera(ViewportAdapter viewportAdapter)\n\
+  {\n    _viewportAdapter = viewportAdapter;\n    Rotation = 0;\n    Zoom = 1;\n \
+  \   Origin = new Vector2(viewportAdapter.VirtualWidth / 2f,\n        viewportAdapter.VirtualHeight\
+  \ / 2f);\n    Position = Vector2.Zero;\n}\n```\n\n\n\n您的摄像机创建时的旋转角度为零，缩放值为 `1`。但有趣的是，摄像机的原点位于视口中心。另一方面，摄像机的位置被设置为\
+  \ `(0, 0)`。需要注意的是，这两者是相互独立的，并在将世界坐标转换为屏幕坐标的两个不同步骤中使用。摄像机的原点位于屏幕坐标系中，用于围绕自身旋转和缩放游戏对象，而不是使用默认的\
+  \ MonoGame 原点 `(0, 0)`。摄像机的位置是其游戏世界中的位置，因此它位于世界坐标系中。根据摄像机在世界中的实际位置，它被用来将游戏对象移入或移出视口。\n\
+  \n`Camera` 类提供了一些额外的功能供您使用。它可以移动、重新定位、缩放和旋转。它还允许您指定最小和最大缩放级别，以防止用户超出设定的边界。此外，它还有一个边界矩形和一些实用函数，允许您查询摄像机以判断其边界矩形内是否包含某个\
+  \ `Point`、`Vector` 或 `Rectangle`。这对于后续判断对象是否在屏幕上可见非常有用。最后，它还提供了将屏幕坐标转换为世界坐标以及反向转换的函数。在第\
+  \ 4 章中创建关卡编辑器并需要确定鼠标点击处的世界坐标时，您将使用 `ScreenToWorld()` 函数。\n\n现在您可以重写 `BaseStateClass`\
+  \ 的 `Render()` 方法：\n\n```\npublic override void Render(SpriteBatch spriteBatch)\n\
+  {\n    var transformMatrix = _camera.GetViewMatrix();\n    spriteBatch.Begin(transformMatrix:\
+  \ transformMatrix);\n    _playerSprite.Render(spriteBatch);\n    spriteBatch.End();\n\
+  }\n```\n\n您的 `Render()` 方法仅将玩家精灵渲染到屏幕上。该方法与基类的不同之处在于，您现在向 `spriteBatch.Begin()`\
+  \ 方法提供了一个变换矩阵，MonoGame 将根据摄像机在游戏中的位置使用该矩阵来变换您的游戏对象。该变换矩阵可通过调用 `_camera.GetViewMatrix()`\
+  \ 获得。`Render()` 行之前的缩进是我们的一个老习惯，目的是为了更直观地看出 `Begin()` 和 `End()` 调用之间的代码，这纯粹是出于美观考虑。\n\
+  \n最后，必须重写 `SetInputManager()` 和 `HandleInput()` 方法，以将游戏命令转换为可操作的事件。游戏状态类需要定义输入管理器，这些管理器知道如何将从鼠标、键盘或游戏手柄捕获的输入转换为预定义的输入命令（在\
+  \ `DevInputCommand.cs` 中定义）。输入管理器会获得一个映射器类（在 `DevInputMapper.cs` 中定义）。映射器和命令使得游戏状态中的\
+  \ `HandleInput()` 能够接收到一系列需要处理的命令，例如移动摄像机、移动玩家、退出游戏等。\n\n### 让摄像机随玩家一同向上移动\n\n现在，您将在\
+  \ `TestCameraState` 中重现游戏的一部分：玩家持续向上移动，但摄像机需要跟随玩家。在原始游戏中，玩家实际上并没有移动；相反，游戏对象向下移动以营造玩家向上飞行的错觉。但现在，您将让玩家向上移动，而摄像机将跟随其一同移动。\n\
+  \n首先，将注意力转向玩家精灵对象。在新的范例中，您希望玩家持续向游戏世界上方移动，而摄像机将以相同的速度跟随。玩家游戏对象已经有一个默认速度，因此您可以重用该速度。此外，您希望保留玩家在屏幕上移动战斗机的功能。为此，您需要在玩家按下向上移动的键盘键时提高战斗机的速度。然后，当按键松开时，您将引入一个新行为，使玩家缓慢地向屏幕底部向下移动。最后，当玩家按下向下移动的键时，玩家将加速向屏幕底部移动。\n\
+  \n实现此行为的策略如下：当没有按键被按下时，玩家的移动速度会比摄像机稍慢。这将导致战斗机精灵向下移动，因为摄像机的向上移动速度稍快。但为了防止玩家移出屏幕，您需要将精灵保持在屏幕边界内。为此，游戏状态会在玩家到达屏幕底部时将其向上推。接下来，玩家精灵将拥有向上加速和向下加速的速度，用于处理按下向上和向下键的情况。让我们看看\
+  \ `PlayerSprite` 类所做的更改：\n\n```\nprivate Vector2 _playerNormalUpSpeed = new Vector2(0,\
+  \ -8.0f);\nprivate Vector2 _playerBoostUpSpeed = new Vector2(0, -15.0f);\nprivate\
+  \ Vector2 _playerBoostDownSpeed = new Vector2(0, -6.0f);\npublic Vector2 CurrentUpSpeed\
+  \ { get; private set; }\n```\n\n已知摄像机速度为 `10.0`，您将玩家的三个不同速度设置为指向向上的向量。正常速度将为 `8.0`，这确实比摄像机的\
+  \ `10.0` 速度稍慢。但当向上加速时，玩家将以 `15.0` 的速度在屏幕上向上移动，而向后加速时仅以 `6.0` 的速度移动。您还拥有 `CurrentUpSpeed`\
+  \ 属性，允许游戏状态根据键盘输入设置玩家的速度。当玩家精灵被实例化时，它默认为 `_playerNormalUpSpeed` 速度。\n\n您还需要一个公共方法来重置玩家速度（当没有按下向上或向下键时）：\n\
+  \n```\npublic void StopVerticalMoving()\n{\n    CurrentUpSpeed = _playerNormalUpSpeed;\n\
+  }\n```\n\n现在您可以更改玩家的移动方式。您不再在调用 `MoveUp()` 或 `MoveDown()` 时更改对象在世界中的位置，而是更改玩家的当前速度：\n\
+  \n```\npublic void MoveUp()\n{\n    CurrentUpSpeed = _playerBoostUpSpeed;\n}\n\n\
+  public void MoveDown()\n{\n    CurrentUpSpeed = _playerBoostDownSpeed;\n}\n```\n\
+  \n最后，您在 `Update()` 方法中更改玩家的位置，只需将当前速度向量加到当前位置上：\n\n```\npublic void Update(GameTime\
+  \ gametime)\n{\n    Position += CurrentUpSpeed;\n    if (_currentAnimation != null)\n\
+  \    {\n        _currentAnimation.Update(gametime);\n    }\n}\n```\n\n现在您可以将注意力转回\
+  \ `TestCameraState` 类。首先，将默认摄像机速度设置为 `10.0`：\n\n```\nprivate const float CAMERA_SPEED\
+  \ = 10.0f;\n```\n\n然后，在每次 `Update()` 调用期间，更新 `PlayerSprite` 对象并使摄像机向上移动：\n\n```\n\
+  public override void UpdateGameState(GameTime gameTime)\n{\n    _playerSprite.Update(gameTime);\n\
+  \    _camera.Position += new Vector2(0, -CAMERA_SPEED);\n}\n```\n\n\n最后，为了让玩家保持在边界内，你需要添加一个\
+  \ `KeepPlayerInBounds()` 方法，该方法将在每次更新时被调用。该方法通过比较玩家边界与摄像机边界矩形的每条边，来验证玩家精灵是否位于摄像机的边界矩形内，并校正玩家的位置以使其保持在边界内。这就是当玩家掉落到屏幕底部边缘以下时，摄像机会将玩家向上推的位置。\n\
+  \n```\nprivate void KeepPlayerInBounds()\n{\nif (_playerSprite.Position.X \n_camera.BoundingRectangle.Right)\n\
+  {\n_playerSprite.Position = new Vector2(\n_camera.BoundingRectangle.Right - _playerSprite.Width,\n\
+  _playerSprite.Position.Y);\n}\nif (_playerSprite.Position.Y \n_camera.BoundingRectangle.Bottom\
+  \ )\n{\n_playerSprite.Position = new Vector2(\n_playerSprite.Position.X,\n_camera.BoundingRectangle.Bottom\
+  \ - _playerSprite.Height);\n}\n}\n```\n\n最后，你映射输入命令以使玩家移动，并确保在最后调用 `KeepPlayerInBounds()`\
+  \ 方法。请注意，`HandleInput()` 方法由你的引擎在每一帧的更新阶段调用。\n\n```\npublic override void HandleInput(GameTime\
+  \ gameTime)\n{\nInputManager.GetCommands(cmd =>\n{\nif (cmd is DevInputCommand.DevQuit)\n\
+  {\nNotifyEvent(new BaseGameStateEvent.GameQuit());\n}\nif (cmd is DevInputCommand.DevPlayerUp)\n\
+  {\n_playerSprite.MoveUp();\n}\nif (cmd is DevInputCommand.DevPlayerDown)\n{\n_playerSprite.MoveDown();\n\
+  }\nif (cmd is DevInputCommand.DevPlayerRight)\n{\n_playerSprite.MoveRight();\n}\n\
+  if (cmd is DevInputCommand.DevPlayerLeft)\n{\n_playerSprite.MoveLeft();\n}\nif (cmd\
+  \ is DevInputCommand.DevPlayerStopsMovingHorizontal)\n{\n_playerSprite.StopMoving();\n\
+  }\nif (cmd is DevInputCommand.DevPlayerStopsMovingVertical)\n{\n_playerSprite.StopVerticalMoving();\n\
+  }\nKeepPlayerInBounds();\n});\n}\n```\n\n现在，你可以在游戏启动时调用新的 `TestCameraState` 来体验新的摄像机系统。在\
+  \ `Program.cs` 中，将 `MainGame()` 构造函数调用中的 `SplashState` 替换为 `TestCameraState`：\n\n\
+  ```\nusing (var game = new MainGame(WIDTH, HEIGHT, new TestCameraState(), DEBUG))\n\
+  ```\n\n现在，运行游戏将运行你的测试状态，你可以操控玩家精灵和摄像机，让它们在游戏世界中不断向上移动。\n\n## 小结\n\n在本章中，我们介绍了摄像机的概念，解释了正交摄像机的工作原理以及如何将世界坐标转换为屏幕坐标，从而开启了操控由摄像机观察的游戏世界而非屏幕上的对象的可能性。接着你安装了\
+  \ `MonoGame.Extended` 库，并在游戏中使用其正交摄像机，同时使用一个新的游戏状态类以避免破坏实际的 `GamePlayState` 类。\n\
+  \n"
+- "# 4. 关卡编辑器\n\n现在，让我们将注意力转向构建一个关卡编辑器。你正在升级的原版游戏使用了一个非常有限的系统来定义其关卡。它由文本文件组成，其中每行由逗号分隔的字段描述了屏幕上显示的内容。这些关卡文件也不包含任何背景绘制数据，因为它们假设游戏中有一个无限滚动的背景。\n\
+  \n正如你在第[3]章中所看到的，你正在摆脱向下滚动对象的游戏平台。相反，你现在使用一个在世界中向上移动的摄像机，这将迫使你重新定义游戏显示对象的方式。\n\n\
+  这似乎是投资构建一个合适的关卡编辑器并考虑使用新的背景图块和对象来美化游戏的好时机。OpenGameArt.org 用户 Chabull 创建了一套非常漂亮的图块和对象供你使用：[`https://opengameart.org/users/chabull`](https://opengameart.org/users/chabull)\n\
+  \n创建一个关卡编辑器需要大量代码，不可能涵盖所有内容，例如如何创建 Windows 窗体、如何绑定事件、新的关卡定义，以及用于加载和保存关卡的内容管道扩展。这些信息大部分在其他书籍、在线教程或本书的其他章节中都有介绍。\n\
+  \n在本章中，你将：\n\n*   学习如何将 MonoGame 显示嵌入到 Windows 窗体应用程序中。\n*   构建一个关卡编辑器来设计、加载和保存关卡。\n\
+  *   使用图集来组织地面和建筑纹理。\n\n## MonoGame.Forms\n\n构建关卡编辑器的挑战之一是能够同时拥有一个显示正在设计的世界游戏屏幕，以及一个呈现所有可用纹理的用户界面。用户界面应允许你执行以下操作：\n\
+  \n*   选择一个纹理以供使用。\n*   将纹理放置到游戏世界中。\n*   从游戏世界中移除纹理。\n*   通过按下按钮保存或加载关卡。\n\n这种游戏元素与\
+  \ UI 元素的混合并不容易实现。程序员可以创建一个游戏状态，像实际游戏一样显示世界，同时提供 2D UI 元素（如菜单、列表和可点击的按钮），让玩家能够创建、加载和保存关卡。例如，任天堂的《马里奥制造》就使用了这种技术，因为所有玩家同时也是关卡建造者。如果程序员已经拥有一套不错的\
+  \ 2D UI 元素，这也不难做到。事实上，你将在后面的章节中自己构建一个。\n\n然而，对于使用 Windows 的我们来说，最快的方法是将 Windows\
+  \ 窗体元素与同一个应用程序中显示的游戏窗口混合，如图 4-1 所示。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig1_HTML.png](img/508651_1_En_4_Fig1_HTML.png)\n\
+  \n图 4-1\n\n将 MonoGame 窗口添加到 Windows 窗体应用程序\n\n为了实现这一点，你将使用 `MonoGame.Forms`，这是一个由\
+  \ Marcel Härtel 提供的免费库，它允许你将 MonoGame 窗口视为一个 Windows 窗体 UI 元素，可以拖放到你的关卡编辑器中。\n\n\
+  你可以在此处找到源代码：[`https://github.com/sqrMin1/MonoGame.Forms`](https://github.com/sqrMin1/MonoGame.Forms)。该库的文档可在此处找到：[`https://github.com/sqrMin1/MonoGame.Forms/blob/master/MonoGame.Forms.Readme.md`](https://github.com/sqrMin1/MonoGame.Forms/blob/master/MonoGame.Forms.Readme.md)\n\
+  \n### 编辑器的工作方式\n\n让我们来了解一下如何使用编辑器创建关卡。如图 4-1 所示，屏幕上最大的控件是来自 `MonoGame.Forms` 的 `GameControl`。它用于显示当前关卡，可以从屏幕左上角的“关卡”下拉选择器中选择。切换关卡将导致\
+  \ `GameControl` 开始显示所选关卡。\n\n当按下“加载”或“保存”按钮时，关卡编辑器会加载或保存当前选中的关卡。加载关卡时，它会加载一个已有的已编译\
+  \ `.xnb` 关卡文件。另一方面，保存关卡时，它会生成一个 `.xml` 文件，该文件需要被添加到资源管道中并编译成 `.xnb` 文件，以便游戏和游戏编辑器都能使用它。\n\
+  \n最后，在屏幕右侧有一个带有四个选项卡的选项卡控件：\n\n*   地面\n*   建筑\n*   对象\n*   事件\n\n每个选项卡包含一个可以放置到世界中的图块、纹理、游戏对象或事件的列表。此外，每个选项卡代表世界的一个层，以帮助你组织纹理的绘制顺序。背景图块绘制在建筑之前，建筑绘制在游戏对象之前。我们将在后面详细说明这个过程。\n\
+  \n在选项卡控件中切换选项卡会告诉游戏控件使用哪个层。同样，更改列表视图中当前选中的项会告诉游戏控件要将哪个项放置到世界中。\n\n\n### 创建 `GameEditor`\
+  \ 项目\n\n`MonoGame.Forms` 的文档非常出色，新建一个项目也很简单。但由于兼容性问题，你首先需要在解决方案中创建一个面向 .Net 4.8\
+  \ Framework 的 Windows 应用程序项目。右键单击解决方案，选择“添加” -> “新建项目”。然后选择“Windows Forms App (.NET\
+  \ Framework)”模板，如图 [4-2] 所示。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig2_HTML.png](img/508651_1_En_4_Fig2_HTML.png)\n\
+  \n图 4-2\n\n为关卡编辑器创建一个新的 Windows Form 项目\n\n点击“下一步”，将项目命名为 `GameEditor`。现在你应该有一个空白的\
+  \ Windows Forms 应用程序，接下来将向其中添加 `MonoGames.Form`。\n\n### 安装 `MonoGame.Forms`\n\n\
+  使用 `NuGet` 可以轻松安装 `MonoGame.Forms`。在解决方案资源管理器中右键单击项目，选择“管理 NuGet 包”。然后搜索 `MonoGame.Forms`\
+  \ 包，安装 `MonoGame.Forms.DX`，这是该包的 DirectX 版本。你也可以选择使用该库的 OpenGL 版本，但其运行速度相比 DirectX\
+  \ 版本要慢得多。即使你的游戏使用了 OpenGL，只要确定关卡设计者使用的是 Windows 系统，你仍然可以使用 DirectX 来构建关卡编辑器。总而言之，除了性能问题外，选择哪个版本并没有太大区别。\n\
+  \n### 创建 MonoGame 控件\n\n现在你需要创建一个 Windows Form 控件，用于承载 MonoGame 的显示内容。为此，在 `GameEditor`\
+  \ 项目中新建一个名为 `GameControl` 的类，并让它继承 `MonoGame.Forms.Controls.MonoGameControl`：\n\n\
+  ```\nusing Microsoft.Xna.Framework;\nusing MonoGame.Forms.Controls;\nnamespace GameEditor\n\
+  {\npublic class GameControl : MonoGameControl\n{\nprotected override void Initialize()\n\
+  {\nbase.Initialize();\n}\nprotected override void Update(GameTime gameTime)\n{\n\
+  base.Update(gameTime);\n}\nprotected override void Draw()\n{\nbase.Draw();\n}\n\
+  }\n}\n```\n\n这段代码重写了从 `MonoGameControl` 继承的三个基本 MonoGame 方法：`Initialize()`、`Update()`\
+  \ 和 `Draw()`。和常规游戏一样，当场景需要初始化、更新或绘制到屏幕时，MonoGame 会调用这三个方法。编译你的代码，以便 Visual Studio\
+  \ 能够发现这个新控件。\n\n现在你可以将该控件添加到窗体中了。首先，将 `Form1.cs` 重命名为 `GameEditorForm.cs`，并让 Visual\
+  \ Studio 一并重命名相关的类。然后，双击 `GameEditorForm.cs` 看到一个空白的 Windows Form。在 Visual Studio\
+  \ 的“工具箱”选项卡中，你应该能看到一个 `GameControl`，可以将其拖放到窗体上，如图 [4-3] 所示。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig3_HTML.png](img/508651_1_En_4_Fig3_HTML.png)\n\
+  \n图 4-3\n\n工具箱中显示的新 `GameControl`\n\n将控件拖放到窗体上，如图 [4-4] 所示，然后运行项目。你应该会在 Windows\
+  \ 应用程序中看到一个蓝色的屏幕，如图 [4-5] 所示。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig5_HTML.png](img/508651_1_En_4_Fig5_HTML.png)\n\
+  \n图 4-5\n\n运行中的应用中的空白 MonoGame 控件\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig4_HTML.png](img/508651_1_En_4_Fig4_HTML.png)\n\
+  \n图 4-4\n\n从 Visual Studio 中看到的带有 MonoGame 控件的 Windows 应用程序\n\n现在你已经准备好开始构建关卡编辑器了！\n\
+  \n## 资产管理\n\n为了构建关卡，你需要能够访问资源，这些资源是由 `Game` 项目中的“内容管道工具”构建的。你也可以为 Game Editor 添加一个全新的内容管道工具，但这意味着需要重复内容管道及其编译资源所需的扩展，并且每当修改资源时，都需要在\
+  \ `Game` 和 `GameEditor` 中分别修改两次。\n\n相反，你将把编译后的 `.xnb` 资源文件导入到 `GameEditor` 中，并使用与\
+  \ `Game` 项目中类似的目录结构。这样，字体、关卡和精灵的组织方式与你当前的游戏资源保持一致。\n\n每当资源被修改时，都需要将其导入到 `GameEditor`\
+  \ 项目中。使用 Visual Studio 的生成前事件，这并不难实现。\n\n你创建的关卡将保存为 `.xml` 文件。如图 [4-6] 所示，保存后，这些关卡\
+  \ `.xml` 文件需要被复制到你的游戏资源中并在那里编译。但是由于你会使用内容管理器来加载这些关卡，`GameEditor` 需要能够访问编译后的 `.xnb`\
+  \ 文件来读取关卡数据，这意味着你需要将编译后的关卡文件复制回 `GameEditor` 的内容文件，并在加载每个关卡之前重新生成项目。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig6_HTML.png](img/508651_1_En_4_Fig6_HTML.png)\n\
+  \n图 4-6\n\n编辑关卡资源的生命周期\n\n这有点繁琐，但可以使用生成前和生成后事件轻松地自动复制文件。\n\n让我们先从 `Game` 项目中复制一些\
+  \ `.xnb` 文件到游戏编辑器中。首先，在 `GameEditor` 目录下创建一个新的 `Content` 文件夹。然后在 `Content` 文件夹中创建以下子文件夹：\n\
+  \n*   `Sprites`\n*   `Levels`\n*   `Atlas`\n\n你最终会用到这三个文件夹，但首先将 `Game\\Content\\\
+  bin\\Windows\\Sprites\\ Turrets\\Tower.xnb` 复制到 `GameEditor\\Content\\Sprites` 目录中。两个项目之间的目录结构不必完全一致，只要保持条理清晰即可。\n\
+  \n从现在开始，在 MonoGame forms 控件中工作的方式与使用 MonoGame 非常相似。例如，显示 Tower 精灵就像在控件的 `Draw()`\
+  \ 方法中加载并渲染它一样简单：\n\n```\nvar tower = Editor.Content.Load(\"Sprites\\Tower\");\n\
+  Editor.spriteBatch.Draw(\ntower, new Rectangle(0, 0, tower.Width, tower.Height),\
+  \ Color.White);\n```\n\n代码看起来很熟悉，区别在于 `Content Manager` 和 `SpriteBatch` 是通过 `MonoGame.Forms`\
+  \ 控件的 `Editor` 属性来访问的。\n\n### 使用更好的瓦片和游戏对象集合\n\n正如本章开头所讨论的，我们将用一组新的背景瓦片和游戏对象来更新游戏。图\
+  \ [4-8] 和 [4-9] 展示了将要使用的内容片段。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig8_HTML.png](img/508651_1_En_4_Fig8_HTML.png)\n\
+  \n图 4-8\n\n可供使用的新建筑纹理！\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig7_HTML.png](img/508651_1_En_4_Fig7_HTML.png)\n\
+  \n图 4-7\n\n可供使用的新背景瓦片！\n\n\n## MonoGameControl 类\n\n让我们简要快速地看一下 `MonoGame.Forms`\
+  \ 提供了什么。首先，它是一个 UI 控件，这意味着它拥有与普通 Windows UI 控件相同的事件。例如，你可以重写 `OnMouseDown()` 方法，该方法会在用户点击控件的任意位置时被调用。当你之后想要在世界中放置对象时，这会非常方便。你还会重写\
+  \ `OnMouseDown()` 和 `OnMouseUp()`，这两个方法都来自 `Control` 基类。\n\n`MonoGameControl` 类包含了在屏幕上显示一个基本蓝色窗口所需的一切，它通过以下继承链从几个基类继承：`MonoGameControl`\
+  \ > `GameControl` > `GraphicsDeviceControl` > `Control`。这些基类中的每一个都有特定的职责，并提供一些实用方法供你构建关卡编辑器。它还提供了一个重要的\
+  \ `Editor` 属性，允许你访问常用的 MonoGame 对象，比如内容管理器和 `SpriteBatch`。\n\n`GameControl` 基类让你的\
+  \ UI 控件能够调整游戏循环，例如每次只运行几帧，或者仅在鼠标悬停在控件上时更新世界，而不是运行你熟悉的无限 60 FPS。\n\n`MonoGameControl`\
+  \ 类还继承了 `GraphicsDeviceControl`，后者负责管理对 MonoGame 图形设备的访问。它还定义了抽象的 `Initialize()`\
+  \ 和 `Draw()` 方法，并提供了一些可以绑定的额外鼠标相关事件。\n\n最后，`GraphicsDeviceControl` 基类直接位于 `Control`\
+  \ 类之上，负责维护图形设备。\n\n## 构建你的编辑器\n\n着手构建关卡编辑器是一项耗时的工作，在编写代码之前必须先考虑某些设计要素。\n\n首先，关卡编辑器是复用游戏已有的场景渲染能力，还是使用自己的渲染能力？在游戏和关卡编辑器之间共享代码有明显的好处，因为维护两个图形引擎会带来额外的工作量。然而，有些事情你可能只想在编辑器中做而不允许在游戏中做。例如，你可能希望拉远摄像机以将一个大关卡适配到屏幕上。\n\
+  \n另一个问题是：你将如何保存关卡？你将使用什么数据模式来存储关卡信息？你是复用已有的东西，还是定义全新的东西？在你的情况下，你正在重新设计关卡结构和文件格式，因此你在关卡编辑器中使用的任何东西都会被游戏复用。如果关卡编辑器能够将关卡保存并重新加载为一个编译后的资源，那么游戏也应该能够毫无问题地做到这一点。\n\
+  \n你打算如何将元素放置到关卡中？你的背景图块会很适合放入网格中，但像建筑物和敌人这样的游戏对象可能出现在任何位置，这意味着你需要跟踪它们精确的 X 和 Y 坐标。\n\
+  \n最后，你将使用哪些 UI 控件来让用户轻松地选择和放置图块及对象到关卡中？在这里，你将自动生成图块和对象的列表，它们将被放置在不同的层上：背景图块放在背景层，建筑物放在建筑物层，而你可以与之交互（并可摧毁）的游戏对象放在对象层。最后，你还会有一个事件层，用于在关卡上可视化一条线，当用户越过这条线时会触发某种事件，例如生成直升机。回顾图\
+  \ 4-1，每个层都显示在屏幕右侧的一个选项卡控件中，每个选项卡代表可以放置在单个层上的对象。当放置对象时，它属于哪个层由当前在 MonoGame 控件中选择的选项卡决定。\n\
+  \n这些设计决策是完全客观的，取决于手头的目标。它们绝不是构建关卡编辑器的最优方法，并且随着游戏变得更加复杂，需要随着时间的推移进行修订。\n\n### 搭建舞台\n\
+  \n考虑到你想要获取图块和对象的列表，并将它们放置到世界中，你需要实现以下功能：\n\n*   左键单击放置选中的对象。\n*   右键单击从当前选中的层中移除鼠标光标下的对象。\n\
+  *   中键单击并拖动来在世界中移动摄像机。\n*   基于纹理图集自动填充图块和对象的列表。\n*   选择要编辑的关卡。\n*   加载和保存关卡。\n\n\
+  \n### 添加摄像机\n\n目前，你的 `GameControl` 类在关卡编辑器中显示为一个蓝色大矩形。我们来做些改动：将关卡内部的区域涂上某种绿色。请看图\
+  \ 4-9，它在 `GameControl` 内部展示了浅蓝色和更绿的颜色。如果你在黑白屏幕下阅读，应该会看到两种不同的灰度。较深绿色区域表示当摄像机向上滚动时游戏将显示的区域，而浅蓝色区域表示不可见区域。这有助于了解物体应该放置在世界中的什么位置才能被看到。\n\
+  \n当关卡编辑器启动时，它会显示一个空白面板。所有内容似乎都被涂成了较深的绿色。但一旦摄像机就位，你就能移动它，暴露出世界中那些浅蓝色的区域。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig9_HTML.png](img/508651_1_En_4_Fig9_HTML.png)\n\
+  \n图 4-9\n\n移动摄像机会暴露出世界中那些在游戏中不可见的部分\n\n```\nnamespace GameEditor\n{\npublic class\
+  \ GameControl : MonoGameControl\n{\nprivate Texture2D _backgroundRectangle;\nprivate\
+  \ OrthographicCamera _camera;\nprivate bool _cameraDrag;\nprotected override void\
+  \ Initialize()\n{\nbase.Initialize();\n_backgroundRectangle = new Texture2D(GraphicsDevice,\
+  \ 1, 1);\n_backgroundRectangle.SetData(new[] { Color.CadetBlue });\nvar viewportAdapter\
+  \ = new DefaultViewportAdapter(Editor.graphics);\n_camera = new OrthographicCamera(viewportAdapter);\n\
+  ResetCameraPosition();\n_draggedTile = null;\nOnInitialized(this, EventArgs.Empty);\n\
+  }\n}\n}\n```\n\n这段代码声明了三个成员变量：一个用于绘制较深绿色的背景纹理、摄像机，以及一个布尔标志。当中键按下时，该标志会被设为 `true`，表示摄像机将开始移动。随后在\
+  \ `Initialize()` 方法中，为每个成员变量赋值，并将摄像机位置重置到游戏世界的底部：\n\n```\nprivate void ResetCameraPosition()\n\
+  {\n_camera.Position = new Vector2(\n0,\nLevel.LEVEL_LENGTH * TILE_SIZE - ClientSize.Height\n\
+  );\n}\n```\n\n此处 `TILE_SIZE` 是一个常量，设为 128 像素宽，正好是图 4-7 中每个背景图块的宽高。`Level` 是一个类，关卡编辑器会在你编辑关卡时用它来保存关卡信息，稍后将进一步讲解。不过现在，你只需要使用关卡长度来确定摄像机需要放在世界中的多深位置：\n\
+  \n```\nnamespace GameEditor\n{\npublic class Level\n{\npublic const int LEVEL_LENGTH\
+  \ = 100;\npublic const int LEVEL_WIDTH = 10;\n}\n}\n```\n\n100 这个数字完全是任意的，由设计者决定。宽度与之前游戏中的相同。这两个数字共同表示每个关卡的游戏世界宽度为\
+  \ 10 个图块，高度为 100 个图块。\n\n现在，要使用鼠标在世界中拖拽摄像机，你需要重写从基类继承而来的 `OnMouseMove()`、`OnMouseDown()`\
+  \ 和 `OnMouseUp()` 方法：\n\n```\nprivate int _mouseX;\nprivate int _mouseY;\nprotected\
+  \ override void OnMouseUp(MouseEventArgs e)\n{\nbase.OnMouseUp(e);\nif (e.Button\
+  \ == MouseButtons.Middle)\n{\n_cameraDrag = false;\n}\n}\nprotected override void\
+  \ OnMouseMove(MouseEventArgs e)\n{\nbase.OnMouseMove(e);\nif (_cameraDrag)\n{\n\
+  _camera.Move(new Vector2(_mouseX - e.X, _mouseY - e.Y));\n}\n_mouseX = e.X;\n_mouseY\
+  \ = e.Y;\n}\nprotected override void OnMouseDown(MouseEventArgs e)\n{\nbase.OnMouseDown(e);\n\
+  if (e.Button == MouseButtons.Middle)\n{\n_cameraDrag = true;\n}\n}\n```\n\n当鼠标与\
+  \ `GameControl` 交互时会调用这三个方法。.NET Framework 会根据触发的事件调用对应的方法。当中键按下时，将 `_cameraDrag`\
+  \ 变量设为 `true`；当中键释放时，变量重置为 `false`。最后，当鼠标移动时，检查 `_cameraDrag` 变量是否为 `true`。如果为 `true`，则**反向**移动摄像机！这一点很重要，因为反向移动摄像机会让世界跟随鼠标移动的方向移动，从而产生用鼠标拖拽世界的错觉。\n\
+  \n摄像机移动多少取决于自上次调用 `OnMouseMove()` 以来鼠标移动了多少距离。通过成员变量 `_mouseX` 和 `_mouseY` 记录上一次的鼠标位置。为了计算摄像机的移动量，用上一次的鼠标位置减去当前鼠标位置，并将得到的向量用于调用\
+  \ `_camera.Move()`。\n\n\n\n### 使用图集来绘制地面瓦片\n\n现在你已经能够移动摄像机了，接下来需要将背景瓦片和游戏纹理加载到图集中。图集本质上是一张大纹理，其中包含许多聚合到单个图像中的小纹理，就像是由许多不同方块拼接而成的被子。图集中的每个部分都是一个纹理，包含位置、名称以及它在图集中的坐标信息。\n\
+  \n你将在 `GameControl` 类中使用 `MonoGame.Extended` 的 `TextureAtlas` 类：\n\n```\npublic\
+  \ Dictionary Atlas { get; private set; }\nprotected override void Initialize()\n\
+  {\nAtlas = new Dictionary();\nvar groundTiles = GetGroundTiles();\nvar buildingTiles\
+  \ = GetBuildingTiles();\nvar objectTiles = GetGameObjects();\n}\n```\n\n`Initialize()`\
+  \ 方法的这一部分创建了一个字典对象，用于将图层名称（“ground”、“buildings” 和 “objects”）映射到包含该图层所需所有纹理的图集。我们来看看\
+  \ `GetGroundTiles()` 方法：\n\n```\nprivate Dictionary GetGroundTiles()\n{\nreturn\
+  \ new Dictionary\n{\n{ \"sand\", new Rectangle(0, 0, 128, 128) },\n{ \"beach_tm_02_grass\"\
+  , new Rectangle(128, 0, 128, 128) },\n{ \"beach_tm_02\", new Rectangle(256, 0, 128,\
+  \ 128) },\n{ \"beach_tm_01_grass\", new Rectangle(384, 0, 128, 128) },\n{ \"beach_tm_01\"\
+  , new Rectangle(512, 0, 128, 128) },\n{ \"beach_tl_grass\", new Rectangle(640, 0,\
+  \ 128, 128) },\n{ \"beach_tl\", new Rectangle(768, 0, 128, 128) },\n{ \"beach_rm_05_grass\"\
+  , new Rectangle(896, 0, 128, 128) },\n...\n}\n}\n```\n\n`GetGroundTiles()` 方法创建了一个字典，将纹理名称（如\
+  \ “beach_tm_02_grass”）与图集中该纹理对应的 `Rectangle` 关联起来。编写这个过程相当繁琐，目前是硬编码的。这并不理想，可以像前一章处理动画数据那样进行改进：改为保存到\
+  \ XML 文件中，并通过内容管道工具加载。\n\n然后你可以像这样创建地面纹理图集：\n\n```\nvar groundAtlas = new TextureAtlas(GROUND,\
+  \ _groundTexture, groundTiles);\n```\n\n从现在开始，`MonoGame.Extended` 会处理一切。你只需要将这个图集添加到你的图集字典中：\n\
+  \n```\nAtlas.Add(GROUND, groundAtlas);\n```\n\n现在你可以像下面这样按名称访问图集中的纹理：\n\n```\nvar\
+  \ texture = Atlas[GROUND][\"beach_tm_02_grass\"];\n```\n\n不过，在完成所有这些之前，照例还有一件事需要处理。你需要一种方式，让\
+  \ `GameControl` 在其完全初始化时通知拥有它的 `GameEditorForm`。问题在于，`GameControl` 将拥有地面瓦片和游戏对象的纹理列表，而\
+  \ `GameEditorForm` 需要这些列表来填充其列表框。但是，在 `GameControl` 完全初始化之前，它无法访问这些列表。你将在 `GameControl`\
+  \ 上添加一个事件，该事件在初始化完成后触发。\n\n```\npublic event EventHandler OnInitialized;\n```\n\n\
+  `OnInitialized()` 事件在 `GameControl` 类的 `Initialize()` 方法底部触发，这将让 `GameEditorForm`\
+  \ 知道它终于可以访问纹理列表了。\n\n在 `GameEditorForm` 中，你监听此事件，并开始将图集纹理名称加载到 Windows 窗体上的地面 `ListView`\
+  \ 中，如下代码所示：\n\n```\npublic GameEditorForm()\n{\nInitializeComponent();\ngameControl.ClientSize\
+  \ = new System.Drawing.Size(1280, 720);\ngameControl.OnInitialized += GameControl_OnInitialized;\n\
+  }\nprivate void GameControl_OnInitialized(object sender, System.EventArgs e)\n{\n\
+  foreach (var tile in gameControl.Atlas[GameControl.GROUND])\n{\ngroundListView.Items.Add(tile.Name);\n\
+  }\n}\n```\n\n一旦 `GameControl` 初始化完成，`GameEditorForm` 就会收到该事件，然后查询 `GROUND` 图集纹理列表，并将名称添加到游戏编辑器右侧面板的\
+  \ `ListView` 中。\n\n随后对建筑物图集和图层重复此过程。\n\n### 在关卡中添加、移动和删除对象\n\n到目前为止，你所做的是将包含许多子图像的大型纹理图像加载到三个图集（`GROUND`、`BUILDINGS`\
+  \ 和 `OBJECTS`）中，这些图集由 `GameControl` 引用。初始化完成后，`GameControl` 会向 `GameEditorForm`\
+  \ 发送一个事件，通知它可以查询每个图集中所有独立纹理的名称，并在 UI 中显示它们，以便用户选择并放置到世界中。如何知道哪个纹理需要放置到哪个图层上，是 `GameEditorForm`\
+  \ 的责任，它会监控应用右侧控件中选中的选项卡，以及该选项卡内选中的对象或瓦片。以下代码在 `GameEditorForm` 中处理了这一点。首先，你需要在 `GameControl_OnInitialized()`\
+  \ 方法中绑定选项卡控件和列表视图控件的选择事件：\n\n```\nprivate void GameControl_OnInitialized(object\
+  \ sender, System.EventArgs e)\n{\nInitializeListsOfTiles();\ngroundListView.ItemSelectionChanged\
+  \ += GroundListView_ItemSelectionChanged;\nbuildingsListView.ItemSelectionChanged\
+  \ += BuildingsListView_ItemSelectionChanged;\nobjectsListView.ItemSelectionChanged\
+  \ += ObjectsListView_ItemSelectionChanged;\nlistViewScreenEvents.ItemSelectionChanged\
+  \ += ListViewScreenEvents_ItemSelectionChanged;\nobjectTabControl.SelectedIndexChanged\
+  \ += ObjectTabControl_SelectedIndexChanged;\n}\n```\n\n正如之前所见，初始化瓦片列表后，你接着进入每个选项卡内的列表视图控件，并绑定到它们的\
+  \ `ItemSelectionChanged` 事件，该事件会告诉你用户刚刚选择了哪个项。你还绑定了选项卡控件的 `SelectedIndexChanged`\
+  \ 事件，以了解刚刚选中了哪个选项卡。\n\n我们来看看地面列表视图事件处理程序的实现：\n\n```\nprivate void GroundListView_ItemSelectionChanged(\n\
+  object sender, ListViewItemSelectionChangedEventArgs e)\n{\ngameControl.CurrentElementName\
+  \ = e.Item.Text;\n}\n```\n\n这里没有太复杂的操作。你只需将游戏控件的 `CurrentElementName` 属性设置为选中项的名称，该名称与你之前初始化的某个图集键完全相同。\n\
+  \n当更改选中的选项卡时调用的事件处理程序也非常相似：\n\n```\nprivate void ObjectTabControl_SelectedIndexChanged(object\
+  \ sender, System.EventArgs e)\n{\ngameControl.CurrentLayer = objectTabControl.SelectedTab.Text;\n\
+  gameControl.CurrentElementName = null;\n}\n```\n\n你通过记住当前所在选项卡的名称，在游戏控件中跟踪当前图层。然后重置当前元素名称，因为先前选中的项不应被允许放置到它不应该存在的图层上。\n\
+  \n现在你已经能够跟踪当前选中的图层和当前选中的项，可以添加一些代码，根据鼠标点击的位置将项放置到世界中。让我们看看如何在 `GameControl` 的 `OnMouseDown()`\
+  \ 方法中实现这一点：\n\n```\nif (e.Button == MouseButtons.Left)\n{\nif (CurrentElementName\
+  \ != null && CurrentElementName.Length > 0)\n{\nif (CurrentLayer == GROUND)\n{\n\
+  var point = GetGridCoordinates();\nif (point.X >= 0 && point.X = 0 && point.Y <\
+  \ Level.LEVEL_LENGTH)\n{\nGetGroundGrid()[point.X, point.Y] = CurrentElementName;\n\
+  }\n}\nelse if (CurrentLayer == BUILDINGS)\n{\nvar worldCoords = _camera.ScreenToWorld(_mouseX,\
+  \ _mouseY);\nGetBuildings().Add(new GameEditorTileData(CurrentElementName, (int)\
+  \ worldCoords.X, (int) worldCoords.Y));\n}\nelse if (CurrentLayer == OBJECTS)\n\
+  {\nvar worldCoords = _camera.ScreenToWorld(_mouseX, _mouseY);\nGetObjects().Add(new\
+  \ GameEditorTileData(CurrentElementName, (int) worldCoords.X, (int) worldCoords.Y));\n\
+  }\n}\n}\n```\n\n\n\n在这段代码中，当你在游戏世界中点击鼠标左键时，会先确认是否有 `CurrentElementName`。如果没有，说明用户尚未选择物品，也就没有东西可以放置。否则，根据\
+  \ UI 中选中的选项卡判断应该在哪一层。如果是“地面”选项卡，由于所有纹理尺寸相同，会将图块放入网格中。如果当前层是“建筑”或“物体”，则先使用 `MonoGame.Extended`\
+  \ 提供的便捷相机函数将鼠标坐标转换为世界坐标，然后将建筑或物体添加到对应的图层。\n\n下面的 `GetGridCoordinates()` 函数会将鼠标坐标转换为世界坐标，再转换为数组索引，指向你在\
+  \ 10x100 的背景二维数组中点击的图块。\n\n```\nprivate Point GetGridCoordinates()\n{\n    var worldCoords\
+  \ = _camera.ScreenToWorld(_mouseX, _mouseY);\n    var gridX = (int) worldCoords.X\
+  \ / TILE_SIZE;\n    var gridY = (int) worldCoords.Y / TILE_SIZE;\n    return new\
+  \ Point(gridX, gridY);\n}\n```\n\n回到之前的函数中，`GetObjects()`、`GetBuildings()` 和 `GetGroundGrid()`\
+  \ 函数的定义如下，它们暴露了用于追踪这些对象的底层数据结构：\n\n```\nprivate string[,] GetGroundGrid()\n{\n \
+  \   return GetCurrentLevel().GroundGrid;\n}\nprivate List GetBuildings()\n{\n  \
+  \  return GetCurrentLevel().Buildings;\n}\nprivate List GetObjects()\n{\n    return\
+  \ GetCurrentLevel().Objects;\n}\n```\n\n`GetCurrentLevel()` 返回项目中 `Level` 类的实例，该类负责保存需要写入关卡\
+  \ `.xml` 文件的所有数据。由于 UI 当前提供编辑五个不同关卡的选择，`GetCurrentLevel()` 会选中当前关卡，然后返回地面图块、建筑列表或物体列表。可以看到，地面网格是一个简单的二维数组，而建筑和物体则是\
+  \ `GameEditorTileData` 的列表，其定义如下：\n\n```\npublic class GameEditorTileData\n{\n \
+  \   public string Name { get; set; }\n    public int X { get; set; }\n    public\
+  \ int Y { get; set; }\n    public GameEditorTileData() { }\n    public GameEditorTileData(string\
+  \ name, int x, int y)\n    {\n        Name = name;\n        X = x;\n        Y =\
+  \ y;\n    }\n}\n```\n\n上面每个图块或物体都有一个名称和在世界中的位置。这些信息会在你点击“保存”按钮时保存下来。\n\n要删除物体，需要等到鼠标右键被点击，然后遍历当前层的所有物体，直到找到鼠标坐标落在其边界框内的物体。如果找到，则将该物体从该层中移除。在\
+  \ `OnMouseDown()` 方法中添加如下代码：\n\n```\nif (e.Button == MouseButtons.Right)\n{\n  \
+  \  if (CurrentLayer == GROUND)\n    {\n        var point = GetGridCoordinates();\n\
+  \        GetGroundGrid()[point.X, point.Y] = null;\n    }\n    else if (CurrentLayer\
+  \ == BUILDINGS)\n    {\n        var tile = GetAtlasTileFromCoords(BUILDINGS, GetBuildings());\n\
+  \        GetBuildings().Remove(tile);\n    }\n    else if (CurrentLayer == OBJECTS)\n\
+  \    {\n        var tile = GetObjectTileFromCoords();\n        GetObjects().Remove(tile);\n\
+  \    }\n}\n```\n\n这里的代码确保你点击的是鼠标右键。然后，如果当前层是地面层，则获取与鼠标坐标对应的网格坐标，并将该网格图块设为 null。否则，如果当前层是建筑层或物体层，则尝试找到位于鼠标光标下的建筑或物体（如下方代码所示），并将其从该层中移除。\n\
+  \n```\nprivate GameEditorTileData GetAtlasTileFromCoords(\n    string atlasName,\
+  \ List tileList)\n{\n    var worldCoords = _camera.ScreenToWorld(_mouseX, _mouseY);\n\
+  \    // 查找被点击的物体\n    foreach (var tile in tileList)\n    {\n        var tileLocationInWorld\
+  \ = new Rectangle(\n            tile.X, tile.Y,\n            Atlas[atlasName][tile.Name].Bounds.Width,\n\
+  \            Atlas[atlasName][tile.Name].Bounds.Height);\n        if (tileLocationInWorld.Contains(worldCoords))\n\
+  \        {\n            return tile;\n        }\n    }\n    return null;\n}\n```\n\
+  \n再次将鼠标坐标转换为世界坐标，并遍历列表中的所有物体，直到找到边界框包含该点的物体。\n\n现在，你的物品已经作为 `Level` 对象保存在内存中，接下来需要绘制它们。\n\
+  \n### 在屏幕上绘制物品\n\n绘制纹理对你来说应该很熟悉。在调用 `Draw()` 方法期间，首先遍历所有地面物品进行绘制。然后遍历建筑，使它们绘制在地面之上，最后在建筑之上绘制物体。\n\
+  \n```\nprotected override void Draw()\n{\n    base.Draw();\n    var transformMatrix\
+  \ = _camera.GetViewMatrix();\n    Editor.spriteBatch.Begin(transformMatrix: transformMatrix);\n\
+  \    Editor.spriteBatch.Draw(\n        _backgroundRectangle,\n        new Rectangle(-5,\
+  \ -5, TILE_SIZE * Level.LEVEL_WIDTH + 10,\n            TILE_SIZE * Level.LEVEL_LENGTH\
+  \ + 10),\n        Color.White);\n    DrawGround();\n    DrawBuildings();\n    DrawObjects();\n\
+  \    Editor.spriteBatch.End();\n}\nprivate void DrawGround()\n{\n    for (int y\
+  \ = 0; y < Level.LEVEL_LENGTH; y++)\n    {\n        for (int x = 0; x < Level.LEVEL_WIDTH;\
+  \ x++)\n        {\n            DrawGridElement(GROUND, GetCurrentLevel().GroundGrid[x,\
+  \ y], x, y);\n        }\n    }\n}\nprivate void DrawBuildings()\n{\n    foreach\
+  \ (var obj in GetBuildings())\n    {\n        DrawAtlasTile(_buildingTexture, BUILDINGS,\
+  \ obj.Name, obj.X, obj.Y);\n    }\n}\nprivate void DrawObjects()\n{\n    foreach\
+  \ (var obj in GetObjects())\n    {\n        var gameObject = GameObjects[obj.Name];\n\
+  \        var rectangle = new Rectangle(\n            obj.X,\n            obj.Y,\n\
+  \            gameObject.Width,\n            gameObject.Height\n        );\n    \
+  \    Editor.spriteBatch.Draw(\n            gameObject.Texture, rectangle, gameObject.Texture.Bounds,\n\
+  \            Color.White);\n    }\n}\nprivate void DrawAtlasTile(\n    Texture2D\
+  \ texture, string atlasName,\n    string tileName, int x, int y)\n{\n    if (tileName\
+  \ != null && tileName != \"\")\n    {\n        var rectangle = new Rectangle(\n\
+  \            x,\n            y,\n            Atlas[atlasName][tileName].Width,\n\
+  \            Atlas[atlasName][tileName].Height\n        );\n        Editor.spriteBatch.Draw(\n\
+  \            texture, rectangle,\n            Atlas[atlasName][tileName].Bounds,\
+  \ Color.White);\n    }\n}\nprivate void DrawGridElement(string atlasName, string\
+  \ tileName, int x, int y)\n{\n    if (tileName != null && tileName != \"\")\n  \
+  \  {\n        var rectangle = new Rectangle(\n            x * TILE_SIZE,\n     \
+  \       y * TILE_SIZE,\n            TILE_SIZE,\n            TILE_SIZE\n        );\n\
+  \        Editor.spriteBatch.Draw(\n            _groundTexture, rectangle,\n    \
+  \        Atlas[atlasName][tileName].Bounds, Color.White);\n    }\n}\n```\n\n这段代码没有太多需要讨论的内容。其中大部分逻辑是遍历要绘制的物体，决定它们在屏幕上的绘制位置，然后使用\
+  \ `Editor.spriteBatch()` 函数进行绘制。\n\n\n### 添加游戏事件\n\n游戏事件是你可以放入游戏世界的最后一种“对象”。当玩家越过世界中的一条水平线时，这些事件就会被触发——由于玩家会被强制不断向上移动，这个时刻总会发生。\n\
+  \n一旦越过，事件便会触发，游戏将执行某些动作，例如显示关卡开始的文本、祝贺玩家完成关卡，或者生成敌方的直升机。可用事件的列表定义在 `PipelineExtensions`\
+  \ 项目中，因为你希望将它们与关卡数据一起保存：\n\n```\nnamespace PipelineExtensions\n{\npublic class GameEditorEvent\n\
+  {\npublic int Y { get; set; }\npublic static GameEditorEvent GetEvent(string typeName)\n\
+  {\nvar fullyQualifiedName = $\"PipelineExtensions.{typeName}\";\nvar eventType =\
+  \ Type.GetType(fullyQualifiedName);\nif (eventType != null)\n{\nreturn (GameEditorEvent)\
+  \ Activator.CreateInstance(eventType);\n}\nreturn null;\n}\n}\npublic class GameEditorGenerate2Choppers\
+  \ : GameEditorEvent\n{\npublic GameEditorGenerate2Choppers() { }\n}\npublic class\
+  \ GameEditorGenerate4Choppers : GameEditorEvent\n{\npublic GameEditorGenerate4Choppers()\
+  \ { }\n}\npublic class GameEditorGenerate6Choppers : GameEditorEvent\n{\npublic\
+  \ GameEditorGenerate6Choppers() { }\n}\npublic class GameEditorStartLevel : GameEditorEvent\n\
+  {\npublic GameEditorStartLevel() { }\n}\npublic class GameEditorEndLevel : GameEditorEvent\n\
+  {\npublic GameEditorEndLevel() { }\n}\n}\n```\n\n每个事件都有一个 `Y` 坐标，用于指示触发线的位置。它们还提供了一个实用方法，允许代码根据一个包含事件类型名称的字符串来实例化事件。这在加载关卡时会非常有用，因为事件名称在\
+  \ `.xml` 文件中会以字符串形式存在，或者当你在选项卡控件中显示事件类型并让用户选择要显示的事件时也会用到。上面的 `GetEvent()` 函数接受一个字符串参数，并尝试创建一个与事件名称匹配的\
+  \ `Event` 对象的新实例。\n\n事件在 `GameControl` 中有自己的图层，在屏幕上显示为细长的半透明红色矩形。你可能还记得在本章开头的图 4-1\
+  \ 中见过它们。\n\n与对象和建筑类似，你可以通过鼠标左键和右键单击来在屏幕上添加或移除它们。\n\n可用事件的列表会手动添加到图 4-10 所示的列表视图中，具体代码在\
+  \ `GameEditorForm` 类中如下：\n\n```\nlistViewScreenEvents.Items.Add(typeof(GameEditorGenerate2Choppers).Name);\n\
+  listViewScreenEvents.Items.Add(typeof(GameEditorGenerate4Choppers).Name);\nlistViewScreenEvents.Items.Add(typeof(GameEditorGenerate6Choppers).Name);\n\
+  listViewScreenEvents.Items.Add(typeof(GameEditorStartLevel).Name);\nlistViewScreenEvents.Items.Add(typeof(GameEditorEndLevel).Name);\n\
+  ```\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig10_HTML.jpg](img/508651_1_En_4_Fig10_HTML.jpg)\n\
+  \n图 4-10\n\n可用事件列表\n\n当用户选择一个事件并在关卡中点击时，你会找到与该名称匹配的类名，并将其添加到当前关卡的事件列表中。\n\n我们不会详细讲解\
+  \ `GameControl` 屏幕上管理事件的代码，因为它与我们已介绍过的内容非常相似，但让我们快速看一下仅为游戏编辑器中的事件添加的一个额外特性。由于所有事件在游戏屏幕上看起来都一样，你需要一种方法来区分它们。当鼠标光标悬停在这些事件上时，你会在应用程序的左下角显示事件详情，如图\
+  \ 4-11 所示。\n\n![../images/508651_1_En_4_Chapter/508651_1_En_4_Fig11_HTML.png](img/508651_1_En_4_Fig11_HTML.png)\n\
+  \n图 4-11\n\n屏幕上显示的事件详情\n\n为了实现这一点，你监听鼠标移动，一旦鼠标悬停在这些红色矩形之一上，就会触发一个 .NET 事件，`GameEditorForm`\
+  \ 会监听该事件并显示游戏事件的详情。\n\n在 `OnMouseMove()` 方法中，你添加：\n\n```\nvar evt = GetEventFromCoords();\n\
+  if (evt != null)\n{\nOnEventSelected(this, new EventSelectedArgs(this, evt));\n\
+  }\nelse\n{\nOnEventDeselected(this, EventArgs.Empty);\n}\n```\n\n这两个事件定义如下：\n\n\
+  ```\npublic event EventHandler OnEventSelected;\npublic event EventHandler OnEventDeselected;\n\
+  ```\n\n然后，`GameEditorForm` 通过以下方式绑定到这些事件：\n\n```\ngameControl.OnEventSelected +=\
+  \ GameControl_OnEventSelected;\ngameControl.OnEventDeselected += GameControl_OnEventDeselected;\n\
+  ```\n\n事件处理程序的代码如下：\n\n```\nprivate void GameControl_OnEventSelected(object sender,\
+  \ EventSelectedArgs e)\n{\ngroupBoxEventDetails.Visible = true;\nlabelEventDetails.Text\
+  \ = e.GameEditorEvent.GetType().Name;\n}\nprivate void GameControl_OnEventDeselected(object\
+  \ sender, System.EventArgs e)\n{\ngroupBoxEventDetails.Visible = false;\n}\n```\n\
+  \n## 总结\n\n在本章中，你学习了创建关卡编辑器的基本知识，最终目标是能够生成关卡，随后由游戏加载，并以与关卡编辑器完全相同的方式显示，唯一的细微差别是游戏不会在屏幕上真正显示游戏事件。\n\
+  \n遗憾的是，我们并没有查看所有已编写的代码，因为那会花费相当多的时间。我们也没有深入探索用于存储关卡数据的数据结构，因为它只是一个包含数组和列表的简单容器。而且虽然\
+  \ `Level` 对象包含了保存和加载关卡所需的方法，但我们在关于管道扩展的那一章中已经介绍过如何实现。\n\n掌握这些知识后，你应该能够获取 Chabull\
+  \ 在 Open Game Art 网站上提供的其他纹理图集（参见本章开头的链接），并将它们添加到编辑器中！\n\n"
+- "# 5. 脚本\n\n## 什么是脚本？\n\n众所周知，游戏逻辑不会自己凭空产生。所有游戏都使用某种编程语言来使其运行。大多数游戏引擎和框架使用多种语言，如\
+  \ Python、Java 和 C++。在 MonoGame 中，C# 是用于编写游戏行为与功能的脚本语言。C# 是一种多才多艺的语言，兼容多个 .NET 库，语法简单易懂，是简单编程的首选语言，让你拥有充分的自由度来编写自己的逻辑。\n\
+  \n在本节中，你将从头开始制作一个游戏。你将使用一系列工具来为玩家对象添加动画、移动、重力/交互功能，以及音效。你还将探索第三方库和软件，以扩展你的选择范围，并使开发过程更加轻松。\n\
+  \n\n## 精灵动画与声音\n\n如果游戏中的角色只是一些方块，背景只有单色且没有声音，那将会非常枯燥。游戏世界通常充满了迷人的角色、鲜艳的色彩，以及丰富多彩的奇妙振动。\n\
+  \n你将在本书中制作一个小型平台游戏，其中包含以下内容：\n\n*   玩家控制\n*   摄像机脚本\n*   用户界面和菜单\n*   脚本编写（碰撞检测、玩家交互）\n\
+  *   敌人人工智能\n*   一场头目战\n\n你将制作自己的精灵动画播放器，并使用由 GitHub 用户 Thom Bakker 制作的 `InputManager`\n\
+  \n（[`https://github.com/A1rPun/MonoGame.InputManager`](https://github.com/A1rPun/MonoGame.InputManager)）\n\
+  \n你还将使用 MonoGame 自带的 `Rectangle` 结构体，并编写自己的 `Circle` 结构体来处理碰撞，同时使用 `SoundEffects`\
+  \ 和 `Song` 类来处理音频，并使用 `SpriteEffects` 类作为精灵动画的辅助工具。\n\n**注意** 并非所有精灵表单都拥有相同的宽高比以使所有动画能够适配\
+  \ `SpriteAnimation` 类。如果精灵存在较多变化，我们建议将多个精灵分割成项目中的连环图条，并尽可能保持每个图条的宽度和高度相同，以实现更流畅的动画效果。\n\
+  \n在管线工具中加载内容，如图 5-1 所示。\n\n![../images/508651_1_En_5_Chapter/508651_1_En_5_Fig1_HTML.png](img/508651_1_En_5_Fig1_HTML.png)\n\
+  \n图 5-1\n\nMonoGame 管线工具中的所有内容\n\n然后你将使用自己的 `SpriteAnimation` 类，如下所示：\n\n```\npublic\
+  \ class SpriteManager\n{\nprotected Texture2D Texture;\npublic Vector2 Position\
+  \ = Vector2.Zero;\npublic Color Color = Color.White;\npublic Vector2 Origin;\npublic\
+  \ float Rotation = 0f;\npublic float Scale = 1f;\npublic SpriteEffects SpriteEffect;\n\
+  protected Rectangle[] Rectangles;\nprotected int FrameIndex = 0;\npublic SpriteManager(Texture2D\
+  \ Texture, int frames)\n{\nthis.Texture = Texture;\nint width = Texture.Width /\
+  \ frames;\nRectangles = new Rectangle[frames];\nfor (int i = 0; i  timeToUpdate)\n\
+  {\ntimeElapsed -= timeToUpdate;\nif (FrameIndex < Rectangles.Length - 1)\nFrameIndex++;\n\
+  else if (IsLooping)\nFrameIndex = 0;\n}\n}\npublic void setFrame(int frame)\n{\n\
+  FrameIndex = frame;\n}\n}\n```\n\n这个类的作用是像连环图一样逐个分割你的图像。然后它会循环遍历图像的每个切片，以便在游戏时间内渲染它，如图\
+  \ 5-2 所示。\n\n![../images/508651_1_En_5_Chapter/508651_1_En_5_Fig2_HTML.jpg](img/508651_1_En_5_Fig2_HTML.jpg)\n\
+  \n图 5-2\n\n分割每个图像\n\n图 5-2 是一个精灵条带，它将通过你的 `SpriteAnimation` 类被分割成三个独立的实例。动画的每一帧都按照图像的宽度进行分割。\n\
+  \n在提供的解决方案中，你在 `Game` 根类的 `LoadContent()` 方法中加载玩家的所有动画。你的玩家类总共有五个动画，因此我们将它们放入一个数组中，以便通过一些简单的逻辑在不同动画之间切换。\n\
+  \n以下是你将用来操作 `player` 类的变量：\n\n```\n/// \n///  Player Sprites and Animation Field\n\
+  /// \nint AnimState;\nprivate Texture2D idle, Jump, run, Damaged, punch, Fist;\n\
+  public SpriteAnimation anim;\npublic SpriteAnimation[] animations = new SpriteAnimation[5];\n\
+  ```\n\n接下来，你实际加载并初始化动画，并将默认动画设置为“idle”。\n\n```\nidle = Content.Load(\"Characters/Player/PlayerIdle\"\
+  );\nrun = Content.Load(\"Characters/Player/PlayerRun\");\npunch = Content.Load(\"\
+  Characters/Player/PlayerPunch\");\nFist = Content.Load(\"Characters/Player/PlayerFist\"\
+  );\nJump = Content.Load(\"Characters/Player/PlayerJump\");\nDamaged = Content.Load(\"\
+  Characters/Player/PlayerDamaged\");\nanimations[0] = new SpriteAnimation(idle, 4,\
+  \ 8);\nanimations[1] = new SpriteAnimation(run, 3, 8);\nanimations[2] = new SpriteAnimation(Jump,\
+  \ 2, 1);\nanimations[3] = new SpriteAnimation(punch, 4, 8);\nanimations[4] = new\
+  \ SpriteAnimation(Damaged, 1, 1);\n// Sets the default animation to Idle\nplayer.anim\
+  \ = animations[0];\n```\n\n目前在 `GameRoot` 场景中，你有一个正在移动的玩家角色。你还添加了一些与地形的基本碰撞和动画状态，并使用了精灵效果\
+  \ `Flip` 方法来翻转精灵。如果现在运行游戏，你将拥有一个受重力影响的玩家角色，能够向左、向右、跳跃、出拳并与地形发生碰撞。\n\n\n```csharp\n\
+  using Microsoft.Xna.Framework;\nusing Microsoft.Xna.Framework.Graphics;\nusing Microsoft.Xna.Framework.Input;\n\
+  using Chapter6Game.Content;\nusing System.Diagnostics;\nusing MonoGame.Extended;\n\
+  using Chapter6Game.Content.Objects;\nusing MonoGame.Extended.ViewportAdapters;\n\
+  \npublic class GameRoot : Game\n{\n    OrthographicCamera camera;\n    InputManager\
+  \ Input;\n    public Vector2 CameraPos;\n    Player player = new Player();\n   \
+  \ Terrain terrain = new Terrain();\n    public Rectangle[] groundRectangles;\n \
+  \   bool flip = false;\n    private GraphicsDeviceManager _graphics;\n    private\
+  \ SpriteBatch _spriteBatch;\n    private Texture2D background { get; set; }\n\n\
+  \    /// <summary>\n    /// 玩家精灵与动画字段\n    /// </summary>\n    int AnimState;\n\
+  \    private Texture2D idle, Jump, run, Damaged, punch, Fist;\n    public SpriteAnimation\
+  \ anim;\n    public SpriteAnimation[] animations = new SpriteAnimation[5];\n   \
+  \ public Effect effect;\n\n    public GameRoot()\n    {\n        Input = new InputManager(this);\n\
+  \        _graphics = new GraphicsDeviceManager(this);\n        Content.RootDirectory\
+  \ = \"Content\";\n        IsMouseVisible = true;\n    }\n\n    protected override\
+  \ void Initialize()\n    {\n        this.Components.Add(Input);\n        var viewportAdapter\
+  \ = new BoxingViewportAdapter(Window, GraphicsDevice, 360, 360);\n        camera\
+  \ = new OrthographicCamera(viewportAdapter);\n        _graphics.PreferredBackBufferWidth\
+  \ = 800;\n        _graphics.PreferredBackBufferHeight = 800;\n        _graphics.ApplyChanges();\n\
+  \        player.Initialize();\n        terrain.Initialize();\n        CameraPos\
+  \ = player.position -= new Vector2(-35, 50);\n        base.Initialize();\n    }\n\
+  \n    protected override void LoadContent()\n    {\n        _spriteBatch = new SpriteBatch(GraphicsDevice);\n\
+  \        idle = Content.Load<Texture2D>(\"Characters/Player/PlayerIdle\");\n   \
+  \     run = Content.Load<Texture2D>(\"Characters/Player/PlayerRun\");\n        punch\
+  \ = Content.Load<Texture2D>(\"Characters/Player/PlayerPunch\");\n        Fist =\
+  \ Content.Load<Texture2D>(\"Characters/Player/PlayerFist\");\n        Jump = Content.Load<Texture2D>(\"\
+  Characters/Player/PlayerJump\");\n        Damaged = Content.Load<Texture2D>(\"Characters/Player/PlayerDamaged\"\
+  );\n        animations[0] = new SpriteAnimation(idle, 4, 8);\n        animations[1]\
+  \ = new SpriteAnimation(run, 3, 8);\n        animations[2] = new SpriteAnimation(Jump,\
+  \ 2, 1);\n        animations[3] = new SpriteAnimation(punch, 4, 8);\n        animations[4]\
+  \ = new SpriteAnimation(Damaged, 1, 1);\n        // 将默认动画设置为 Idle\n        player.anim\
+  \ = animations[0];\n        background = Content.Load<Texture2D>(\"Terrain/Sky\"\
+  );\n        terrain.LoadContent(Content);\n        effect = Content.Load<Effect>(\"\
+  PixelShader\");\n    }\n\n    protected override void Update(GameTime gameTime)\n\
+  \    {\n        if (GamePad.GetState(PlayerIndex.One).Buttons.Back == ButtonState.Pressed\
+  \ || Keyboard.GetState().IsKeyDown(Keys.Escape))\n            Exit();\n\n      \
+  \  Input.Update(gameTime);\n        camera.LookAt(CameraPos);\n\n        if (Input.IsPressed(Keys.W)\
+  \ && !player.hasjumped)\n        {\n            player.anim = animations[2];\n \
+  \           Debug.WriteLine(AnimState);\n            player.position.Y -= 10;\n\
+  \            player.gravity = -5f;\n            player.hasjumped = true;\n     \
+  \   }\n        else\n        {\n            AnimState = 0;\n        }\n\n      \
+  \  if (Input.IsPressed(Keys.K))\n        {\n            AnimState = 3;\n       \
+  \ }\n        else\n        {\n            AnimState = 0;\n            player.anim\
+  \ = animations[0];\n        }\n\n        if (Input.IsPressed(Keys.A) && !player.isCollidingside)\n\
+  \        {\n            flip = true;\n            AnimState = 1;\n            player.position.X\
+  \ -= player.speed;\n            CameraPos.X -= player.speed;\n        }\n      \
+  \  else\n        {\n            player.anim = animations[0];\n        }\n\n    \
+  \    if (Input.IsPressed(Keys.D) && !player.isCollidingside)\n        {\n      \
+  \      flip = false;\n            CameraPos.X += player.speed;\n            player.position.X\
+  \ = player.position.X + player.speed;\n            AnimState = 1;\n        }\n\n\
+  \        AnimStates();\n        player.Update(gameTime);\n        base.Update(gameTime);\n\
+  \    }\n\n    public void AnimStates()\n    {\n        switch (AnimState)\n    \
+  \    {\n            case 1:\n                AnimState = 1;\n                player.anim\
+  \ = animations[1];\n                break;\n            case 2:\n              \
+  \  AnimState = 2;\n                player.anim = animations[2];\n              \
+  \  break;\n            case 3:\n                AnimState = 3;\n               \
+  \ player.anim = animations[3];\n                break;\n        }\n    }\n\n   \
+  \ protected override void Draw(GameTime gameTime)\n    {\n        GraphicsDevice.Clear(Color.CornflowerBlue);\n\
+  \        var transFormMatrix = camera.GetViewMatrix();\n        _spriteBatch.Begin(SpriteSortMode.Immediate,\
+  \ BlendState.AlphaBlend, transformMatrix: transFormMatrix);\n        effect.CurrentTechnique.Passes[0].Apply();\n\
+  \        _spriteBatch.Draw(background, new Vector2(-471, 50), Color.White);\n  \
+  \      _spriteBatch.Draw(background, new Vector2(0, 50), Color.White);\n       \
+  \ _spriteBatch.Draw(background, new Vector2(471, 50), Color.White);\n        if\
+  \ (flip)\n        {\n            player.anim.Draw(_spriteBatch, SpriteEffects.FlipHorizontally);\n\
+  \        }\n        else\n        {\n            player.anim.Draw(_spriteBatch,\
+  \ SpriteEffects.None);\n        }\n        terrain.Draw(_spriteBatch);\n       \
+  \ _spriteBatch.End();\n        base.Draw(gameTime);\n    }\n}\n```\n\n![游戏内实现的简单纹理着色器](img/508651_1_En_5_Fig3_HTML.png)\n\
+  \n**图 5-3**\n\n游戏中实现的一个简单纹理着色器\n\n如图 5-3 所示，玩家角色精灵以及瓦片/背景的外观与内容管道中看到的效果截然不同。这是因为你正在使用所谓的着色器。\n\
+  \n## 什么是着色器？\n\n着色器是一种由图形处理单元（GPU）执行的程序，它操控 GPU 在你的程序中渲染出特定的图形效果。在这个项目中，你为场景中的每个物体添加了一个非常简单的调色板变化，以营造一点复古效果。如果你在游戏根节点的\
+  \ `Draw()` 方法中注释掉这段代码\n\n```csharp\neffect.CurrentTechnique.Passes[0].Apply();\n\
+  ```\n\n游戏就会渲染精灵的原始颜色。\n\n你可以通过将 `Effect` 类加载到管道中来实现这一点。`PixelShader.fx` 文件的内容如下。\n\
+  \n```hlsl\n#if OPENGL\n#define SV_POSITION POSITION\n#define VS_SHADERMODEL vs_3_0\n\
+  #define PS_SHADERMODEL ps_3_0\n#else\n#define VS_SHADERMODEL vs_4_0_level_9_1\n\
+  #define PS_SHADERMODEL ps_4_0_level_9_1\n#endif\n\nTexture2D SpriteTexture;\nsampler\
+  \ s0;\n\nsampler2D SpriteTextureSampler = sampler_state\n{\n    Texture = <SpriteTexture>;\n\
+  };\n\nstruct VertexShaderOutput\n{\n    float4 Position : SV_POSITION;\n    float4\
+  \ Color : COLOR0;\n    float2 TextureCoordinates : TEXCOORD0;\n};\n\nfloat4 MainPS(VertexShaderOutput\
+  \ input) : COLOR0\n{\n    float4 color = tex2D(s0, input.TextureCoordinates);\n\
+  \    color.r = color.r * 255;\n    color.g = color.g;\n    color.b = color.b / 2;\n\
+  \    return color;\n}\n\ntechnique SpriteDrawing\n{\n    pass P0\n    {\n      \
+  \  PixelShader = compile PS_SHADERMODEL MainPS();\n    }\n};\n```\n\nMonoGame 使用高级着色语言（HLSL）将着色器渲染到场景中。你可以通过打开内容管道工具，新建一个项，然后点击\
+  \ **效果** 来创建着色器。\n\n这里真正需要关注的是 HLSL 中的 `float4 MainPS(VertexShaderOutput input)`\
+  \ 方法。你传入一个 `float4` 来表示颜色，并通过 `tex2D` 结构体将其传递，这会影响到 MonoGame 中所有的 `Texture2D`。颜色变量分别代表计算机中的红色（`color.r`）、绿色（`color.g`）和蓝色（`color.b`）。你可以在\
+  \ 0–255（RGB 颜色的范围）的尺度上调整这些值，从而为精灵打造一个漂亮的着色器。我们建议你多尝试这些值，找到适合你游戏的理想效果。请注意，尽管着色器与粒子使用相同的\
+  \ `.fx` 文件，但它们的处理方式完全不同（后面会详细介绍粒子）。而且，由于着色器在 GPU 处理之前就已经渲染，因此无法在它们已经被渲染到屏幕上之后再对其进行操作。\n\
+  \n现在，我们来讨论一些更实际的应用，比如暂停游戏以及在游戏中加入硬币等可收集物品。\n\n## 暂停游戏\n\n暂停游戏很简单。将所有每帧更新都涉及的对象（例如玩家角色、敌人、投射物和可收集物品）放入一个布尔暂停标志中，然后在\
+  \ `Update()` 方法中像这样用该标志包裹它们：\n\n```csharp\nbool paused = false;\nif (!paused)\n\
+  {\n    camera.LookAt(CameraPos);\n}\nInput.Update(gameTime);\nif (Input.IsPressed(Keys.P))\n\
+  {\n    paused = true;\n} else if (Input.IsPressed(Keys.O))\n{\n    paused = false;\n\
+  }\nif (!paused)\n{\n    AnimStates();\n    player.Update(gameTime);\n}\n```\n\n\
+  稍后你需要将敌人和可收集物品也纳入暂停函数中。将它们置于暂停布尔标志之下，可以阻止它们在场景中移动。现在，我们先专注于如何通过脚本编写一个新的碰撞结构体来为游戏收集硬币。\n\
+  \n\n## 圆形结构\n\n正如你在 `Player` 和 `Terrain` 类中所见，你正在使用 `Rectangle` 结构来检测碰撞并处理与玩家的碰撞交互。对于能够适配更矩形形状的物体来说，这没问题，但对于更圆形的物品，要正确实现碰撞就有点别扭了。此外，这种方式对于优化游戏以减少内存使用也不够高效。你可以通过创建自己的\
+  \ `Circle` 结构来解决这个问题。\n\n你的 `Circle` 结构很简单。你以浮点数形式定义圆的半径，并计算每个矩形边之间的距离。如果距离小于圆的半径与矩形边长之和，则说明发生了碰撞。\n\
+  \n在 `Circle.cs` 文件中，你可以看到借助 MonoGame 框架中的 `MathHelper` 类，这种计算变得非常简单：\n\n```\nusing\
+  \ Microsoft.Xna.Framework;\nnamespace Chapter6Game.Content\n{   public struct Circle\n\
+  {\npublic Vector2 Center;\npublic float Radius;\n// 用于 Circle 的构造函数\npublic Circle(Vector2\
+  \ Position, float radius)\n{\nCenter = Position;\nRadius = radius;\n}\npublic bool\
+  \ Intersects(Rectangle rectangle)\n{\nVector2 v = new Vector2(MathHelper.Clamp(Center.X,\
+  \ rectangle.Left, rectangle.Right),\nMathHelper.Clamp(Center.Y, rectangle.Top, rectangle.Bottom));\n\
+  Vector2 direction = Center - v;\nfloat distanceSquared = direction.LengthSquared();\n\
+  return ((distanceSquared >= 0) && (distanceSquared < Radius * Radius));\n}\n}\n\
+  }\n```\n\n在 `Coins.cs` 文件（即 `Coins` 类所在文件）中，你可以看到在其 `Update` 方法中使用了这个结构：\n\n```\n\
+  using Chapter6Game.Content.Objects;\nusing Microsoft.Xna.Framework;\nusing Chapter6Game;\n\
+  using Chapter6Game.Content;\nusing System.Diagnostics;\nnamespace MiniMan.Content.Objects\n\
+  {\npublic class Coins\n{\nPlayer player = new Player();\npublic Vector2 Position;\n\
+  public Rectangle coinRect;\npublic SpriteAnimation anim;\npublic Coins(GameRoot\
+  \ root)\n{\nPosition = new Vector2(-600, 390);\nplayer = root.player;\n// coinRect\
+  \  = new Rectangle((int)Position.X, (int)Position.Y, 32, 32);\n}\npublic void Update\
+  \ (GameTime gameTime)\n{\nanim.Update(gameTime);\nanim.Position = Position;\nHandleCollision();\n\
+  }\npublic Circle BoundingCircle\n{\nget\n{\nreturn new Circle(Position,  10 );\n\
+  }\n}\npublic void HandleCollision()\n{\nif (BoundingCircle.Intersects(player.playerRect))\n\
+  {\nDebug.WriteLine(\"Circle Collision Found\");\n}\n}\n}\n}\n```\n\n如果你运行程序，可以看到碰撞生效，并且控制台窗口中检测到了圆形碰撞。\n\
+  \n现在你需要设置另一个同样重要的事项：一个简单的 UI 来显示生命值。\n\n## 显示生命值\n\n你需要让玩家能够显示生命值，这样当玩家受到伤害时，可以通过三颗心来表示。下面是\
+  \ `UIHearts.cs` 文件脚本：\n\n```\nusing Chapter6Game.Content.Objects;\nusing Microsoft.Xna.Framework;\n\
+  using Microsoft.Xna.Framework.Content;\nusing Microsoft.Xna.Framework.Graphics;\n\
+  namespace MiniMan.Content.Objects\n{\npublic  class UIHearts\n{\npublic Player player\
+  \ = new Player();\npublic Texture2D fullHeart;\npublic Texture2D emptyHeart;\npublic\
+  \ Vector2[] Positions = new Vector2[3];\npublic void LoadContent(ContentManager\
+  \ Content)\n{\nemptyHeart = Content.Load(\"UI/EmptyHeart\");\nfullHeart = Content.Load(\"\
+  UI/Heart\");\n}\npublic void Initialize()\n{\nPositions[0] = new Vector2(-795, 90);\n\
+  Positions[1] = new Vector2(-820, 90);\nPositions[2] = new Vector2(-845, 90);\n}\n\
+  public void Draw(SpriteBatch batch)\n{\nif (player.health == 3)\n{\nbatch.Draw(fullHeart,\
+  \ Positions[0], Color.White);\nbatch.Draw(fullHeart, Positions[1], Color.White);\n\
+  batch.Draw(fullHeart, Positions[2], Color.White);\n}\nelse if (player.health ==\
+  \ 2)\n{\nbatch.Draw(fullHeart, Positions[0], Color.White);\nbatch.Draw(fullHeart,\
+  \ Positions[1], Color.White);\nbatch.Draw(emptyHeart, Positions[2], Color.White);\n\
+  }\nelse if (player.health == 1)\n{\nbatch.Draw(fullHeart, Positions[0], Color.White);\n\
+  batch.Draw(emptyHeart, Positions[1], Color.White);\nbatch.Draw(emptyHeart,Positions[2],\
+  \ Color.White);\n}\nelse if (player.health == 0)\n{\nbatch.Draw(emptyHeart, Positions[0],\
+  \ Color.White);\nbatch.Draw(emptyHeart, Positions[1], Color.White);\nbatch.Draw(emptyHeart,\
+  \ Positions[2], Color.White);\n}\n}\n}\n}\n```\n\n现在你需要在 `GameRoot.cs` 中更新心的 `Draw()`\
+  \ 和 `Initialize()` 方法。不要忘记在上面将 `UIHearts` 类声明为一个对象：\n\n```\nPublic class GameRoot\
+  \ : Game\n{\nUIHearts hearts = new UIHearts();\n...\nprotected override void Initialize()\n\
+  {\nhearts.Initialize();\n}\nprotected override void Draw(GameTime gameTime)\n{\n\
+  hearts.draw(_spritebatch);\n}\n}\n```\n\n接下来，更新 `InputManager` 中的 `Keys.D` 和 `Keys.A`\
+  \ 语句，让心随玩家移动：\n\n```\nif (Input.IsPressed(Keys.A) && !player.isCollidingside)\n\
+  {\nflip = true;\nAnimState = 1;\nplayer.position.X -= player.speed;\nCameraPos.X\
+  \ -= player.speed;\nhearts.Positions[0].X -= player.speed;\nhearts.Positions[1].X\
+  \ -= player.speed;\nhearts.Positions[2].X -= player.speed;\n}\nif (Input.IsPressed(Keys.D)\
+  \ && !player.isCollidingside)\n{\nflip = false;\nCameraPos.X += player.speed;\n\
+  player.position.X = player.position.X + player.speed;\nhearts.Positions[0].X +=\
+  \ player.speed ;\nhearts.Positions[1].X += player.speed;\nhearts.Positions[2].X\
+  \ += player.speed ;\nAnimState = 1;\n}\n```\n\n如果你运行游戏，你会看到心会随着玩家移动。现在让我们设置一些简单的调试功能。\n\
+  \n## 设置调试\n\n调试是一种有用的工具，用于调整游戏中的微小细节和功能，例如重力、碰撞检测等等。在这种调试方法中，你将使用数字小键盘按键来调整玩家角色的一些小参数，从而让游戏体验更佳。\n\
+  \n在脚本中加入一个小的调试方法来进行测试，总比在代码库中来回修改细节要方便。你将使用 C# 的 `System.Diagnostics` 中内置的 `Debug.WriteLine()`\
+  \ 来输出调整值，从而找出最合适的数值。你可以将此方法应用于游戏中的任何内容，从敌人到摄像机的平移和缩放方式，甚至重置游戏。\n\n在 `GameRoot` 类中，创建一个名为\
+  \ `DebugPlayer()` 的方法，并添加以下代码：\n\n```\npublic void DebugPlayer(){\nif (Input.IsHeld(Keys.NumPad0))\n\
+  {\nplayer.speed -= 1 ;\nDebug.WriteLine(\"Speed: \" + player.speed);\n}\nif (Input.IsHeld(Keys.NumPad1))\n\
+  {\nplayer.speed += 1;\nDebug.WriteLine(\"Speed: \" + player.speed);\n}\nif (Input.IsPressed(Keys.NumPad2))\n\
+  {\nplayer.gravity--;\nDebug.WriteLine(\"Gravity: \" + player.gravity);\n}\nif (Input.IsPressed(Keys.NumPad3))\n\
+  {\nplayer.gravity++;\nDebug.WriteLine( \"Gravity:  \" + player.gravity);\n}\nif\
+  \ (Input.IsHeld(Keys.NumPad4))\n{\nplayer.playerRect.Width--;\nDebug.WriteLine(\
+  \ \"Width: \" + player.playerRect.Width);\n}\nif (Input.IsHeld(Keys.NumPad5))\n\
+  {\nplayer.playerRect.Width++;\nDebug.WriteLine(\"Width: \" +  player.playerRect.Width);\n\
+  }\nif (Input.IsHeld(Keys.NumPad6))\n{\nplayer.playerRect.Height--;\nDebug.WriteLine(\"\
+  Height: \" + player.playerRect.Height);\n}\nif (Input.IsHeld(Keys.NumPad7))\n{\n\
+  player.playerRect.Height++;\nDebug.WriteLine(\"Height: \" + player.playerRect.Height);\n\
+  }\n}\n```\n\n如果你运行这段代码，可以在 Visual Studio 的控制台输出窗口中看到每个变量的值变化。最好将此方法与实际的 `Update()`\
+  \ 方法分开，以节省 CPU 内存，并且仅在需要时调用。你还可以使用类似的方法绑定到其他按键，测试场景中的其他对象，如敌人和其他物体。\n\n\n## 小结\n\
+  \n在本章中，你学习了脚本的用途、如何利用它让物体之间相互交互，以及可以采取哪些措施来简化开发流程。下一章将介绍敌人 AI 以及如何制作 Boss 战。随后，你将通过添加菜单、音效和粒子效果来继续打磨你的小游戏。\n\
+  \n本章的当前游戏版本可在 GitHub 上通过以下链接找到：\n\n[`https://github.com/RamiMorrar/MiniManPart1`](https://github.com/RamiMorrar/MiniManPart1)\n\
+  \n"
+- '# 6. 敌人 AI 与算法
+
+
+  现在你可以在场景中控制角色移动了。角色能收集金币、出拳、奔跑和跳跃。不过，角色还不能被击中，也没有真正的障碍需要克服——这正是敌人派上用场的地方。你将拥有两种敌人类型，并在关卡末尾遭遇一个
+  Boss。
+
+
+  要理解基本的敌人逻辑，首先必须掌握如何实现它。针对你的角色，你使用了输入管理器来存储并保持按键输入，从而让它移动。而对于敌人，则需要运用条件和算法逻辑，使其正确运作。举个例子，你想让敌人先站立不动，一旦看见玩家才开始移动——你不能用
+  `KeyboardState` 结构体来实现这个功能，因为那毫无意义，也不是真正的 AI。
+
+
+  即使是制作像巡逻敌人这样的简单行为，你也需要理解并应用公式逻辑，将其融入条件语句中，从而驱动敌人移动。接下来你将学习几种关键的运动模式，并实现其中之一，以适配你的游戏逻辑。
+
+
+  图 6-1 展示了实现优秀敌人 AI 的目标分解。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Fig1_HTML.png](img/508651_1_En_6_Fig1_HTML.png)
+
+
+  图 6-1
+
+
+  一个展示敌人 class 行为所需内容的示意图
+
+
+  ## 游戏移动逻辑的基础数学知识
+
+
+  如果你玩过任何 2D 游戏，很可能遇到过几种不同变体的敌人逻辑模式。有些敌人沿简单的直线移动，有些呈上下波状运动，还有些呈现更复杂的模式，如圆形或菱形/方形运动。
+
+
+  先分解一些较为复杂的模式，看看它们在特定公式中是如何运作的。
+
+
+  ### 正弦（Sine）
+
+
+  在数学中，正弦是角度的三角函数，等于三角形中对边与斜边的比值。正弦用于各种游戏开发运动模式以及 A* 寻路。那么正弦和敌人脚本有什么关系呢？你在代码中并没有计算任何三角形。
+
+
+  没错，你确实没有在代码里画三角形或做类似的事情。但在像你这样的基础 2D 游戏中，正弦对于提供多种运动模式有很大帮助。首先必须研究一下基本的正弦公式。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Figa_HTML.png](img/508651_1_En_6_Figa_HTML.png)
+
+
+  正如在这个三角形中看到的，正弦是直角三角形的对边与斜边的比值。从基本形式来看，正弦在实际生活中的应用似乎不多。但在物理学领域，情况远非如此。假设你想精确计算出使敌人在波浪形线性运动中漂浮所需的力与重力的确切数值——你可以使用正弦来调整该波浪（即正弦波）的速率和阈值。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Figb_HTML.png](img/508651_1_En_6_Figb_HTML.png)
+
+
+  其对应的公式如下：
+
+
+  ![$$ y=A\ \mathit{\sin}\ \left(2\pi f\ t+\theta \right) $$](img/508651_1_En_6_Chapter_TeX_Equa.png)
+
+
+  我们来分解一下这个公式：
+
+
+  * `A` = 波的振幅
+
+  * `Ƒ` = 波的频率
+
+  * `Ø` = 三角形的角度
+
+  * `t` = 波长时间
+
+
+  在编程中使用这个公式时，你可以用一个速度变量和敌人的 `Vector2.Y` 来将其应用为移动模式。
+
+
+  幸运的是，在你的情况下，你不需要自行写出这个方程，因为 C# 已经通过以下命名空间内置了正弦公式：
+
+
+  ```
+
+  using System;
+
+  ```
+
+
+  所以你现在真正需要做的就是调用该公式，并以一种能让敌人按预期方式移动的方式来使用它。假设在飞行敌人的 `Update()` 方法中，你希望它快速向左做幅度较小的波浪运动。在这种情况下，你可以这样写：
+
+
+  ```
+
+  Enemy.pos.X -= Enemy.speed;
+
+  Enemy.pos.Y = (float)MathF.Sin( (float)gameTime.TotalGameTime.TotalMilliseconds/100);
+
+  ```
+
+
+  看这段代码：你已经在 `Enemy.speed` 变量中设置了一个速度值，用于向前移动。你传入了一个 `GameTime` 值作为振幅，并除以 100 以获得更高的频率。你不需要在任何地方声明
+  `ø`，因为 `MathF.Sin()` 会代为计算。请注意，你可能需要在这里或那里对一些变量进行类型转换，以避免编译器错误。
+
+
+  这种方法对于增加敌人种类非常有用，而且相比使用自己的公式，计算开销要小得多。你同样可以对 `enemy.pos.X` 设置相反的条件，并传入 `enemy.speed`
+  来实现垂直正弦波。
+
+
+  “但是其他物理运动呢？如何让物理行为呈现圆形？”很高兴你脑中产生了这个想法，接下来我们就来看看这些模式，首先从圆形开始。
+
+
+  ### 利用正弦和余弦的圆周运动
+
+
+  如果说正弦有一个对立的孪生兄弟，那非余弦莫属。余弦用于计算邻边与斜边的比值。简而言之，它是正弦的反向。你甚至可以将上面代码中的 `MathF.Sin()` 改为
+  `MathF.Cos()`，得到类似的结果。但了解这一点为什么重要呢？因为通过组合两个三角形，你可以画出一个圆。请允许我们解释。
+
+
+  这里有一个单位圆：
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Figc_HTML.png](img/508651_1_En_6_Figc_HTML.png)
+
+
+  它是一个非常标准的形状，x 轴和 y 轴相等。现在我们在绿色和红色箭头之间画一条线。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Figd_HTML.png](img/508651_1_En_6_Figd_HTML.png)
+
+
+  你画出了一个三角形。从这个三角形中你能得到什么？没错：斜边、对边和邻边！现在如果取这个三角形的正弦和余弦，它们将相同但波长相反。因此，如果你对余弦取正弦、对正弦取余弦，会得到相似的结果。
+
+
+  这意味着什么？如果你让你的两个 `Vector2` 浮点数（X, Y）分别使用正弦和余弦函数，就可以反转它们的振幅，从而得到一个圆周旋转！
+
+
+  下面是在 C#/MonoGame 中实现 X 的正弦函数和 Y 的余弦函数的样子：
+
+
+  ```
+
+  public class Enemy {
+
+  Float speed = 2;
+
+  Vector2 position;
+
+  Public Enemy() {
+
+  Position = new Vector2(0,100)
+
+  }
+
+  Public void Update(GameTime gameTime){
+
+  Position.X -= (float)MathF.Cos((float)gameTime.TotalGameTime.TotalMilliseconds /
+  900) * speed;
+
+  Position.Y += (float)MathF.Sin( (float)gameTime.TotalGameTime.TotalMilliseconds
+  / 900)  * speed;
+
+  }
+
+  }
+
+  ```
+
+
+  现在你已经掌握了圆周运动和正弦波运动，接着来讨论一些简单的巡逻逻辑，你将把它用在自己的游戏中。它其实非常简单，你可以用它来驱动游戏中的所有简单敌人。
+
+
+  ## 使用距离公式实现行为
+
+
+  该公式需要一些简单数学计算，并且在二维空间范围内非常容易调整。你将使用一个著名的公式——勾股定理：
+
+
+  `c`² = `a`² + `b`²
+
+
+  这个公式对于类似你游戏的 2D 横向卷轴游戏非常有帮助，因为它允许你计算两点之间的距离，从而为较简单的巡逻敌人提供平滑且可预测的行为。但你必须调整公式，以正确考虑玩家与敌人的位置之间的距离。结果会类似下面这样：
+
+
+  ![$$ d=\sqrt{{\left({x}_2-{x}_1\right)}²+{\left({y}_2-{y}_1\right)}²} $$](img/508651_1_En_6_Chapter_TeX_Equb.png)
+
+
+  公式中的 `d` 代表距离。借助这个距离，你可以使用条件语句，在敌人的 `Update()` 方法中判断玩家是否正在朝玩家移动，从而返回计算结果。你可以使用两个已知点（例如来自玩家和敌人的
+  `Vector2`）来实现这个交互。所以你的最终公式会像这样：
+
+
+  ![$$ \sqrt{{\left( player. pos.y- enemy. pos.y\right)}²+{\left( player. pos.x- enemy.
+  pos.x\right)}²} $$](img/508651_1_En_6_Chapter_TeX_IEq1.png)
+
+
+  如你所见，你正在计算世界中玩家和敌人的位置，以求出它们之间的距离。你可以在游戏中进一步简化，只使用游戏对象的 `x` 坐标也能得到相同结果。这样，即使玩家跳得太高，敌人也不会停止移动。这也有助于优化代码。最终结果大致如下：
+
+
+  ![$$ \sqrt{{\left( player. position.x- enemy. position.x\right)}²} $$](img/508651_1_En_6_Chapter_TeX_Equc.png)
+
+
+  利用这个公式，你可以让敌人类型仅在距离小于某个数值时进行巡逻。幸运的是，你不需要自己用 C# 代码编写这个公式。MonoGame 提供了一个 `MathHelper`
+  类，其中包含一个 `Distance()` 方法，该方法接收两个浮点数：
+
+
+  ```
+
+  public static float Distance(float value1, float value2)
+
+  {
+
+  return Math.Abs(value1 - value2);
+
+  }
+
+  ```
+
+
+  你可以像下面这样使用该函数来表达玩家与红/蓝敌人之间的关系：
+
+
+  ```
+
+  float distance = MathHelper.Distance(player.position.X, Position.X);
+
+  if (distance <= 100)
+
+  {
+
+  ispatroling = true;
+
+  Position.X -= speed;
+
+  }
+
+  ```
+
+
+  对于蓝色敌人，你也会做同样的处理。你还需要更新 `GameRoot`，以便在此期间使用一个布尔值让敌人伴随动画移动：
+
+
+  ```
+
+  if (redEnemy.ispatroling == true)
+
+  {
+
+  redEnemy.anim = redAnimations[1];
+
+  }
+
+  ```
+
+
+  还有一种运动类型你可以实现。你可以利用这一点，在其他任何形状（如正方形或矩形）中创造自己独特的运动。这需要稍微不同的逻辑，因为它更多地涉及原点，但依然会用到上面提到的
+  `Distance()` 方法。
+
+
+  ## 其他非线性运动
+
+
+  假设你想让敌人的移动轨迹既不是直线也不是圆形。这相当简单。使用 `Distance()` 方法，你可以设置敌人的原点 `Vector2`（敌人所在的位置），然后获取每个原点的
+  `x` 和 `y` 值以及敌人当前位置的坐标，按照你的意愿操控它们的移动。比如说，你想要敌人从右侧向前移动，到达某个位置后向上移动，然后在空中再次向前移动。你可以通过
+  `Distance()` 公式做到这一点。图 6-2 对我们的解释进行了可视化。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Fig2_HTML.png](img/508651_1_En_6_Fig2_HTML.png)
+
+
+  图 6-2
+
+
+  非线性运动
+
+
+  这看起来复杂，但实际上看代码却非常简单。你只需要在敌人的 `Update()` 方法中声明两个局部浮点变量，用于计算敌人位置与原点坐标之间的距离：
+
+
+  ```
+
+  float distancebtwnX = MathHelper.Distance(Position.X, origin.X);
+
+  float distancebtwnY = MathHelper.Distance(Position.Y, origin.Y) ;
+
+  ```
+
+
+  然后利用这些变量并结合条件语句，就能得到你游戏中想要的移动模式。下方代码让敌人像走楼梯一样从左到上再到左：
+
+
+  ```
+
+  //Non-Linear Movement Script That makes a staircase motion
+
+  if (distancebtwnX = 199)
+
+  {
+
+  Position.X -= speed + 2;
+
+  Debug.WriteLine("Go Left Again");
+
+  }
+
+  ```
+
+
+  如果你运行这段代码，敌人会从其原点位置出发，并根据原点与当前位置之间的距离不断更新行进方向。
+
+
+  以上便是我们将要介绍的所有基本敌人 AI 行为。非线性方法一开始可能有点难以理解，但只要弄清了距离逻辑的运作方式，你应该就能设计出一些不错的移动模式。为了便于你使用，我们已经注释了上述函数并说明了它们的作用。所有这些代码都会放在
+  `RedEnemy` 的 `Update()` 方法中，就在下方：
+
+
+  ```
+
+  // Red Enemy''s Update Method:
+
+  public void Update(GameTime gameTime)
+
+  {
+
+  // Every function talked about in the book
+
+  // Sinusoid Motion
+
+  //Enemy.pos.X -= Enemy.speed;
+
+  // Enemy.pos.Y = (float)MathF.Sin((float)gameTime.TotalGameTime.TotalMilliseconds
+  / 100);
+
+  // Circular Motion
+
+  //Position.X -= (float)MathF.Cos((float)gameTime.TotalGameTime.TotalMilliseconds
+  / 900) * speed;
+
+  //Position.Y += (float)MathF.Sin((float)gameTime.TotalGameTime.TotalMilliseconds
+  / 900) * speed;
+
+  ////Non-Linear Movement Script That makes a staircase motion
+
+  ///
+
+  //float distancebtwnX = MathHelper.Distance(Position.X, origin.X);
+
+  //float distancebtwnY = MathHelper.Distance(Position.Y, origin.Y) ;
+
+  //Debug.WriteLine(distancebtwnX);
+
+  //  Debug.WriteLine(distancebtwnY);
+
+  //if (distancebtwnX = 199)
+
+  //{
+
+  //    Position.X -= speed + 2;
+
+  //    Debug.WriteLine("Go Left Again");
+
+  //}
+
+  // Calculates the distance between player and Enemy
+
+  float distance = MathHelper.Distance(player.position.X, Position.X) / (float)gameTime.TotalGameTime.TotalSeconds
+  + 10;
+
+  // Debug.WriteLine(distance);
+
+  //Regular Movement
+
+  if (distance <= 100)
+
+  {
+
+  ispatroling = true;
+
+  Position.X -= speed;
+
+  Debug.WriteLine(Position);
+
+  }
+
+  mainBody.X = (int)Position.X;
+
+  mainBody.Y = (int)Position.Y;
+
+  topofHead.X = (int)Position.X;
+
+  topofHead.Y = (int)Position.Y;
+
+  if(mainBody.Intersects(player.playerRect))
+
+  {
+
+  player.health--;
+
+  Debug.WriteLine("Collision");
+
+  }
+
+  if (mainBody.Intersects(terrain.collisionRect[0]))
+
+  {
+
+  gravity = 0;
+
+  }
+
+  else
+
+  {
+
+  gravity = 2;
+
+  }
+
+  if (topofHead.Intersects(player.playerRect ) && player.hasjumped)
+
+  {
+
+  gravity = 0;
+
+  }
+
+  anim.Position = Position;
+
+  anim.Update(gameTime);
+
+  Position.Y += gravity;
+
+  }
+
+  }
+
+  ```
+
+
+  现在，让我们来讨论如何为玩家的出拳攻击编写一个攻击函数，以便击败关卡中的蓝色敌人。
+
+
+
+  ## 与玩家交互
+
+
+  为了让你的敌人能与玩家进行交互，必须使用 `GameRoot` 的 `Update()` 方法来实现。这是因为场景中的每个敌人只能通过 `GameRoot` 实例中对应的敌人版本来访问。有一种变通方法是在敌人的构造函数中引用
+  `GameRoot` 的实例，如下所示（以武士首领为例）：
+
+
+  ```
+
+  public SamuraiBoss(GameRoot root)
+
+  {
+
+  Position = new Vector2(875, 254);
+
+  }
+
+  ```
+
+
+  现在你只需将这些敌人的实例设置到你的 `GameRoot` 构造函数中：
+
+
+  ```
+
+  public GameRoot()
+
+  {
+
+  Input = new InputManager(this);
+
+  _graphics = new GraphicsDeviceManager(this);
+
+  Content.RootDirectory = "Content";
+
+  IsMouseVisible = true;
+
+  coin = new Coins(this);
+
+  redEnemy = new RedEnemy(this);
+
+  blueEnemy = new BlueEnemy(this);
+
+  samurai = new SamuraiBoss(this);
+
+  }
+
+  ```
+
+
+  在 `GameRoot` 的 `HandleAnimations()` 方法中，下面的代码让你能够与敌人交互：
+
+
+  ```
+
+  if (player.playerRect.Intersects(redEnemy.mainBody))
+
+  {
+
+  getHit.Play();
+
+  //  player.health--;
+
+  //player.anim = animations[4];
+
+  }
+
+  if (player.playerRect.Intersects(blueEnemy.topofHead))
+
+  {
+
+  //player.health--;
+
+  player.position.X -= player.speed * 1.5f;
+
+  getHit.Play()
+
+  }
+
+  if(player.playerRect.Intersects(redEnemy.topofHead) && player.hasjumped)
+
+  {
+
+  EnemyHitSound.Play();
+
+  redEnemy.mainBody.Height = 0;
+
+  redEnemy.mainBody.Width = 0;
+
+  redEnemy.topofHead.Width = 0;
+
+  redEnemy.topofHead.Height = 0;
+
+  player.position.Y -= player.speed * 6;
+
+  redEnemy.anim = redAnimations[2];
+
+  redEnemy.speed = 0;
+
+  }
+
+  if (player.fistRect.Intersects(blueEnemy.mainBody) && Input.IsPressed(Keys.K))
+
+  {
+
+  EnemyHitSound.Play();
+
+  blueEnemy.ishit = true;
+
+  player.fistRect.Width = 0;
+
+  player.fistRect.Height = 0;
+
+  }
+
+  ```
+
+
+  如你所见，敌人通过各自的独立矩形与玩家进行交互。每个条件语句都使得这些矩形让每个对象影响自己的基础矩形。如果运行游戏，你应该能看到，当你踩踏红色敌人或拳击蓝色敌人时，它们会消失。关于交互的内容就这些了。如你所见，敌人的行为可以简单，也可以复杂，全凭你的意愿。如果你有兴趣，我们推荐尝试以下挑战：
+
+
+  *   让一个敌人以某种方式与另一个敌人交互。
+
+  *   使用正弦、余弦和正切函数创造出独特的运动模式。
+
+  *   创建同一敌人的不同变体。
+
+
+  接下来我们来谈谈首领。首领到底有何不同？为简单起见，我们让你的首领只需移动、跳跃和攻击：可以说是一个更高级的巡逻单位，但多了一些额外步骤，比如“上下文相关”的模式和受控随机性。
+
+
+  ## 首领与攻击模式
+
+
+  要给出一个极其简单的设计层面的解释，游戏中的首领是一个更难对付的敌人，它试图通过“随机”或多样化的攻击模式来击败玩家。首领的这些“随机”攻击模式其实并非真正的随机。实际上，它有点像转球彩票，但机器里只有五个球在转，而且你知道这些球的实际数字。唯一随机的是哪个球会出来。典型的敌人首领也是如此：从若干攻击动作中随机选出一个。参见图
+  [6-3]（#508651_1_En_6_Chapter.xhtml#Fig3），该图有助于直观理解。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Fig3_HTML.png](img/508651_1_En_6_Fig3_HTML.png)
+
+
+  图 6-3
+
+
+  首领的动作
+
+
+  首领也可以是“上下文敏感的”，也就是说，可以设置某些条件语句，让首领触发特定的行为。如果玩家紧挨着首领、处于其攻击范围内，通过 `Distance()` 方法，你可以让首领用一记非常强力的攻击来惩罚站得太近的玩家。同理，如果玩家离得太远也可以这样处理。这需要更精心的设计，但相当直观，如图
+  [6-4]（#508651_1_En_6_Chapter.xhtml#Fig4）所示。
+
+
+  ![../images/508651_1_En_6_Chapter/508651_1_En_6_Fig4_HTML.png](img/508651_1_En_6_Fig4_HTML.png)
+
+
+  图 6-4
+
+
+  上下文敏感的首领动作
+
+
+  通常这类首领拥有多种不同的远程攻击，以让玩家时刻保持警惕。由于你的首领所处的地形有坠落风险且活动空间有限，我们采用第二种方法，确保首领留在边界内并在玩家靠近时发起攻击。完整的类代码如下：
+
+
+  ```
+
+  public class SamuraiBoss
+
+  {
+
+  public bool isdead = false;
+
+  public int health = 3;
+
+  public SpriteAnimation anim;
+
+  public Vector2 Position;
+
+  public Rectangle mainBody, SamuraiSlash;
+
+  public bool walking = false;
+
+  public bool flip = false;
+
+  public bool isattacking = false;
+
+  public SamuraiBoss(GameRoot root)
+
+  {
+
+  Position = new Vector2(700, 230);
+
+  }
+
+  public void Initialize()
+
+  {
+
+  mainBody = new Rectangle((int)Position.X, (int)Position.Y, 100, 48);
+
+  SamuraiSlash = new Rectangle((int)Position.X - 10, (int)Position.Y, 0, 0);
+
+  }
+
+  public void Update(GameTime gameTime)
+
+  {
+
+  if (health != 0)
+
+  {
+
+  WalkLeftAndRight(gameTime);
+
+  Attack(gameTime);
+
+  }
+
+  if (health <= 0)
+
+  {
+
+  isattacking = false;
+
+  walking = false;
+
+  isdead = true;
+
+  Position.Y += 2;
+
+  }
+
+  anim.Position = Position;
+
+  anim.Update(gameTime);
+
+  }
+
+  public void WalkLeftAndRight(GameTime gametime)
+
+  {
+
+  float x = MathF.Cos(0.8f * (float)gametime.TotalGameTime.TotalSeconds) * 2;
+
+  Debug.WriteLine(Position);
+
+  Position.X -= x;
+
+  walking = true;
+
+  // Add Sprite Flipping Logic Here
+
+  if (Position.X <= 685 )
+
+  {
+
+  flip = true;
+
+  }
+
+  else {
+
+  flip = false;
+
+  }
+
+  }
+
+  public void Attack(GameTime gameTime)
+
+  {
+
+  float distance = Vector2.Distance(Player.position, Position);
+
+  Debug.WriteLine(distance);
+
+  if (distance <= 1400)
+
+  {
+
+  walking = false;
+
+  isattacking = true;
+
+  SamuraiSlash.Width = 30;
+
+  SamuraiSlash.Height = 30;
+
+  }
+
+  }
+
+  }
+
+  ```
+
+
+  如你所见，你将首领攻击时的所有条件逻辑放入了单独的方法中。然后在这些方法中设置布尔值，用于在 `GameRoot` 的 `HandleAnimationCollisions()`
+  方法中更改动画和输入碰撞逻辑：
+
+
+  ```
+
+  if (player.fistRect.Intersects(samurai.mainBody))
+
+  {
+
+  Debug.WriteLine("Boss Hit");
+
+  player.fistRect = Rectangle.Empty;
+
+  EnemyHitSound.Play();
+
+  samurai.health -= 1;
+
+  }
+
+  if (player.playerRect.Intersects(samurai.SamuraiSlash))
+
+  {
+
+  Debug.WriteLine("Slashed");
+
+  //player.health -= 1;
+
+  player.position.X -= 3;
+
+  hasHitPlayer = true;
+
+  }
+
+  if (samurai.isdead)
+
+  {
+
+  samurai.anim = samuraiAnimations[3];
+
+  }
+
+  if (samurai.isattacking)
+
+  {
+
+  samurai.anim = samuraiAnimations[2];
+
+  }
+
+  ```
+
+
+  如果现在运行游戏并按下播放键，你应该能看到首领按照你的设定行动：四处跑动并按预期发起攻击。
+
+
+  ## 小结
+
+
+  恭喜你，已经完成了敌人和首领的编程！虽然还有很多工作要做，但核心玩法已经完成。在本章中，你学到了：
+
+
+  *   如何实例化敌人 AI
+
+  *   不同的数学函数如何实现你想要的行为
+
+  *   如何使用不同的方法来塑造一个引人入胜的首领
+
+
+  在下一章中，你将学习游戏菜单和游戏手柄支持。
+
+
+  '
+- "# 7. 游戏状态与游戏手柄输入\n\n你已经完成了游戏的基础部分，现在需要围绕它进行构建。你不能让玩家直接置身于游戏中途，而且你希望玩家不仅能用键盘还能用更多设备来游戏。让我们创建一个主菜单，并为游戏手柄控制器编写代码。先从游戏手柄输入检测开始。\n\
+  \n\n## 手柄检测\n\nMonoGame 原生支持框架中的 Xbox 360 手柄，因此你将使用它来映射游戏输入。由于你的游戏主要只有两个按钮和三个方向，实际上只需要编程控制模拟摇杆、方向键以及四个正面按钮（`A`、`B`、`X`\
+  \ 和 `Y`）。让我们写一些代码来实现这一点。在 `GameRoot.cs` 文件中，位于全局变量区域的 `InputManager` 类引用下方添加这行代码：\n\
+  \n```\nGamePadCapabilities capabilities = GamePad.GetCapabilities(PlayerIndex.One);\n\
+  ```\n\n然后在更新方法中，将以下代码逻辑放入你的游戏。你需要更新每个按钮以及方向键和左摇杆，使玩家角色能够左右移动、跳跃和攻击：\n\n```\n#region\
+  \ Controller Input\nif (capabilities.IsConnected)\n{\nAnimStates();\nGamePadState\
+  \ state = GamePad.GetState(PlayerIndex.One);\nif (state.IsButtonDown(Buttons.B))\n\
+  {\nAnimState = 3;\n}\nif (state.IsButtonDown(Buttons.Y))\n{\nAnimState = 3;\n}\n\
+  if (state.IsButtonDown(Buttons.A) && !player.hasjumped)\n{\nplayer.position.Y -=\
+  \ 14;\nplayer.gravity = -7.5f;\nplayer.hasjumped = true;\n}\nif (state.IsButtonDown(Buttons.X)\
+  \ && !player.hasjumped)\n{\nplayer.position.Y -= 14;\nplayer.gravity = -7.5f;\n\
+  player.hasjumped = true;\n}\nif (state.IsButtonDown(Buttons.DPadLeft) && !player.isCollidingside)\n\
+  {\nflip = true;\nAnimState = 1;\nplayer.position.X -= player.speed;\nCameraPos.X\
+  \ -= player.speed;\nhearts.Positions[0].X -= player.speed;\nhearts.Positions[1].X\
+  \ -= player.speed;\nhearts.Positions[2].X -= player.speed;\n}\nif (state.IsButtonDown(Buttons.DPadRight)\
+  \ && !player.isCollidingside)\n{\nflip = false;\nAnimState = 1;\nplayer.position.X\
+  \ += player.speed;\nCameraPos.X += player.speed;\nhearts.Positions[0].X += player.speed;\n\
+  hearts.Positions[1].X += player.speed;\nhearts.Positions[2].X += player.speed;\n\
+  }\nif (capabilities.HasLeftXThumbStick)\n{\n//Moves player with the Thumbstick\n\
+  if (state.ThumbSticks.Left.X > 0.5f && !player.isCollidingside)\n{\nflip = false;\n\
+  AnimState = 1;\nplayer.position.X += player.speed;\nCameraPos.X += player.speed;\n\
+  hearts.Positions[0].X += player.speed;\nhearts.Positions[1].X += player.speed;\n\
+  hearts.Positions[2].X += player.speed;\n}\n}\n}\n#endregion\n```\n\n如果你在游戏中运行这段代码，你会发现现在插入\
+  \ Xbox 手柄后，玩家角色可以移动了！\n\nMonoGame 所做的是检测你的 Xbox 360 手柄驱动程序（一种用于操作或控制连接到计算机的特定类型设备的计算机程序），并启动你的程序以接收手柄的输入。\n\
+  \n我们测试了其他设备，有趣的是 PlayStation 4 的手柄也可以使用。请注意，并非所有手柄都一样，你可能需要进行一些调整，才能使你的手柄输入检测功能配合每个手柄的\
+  \ `.dll` 文件正常工作。\n\n接下来，我们继续讲解切换屏幕。\n\n## 游戏状态\n\n目前在你的代码中，只有一个默认游戏状态来渲染主关卡。由于你的游戏比较简单，实际上只需要几个游戏状态来渲染：一个主菜单、一个玩家死亡时的屏幕，以及一个玩家获胜时的屏幕。\n\
+  \n主菜单非常简单。你将整个 `GameRoot` 类包装在一个 `Boolean` 中。将该 `Boolean` 设置为 `false`，然后当你按下 `Enter`\
+  \ 键开始游戏时，游戏会像这样绘制出来：\n\n```\npublic class GameRoot : Game\n{\n    bool gameStarted\
+  \ = false;\n    protected override void Update(GameTime gameTime)\n    {\n     \
+  \   if (Keyboard.GetState().IsKeyDown(Keys.Enter))\n            gameStarted = true;\n\
+  \    }\n}\n```\n\n`gameStarted` 这个布尔值在整个 `GameRoot` 类中都会用到。当该布尔值为 `false` 时，你只显示背景以及一段提示文字，告诉玩家按下\
+  \ `Enter` 键开始游戏。\n\n```\nprotected override void Update(GameTime gameTime)\n{\n\
+  \    if (!gameStarted)\n    {\n        string title = \"Mini Man\";\n        string\
+  \ startText = \"Press Enter To Start\";\n        _spriteBatch.Draw(background, new\
+  \ Vector2(0, 0), Color.White);\n        _spriteBatch.DrawString(font, title, new\
+  \ Vector2(150, 200), Color.Black);\n        _spriteBatch.DrawString(font, startText,\
+  \ new Vector2(115, 220), Color.Black);\n    }\n}\n```\n\n接下来，你使用 `playerisDead`\
+  \ 布尔值来更新玩家和按键，以处理玩家死亡的情况。\n\n```\nif(!playerisDead)\n{\n    player.Update(gameTime);\n\
+  }\n```\n\n你可以使用另一个布尔值 `playerWon`，在 `GameRoot` 的 `Draw()` 方法中，当玩家击败武士首领时阻止玩家移动并显示一些文字。你还需要更新\
+  \ `GameRoot` 的 `Update()` 方法，以便在 `playerWon` 设置为 `true` 时阻止玩家移动：\n\n```\nUpdate(GameTime\
+  \ gameTime)\n{\n    ...\n    if (!playerisDead || !playerWon)\n    {\n        player.Update(gameTime);\n\
+  \    }\n}\nDraw(GameTime gameTime)\n{\n    ...\n    if (playerWon)\n    {\n    \
+  \    string Won = \"Congrats, you won!\";\n        _spriteBatch.DrawString(font,\
+  \ Won, CameraPos, Color.Black);\n    }\n}\n```\n\n## 结论\n\n本章简要但重要地介绍了如何实现简单的游戏状态。在下一章中，你将学习如何为游戏添加粒子效果和音效，使其更加完善，并最终发布你的游戏！\n\
+  \n"
+- "# 8. 打包游戏：添加花哨功能\n\n你即将完成你的小型平台游戏。你已经做了很多工作，从覆盖敌人 AI 行为到制作自己的菜单屏幕系统。现在你需要做的是添加一些亮点，让游戏更加精美。让我们为你的游戏添加一些音频和粒子效果引擎。\n\
+  \n## 加载音乐和音效\n\nMonoGame 使得添加自己的声音文件变得非常简单。MonoGame 支持三种类型的音频文件：`.wav`、`.mp3` 和\
+  \ `.ogg`。关于如何使用 MonoGame 的音频类，有一些注意事项。有两个主要的音频类：`SoundEffect` 和 `Song`。`SoundEffect`\
+  \ 加载 `.ogg` 和 `.wav` 文件，而 `Song` 接受 `.mp3` 文件。`SoundEffect` 用于特定情景的实例，例如玩家跳跃或敌人被击中时。`Song`\
+  \ 用于背景音乐和环境音效，例如丛林或夜晚场景。你可以像这样在 `GameRoot` 的 `LoadContent()` 方法中加载音频文件的实例：\n\n```\n\
+  #region Audio Load\njumpSnd = Content.Load<SoundEffect>(\"Fx/Jump\");\nCoinSnd =\
+  \ Content.Load<SoundEffect>(\"Fx/Coin\");\ngetHit = Content.Load<SoundEffect>(\"\
+  Fx/GetHit\");\nEnemyHitSound = Content.Load<SoundEffect>(\"Fx/EnemyHitSound\");\n\
+  AttackSound = Content.Load<SoundEffect>(\"Fx/AttackSound\");\nSamuraiSlash = Content.Load<SoundEffect>(\"\
+  Fx/Slash\");\nmain = Content.Load<Song>(\"Music/Theme\");\nend = Content.Load<Song>(\"\
+  Music/GameOver\");\n#endregion\n```\n\n播放歌曲也非常简单。在 `GameRoot.cs` 的 `Initialize()`\
+  \ 方法中，你使用 MonoGame 媒体库提供的 `MediaPlayer` 类来播放音乐，如下所示：\n\n```\nMediaPlayer.Play(main);\n\
+  ```\n\n音效有自己的播放方法。例如，在 `GameRoot` 的 `Update()` 方法中，这个用于攻击的函数会每 2/3 秒播放一次攻击音效：\n\n\
+  ```\nif (Input.IsPressed(Keys.K) && punchDelay >= 0.65f)\n{\n    punchDelay = 0;\n\
+  \    AttackSound.Play();\n}\nif (Input.IsPressed(Keys.K))\n{\n    AnimState = 3;\n\
+  }\n```\n\n音频方面就是这样。使用条件语句还可以避免音效重复播放，如上面代码所示。你还需要稍微调整碰撞检测，以免重复调用同一个音效：\n\n```\n\
+  if(player.playerRect.Intersects(redEnemy.topofHead) && player.hasjumped)\n{\n  \
+  \  // Makes all enemy rect properties 0 to prevent continuous sound calls\n    EnemyHitSound.Play();\n\
+  \    redEnemy.mainBody.Height = 0;\n    redEnemy.mainBody.Width = 0;\n    redEnemy.topofHead.Width\
+  \ = 0;\n    redEnemy.topofHead.Height = 0;\n    redEnemy.anim = redAnimations[2];\n\
+  \    redEnemy.speed = 0;\n}\n```\n\n\n## 制作粒子发射器\n\n作为最后的润色，你需要制作一个粒子引擎。具体做法是：获取一些简单的形状纹理（如星形和菱形），并为它们赋予自己的物理逻辑，从而在玩家移动或跳跃时生成一条快速而华丽的拖尾。\n\
+  \n首先，为了便于组织，创建一个单独的文件来存放粒子引擎的相关代码。将该文件命名为 `ParticleEmitter.cs`，并在其中写入两个类：`Particle`\
+  \ 类和 `ParticleEngine` 类。\n\n```\nusing Microsoft.Xna.Framework;\nusing Microsoft.Xna.Framework.Graphics;\n\
+  using System;\nusing System.Collections.Generic;\nnamespace MiniMan.Content.Objects\n\
+  {\npublic class Particle\n{\npublic Texture2D Image { get; set; }\npublic Vector2\
+  \ Pos { get; set; }\npublic Vector2 Velocity { get; set; }\npublic float Angle {\
+  \ get; set; }\npublic float AngularVelocity { get; set; }\npublic Color Color {\
+  \ get; set; }\npublic float Size { get; set; }\npublic int LifeTime { get; set;\
+  \ }\npublic Particle(Texture2D image, Vector2 pos, Vector2 velocity,\nfloat angle,\
+  \ float angularVelocity, Color color, float size, int lifeTime)\n{\nImage = image;\n\
+  Pos = pos;\nVelocity = velocity;\nAngle = angle;\nAngularVelocity = angularVelocity;\n\
+  Color = color;\nSize = size;\nLifeTime = lifeTime;\n}\npublic void Update()\n{\n\
+  LifeTime--;\nPos -= Velocity;\nAngle-= AngularVelocity;\n}\npublic void Draw(SpriteBatch\
+  \ sprite)\n{\nRectangle sourceRec = new Rectangle(0, 0, Image.Width, Image.Height);\n\
+  Vector2 origin = new Vector2(Image.Width / 2, Image.Height / 2);\nsprite.Draw(Image,\
+  \ Pos, sourceRec, Color,\nAngle, origin, Size, SpriteEffects.None, 0f);\n}\n}\n\
+  public class ParticleEngine\n{\nprivate Random rand;\npublic Vector2 EmitterLoc\
+  \ { get; set; }\nprivate List particles;\nprivate List images;\npublic ParticleEngine(List\
+  \ images, Vector2 emitterLoc)\n{\nEmitterLoc =  emitterLoc;\nthis.images = images;\n\
+  this.particles = new List();\nrand = new Random();\n}\npublic void Update()\n{\n\
+  int maxParticles = 5;\nfor (int i = 0; i < maxParticles; i++)\n{\nparticles.Add(NewParticle());\n\
+  }\nfor (int particle = 0; particle < particles.Count; particle++)\n{\nparticles[particle].Update();\n\
+  if (particles[particle].LifeTime <= 0)\n{\nparticles.RemoveAt(particle);\nparticle--;\n\
+  }\n}\n}\nprivate Particle NewParticle()\n{\nTexture2D texture = images[rand.Next(images.Count)];\n\
+  Vector2 emitterLocation = EmitterLoc;\nVector2 velocity = new Vector2(\n1f * (float)(rand.NextDouble()\
+  \ * 1 + 0.4f),\n1f * (float)(rand.NextDouble() * 1 + 0.4f));\nfloat angle = 2;\n\
+  float angularVelocity = 0.1f * (float)(rand.NextDouble() * 1 - 1);\nColor col =\
+  \ new Color(\n(float)rand.NextDouble(),\n(float)rand.NextDouble(),\n(float)rand.NextDouble());\n\
+  float size = (float)rand.NextDouble();\nint LifeTime = 6 + rand.Next(5);\nreturn\
+  \ new Particle(texture, emitterLocation, velocity, angle, angularVelocity, col,\
+  \ size, LifeTime);\n}\npublic void Draw(SpriteBatch sprite)\n{\nfor (int index =\
+  \ 0; index < particles.Count; index++)\n{\nparticles[index].Draw(sprite);\n}\n}\n\
+  }\n}\n```\n\n下面来解释这两个类的细节。`Particle` 类代表单个粒子实体，包含纹理、速度变量和颜色。你还有一个 `size` 变量用于改变纹理的大小。每个粒子实体都由\
+  \ `ParticleEngine` 类管理，该类负责指定粒子的生成位置，并控制进出场景的粒子数量。\n\n`ParticleEngine` 并不直接影响粒子的实际移动速度——速度相关的逻辑只在\
+  \ `Particle` 类中。你需要在 `GameRoot` 类中更新粒子引擎，使其跟随玩家移动，具体如下：\n\n```\npublic class GameRoot\
+  \ : Game\n{\nParticleEngine particleEngine;\nProtected override void LoadContent(){\n\
+  List textures = new List(); // 加载粒子纹理供粒子引擎使用\ntextures.Add(Content.Load(\"Particles/diamond\"\
+  ));\ntextures.Add(Content.Load(\"Particles/star\"));\nparticleEngine = new ParticleEngine(textures,\
+  \ player.position);\n// 用于绘制和更新粒子引擎的纹理与位置\nprotected override void Update (GameTime\
+  \ gameTime){\nparticleEngine.EmitterLocation = new Vector2(player.position.X+20,\
+  \ player.position.Y+30);// 将粒子引擎位置更新到玩家位置\nparticleEngine.Update();\n}\nProtected\
+  \ override Draw(GameTime gameTime){\nparticleEngine.Draw(_spriteBatch);\n}\n}\n\
+  }\n```\n\n现在运行游戏，你会看到发射器位置会随着玩家的移动而移动！图 8-1 展示了运行效果。\n\n![../images/508651_1_En_8_Chapter/508651_1_En_8_Fig1_HTML.png](img/508651_1_En_8_Fig1_HTML.png)\n\
+  \n**图 8-1**  \n跟随玩家背后的粒子引擎\n\n我们来讨论一下粒子引擎的工作原理，以便更容易理解。\n\n### 列表及其作用\n\n这里使用的列表主要是为了优化内存。这个列表会不断地移除和添加你所加载的菱形和星形图像。`ParticleEngine`\
+  \ 类会不断添加和移除每一个生成的粒子实例，从而实现内存优化。无论你向列表中添加多少种纹理，引擎都会从内存中移除每种纹理所对应粒子的每个实例。那么粒子的方向是如何决定的呢？\n\
+  \n### 物理效果与粒子数量的摆动\n\n在 `Particle` 类的 `Update()` 方法中，每个粒子的位置 `Vector2` 都会通过速度向量\
+  \ `Vector2` 主动移动。在私有方法 `NewParticle()` 中，当你给这个速度向量赋值时，粒子拖尾的速度就会受到影响。如果你修改代码的某一部分，根据输入的不同会得到不同的效果。如果输入一个比代码中\
+  \ -1 更小的负数，粒子会像从玩家身体中飞出一样。如果输入正数，粒子看起来就会像是从玩家背后喷出。\n\n至于每帧产生的粒子数量，如果你调整 `ParticleEngine`\
+  \ 中的 `maxParticles` 整数值，就会得到更多的粒子。\n\n这里有两个挑战，你可能会感兴趣：\n\n- 尝试使用不同的纹理制作类似火焰的粒子效果。\n\
+  - 尝试为 `Particle` 类添加不同的构造函数/方法，以实现可复用的效果。\n\n现在你已经完成了所有内容，接下来我们将游戏打包成一个整洁的小文件，以便从你的电脑中访问。\n\
+  \n## 打包游戏\n\n发布游戏非常简单。在 Visual Studio 中只需点击几下即可。如图 8-2 所示，右键单击 `MiniMan` 项目名称。\n\
+  \n![../images/508651_1_En_8_Chapter/508651_1_En_8_Fig2_HTML.png](img/508651_1_En_8_Fig2_HTML.png)\n\
+  \n**图 8-2**  \n发布游戏\n\n接着单击“发布”（Publish），并按照步骤发布到本地文件夹。你可以将游戏发布到任何位置，但这里我们决定发布到已有的文件夹，如图\
+  \ 8-3 所示。\n\n![../images/508651_1_En_8_Chapter/508651_1_En_8_Fig3_HTML.png](img/508651_1_En_8_Fig3_HTML.png)\n\
+  \n**图 8-3**  \n选择发布位置\n\n点击“发布”后，你应该能看到游戏的 `.exe` 文件，带有常见的 MonoGame 图标。恭喜你，你发布了第一个\
+  \ MonoGame 游戏！\n\n**注意**  \n如果你想更改游戏图标，只需将 `Icon.ico` 文件替换为其他图标即可，但必须保持文件名不变。\n\n\
+  ![../images/508651_1_En_8_Chapter/508651_1_En_8_Figa_HTML.png](img/508651_1_En_8_Figa_HTML.png)\n\
+  \n\n## 结语\n\n在本书中，你学习了以下内容：\n\n*   管理多语言资源文件\n*   将游戏优化到每秒 60 帧\n*   摄像机与图层\n* \
+  \  关卡编辑器\n*   游戏脚本及其用途\n*   敌人 AI 模式\n*   游戏手柄与屏幕管理\n*   用音频和特效增强游戏\n\n随着你的第一款游戏发布，我们打赌你一定很想知道还能用\
+  \ MonoGame 做些什么。在下一章中，你将获得更多优秀的资源，展示 MonoGame 的能力，同时还有免费实用的资源帮助你开始制作自己的游戏，例如音频、角色精灵表和\
+  \ UI 组件。我们还将讨论一些值得关注的库，它们能让你的 MonoGame 开发之旅变得更轻松，比如物理与碰撞检测库，以及窗口渲染组件，帮助你更便捷地打造属于自己的完整游戏引擎。\n\
+  \n"
+- '# 9. 融会贯通
+
+
+  你学习 MonoGame 框架的漫长旅程终于告一段落。本书涵盖了许多内容——从开发工具（如调试模式和用于制作关卡编辑器的窗口渲染组件），到游戏体验增强（如 AI
+  和菜单/UI 叠加层）。掌握这些知识后，是时候走出去，制作你自己的游戏了。本书将在你的旅途中提供帮助，此外还有大量资源助你开启第一款游戏的创作。下面列出的网站和论坛提供了丰富的免费素材，以及与游戏开发者、美术师、作曲家和关卡设计师建立联系的途径。
+
+
+  ## 协作与素材网站
+
+
+  ### Itch.io
+
+
+  Itch.io 是一个人们可以购买、出售和托管自己的游戏而无需支付发布费用的平台。这对于入门来说非常棒，因为你可以收集其他用户制作的免费素材用于自己的项目，通过发布试玩版获取游戏开发方面的帮助，与潜在的美术师建立联系，总体而言能让你的开发之旅变得更加轻松。从试玩测试帮助到大量其他开发工具，Itch
+  让你能够轻松获取资源，制作出外观出色的游戏。
+
+
+  ### [GamedevMarket.net](https://www.gamedevmarket.net/)
+
+
+  尽管该网站上的部分素材标有价格，但仍有一些免费的好素材可供你的游戏使用。该网站每周都会持续更新新内容，有些素材绝对物超所值。
+
+
+  ### [OpenGameArt](https://opengameart.org/)
+
+
+  OpenGameArt（OGA）可被视为更“地下”的 Itch.io，它拥有海量资源，你可以在多种创作许可下将其用于游戏。OGA 不仅有自己独特的素材库，还有令人惊叹的音效合集库。
+
+
+  ### [MonoGame.Net](https://community.monogame.net/)
+
+
+  MonoGame 官方论坛是获取编程知识资源的绝佳去处，内容涵盖从基础物理到代码优化以实现流畅的 60 帧每秒！论坛每天都很活跃。
+
+
+  ## 结语
+
+
+  我们希望本书能在你的 MonoGame 之旅中助你一臂之力。祝你在使用该框架打造自己的游戏引擎，并进而制作出属于你自己的游戏时好运连连。请注意，这只是你游戏开发之旅的基础，你可以超越本书介绍的范畴，走得更远。我们再次强烈建议你寻找更多资源并研究其他库，因为
+  GitHub 上有大量可供借鉴的内容。最后，作为 Apress 的工作人员，我们希望你享受阅读本书的过程。祝好，快乐 MonoGaming！
+
+
+
+  '
+- '# 索引
+
+
+  ## A
+
+  `Animations` `AnimationData.cs` `BaseGameState` 类 `GameplayState` 类 `PipelineExtensions`
+  项目源代码 `TurnLeft` 资源 XML 文件 XML 模板 `XnaContent` 标记 资源管理 背景图块/游戏对象 内容文件夹 `Draw()`
+  方法 `GameEditor` 项目 生命周期 纹理 xml 文件
+
+
+  ## B
+
+  `Bells`/`whistles` 实际物理 `GameRoot` 类 `LoadContent()` 方法 内存优化 `MiniMan` 项目 音乐/音效
+  粒子引擎 发布位置 `Bosses`/`patterns` 动作 上下文相关 `Distance()` 方法 敌人逻辑 游戏 `HandleAnimationCollisions()`
+  方法 源代码 类
+
+
+  ## C, D
+
+  `Cameras` 抽象 `BaseStateClass` 类 坐标系 不同角度/位置 特性 游戏对象 关卡编辑器 `GameControl` 类 绿色 `Initialize()`
+  方法 `OnMouseMove()`/`OnMouseDown()`/`OnMouseUp()` 方法 `LoadContent()` 方法 `NuGet` 包
+  对象 正交方法 透视和正交 放置 玩家对象 `HandleInput()` 方法 `KeepPlayerInBounds()` 方法 `MoveUp()`/`MoveDown()`
+  方法 `PlayerSprite` 类 `TestCameraState` `Update()` 方法 向上/向下键 可能性 `Render()` 方法 旋转和缩放
+  屏幕坐标 `ScreenToWorld()` 函数 `SetInputManager()`/`HandleInput()` 方法 `TestCameraState.cs`
+  文件 变换 `Collaboration`/`assets` `GamedevMarket.net` `Itch.io` `MonoGame.Net` `OGA`
+  内容管道工具 动画 `SeeAnimations` `Content.mgcb` 文件 `Content.mgcb` 构建动作 数据结构 `GetRuntimeReader()`
+  函数 导入器 学习过程 管道扩展 `SeePipeline` 扩展项目 预处理资源 处理器 读取器 结构组件 文本文件 文本国际化 空白文本 字体 英文文本 字体处理器
+  `GameplayState.cs` 日文文本 `Program.cs` 资源 `SpriteFonts` 类 步骤 `Strings.resx` 文件 `TextureProcessor`
+  类 `Texture2D` 对象 工作流程 写入器 `Cosine`
+
+
+  ## E
+
+  `Enemy AI patterns` `bosses`/`patterns` 图表 `Distance()` 方法 距离公式 目标 `HandleAnimations()`
+  方法 交互 `KeyboardState` 结构体 数学 `SeeMathematics` 非线性运动
+
+
+  ## F
+
+  `Fluid animation`
+
+
+  ## G
+
+  `GamedevMarket.net` `Gamepad` 输入检测 `GameRoot` 类 `GameRoot.cs` 文件 源代码 状态渲染 Xbox 控制器
+  游戏性能 控制 FPS 设置 `GameTime` 类 检查 `BaseGameState` 类 计算统计 目录 `Draw()`/`Update()` 方法
+  FPS 值 集成诊断工具 `LoadContent()` 方法 内存分析 `NbUpdateCalled`/`NbDrawCalled` 类 `Render()`
+  方法 `SpriteFont` 统计显示 `UpdateGameState()` 方法 测量 动画/电子游戏 翻书动画 FPS 赫兹 高端游戏显示器 `MonoGame`
+  撕裂效果 `Update()`/`Draw()` 方法 对象池 `Activate()` 方法 `ActiveObjects` 类 `BaseGameObject`
+  类 `DeactivateObject` 方法 `DetectCollisions()` 方法 `GameObjectPool` 类 垃圾回收器 通用池 `GetOrCreate()`
+  函数 非活动对象 `UpdateGameState()` 方法 概述 网站 图形处理单元 (GPU)
+
+
+  ## H
+
+  `High-Level Shading Language` (HLSL)
+
+
+  ## I, J
+
+  `Interactions`，与玩家 `Itch.io`
+
+
+  ## K
+
+  `Kill-to-death ratio` (KDR)
+
+
+  ## L
+
+  `Level editor` 添加/移动/删除对象 `CurrentElementName` 属性 事件处理程序 `GameControl_OnInitialized()`
+  方法 `GameEditorTileData` `GetCurrentLevel()` 方法 `GetGridCoordinates()` 函数 `GetObjects()`/`GetBuildings()`/`GetGroundGrid()`
+  函数 鼠标坐标 `OnMouseDown()` 方法 纹理图像 资源管理 图集 书籍/在线教程 相机 设计决策 设计元素 `Draw()` 方法 `Editor.spriteBatch()`
+  函数 游戏事件 详情 事件处理程序 `GameEditorForm` 类 `GetEvent()` 函数 `OnMouseMove()` 方法 概述 `PipelineExtensions`
+  项目 触发器 `GetGroundTiles()` 方法 图形引擎 `Initialize()` 方法 图层 `MonoGameControl` 类 `MonoGame.Forms`
+  `SeeMonoGame.Forms` 概述 向下滚动对象 阶段对象 图块/纹理 UI 控件
+
+
+  ## M
+
+  `Mathematics` 余弦 敌人逻辑 模式 正弦 `MonoGame.Forms` 空白控件 编辑器 工作流程 `GameControl` 类 `GameEditorForm.cs`
+  `GameEditor` 项目 安装 源代码 选项卡控件 工具箱选项卡 用户界面 Windows 应用程序 Windows 窗体应用程序
+
+
+  ## N
+
+  `Non-linear motion`
+
+
+  ## O
+
+  `OpenGameArt` (OGA) `Orthographic camera`
+
+
+  ## P, Q, R
+
+  `Pipeline extension` 项目 类 下拉选项 `GetRuntimeReader()` 函数 `level1.txt` `LevelImporter`
+  类 `LevelProcessor` 类 `MonoGame` 模板 `Process()` 函数 属性 `Read()` 函数 引用 发布模式 xnb 关卡文件
+  `Pythagorean Theorem`
+
+
+  ## S
+
+  `Scripting` 圆形 结构体 `C#` 语言 `Coins.cs` 文件 调试 `Draw()`/`Initialize()` 方法 重力/交互 暂停游戏
+  着色器 精灵动画/声音动画 `Flip` 方法 `LoadContent()` 方法 管道工具 平台游戏 玩家类 分割图像 `SpriteAnimation`
+  类 `SpriteEffects` 类 纹理着色器实现 振动 `UIHearts.cs` 文件 `Update()` 方法 正弦
+
+
+  ## T, U, V, W, X, Y, Z
+
+  `Trigonometric function`
+
+  '
