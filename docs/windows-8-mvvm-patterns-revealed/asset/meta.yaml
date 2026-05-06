@@ -1,0 +1,304 @@
+name: Windows 8 MVVM Patterns Revealed
+name_cn: Windows 8 MVVM 模式揭秘
+slug: windows-8-mvvm-patterns-revealed
+toc:
+- - '#'
+  - Windows 8 MVVM 模式揭秘
+- - '#'
+  - 内容概览
+- - '#'
+  - 目录
+- - '#'
+  - 关于作者
+- - '#'
+  - 关于技术审阅者
+- - '#'
+  - 致谢
+- - '#'
+  - 引言
+- - '##'
+  - 模型-视图-视图模型（MVVM）模式
+- - '##'
+  - Windows 8 应用商店应用程序
+- - '##'
+  - Windows 8 开发平台
+- - '##'
+  - FinanceHub Windows 8 应用商店应用程序
+- - '##'
+  - 本书结构
+- - '###'
+  - 第 1 章：设置 Windows 8 应用程序项目
+- - '###'
+  - 第 2 章：实现视图
+- - '###'
+  - 第 3 章：实现模型
+- - '###'
+  - 第 4 章：实现 ViewModel
+- - '###'
+  - 第 5 章：HTML5、JavaScript 和 Windows 8 应用程序
+- - '###'
+  - 第 6 章：HTML5 和 JavaScript 中的视图、模型和 ViewModel 结构
+- - '##'
+  - 源代码
+- - '#'
+  - 第 1 章 设置 Windows 8 应用程序项目
+- - '##'
+  - 开发环境
+- - '##'
+  - Windows 8 操作系统
+- - '##'
+  - Visual Studio 开发平台
+- - '###'
+  - Visual Studio 2012
+- - '###'
+  - Visual Studio 2012 版本功能对比
+- - '###'
+  - Visual Studio 2012 Express for Windows 8
+- - '##'
+  - 数据存储
+- - '##'
+  - 开发者许可证
+- - '##'
+  - Windows Store 项目模板
+- - '##'
+  - 创建 Windows Store XAML 项目 – FinanceHub
+- - '##'
+  - 探索 FinanceHub 项目
+- - '##'
+  - 项目结构
+- - '##'
+  - 包应用程序清单文件
+- - '###'
+  - 应用程序 UI 选项卡
+- - '###'
+  - 功能选项卡
+- - '###'
+  - 声明选项卡
+- - '###'
+  - 打包选项卡
+- - '##'
+  - 在 FinanceHub 项目中设置 MVVM 架构
+- - '##'
+  - 总结
+- - '#'
+  - 第 2 章 实现视图
+- - '##'
+  - 自定义部署包和运行时配置属性
+- - '##'
+  - 磁贴的背景颜色
+- - '##'
+  - 应用程序徽标文件和启动屏幕
+- - '##'
+  - 启用应用程序样式和主题的自定义
+- - '###'
+  - 添加新的资源字典文件
+- - '###'
+  - 在应用程序级别启用额外的 `Resources.xaml` 资源字典
+- - '##'
+  - 自定义应用程序主题
+- - '##'
+  - 开发用户界面
+- - '###'
+  - 主启动页面 – `MainPage.xaml`
+- - '##'
+  - 添加底部应用栏 – MainPage.xaml
+- - '##'
+  - 在 Resources.xaml 中设置其余自定义资源和样式
+- - '##'
+  - 添加股票页面 – `StocksPage.xaml`
+- - '###'
+  - 设置应用程序名称
+- - '###'
+  - 显示应用程序徽标与应用程序名称
+- - '###'
+  - 显示一只股票用于演示目的
+- - '##'
+  - 添加股票详情页面 – `StockInfoView.xaml` 和 `StockDetails.xaml`
+- - '###'
+  - 添加 `StockInfoView.xaml` 用户控件
+- - '##'
+  - 添加 `StockDetails.xaml` 拆分页面
+- - '##'
+  - 添加“添加股票”浮出控件
+- - '##'
+  - 添加“删除股票”浮出控件
+- - '##'
+  - 将浮出控件与底部应用栏集成
+- - '###'
+  - 创建 UIHelper 依赖类
+- - '##'
+  - 实现按钮点击事件以显示弹出窗口
+- - '##'
+  - 总结
+- - '#'
+  - 第 3 章 实现模型
+- - '##'
+  - 定义可序列化和反序列化的股票数据模型
+- - '##'
+  - 定义枚举以支持添加和删除股票操作
+- - '##'
+  - 为添加和删除股票操作定义事件参数的类
+- - '##'
+  - 创建一个辅助类，用于在本地数据存储中存储和检索股票观察列表
+- - '##'
+  - Windows 8 应用程序的异步操作与本地存储功能
+- - '###'
+  - '`async` 修饰符与 `await` 运算符'
+- - '###'
+  - Windows 8 本地文件夹与文件管理
+- - '##'
+  - 实现本地存储辅助类
+- - '##'
+  - 添加 `SimulatedRandomStocksDetail.csv` 文件
+- - '##'
+  - 总结
+- - '#'
+  - 第 4 章 实现 ViewModel
+- - '##'
+  - 为 FinanceHub 应用构建 MVVM 框架
+- - '###'
+  - IoC 容器依赖项
+- - '##'
+  - EventAggregator 类
+- - '###'
+  - 向 `Infrastructure` 文件夹添加一个空白的 `EventAggregator.cs` 类
+- - '###'
+  - 利用 Caliburn.Micro 框架
+- - '##'
+  - 实现 ViewModel 和 DelegateCommand 类
+- - '###'
+  - 实现 `DelegateCommand` 类
+- - '###'
+  - 实现 ViewModel 类
+- - '####'
+  - '`StocksPageViewModel` ViewModel'
+- - '####'
+  - 添加 `StocksPageViewModel` 类
+- - '##'
+  - 更新`ViewModelLocator`类
+- - '##'
+  - 更新`App.xaml`文件以添加`ViewModelLocator`作为键控资源
+- - '##'
+  - 在应用程序级别设置`DataContext`
+- - '##'
+  - 从`StocksPage.xaml`和`StockDetails.xaml`视图中移除默认绑定和资源
+- - '##'
+  - 清理`StocksPage`视图的代码隐藏
+- - '##'
+  - 通过 ViewModel 使用 Stocks 集合显示股票
+- - '##'
+  - 解析股票数据文件
+- - '##'
+  - 显示默认股票
+- - '##'
+  - 持久化股票状态
+- - '##'
+  - 在股票详情页面中连接股票信息
+- - '##'
+  - AddRemoveStockViewModel ViewModel
+- - '###'
+  - 添加 AddRemoveStockViewModel 类
+- - '###'
+  - 添加新股票
+- - '##'
+  - 删除股票
+- - '##'
+  - 总结
+- - '#'
+  - 第 5 章 HTML5 和 JavaScript
+- - '##'
+  - 使用 HTML5 和 JavaScript 开发 Windows 8 应用程序
+- - '###'
+  - Windows 8 应用商店应用程序的 Windows API
+- - '###'
+  - Windows JavaScript 库
+- - '##'
+  - JavaScript 开发最佳实践
+- - '##'
+  - 全局命名空间污染与预防
+- - '##'
+  - 使用 self
+- - '##'
+  - 使用严格模式
+- - '##'
+  - 模块模式与自执行函数
+- - '##'
+  - 使用构造函数初始化
+- - '##'
+  - Knockout JavaScript 框架
+- - '##'
+  - 总结
+- - '#'
+  - 第 6 章 HTML5 和 JavaScript 中的视图、模型和视图模型结构
+- - '##'
+  - 设置 FinanceHub JavaScript Windows 8 应用程序项目
+- - '##'
+  - 探索和设置 FinanceHub 项目
+- - '###'
+  - 默认项目结构
+- - '##'
+  - 在 FinanceHub 项目中设置 MVVM 架构
+- - '##'
+  - 添加应用程序徽标文件和启动画面
+- - '##'
+  - 实现视图
+- - '###'
+  - 添加 `StocksPage.html` 页面控件
+- - '###'
+  - 添加 `StockDetails.html` 页面控件
+- - '##'
+  - 增强 `default.html` 页面
+- - '##'
+  - 添加应用栏
+- - '##'
+  - 添加“添加股票”浮出控件
+- - '##'
+  - 添加“删除股票”浮出控件
+- - '##'
+  - 实现转换器
+- - '##'
+  - 创建 FinanceHub 应用程序品牌标识
+- - '##'
+  - 实现模型
+- - '###'
+  - 定义股票类
+- - '##'
+  - 添加 `SimulatedRandomStocksDetail.csv` 文件
+- - '##'
+  - 实现 ViewModel
+- - '###'
+  - 定义 `StocksPageViewModel` 类并绑定到视图
+- - '####'
+  - 添加 `StocksPageViewModel` 类
+- - '####'
+  - 绑定 `StocksPage` 视图
+- - '####'
+  - 更新 `default.js` 文件
+- - '##'
+  - 连接导航 – StocksPage 视图到 StockDetails 视图
+- - '##'
+  - 绑定 StockDetails 视图
+- - '##'
+  - 实现本地存储辅助类
+- - '##'
+  - 定义 `AddandRemoveStockViewModel` 类并绑定到视图
+- - '###'
+  - 设置项目以使用 KnockoutJS 库
+- - '###'
+  - 添加 `AddRemoveStockViewModel` 类
+- - '###'
+  - 向 ViewModel 添加“添加股票”函数
+- - '##'
+  - 向 ViewModel 添加删除股票功能
+- - '##'
+  - 实现状态持久化
+- - '###'
+  - SaveStocks 函数
+- - '###'
+  - LoadStocks 函数
+- - '###'
+  - 检查状态持久化
+- - '##'
+  - 总结
+- - '#'
+  - 索引
