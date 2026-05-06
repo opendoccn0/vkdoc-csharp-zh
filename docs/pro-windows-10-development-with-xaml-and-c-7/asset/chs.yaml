@@ -1,0 +1,2209 @@
+- '
+
+  ![](img/A978-1-4842-2934-7_CoverFigure.jpg)
+
+
+  ![A978-1-4842-2934-7_CoverFigure.jpg](img/A978-1-4842-2934-7_CoverFigure.jpg)杰西·利伯蒂、乔恩·加洛韦、菲利普·贾皮克斯和乔纳森·哈特韦尔《使用
+  XAML 和 C#进行 Windows 10 开发》第 72 版
+
+
+  ![A305665_2_En_BookFrontmatter_Figa_HTML.png](img/A305665_2_En_BookFrontmatter_Figa_HTML.png)
+
+
+
+
+  本书作者引用的任何源代码或其他补充材料，读者均可通过 GitHub 在本书的产品页面（位于 [`www.apress.com/9781484229330`](http://www.apress.com/9781484229330)）上获取。如需更详细信息，请访问
+  [`http://www.apress.com/source-code`](http://www.apress.com/source-code)。ISBN 978-1-4842-2933-0
+  电子版 ISBN 978-1-4842-2934-7 [`doi.org/10.1007/978-1-4842-2934-7`](https://doi.org/10.1007/978-1-4842-2934-7)
+  美国国会图书馆控制号：2017962077
+
+
+  © Jesse Liberty, Jon Galloway, Philip Japikse 和 Jonathan Hartwell 2018。本作品受版权保护。出版商保留所有权利，无论是涉及材料的全部或部分，特别是翻译、重印、重用插图、朗诵、广播、以缩微胶片或任何其他物理方式复制、传输或信息存储与检索、电子改编、计算机软件，或现在已知或以后开发的类似或不同方法的权利。
+
+
+  本书中可能出现商标名称、徽标和图像。我们并非在每次出现商标名称、徽标或图像时都使用商标符号，而是仅以编辑方式使用这些名称、徽标和图像，以利于商标所有者，且无意侵犯商标权。本出版物中使用的商品名称、商标、服务标志和类似术语，即使未标明为商标，也不应被视为对其是否受专有权利保护的看法表达。
+
+
+  尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版商均不对可能出现的任何错误或遗漏承担法律责任。出版商对本书所含内容不作任何明示或暗示的保证。
+
+
+  印刷在无酸纸上。通过 Springer Science+Business Media New York 向全球图书贸易发行，地址：233 Spring Street,
+  6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问
+  www.springeronline.com。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是 Springer Science
+  + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家特拉华州公司。
+
+
+  献给我亲爱的妻子，感谢她多年来的支持。
+
+
+  '
+- '# 目录
+
+
+  第 1 章：入门 1
+
+
+  背景 1
+
+
+  无版本号的 Windows 10 2
+
+
+  Microsoft Store 2
+
+
+  Windows 设计指南 2
+
+
+  快速流畅 3
+
+
+  完美缩放 4
+
+
+  使用正确的契约 4
+
+
+  投资于出色的磁贴 4
+
+
+  感觉连接且生动 4
+
+
+  漫游到云端 5
+
+
+  用户体验指南 5
+
+
+  工具 5
+
+
+  Visual Studio 2017 5
+
+
+  Blend for Visual Studio 2017 14
+
+
+  Git 18
+
+
+  在 Visual Studio 中使用 Git 19
+
+
+  NuGet 24
+
+
+  安装你的第一个包 25
+
+
+  总结 27
+
+
+  第 2 章：构建你的第一个 Windows 10 UWP 应用 29
+
+
+  创建你的第一个应用 29
+
+
+  应用项目概览 30
+
+
+  App.xaml 39
+
+
+  MainPage.xaml 39
+
+
+  模型-视图-视图模型 (MVVM) 40
+
+
+  模式 40
+
+
+  创建模型 41
+
+
+  创建 ViewModel 47
+
+
+  更新代码隐藏 49
+
+
+  创建视图 49
+
+
+  测试应用 51
+
+
+  指导 52
+
+
+  导航 52
+
+
+  创建新页面 53
+
+
+  向 MainPage 添加导航 55
+
+
+  处理 NavigatedTo 事件 58
+
+
+  返回按钮 58
+
+
+  总结 59
+
+
+  第 3 章：主题、面板和控件 61
+
+
+  选择主题 61
+
+
+  使用面板 64
+
+
+  Canvas 控件 65
+
+
+  Grid 控件 69
+
+
+  StackPanel 控件 74
+
+
+  RelativePanel 控件 76
+
+
+  Border 控件 77
+
+
+  使用控件 78
+
+
+  TextBlock 和 TextBox 79
+
+
+  拼写检查 82
+
+
+  标题和水印控件 86
+
+
+  PasswordBox 控件 89
+
+
+  按钮和事件处理程序控件 90
+
+
+  CheckBox、ToggleSwitch 和 RadioButton 控件 95
+
+
+  ListBox、ListView 和 ComboBox 控件 98
+
+
+  Image 控件 101
+
+
+  Slider 控件 104
+
+
+  ProgressBar 控件 104
+
+
+  ToolTip 控件 106
+
+
+  DatePicker 和 TimePicker 控件 106
+
+
+  浮出控件 108
+
+
+  理解依赖属性 111
+
+
+  数据隐藏 111
+
+
+  依赖属性 113
+
+
+  总结 117
+
+
+  第 4 章：绑定 119
+
+
+  DataContext 120
+
+
+  创建简单绑定 120
+
+
+  数据绑定语句 123
+
+
+  绑定错误 125
+
+
+  FallbackValue 126
+
+
+  TargetNullValue 127
+
+
+  绑定到元素 127
+
+
+  绑定模式 130
+
+
+  UpdateSourceTrigger 131
+
+
+  INotifyPropertyChanged 132
+
+
+  绑定到集合 136
+
+
+  创建集合 136
+
+
+  创建数据绑定的 ListView 141
+
+
+  INotifyCollectionChanged 143
+
+
+  数据转换器 144
+
+
+  总结 149
+
+
+  第 5 章：本地数据 151
+
+
+  应用程序数据 151
+
+
+  设置容器 152
+
+
+  保存、读取和删除本地数据 152
+
+
+  创建数据层 158
+
+
+  创建仓库接口 159
+
+
+  创建数据模型 160
+
+
+  创建 ViewModel 161
+
+
+  本地数据 166
+
+
+  使用 JSON 格式化数据 166
+
+
+  本地数据容器 167
+
+
+  创建文件仓库 167
+
+
+  创建视图 173
+
+
+  漫游 179
+
+
+  用户指定位置 180
+
+
+  创建 FileOperations 类 180
+
+
+  为 JSON 文件添加文件关联 184
+
+
+  SQLite 187
+
+
+  总结 195
+
+
+  第 6 章：应用程序生命周期 197
+
+
+  三种应用程序状态 198
+
+
+  运行中 199
+
+
+  已挂起 199
+
+
+  已终止 199
+
+
+  状态转换 200
+
+
+  启动 201
+
+
+  激活 201
+
+
+  挂起 201
+
+
+  恢复 201
+
+
+  终止 201
+
+
+  终止进程 202
+
+
+  管理生命周期 202
+
+
+  构建示例应用 203
+
+
+  添加导航参数类 204
+
+
+  创建详情页面 205
+
+
+  创建主页面 207
+
+
+  处理添加/编辑列表项 209
+
+
+  响应应用挂起 210
+
+
+  OnSuspending 事件 210
+
+
+  EnteredBackground 事件 211
+
+
+  响应应用激活 216
+
+
+  确定先前的应用程序状态 216
+
+
+  测试恢复导航状态 216
+
+
+  测试恢复会话信息 217
+
+
+  总结 218
+
+
+  索引 221
+
+
+  '
+- '# 关于作者和技术审阅者
+
+
+  ## 关于作者
+
+
+  ## 关于技术审阅者
+
+
+
+
+  '
+- '# 1. 入门指南
+
+
+  使用 `C#` 和 `XAML` 进行 Windows 10 通用 Windows 平台 (UWP) 开发，与开发 Windows Presentation Foundation
+  (`WPF`) 应用程序有许多相似之处。没错，它们都使用 `XAML` 和 `C#`。你在用户界面 (UI) 和程序代码方面的许多现有技能都可以应用于 Windows
+  10 UWP 应用。但两者也存在很多差异。通用 Windows 平台是 UWP 应用与 `WPF` 应用之间的主要区别。基于 `UWP` 编写的应用程序可以在任何实现该功能的硬件上运行，包括
+  Xbox、Surface、PC、移动设备，甚至 Hololens。应用通过一个中央商店进行部署（而不是通过 ClickOnce 部署或 Microsoft Installer
+  包）。
+
+
+  不是 `WPF` 开发者？没关系！本书将带你了解构建 Windows 10 UWP 应用所需的一切知识。
+
+
+  ## 背景
+
+
+  微软于 2015 年 7 月 29 日发布了其 Windows 操作系统的最新版本 Windows 10。通用 Windows 平台的发布延续了“编写一次代码，即可在所有支持的设备上运行”的理念。为了让用户迁移到新操作系统，微软向拥有正版
+  Windows 7 或 8.1（非企业版）的用户提供了免费升级到 Windows 10 的服务。
+
+
+  ### 无版本号的 Windows 10
+
+
+  随着微软政策转变为在有可用更新时自动更新，微软正逐渐从 Windows 8.1 等版本号体系转向构建版本号体系。微软已宣布，他们将在每年 3 月和 9 月进行半年度功能更新。目标是让所有用户尽可能使用相同的构建版本。如果微软能够实现这一目标，那将对所有
+  Windows 开发者来说都是一项重大利好，因为它能让我们更好地专注于支持新功能，而无需担心对过时 Windows 版本的支持。
+
+
+  ##### Microsoft Store
+
+
+  你有多少次需要为家人提供技术支持，仅仅因为他们点击了互联网上某个随机弹出的窗口，或者安装了朋友推荐的某个软件？获取应用的主要机制来自 Microsoft Store。拥有这样一个为
+  Windows 10 获取应用的中央位置，有助于防止安装恶意软件，从而提高设备的安全性和可靠性。同时，它也为开发者提供了一个集中位置来发布应用，方便用户查找。有关将应用提交到
+  Microsoft Store 的更多信息，请参阅第 [12](https://doi.org/10.1007/978-1-4842-2934-7_12) 章。
+
+
+  ## Windows 设计指南
+
+
+  为了让你的应用被商店接受，你必须确保它们满足优秀应用的七大特质，并遵循微软的五项设计原则。此外，还有一些额外的技术要求，将在第 [11](https://doi.org/10.1007/978-1-4842-2934-7_11)
+  章中讨论。
+
+
+  我们先来看看优秀应用的七大特质。要成就卓越，应用必须：
+
+
+  - 快速流畅
+
+  - 完美适配尺寸
+
+  - 使用正确的协定
+
+  - 投入打造出色的磁贴
+
+  - 感觉互联且充满活力
+
+  - 漫游到云端
+
+  - 拥抱现代应用设计原则
+
+
+  ###### 快速流畅
+
+
+  现代应用可以在各种具有不同功能的设备上运行。虽然微软为所有带有 Windows 10 标志的硬件设定了最低标准，但为了你的应用（以及 Windows 10）的成功，你的应用不能性能不佳或导致硬件性能不佳，这一点至关重要。在阅读本书的过程中，你会发现，要开发
+  Windows 10 UWP 应用程序，必须使用异步编程来确保 UI 的响应性。此外，Windows 10 UWP 进程生命周期管理周期的设计本身就确保了后台应用不会耗尽电池或占用宝贵的系统资源。
+
+
+  请大量使用 `async` 模式。如果你的应用加载或运行时间过长，用户会卸载它。或者更糟的是，他们会写一篇尖刻的评论，然后卸载它。
+
+
+  ### 完美适配尺寸
+
+
+  Windows 10 设备有多种尺寸和屏幕分辨率。应用可以在横向或纵向视图中运行，也可以调整大小以与其他应用共享屏幕。你的应用需要能够适应不同的布局和尺寸，不仅在外观上，在可用性上也是如此。例如，如果你有一个屏幕以网格形式显示大量数据，当你的应用被固定到屏幕一侧时，该网格应变为列表。
+
+
+  ### 使用正确的协定
+
+
+  Windows 10 引入了一种与操作系统和其他应用程序交互的全新方式。协定包括搜索、共享和设置。通过利用这些协定，你可以以一种用户非常熟悉的方式，为你的应用增加额外的功能。
+
+
+  ### 投入打造出色的磁贴
+
+
+  磁贴是进入你应用的入口点。动态磁贴可以吸引用户进入应用，并增加他们使用应用的兴趣和时间。但过多的更新可能会导致用户关闭更新，或者更糟，卸载你的应用。
+
+
+  辅助磁贴是用户将特定信息固定到其“开始”屏幕，以便快速访问他们感兴趣项目的好方法。
+
+
+  ### 感觉互联且充满活力
+
+
+  用户是 Windows 10 UWP 应用的重要组成部分。确保你的应用与世界连接，以便能够接收实时信息，这一点非常重要。无论这些信息是最新的股票价格还是你公司的销售数据，过时的数据都不会促使用户继续使用你的应用。他们已经知道昨天的天气了。当前的天气预报要有趣得多。
+
+
+  ### 漫游到云端
+
+
+  Windows 10 允许用户在设备之间共享数据。不仅可以同步应用程序设置，还可以同步应用程序数据。想象一下，用户在工作中向你的应用输入了一些数据，然后在家拿起另一台
+  Windows 10 设备，启动你的应用，数据就在那里，这会是多么令人惊喜的体验。
+
+
+  尽可能利用云端，使从一个设备到另一个设备的过渡尽可能无缝，这一点非常重要。
+
+
+  ###### UX 指南
+
+
+  微软还建议了许多其他指南。有关完整指南，请参阅 [`http://msdn.microsoft.com/en-us/library/windows/apps/hh465424.aspx`](http://msdn.microsoft.com/en-us/library/windows/apps/hh465424.aspx)。
+
+
+  ## 工具
+
+
+  虽然你可以在整个开发过程中完全使用 Visual Studio，但结合使用可用的工具集能提供最佳体验。对于开发 Windows 10 UWP 应用程序，你将使用的主要两个工具是
+  Visual Studio 2017 和 Blend for Visual Studio 2017。
+
+
+  ##### Visual Studio 2017
+
+
+  2017 年 3 月，微软发布了 Visual Studio 2017。最新版 Visual Studio 的变更之一是对 `C# 7` 的支持。虽然可以使用
+  Visual Studio 2015 来创建 Windows 10 UWP 应用程序，但本书中的示例可能无法在该版本上运行，因为我们将使用仅在 `C# 7` 中可用的新功能。
+
+
+  ##### 版本
+
+
+  如果你正在阅读本书，那么你可能对 Visual Studio 非常熟悉。在本节中，我将介绍可供你使用的 Visual Studio 2017 的不同版本以及它们之间的一些差异。如果你对
+  Visual Studio 不太熟悉，也不用担心。随着我们深入本书各章节，相关功能将会更详细地讨论。
+
+
+
+
+  ### Visual Studio Community 版
+
+
+  微软已取消 Visual Studio 的 Express 版本，转而推出 Community 版作为 Visual Studio 的入门版本。该版本免费且功能完整，但其许可协议仅允许在特定情况下使用。请访问
+  [`https://www.visualstudio.com/license-terms/mlt553321/`](https://www.visualstudio.com/license-terms/mlt553321/)
+  查看条款，确保遵守许可协议。
+
+
+  ### Visual Studio with MSDN
+
+
+  对于拥有 MSDN 订阅的开发者，Visual Studio 2017 提供两个版本：Professional 和 Enterprise。这两个版本均支持创建
+  Windows 10 UWP 应用。如需完整对比，可查看微软的对比页面：[`https://www.visualstudio.com/vs/compare/`](https://www.visualstudio.com/vs/compare/)。
+
+
+  #### Windows 10 模拟器
+
+
+  所有版本的 Visual Studio 都支持在模拟器中运行 Windows 10 UWP 应用。这本质上是一个连接到您电脑的远程桌面会话，并额外提供了更改方向、外形规格、手势支持的功能，还能模拟平板电脑的多种因素（即使您在非触摸设备上进行开发）。
+
+
+  #### 创建您的第一个 Windows 10 UWP 应用
+
+
+  要创建 Windows 10 UWP 应用，请在 Visual Studio 2017 中选择“文件” ➤ “新建” ➤ “项目”来创建新项目。在左侧窗格中，您将看到
+  Visual Studio 安装的所有已安装模板（具体内容可能因您安装的版本和使用的第三方产品而异）。选择“已安装” ➤ “模板” ➤ “Visual C#”
+  ➤ “Windows 应用商店”，将弹出如图 1-1 所示的对话框。
+
+
+  ![A305665_2_En_1_Fig1_HTML.jpg](img/A305665_2_En_1_Fig1_HTML.jpg)
+
+
+  图 1-1
+
+
+  Windows 10 UWP 应用的新建项目模板
+
+
+  在第 4 章中，我们将详细介绍所有项目模板，因此现在请选择“空白应用 (XAML)”。实际上，这将是本书中大多数项目的起始模板，也是我开发 Windows 10
+  UWP 应用时通常使用的模板。您可以将项目名称保留为默认的 `App1`。
+
+
+  创建项目后，请查看默认的解决方案文件夹（如图 1-2 所示）。空白模板实际上为我们做了很多工作。除了创建项目和引入适当的引用外，它还提供了几个资源文件——`App.xaml`
+  文件和 `MainPage.xaml`。`Assets` 文件夹包含启动屏幕和默认磁贴的图像（本书后面会详细介绍），如果您熟悉 WPF，那么 `App.xaml`
+  和 `MainPage.xaml` 文件应该非常熟悉。同样，我们将在本书中花大量时间介绍这些文件。
+
+
+  ![A305665_2_En_1_Fig2_HTML.jpg](img/A305665_2_En_1_Fig2_HTML.jpg)
+
+
+  图 1-2
+
+
+  默认的解决方案资源管理器文件
+
+
+  运行应用有几种选择。您可以按 F5（启动调试）、Ctrl+F5（启动但不调试）、单击菜单中的“调试”（显示相同选项），或单击带有绿色箭头的工具栏项（如图 1-3
+  所示）。
+
+
+  ![A305665_2_En_1_Fig3_HTML.jpg](img/A305665_2_En_1_Fig3_HTML.jpg)
+
+
+  图 1-3
+
+
+  运行工具栏实用工具
+
+
+  默认情况下，Visual Studio 会在本地计算机上以调试配置运行您的应用。继续单击绿色箭头（或按 F5）运行应用。我们预期会看到一个完全空白的屏幕，但实际上屏幕顶角会显示一些变化的数字（当您在屏幕上移动鼠标时，这些数字会变化），如图
+  1-4 所示。帧率计数器从左到右显示：UI 帧率（每秒帧数）、UI 线程的应用 CPU 使用率、系统合成帧率（每秒帧数）以及系统 UI 线程 CPU 使用率。如果您在不调试的情况下运行应用，则不会看到角落的数字。这是因为所有
+  Visual Studio 提供的模板在调试模式下运行时都会启用帧率计数器显示。
+
+
+  ![A305665_2_En_1_Fig4_HTML.jpg](img/A305665_2_En_1_Fig4_HTML.jpg)
+
+
+  图 1-4
+
+
+  使用 FrameRateCounter 进行调试
+
+
+  关闭此功能非常简单——只需打开 `App.xaml.cs`，在 `OnLaunched` 事件处理程序中注释掉这行代码：
+
+
+  ```
+
+  this.DebugSettings.EnableFrameRateCounter = true;
+
+  ```
+
+
+  使其看起来像这样：
+
+
+  ```
+
+  //this.DebugSettings.EnableFrameRateCounter = true;
+
+  ```
+
+
+  现在，当您在调试模式下运行应用时，数字将不再显示。
+
+
+  #### 添加基本页面
+
+
+  尽管我通常从空白应用模板开始，但我很少保留提供的 `MainPage.xaml`（及其代码隐藏文件 `MainPage.xaml.cs`）。Visual Studio
+  提供了一个“基本页面”文件模板，该模板提供了许多必要的功能。删除 `MainPage.xaml`（我们将替换它），然后右键单击您的项目，选择“添加” ➤ “新建项”。在“添加新项
+  - App1”对话框中，选择“基本页面”，并将页面命名为 `MainPage.xaml`，如图 1-5 所示。
+
+
+  **注意：** 我们将其命名为 `MainPage.xaml`，这样就不必更改 `App.xaml.cs`。如果您想将文件命名为其他名称（或更改应用首次启动时加载的页面），请打开
+  `App.xaml.cs`，导航到 `OnLaunched` 事件处理程序的末尾，并将以下行更改为您添加的页面名称：
+
+
+  `rootFrame.Navigate(typeof(MainPage), e.Arguments);`
+
+
+  ![A305665_2_En_1_Fig5_HTML.jpg](img/A305665_2_En_1_Fig5_HTML.jpg)
+
+
+  图 1-5
+
+
+  添加新的基本页面
+
+
+  当您添加新的基本页面时，Visual Studio 会提示您将向项目中添加几个文件。请选择“是”！这些文件非常有用，并将在本书中广泛使用。不过，现在我们只想显示一些文本。将调试位置工具栏上的选项更改为在模拟器中运行，然后按
+  F5（或单击绿色箭头开始调试）。您现在将看到应用的标题（在类似平板电脑的窗口中运行）以及模拟器右侧窗格中的一系列控件，如图 1-6 所示。
+
+
+  ![A305665_2_En_1_Fig6_HTML.jpg](img/A305665_2_En_1_Fig6_HTML.jpg)
+
+
+  图 1-6
+
+
+  模拟器
+
+
+
+
+  ###### 模拟器控件
+
+
+  模拟器的大部分控件都一目了然，但在我早期使用 Windows 8 应用时，总是记不住每个图标代表什么，因此我在这里列出了说明，以帮助你理解。
+
+
+  - ![A305665_2_En_1_Figa_HTML.jpg](img/A305665_2_En_1_Figa_HTML.jpg) 最小化模拟器
+
+  - ![A305665_2_En_1_Figb_HTML.jpg](img/A305665_2_En_1_Figb_HTML.jpg) 始终将模拟器置于最前
+
+
+  如果你没有触控设备（或不在触控设备上开发），模拟器中的触控模式对于测试应用对触控的响应能力至关重要。鼠标模式按钮可将你从触控模式切换回键盘和鼠标模式。
+
+
+  - ![A305665_2_En_1_Figc_HTML.jpg](img/A305665_2_En_1_Figc_HTML.jpg) 鼠标模式
+
+  - ![A305665_2_En_1_Figd_HTML.jpg](img/A305665_2_En_1_Figd_HTML.jpg) 基本触控模式、捏合/缩放触控模式和旋转触控模式
+
+
+  旋转和分辨率控件有助于通过响应不同的方向和外形规格进行测试。
+
+
+  - ![A305665_2_En_1_Fige_HTML.jpg](img/A305665_2_En_1_Fige_HTML.jpg) 顺时针旋转（90 度）/逆时针旋转（90
+  度）
+
+  - ![A305665_2_En_1_Figf_HTML.jpg](img/A305665_2_En_1_Figf_HTML.jpg) 更改分辨率
+
+
+  如果你正在构建一个位置感知应用，可以通过设置从硬件发送到应用的位置来对其进行测试。
+
+
+  - ![A305665_2_En_1_Figg_HTML.jpg](img/A305665_2_En_1_Figg_HTML.jpg) 设置位置
+
+
+  屏幕截图命令在提交流程中非常宝贵，你将在第[12](https://doi.org/10.1007/978-1-4842-2934-7_12)章中看到。它们对于创建用于构建文档、在你的网站上宣传应用等的屏幕截图也很有用。
+
+
+  - ![A305665_2_En_1_Figh_HTML.jpg](img/A305665_2_En_1_Figh_HTML.jpg) 复制屏幕截图/屏幕截图设置
+
+
+  网络控件允许测试偶尔连接场景、带宽使用情况以及设置其他网络变量。
+
+
+  - ![A305665_2_En_1_Figi_HTML.jpg](img/A305665_2_En_1_Figi_HTML.jpg) 更改网络属性
+
+  - ![A305665_2_En_1_Figj_HTML.jpg](img/A305665_2_En_1_Figj_HTML.jpg) 帮助
+
+
+  ### Blend for Visual Studio 2017
+
+
+  Expression Blend 长期以来一直是 WPF 开发人员的主力工具。它曾作为独立于 Visual Studio 的产品单独销售，是 Expression
+  套件的一部分。从 Visual Studio 2012 开始，Blend for Visual Studio 作为 Visual Studio 的免费配套应用程序发布。要在
+  Blend 中打开你的项目，可以在 Visual Studio 2017 中右键单击任何 XAML 文件，然后选择“在 Blend 中打开”。这将不仅打开你选择的文件，还会打开整个项目/解决方案。
+
+
+  Blend 的许多功能将在后续章节中介绍，但使用 Blend 的一些最大好处是：
+
+
+  - **在紧凑布局中完全控制你的 UI**：与在 Blend 中能实现的效果相比，Visual Studio XAML 设计器相形见绌。虽然我不是设计师（也不声称拥有设计技能），但
+  Blend 使我能够创建外观更美观的 UI，并且比在 Visual Studio 中更快地进行更改（无论在 Visual Studio 中处于设计模式还是 XAML
+  模式）。
+
+  - **能够轻松地向你的应用/页面添加动画、渐变和样式**。
+
+  - **能够快速向你的页面添加状态（用于布局更新）和状态记录**。
+
+  - **能够在多种布局和外形规格中查看你的页面**（与模拟器非常相似，但没有页面运行的好处——WinJS/HTML 开发人员在这方面仍然具有优势）。
+
+
+  此外，Visual Studio 和 Blend for Visual Studio 会保持你的文件同步。如果你在两个程序中同时打开了你的项目，当你在一个程序中对应用/页面进行更改（并保存）时，切换到另一个程序会提示你重新加载。请确保你确实保存了更改，因为在不保存的情况下在两个程序中进行更改会导致并发问题。
+
+
+  #### 在 Blend for Visual Studio 中打开你的项目
+
+
+  Visual Studio 和 Blend 协同工作得非常好。要在 Blend 中打开你的项目，请右键单击项目中的 `MainPage.xaml`，然后选择“在
+  Blend 中打开”（参见图 1-7）。
+
+
+  ![A305665_2_En_1_Fig7_HTML.jpg](img/A305665_2_En_1_Fig7_HTML.jpg)
+
+
+  图 1-7
+
+
+  在 Blend 中打开文件
+
+
+  Visual Studio 会调用 Blend，打开你的整个项目（而不仅仅是你单击的文件）。文件打开后，你将看到类似于图 1-8 的屏幕。Blend 将打开你在
+  Visual Studio 中右键单击的文件。
+
+
+  ![A305665_2_En_1_Fig8_HTML.jpg](img/A305665_2_En_1_Fig8_HTML.jpg)
+
+
+  图 1-8
+
+
+  在 Blend 中打开的 `MainPage.xaml`
+
+
+  窗口很多，但至少在默认布局中（与 Visual Studio 非常相似，你可以根据需要更改布局）。让我们更详细地了解一下它们。
+
+
+  ##### 项目、资产、状态和数据选项卡
+
+
+  窗口的左上角包含“项目”、“资产”、“状态”和“数据”选项卡，它们允许你执行以下操作：
+
+
+  - **“项目”选项卡**：显示解决方案中的所有文件（与 Visual Studio 中的解决方案资源管理器非常相似）。这里没什么特别值得介绍的。
+
+  - **“资产”选项卡**：列出所有可添加到页面的资产。可以将其视为增强版的 Visual Studio 工具箱。除了可以添加到页面的控件和面板之外，你还可以添加（和修改）样式、行为和媒体。
+
+  - **“状态”选项卡**：允许你将 Visual State Manager XAML 以及 Visual State 组添加到页面。它还允许轻松地为你的视觉状态添加过渡效果。
+
+  - **“数据”选项卡**：允许你访问给定 XAML 的数据上下文。
+
+
+  ###### 对象和时间线
+
+
+  “对象和时间线”面板（左下角）提供文档大纲以及添加和修改情节提要（与 Visual State Manager 结合使用）的功能。
+
+
+  ###### 页面设计器、标记和代码
+
+
+  工作区的中心是设计器和代码编辑器。与 Visual Studio 一样，你可以使用拆分视图、纯设计视图或纯标记视图。你还可以将代码文件加载到中心窗格中。虽然你可以获得
+  IntelliSense 等功能，但开发体验并不包含 Visual Studio 的所有出色功能，例如导航和重构。此外，你还会失去可能已在 Visual Studio
+  中安装的任何生产力插件，例如 Telerik 的 JustCode。
+
+
+  ##### 属性、资源和数据选项卡
+
+
+  工作区的右侧边栏包含“属性”、“资源”和“数据”选项卡，可以描述如下：
+
+
+  - **“属性”选项卡**：这是我在 Blend 中花费大量时间的地方。除了简单的项目（如名称）和布局属性（如宽度和高度）之外，还有许多难以在标记中手动设置的属性。画笔、变换和交互都可以使用“属性”面板进行设置。
+
+  - **“资源”选项卡**：包含所有应用程序和页面级别的资源，以及编辑和添加更多资源的选项。
+
+  - **“数据”选项卡**：允许你设置页面的数据上下文、创建示例数据以及创建不同的数据源。这有助于在设计时查看页面在包含数据时的外观，而不必总是运行应用程序。
+
+
+  Blend for Visual Studio 是一个非常强大的工具，需要一整本书才能讨论其所有功能。我的开发工作流程是同时保持 Visual Studio 和
+  Blend 打开，并根据我想要完成的任务在两者之间来回切换。探索 Blend，看看什么最适合你。
+
+
+
+
+  ##### Git
+
+
+  软件版本控制已经存在了很长时间。如果你在微软技术领域工作了相当长的时间，你可能会记得 `Visual Source Safe`。在 .NET 世界中，MS 开发者只能使用
+  `Team Foundation Server`（`TFS`）作为唯一的集成源代码管理（`SCM`）系统。
+
+
+  `TFS` 是一个强大的应用程序生命周期管理（`ALM`）工具（它包含项目管理、缺陷跟踪、`SCM` 和其他组件）。当你只需要 `SCM` 时，这工具就显得过于庞大了。`TFS`
+  的 `SCM` 部分是 `Team Foundation Version Control`（`TFVC`），它是一个集中式的 `SCM` 系统。这意味着单个仓库是记录的来源，所有开发者都从这个单一仓库签入和签出代码。`TFVC`
+  的后续版本包含了搁置工作和创建分支的功能，为正在进行的工作提供了一定的隔离。
+
+
+  `Git` 由 Linus Torvalds 于 2005 年为 Linux 内核开发，是一个分布式版本控制系统（`DVCS`）。这意味着每个使用 `Git`
+  的开发者都在其本地机器上拥有一个功能完备的仓库，包含完整的历史记录和跟踪能力。许多 `Git` 用户（尤其是在团队环境中）除了本地仓库外，还会有一个中央仓库。这使开发者能够自由地尝试不同的想法，独立于团队其他成员开发功能，并且可以随心所欲地频繁提交，而无需担心网络延迟或影响其他团队成员。
+
+
+  选择使用哪个 `SCM` 系统完全取决于你。它们各有优点（而且还有许多其他可用的 `SCM` 系统，它们在各自的功能上也非常有效）。通常，是你的工作方式以及与你合作的人决定了使用哪个系统。那么，为什么我在这本书中特别提到
+  `Git` 呢？因为如果你是一个正在创建 Windows 8 应用的独立开发者，`Git` 是为你量身定制的，并且随着 Visual Studio 2013（以及更新到
+  Visual Studio 2012），现在已包含了对 `Git` 的支持。
+
+
+  关于如何有效使用 `Git` 的书籍已经有很多，所以这里只是快速了解一下 Visual Studio 的集成，而不是关于 `DVCS` 的论文。
+
+
+  ### 在 Visual Studio 中使用 Git
+
+
+  使用 `Git` 的优点之一是其简单性。`Git` 仓库可以创建在任何地方——本地磁盘、网络共享或网站（如 GitHub）。
+
+
+  ###### GitHub for Windows
+
+
+  如果你是 `Git` 新手，开始使用它的最简单方法是安装 `GitHub for Windows`，可从 [`https://windows.github.com/`](https://windows.github.com/)
+  获取。创建新仓库只需点击 `GitHub for Windows` 中的“创建”按钮即可。一旦 Visual Studio 配置为使用 `Git`，在现有仓库内创建的任何项目都会自动关联到该
+  `Git` 仓库。
+
+
+  #### 在 Visual Studio 2017 中启用 Git
+
+
+  在你的项目中使用 `Git` 的第一步是启用 Microsoft Git 提供程序。通过选择 `工具` ➤ `选项` ➤ `源代码管理` ➤ `插件选择`，然后为当前源代码管理插件选择
+  Microsoft Git 提供程序，如图 1-9 所示。
+
+
+  ![A305665_2_En_1_Fig9_HTML.jpg](img/A305665_2_En_1_Fig9_HTML.jpg)
+
+
+  图 1-9
+
+
+  选择 Microsoft Git 提供程序
+
+
+  在 Visual Studio 的右侧栏（默认位置）中选择 `团队资源管理器`（`视图` ➤ `团队资源管理器`），可以管理你的本地 `Git` 仓库。默认情况下，VS
+  2017 会创建适当的 `Git` 忽略文件，这样 `/bin` 和 `/obj` 文件、临时文件、用户文件等本地文件就不会出现在仓库中。此外，还有一些关于 `Git`
+  应如何处理项目文件中冲突的属性。要查看这两个文件，请选择 `Git 设置`，如图 1-10 所示。
+
+
+  ![A305665_2_En_1_Fig10_HTML.jpg](img/A305665_2_En_1_Fig10_HTML.jpg)
+
+
+  图 1-10
+
+
+  访问 Git 仓库设置
+
+
+  这也是你输入用户名和电子邮件地址以及默认 `Git` 目录的地方，如图 1-11 所示。
+
+
+  ![A305665_2_En_1_Fig11_HTML.jpg](img/A305665_2_En_1_Fig11_HTML.jpg)
+
+
+  图 1-11
+
+
+  Git 设置
+
+
+  #### 签入更改
+
+
+  要签入更改，请从同一菜单中选择 `更改`，如图 1-10 所示。你将看到将包含在此次签入中的更改、排除的更改以及未跟踪的文件。要提交更改，请在带有水印“输入提交消息
+  <必需>”的文本框中输入注释，然后单击 `提交`。你也可以选择 `提交并推送` 以与远程仓库共享你的更改，或选择 `提交并同步` 以共享你的更改并从远程仓库获取最新版本，如图
+  1-12 所示。
+
+
+  ![A305665_2_En_1_Fig12_HTML.jpg](img/A305665_2_En_1_Fig12_HTML.jpg)
+
+
+  图 1-12
+
+
+  将更改提交到本地仓库
+
+
+  ###### 远程仓库
+
+
+  有许多地方可以托管远程 `Git` 仓库，其中最流行的是 GitHub（[`www.github.com`](http://www.github.com/)）。设置好远程仓库后，你可以通过输入其
+  URL 将项目指向它，如图 1-13 所示。
+
+
+  ![A305665_2_En_1_Fig13_HTML.jpg](img/A305665_2_En_1_Fig13_HTML.jpg)
+
+
+  图 1-13
+
+
+  发布到远程仓库
+
+
+  #### 还原更改
+
+
+  如果在开发过程中完全搞砸了，`Git` 可以非常轻松地从仓库中恢复。在 `解决方案资源管理器` 中右键单击你的文件，你将看到暴露的 `Git` 功能——`撤消`、`查看历史记录`、`与未修改版本比较`
+  和 `提交`（见图 1-14）。`撤消` 正如其名——它会丢弃你的更改并从仓库中恢复文件。这就像你自己的个人安全毯！
+
+
+  ![A305665_2_En_1_Fig14_HTML.jpg](img/A305665_2_En_1_Fig14_HTML.jpg)
+
+
+  图 1-14
+
+
+  通过解决方案资源管理器暴露的 Git 功能
+
+
+  再次强调，这不是对 `Git` 工作原理的完整解释，而是对支持 `Git` 的 Visual Studio 功能的快速概述。如果你从未使用过源代码控制系统，`Git`
+  是一个易于上手的入门选择。最终你会感谢自己的。
+
+
+  ##### NuGet
+
+
+  来自 NuGet 官方网站（[`www.nuget.org`](http://www.nuget.org/)）：“NuGet 是微软开发平台（包括 .NET）的包管理器。NuGet
+  客户端工具提供生成和使用包的能力。NuGet Gallery 是所有包作者和消费者使用的中央包存储库。”
+
+
+  无需在网上搜索要添加到 Visual Studio 的工具，你可以使用 `NuGet` 作为单一来源来为你的解决方案获取各种插件。这些包不是在开发机器上安装工具，而是在解决方案级别安装。这允许不同版本在同一台开发机器上共存。
+
+
+  `NuGet` 的另一个巨大优势是每个包都在其包清单中列出了依赖项。当通过 `NuGet` 安装一个包时，它的所有依赖项也会被安装。
+
+
+  `NuGet` 的另一个好处是能够创建私有的 `NuGet` 包源。要更改源，请选择 `工具` ➤ `选项` ➤ `NuGet 包管理器` ➤ `包源`，如图
+  1-15 所示。
+
+
+  ![A305665_2_En_1_Fig15_HTML.jpg](img/A305665_2_En_1_Fig15_HTML.jpg)
+
+
+  图 1-15
+
+
+  NuGet 包源对话框
+
+
+  ### 安装你的第一个包
+
+
+  开发 Windows 10 UWP 应用时，一个“不可或缺”的包是 Newtonsoft 的 `Json.NET`。我们将在本书后面使用 `Json.NET`，但现在，我们先安装它。有两种安装包的方式——使用
+  `包管理器控制台` 命令行或使用 `包管理器 GUI`。
+
+
+
+
+  #### 从命令行安装
+
+
+  如果 Visual Studio 底部栏中当前未显示“包管理器控制台”，请选择“视图”➤“其他窗口”➤“包管理器控制台”来打开它。
+
+
+  键入 `install-package newtonsoft.json`，您将看到如图 1-16 所示的对话框。在撰写本文时，10.0.2 是当前版本。除非您指定版本，否则
+  NuGet 将安装当前版本。这是使用 NuGet 的另一个好处。
+
+
+  ![A305665_2_En_1_Fig16_HTML.jpg](img/A305665_2_En_1_Fig16_HTML.jpg)
+
+
+  图 1-16
+
+
+  Json.NET 的命令行安装
+
+
+  #### 从图形用户界面 (GUI) 安装
+
+
+  从 GUI 安装非常简单，如果您不确定要查找的包的确切名称，它还提供搜索机制。例如，每个人都称该包为“Json.NET”。而它在 NuGet 中的实际包名是 `newtonsoft.json`。这是一个很好的例子，说明了
+  NuGet GUI 中的搜索功能非常有用。
+
+
+  要访问 GUI，请右键单击您的解决方案，然后选择“为解决方案管理 NuGet 包”，如图 1-17 所示。
+
+
+  ![A305665_2_En_1_Fig17_HTML.jpg](img/A305665_2_En_1_Fig17_HTML.jpg)
+
+
+  图 1-17
+
+
+  启动 NuGet GUI
+
+
+  在左侧栏中选择“联机”，然后在搜索对话框中输入 Json.NET。您将看到类似于图 1-18 的结果。只需单击“安装”即可安装 Json.NET。
+
+
+  ![A305665_2_En_1_Fig18_HTML.jpg](img/A305665_2_En_1_Fig18_HTML.jpg)
+
+
+  图 1-18
+
+
+  使用包管理器 GUI 安装 Json.NET
+
+
+  ## 总结
+
+
+  Windows 10 UWP 应用代表了与传统 Windows 桌面应用程序（如 WPF 或 WinForm）或 Web 应用程序（如 ASP.NET WebForms
+  或 MVC）的巨大范式转变。传统应用程序使用各种工具开发，但没有真正的设计指南，也没有性能预期，而 Windows 10 UWP 应用必须在 UI 设计和应用性能方面满足一系列期望。它们经过严格的认证流程后，通过
+  Microsoft Store 分发。
+
+
+  开发 Windows 10 UWP 应用涉及的内容远不止 Visual Studio。Blend for Visual Studio 有助于构建引人注目的 UI，Git
+  为您的源代码提供安全保障，而 NuGet 则能够轻松地将包和附加组件添加到 Visual Studio。
+
+
+  既然您已经了解了要使用的工具，那么让我们来构建第一个应用吧！
+
+
+  '
+- "# 2. 构建您的第一个 Windows 10 UWP 应用\n\n第 1 章介绍了设计指南以及常用于构建 Windows 10 UWP 应用的工具。在本章中，我们将介绍\
+  \ Windows 10 的一些核心原则，包括其架构、Visual Studio 中应用的所有组成部分、Model-View-ViewModel 模式以及导航。所有这些都将在构建您的第一个\
+  \ Windows 10 UWP 应用的上下文中进行。\n\n## 创建您的第一个应用\n\n要创建您的第一个应用，请启动 Visual Studio 并选择“文件”➤“新建”➤“新建项目”。然后选择“模板”➤“Visual\
+  \ C#”➤“Windows 通用”。我们将在后续章节中讨论不同的模板，但现在只需选择“空白应用”并保留默认名称 `App1`，如图 2-1 所示。\n\n![A305665_2_En_2_Fig1_HTML.jpg](img/A305665_2_En_2_Fig1_HTML.jpg)\n\
+  \n图 2-1\n\n创建新的 Windows 10 UWP 应用\n\n让我们看看作为模板一部分创建的节点和文件。项目的大部分内容您应该都很熟悉。\n\n###\
+  \ 应用项目概览\n\n创建新项目时，首先会看到一个弹出窗口，询问此应用程序所需的最低 Windows 10 版本和推荐的 Windows 10 版本，如图 2-2\
+  \ 所示。这使您可以更好地控制应用程序可用的功能，因为您可以确保用户拥有应用程序可能需要的 API 或其他功能。现在，我们只需使用默认选择。\n\n![A305665_2_En_2_Fig2_HTML.jpg](img/A305665_2_En_2_Fig2_HTML.jpg)\n\
+  \n图 2-2\n\n为您的应用程序选择目标版本和最低 Windows 10 版本\n\n“新建项目”模板引入了大量的文件夹和文件，如图 2-3 所示。\n\n\
+  ![A305665_2_En_2_Fig3_HTML.jpg](img/A305665_2_En_2_Fig3_HTML.jpg)\n\n图 2-3\n\n空白应用模板中的文件夹和文件\n\
+  \n###### 属性\n\n在“新建项目”模板的“属性”节点下，是 `AssemblyInfo.cs` 文件，这是 C# 项目的标准元信息容器。请随意更新描述、版权等信息。对于现代应用来说，这些信息大部分不是必需的，但我出于习惯还是会更新这些信息。\n\
+  \n###### 资产\n\n还有一个 `Assets` 文件夹，其中包含应用程序的所有图像。磁贴图像和启动画面图形都放在此文件夹中，以及部署应用时需要与应用打包在一起的任何其他图像或资产。在解决方案资源管理器中单击其中一个图像（例如\
+  \ `Logo.scale-100.png`），然后按 F4 查看属性。图像的生成操作设置为“内容”，并且设置为不复制到 `Output` 目录，如图 2-4\
+  \ 所示。或者，您可以将内容复制到 `Output` 目录或运行自定义工具，尽管您可能不想对图像这样做。\n\n![A305665_2_En_2_Fig4_HTML.jpg](img/A305665_2_En_2_Fig4_HTML.jpg)\n\
+  \n图 2-4\n\n图像资产属性\n\n###### App1_TemporaryKey.pfx\n\n`App1_TemporaryKey.pfx`（以应用命名——此处为\
+  \ `App1`）是应用的开发者许可证信息。当我们处理推送通知以及准备将应用提交到 Microsoft Store 时，我们将在本书后面更新此信息。\n\n######\
+  \ Package.appxmanifest\n\n`Package.appxmanifest` 包含六个选项卡，用于描述您的应用程序，我们接下来将查看这些选项卡。实际的清单文件是一个\
+  \ XML 文件，但 Visual Studio 提供了一个漂亮的 GUI 来处理文件中的元素，使我们不必记住格式或定义。双击 `Package.appxmanifest`\
+  \ 文件以在 Visual Studio 编辑器中打开它。\n\n##### 应用程序选项卡\n\n“应用程序”选项卡在很大程度上取代了 `AssemblyInfo.cs`，但也提供了更多选项，如图\
+  \ 2-5 所示。顶部部分包括显示名称、入口点、默认语言和描述。\n\n![A305665_2_En_2_Fig5_HTML.jpg](img/A305665_2_En_2_Fig5_HTML.jpg)\n\
+  \n图 2-5\n\n应用程序选项卡\n\n选项卡下的下一部分用于支持的旋转方向或布局。您可以选择旋转方向以及最小宽度。对于布局首选项，如果选中了所有选项（或者像默认情况下那样未选中任何选项），则支持所有旋转方向。如果只选中了部分布局，例如“纵向”和“纵向翻转”，则当平板电脑从纵向更改为横向时，应用将不会旋转。如果硬件不支持旋转（例如传统笔记本电脑），则该设置基本上没有意义。下一部分“最小宽度”将在第\
+  \ 5 章中详细介绍。\n\n锁屏通知（将在第 [9](https://doi.org/10.1007/978-1-4842-2934-7_9) 章中介绍）和下一类别“磁贴更新”提供了一种机制，用于使用轮询机制（而不是推送通知）输入通知源的\
+  \ URI 详细信息。资源组是您可以给应用程序指定的一个名称，在该应用程序下运行的所有进程都将显示在该名称下。\n\n\n\n##### 视觉资产选项卡\n\n\
+  视觉资产选项卡（如图 2-6 所示）用于设置磁贴图像和徽标、启动屏幕、徽章徽标，以及可显示在不同磁贴上的文本。Visual Studio 2017 能够基于单张图像生成磁贴图像，并利用该图像生成各种尺寸的磁贴。启动屏幕是应用激活时显示的界面。默认图像是深色屏幕上的白色方框。选择左侧栏中的“启动屏幕”可为应用设置新的启动屏幕。默认情况下，此处指定的任何图像都应存储在前面讨论过的`Assets`文件夹中。\n\
+  \n![A305665_2_En_2_Fig6_HTML.jpg](img/A305665_2_En_2_Fig6_HTML.jpg)\n\n图 2-6\n\n\
+  视觉资产选项卡\n\n##### 功能选项卡\n\n功能选项卡（如图 2-7 所示）用于指定你希望用户在安装应用时允许哪些功能。默认情况下，“Internet（客户端）”处于选中状态，且不需要用户接受该功能（假设\
+  \ Windows 10 UWP 应用可以连接到 Internet）。\n\n![A305665_2_En_2_Fig7_HTML.jpg](img/A305665_2_En_2_Fig7_HTML.jpg)\n\
+  \n图 2-7\n\n功能选项卡\n\n当用户安装你的应用时，系统会提示他们允许或拒绝所有功能（例如网络摄像头、库等）。这些功能也会被放置在“设置”超级按钮的“权限”下，以便用户在安装后可以更改主意。\n\
+  \n##### 声明选项卡\n\n声明选项卡（如图 2-8 所示）为应用添加功能，例如后台任务、文件打开和保存选取器，以及搜索和共享目标。请注意，“共享目标”就在“搜索”下方，但由于滚动原因，未在图像中显示。其中许多功能也将在后续章节中介绍。\n\
+  \n![A305665_2_En_2_Fig8_HTML.jpg](img/A305665_2_En_2_Fig8_HTML.jpg)\n\n图 2-8\n\n\
+  声明选项卡\n\n##### 内容 URI 选项卡\n\n内容 URI 选项卡用于指定允许触发`ScriptNotify`事件的外部网页。虽然我们在第[9](https://doi.org/10.1007/978-1-4842-2934-7_9)章中介绍了推送通知，但我们使用的是\
+  \ Azure 移动服务，而非此处提供的机制，因此本书不涉及此选项卡。\n\n##### 打包选项卡\n\n最后一个选项卡是打包选项卡，用于设置打包信息。我们将在第[11](https://doi.org/10.1007/978-1-4842-2934-7_11)章中深入介绍此内容。\n\
+  \n## App.xaml\n\n`App.xaml`文件（以及相关的`App.xaml.cs`代码隐藏文件）是应用程序的入口点。在本书中，我们将花费大量时间在代码隐藏文件上。对于此示例，我们只需在`OnLaunched`事件处理程序中注释掉以下代码行，以关闭帧速率计数器。\n\
+  \n```\nthis.DebugSettings.EnableFrameRateCounter = true;\n```\n\n打开`App.xaml.cs`，导航到`OnLaunched`事件处理程序，并在该行开头添加两个斜杠，如下所示：\n\
+  \n```\n//this.DebugSettings.EnableFrameRateCounter = true;\n```\n\n###### MainPage.xaml\n\
+  \n`MainPage.xaml`是空白页面，也是默认的 UI 页面。与第 1 章一样，我们希望删除此页面并添加一个新的基本页面，以访问`SuspensionManager`、`NavigationHelper`等附加功能。请记住，添加的新基本页面应命名为`MainPage.xaml`，或者更新`App.xaml.cs`以在`OnLaunched`事件处理程序中加载你的新页面。例如，如果你将新页面命名为`NewPage.xaml`，请将以下代码行\n\
+  \n```\nrootFrame.Navigate(typeof(MainPage), e.Arguments);\n```\n\n更改为：\n\n```\n\
+  rootFrame.Navigate(typeof(NewPage), e.Arguments);\n```\n\n## 模型-视图-视图模型 (MVVM)\n\
+  \n模型-视图-视图模型 (MVVM) 模式在 XAML 开发者中非常流行。它源自 Martin Fowler 的表示模型模式，利用了许多 Windows 8.1\
+  \ 和 XAML 特有的功能，使开发更加简洁。它非常流行，以至于有大量开源框架可用，并且该模式甚至已从 XAML 扩展到 Web 开发者。\n\n##### 模式\n\
+  \nMVVM 的目标是增加应用各层之间的关注点分离、提高可测试性并促进代码重用。在本章中，我们仅浅尝辄止地介绍该模式，首先简要说明其组成部分。\n\n####\
+  \ 模型\n\n模型是应用的数据。它不是持久化层（例如数据库或 Web 服务），而是数据的对象表示。此数据的结构通常采用实体或数据传输对象 (DTO) 的形式。它们通常被称为\
+  \ POCO（普通旧 CLR 对象）。\n\n#### 视图\n\n视图是窗口（例如`MainPage.xaml`）。视图向用户显示数据并接收用户的输入。除此之外，视图不应包含任何其他逻辑。通常，MVVM\
+  \ 的倡导者力求实现零代码隐藏。我的观点是（这并非要引发架构争论），从代码隐藏中移除代码是正确实现 MVVM 的一个令人愉快的副作用，而非目标。但无论如何，视图变得非常轻量级。\n\
+  \n#### 视图模型\n\n在 XAML 世界中（在 Web 世界中略有不同），视图模型在 MVVM 模式中执行两个功能：\n\n*   第一个功能是作为窗口所需模型的传输机制。在我的代码中，窗口和视图模型之间通常存在一对一的关联，但架构差异确实存在，你的情况可能有所不同。\n\
+  *   第二个功能是充当视图和模型的控制器，从视图接收用户操作并相应地协调处理。\n\n视图模型也应该非常轻量级，并利用其他类（例如命令和存储库）来处理繁重的工作。\n\
+  \n### 创建模型\n\n让我们从模型开始。在应用中添加一个名为`Models`的新文件夹，方法是右键单击项目并选择“添加”➤“新建文件夹”。接下来，通过右键单击新项目并选择“添加”➤“新建项”，添加一个名为`Customer`的新类文件，如图\
+  \ 2-9 所示。\n\n![A305665_2_En_2_Fig9_HTML.jpg](img/A305665_2_En_2_Fig9_HTML.jpg)\n\
+  \n图 2-9\n\n添加 Customer 模型\n\n#### 添加 Customer 属性\n\n对于这个简单的示例，我们只打算设置两个属性——名字和姓氏。我们需要有支持属性来处理`INotifyPropertyChanged`事件（我们将在下一节中看到）。要创建这些属性，请打开`Customer.cs`并添加以下代码：\n\
+  \n```\npublic class Customer\n{\nprivate string _firstName;\nprivate string _lastName;\n\
+  public string FirstName\n{\nget\n{\nreturn this._firstName;\n}\nset\n{\nif (value\
+  \ != _firstName)\n{\nthis._firstName = value;\n}\n}\n}\npublic string LastName\n\
+  {\nget\n{\nreturn this._lastName;\n}\nset\n{\nif (value != _lastName)\n{\nthis._lastName\
+  \ = value;\n}\n}\n}\n}\n```\n\n在 setter 中，我们在设置值并更新支持属性之前，先检查该值是否不同。这是为了节省对`PropertyChanged`事件的调用，你将在下一小节中看到这一点。\n\
+  \n\n\n##### INotifyPropertyChanged\n\n`INotifyPropertyChanged`接口有一个事件，位于`System.ComponentModel`命名空间中。\n\
+  \n```\nnamespace System.ComponentModel\n{\npublic interface INotifyPropertyChanged\n\
+  {\nevent PropertyChangedEventHandler PropertyChanged;\n}\n}\n```\n\n要实现此接口，请为`Customer`类添加`System.ComponentModel`的`using`指令，然后添加接口和事件。为简洁起见，以下代码省略了属性设置器和获取器：\n\
+  \n```\nusing System.ComponentModel;\npublic class Customer : INotifyPropertyChanged\n\
+  {\n// omitted for brevity\npublic event PropertyChangedEventHandler PropertyChanged;\n\
+  }\n```\n\n接下来，我们需要实现事件，并确保在触发事件之前有监听器。添加`System.Runtime.CompilerServices`的`using`指令，如下所示：\n\
+  \n```\nusing System.Runtime.CompilerServices;\n```\n\n然后，添加`OnPropertyChanged`方法的代码：\n\
+  \n```\nprivate void OnPropertyChanged([CallerMemberName] string member = \"\")\n\
+  {\nPropertyChanged?.Invoke(this, new PropertyChangedEventArgs(member));\n}\n```\n\
+  \n`PropertyChanged`事件通知绑定引擎重新检查事件参数中指定的属性的数据源。你也可以包含空字符串，这将要求绑定引擎刷新`Custom`对象上的所有绑定。`CallerMemberName`属性将传入执行`OnPropertyChanged`方法的方法名称。就我们的目的而言，我们希望每个属性的设置器在模型上的值更新时调用`OnPropertyChanged`（但当值设置为相同值时则不调用；因此我们在上一步中添加了检查）。完整代码如下：\n\
+  \n```\npublic class Customer : INotifyPropertyChanged\n{\nprivate string _firstName;\n\
+  private string _lastName;\npublic event PropertyChangedEventHandler PropertyChanged;\n\
+  private void OnPropertyChanged([CallerMemberName] string member = \"\")\n{\nPropertyChanged?.Invoke(this,\
+  \ new PropertyChangedEventArgs(member));\n}\npublic string FirstName\n{\nget\n{\n\
+  return this._firstName;\n}\nset\n{\nif (value != _firstName)\n{\nthis._firstName\
+  \ = value;\nOnPropertyChanged();\n}\n}\n}\npublic string LastName\n{\nget\n{\nreturn\
+  \ this._lastName;\n}\nset\n{\nif (value != _lastName)\n{\nthis._lastName = value;\n\
+  OnPropertyChanged();\n}\n}\n}\n}\n```\n\n## 创建 ViewModel\n\n我们将创建一个非常简单的 ViewModel，它从包装一个`Customer`实例开始。在实际示例中，你会使用`ObservableCollections`（本书后面会讨论），并且窗口中可能包含不止一种模型类型。由于我们只是展示模式，因此将保持内容非常简单。\n\
+  \n创建一个名为`ViewModels`的新文件夹（和之前一样），然后添加一个名为`MainPageViewModel`的新类。请注意，关于 ViewModel\
+  \ 的命名没有严格的规定，但一种流行的约定是在将使用它的视图名称后添加`ViewModel`。\n\n首先，我们希望 ViewModel 实例化一个`Customer`类的实例（同样，在实际应用中，这将来自数据访问层中的存储库）。首先，为模型添加`using`指令。\n\
+  \n```\nusing App1.Models;\n```\n\n然后创建 ViewModel：\n\n```\npublic class MainPageViewModel\n\
+  {\npublic Customer MyCustomer { get; set; }\npublic MainPageViewModel()\n{\nMyCustomer\
+  \ = new Customer()\n{ FirstName = \"Bob\", LastName = \"Smith\" };\n}\n}\n```\n\n\
+  接下来，我们将创建`RelayCommand`。当我们添加基本页面时，`RelayCommand`类已被添加到项目中，它处理了许多如果我们手动创建`ICommand`实例时需要自己完成的管道工作。该命令（你很快就会看到）会绑定到一个可操作的\
+  \ UI 元素，例如按钮或菜单选项。我们将在下一节中绑定该命令。\n\n当你创建`RelayCommand`时，它接受两个参数：第一个是执行操作时执行的委托。第二个是可选的，用于确定是否允许执行命令。在此示例中，我们只使用第一个参数。为`RelayCommand`添加命名空间`App1.Common`：\n\
+  \n```\nusing App1.Common;\n```\n\n然后将以下代码添加到`MainPageViewModel`类中：\n\n```\nprivate\
+  \ RelayCommand _updateNameCommand;\nprivate void UpdateName()\n{\nMyCustomer.FirstName\
+  \ = \"Sue\";\n}\npublic RelayCommand UpdateNameCommand\n{\nget\n{\nif (_updateNameCommand\
+  \ == null)\n{\n_updateNameCommand = new RelayCommand(UpdateName);\n}\nreturn this._updateNameCommand;\n\
+  }\nset\n{\nthis._updateNameCommand = value;\n}\n}\n```\n\n我们希望确保`RelayCommand`不为`null`。我们可以在\
+  \ ViewModel 的构造函数中轻松做到这一点，但我更喜欢在 getter 中这样做，以便相关代码组合在一起。该操作会将客户的`FirstName`从“Bob”更改为“Sue”。就是这样。ViewModel\
+  \ 部分已完成。\n\n### 更新 Code-Behind\n\n打开`MainPage.xaml.cs`并添加以下`using`语句：\n\n```\nusing\
+  \ App1.Models;\nusing App1.ViewModels;\n```\n\n然后在构造函数中添加以下代码行：\n\n```\nthis.DataContext\
+  \ = new MainPageViewModel();\n```\n\n这将创建 ViewModel 的一个新实例，并将整个视图的`DataContext`设置为该\
+  \ ViewModel。数据绑定需要两样东西——作为数据源的对象以及被绑定属性的路径。如果绑定语句不包含`DataContext`，元素将向上查找元素树（依次查找其所有父级）以找到`DataContext`。一旦找到，它就会停止，然后尝试基于`Path`和找到的`DataContext`绑定元素。当我们将`DataContext`分配给整个视图时，所有内容都将使用该指定的源对象。\n\
+  \n就是这样！Code-Behind 中不需要更多代码！\n\n### 创建视图\n\n对于视图，我们将创建一个非常简单的表单，显示名字和姓氏，并有一个按钮来执行名称更改。完成的视图如图\
+  \ 2-10 所示。你会注意到视图中间有一个按钮，这发生在第 1 章中关于内容优先于装饰的讨论之后。是的，我打破了规则，但我们将在本书后面讨论命令栏和应用栏，我不想一次性向你灌输太多新内容。\n\
+  \n![A305665_2_En_2_Fig10_HTML.jpg](img/A305665_2_En_2_Fig10_HTML.jpg)\n\n图 2-10\n\
+  \nMVVM 示例的视图\n\n打开`MainPage.xaml`，并在最终的结束`</Grid>`标签之前添加以下 XAML：\n\n```\n\nFirst\
+  \ Name\nLast Name\n\n```\n\n我们将在本书后面深入介绍控件和布局，因此我只想关注`TextBox`元素的绑定以及`Button`元素的`Command`属性。`TextBox`控件具有绑定语句`Path=MyCustomer.FirstName`和`Path=MyCustomer.LastName`。每个控件都会在`MainPageViewModel`中查找`MyCustomer`属性，然后在该对象上查找正确的属性。这样就将这些控件绑定到了客户的名字和姓氏。\n\
+  \n按钮也可以利用命令模式。我们不是双击按钮在 Code-Behind 中创建事件处理程序，而是将按钮的点击操作绑定到一个命令。在这种情况下，它绑定到我们在 ViewModel\
+  \ 中创建的`UpdateNameCommand`。这为视图提供了非常清晰的实现，并允许一直向下进行关注点分离。\n\n### 测试应用\n\n按 F5 运行应用（在模拟器或本地机器上），然后点击按钮。名字将更改为\
+  \ Sue（如图 2-11 所示），并且视图会自动更新！这是因为`TextBox`绑定默认是双向的。如果源发生变化，视图会更新；如果视图发生变化，源也会更新。\n\
+  \n![A305665_2_En_2_Fig11_HTML.jpg](img/A305665_2_En_2_Fig11_HTML.jpg)\n\n图 2-11\n\
+  \n名字已更改为 Sue\n\n\n\n## 指导\n\nMVVM 模式非常流行且极其强大，但它并不适用于所有应用（或所有开发者）。本书其余代码未使用该模式，以保持示例简洁清晰，但我建议你花些时间学习该模式，以便自行判断何时它有助于你的架构。\n\
+  \n##### 导航\n\n接下来要探讨的主题是导航。所有 Windows 10 UWP 应用都是单页应用。在 XAML 中，这是通过创建一个`Frame`来实现的，所有后续页面都会加载到该`Frame`中。当我们从“空白应用”模板创建新项目时，这段代码已经为我们编写好了。\n\
+  \n打开`App.xaml.cs`并检查以下代码（为仅展示相关部分，我省略了大量内容）：\n\n```\nprotected override void OnLaunched(LaunchActivatedEventArgs\
+  \ e)\n{\n    Frame rootFrame = Window.Current.Content as Frame;\n    if (rootFrame\
+  \ == null)\n    {\n        rootFrame = new Frame();\n        rootFrame.NavigationFailed\
+  \ += OnNavigationFailed;\n        Window.Current.Content = rootFrame;\n    }\n \
+  \   if (rootFrame.Content == null)\n    {\n        rootFrame.Navigate(typeof(MainPage),\
+  \ e.Arguments);\n    }\n    Window.Current.Activate();\n}\n```\n\n在应用启动时创建一个`Frame`后，该方法会判断`Frame`中是否有内容。如果为`null`，则表示应用是全新启动（而非从终止状态恢复或继续），此时会创建一个新的`Frame`。当前窗口的内容随后被赋值为这个`Frame`。如果内容仍为`null`，应用会导航到`MainPage`（应用的默认起始页）。\n\
+  \n这里的“导航”一词有些误导。这并非像从一个网页跳转到另一个网页，而是用新页面的内容替换`Frame`中的内容。\n\n为了了解其工作原理，我们将在之前展示\
+  \ MVVM 模式的示例应用中添加一个新的“基本页面”。\n\n#### 创建新页面\n\n右键点击项目，选择“添加” ➤ “新建项” ➤ “基本页面”。将其命名为`PageTwo.xaml`，如图\
+  \ 2-12 所示。\n\n![A305665_2_En_2_Fig12_HTML.jpg](img/A305665_2_En_2_Fig12_HTML.jpg)\n\
+  \n**图 2-12** 添加 PageTwo.xaml\n\n##### 创建 UI\n\n第二个页面的 UI 将是`MainPage`的副本，但去掉按钮，如图\
+  \ 2-13 所示。注意到返回按钮了吗？它是“基本页面”模板自带的。稍后会详细介绍。\n\n![A305665_2_En_2_Fig13_HTML.jpg](img/A305665_2_En_2_Fig13_HTML.jpg)\n\
+  \n**图 2-13** PageTwo UI\n\n要创建此页面，请打开`PageTwo.xaml`，并在最后的`</Grid>`结束标签之前输入以下 XAML：\n\
+  \n```\n<StackPanel>\n    <TextBlock Text=\"{Binding FirstName}\" />\n    <TextBlock\
+  \ Text=\"{Binding LastName}\" />\n</StackPanel>\n```\n\n请注意，绑定语句完全相同。这就是在窗口级别设置`DataContext`而非为每个控件单独设置的优势。我们可以传入任何具有这些属性的数据对象，它就能正常工作。\n\
+  \n#### 向 MainPage 添加导航\n\n导航命令通常位于顶部应用栏（或命令栏）中，但在此示例中，我们将在 MainPage 上创建一个按钮来触发导航。为此，请打开`MainPage.xaml`，并在我们为上一个示例添加的网格（XAML\
+  \ 中的最后一个网格）中添加以下行。\n\n在`RowDefinition`块中，添加：\n\n```\n<RowDefinition Height=\"Auto\"\
+  \ />\n```\n\n在 XAML 末尾（我们一直在处理的同一个网格的`</Grid>`结束标签之前），添加：\n\n```\n<Button Content=\"\
+  Navigate to PageTwo\" Click=\"NavigateBtn_Click\" Grid.Row=\"2\" />\n```\n\n完整的\
+  \ XAML 如下所示：\n\n```\n<Grid>\n    <Grid.RowDefinitions>\n        <RowDefinition Height=\"\
+  Auto\" />\n        <RowDefinition Height=\"Auto\" />\n        <RowDefinition Height=\"\
+  Auto\" />\n    </Grid.RowDefinitions>\n    <StackPanel Grid.Row=\"0\">\n       \
+  \ <TextBlock Text=\"{Binding MyCustomer.FirstName}\" />\n        <TextBlock Text=\"\
+  {Binding MyCustomer.LastName}\" />\n    </StackPanel>\n    <Button Content=\"Navigate\
+  \ to PageTwo\" Click=\"NavigateBtn_Click\" Grid.Row=\"2\" />\n</Grid>\n```\n\n我们现在需要为按钮的点击事件添加事件处理程序。请注意，如果坚持使用\
+  \ MVVM，我们会为此添加一个命令，但为了保持简单（并与本书其余示例保持一致），我们只在代码隐藏中添加一个事件处理程序。\n\n为此，请打开`MainPage.xaml.cs`并添加以下代码：\n\
+  \n```\nprivate void NavigateBtn_Click(object sender, RoutedEventArgs e)\n{\n   \
+  \ this.Frame.Navigate(typeof(PageTwo),\n        ((this.DataContext as MainPageViewModel)\
+  \ != null) ?\n        (this.DataContext as MainPageViewModel).MyCustomer :\n   \
+  \     new Customer() { FirstName = \"Jane\", LastName = \"Doe\" });\n}\n```\n\n\
+  首先，代码调用了`Frame`上的`Navigate`方法。这与在`App.xaml.cs`中创建（并在前文解释过）的`Frame`是同一个。第一个参数是必需的，它需要传入要加载到`Frame`中的页面类型。在我们的例子中，它是`typeof(PageTwo)`。导航框架将获取此类型，使用反射创建页面的实例，并将其加载到`Frame`中。\n\
+  \n第二个参数是可选的，它会被传递到导航目标页面，作为`NavigationEventArgs`的`Parameter`属性。在我们的例子中，我们希望从 ViewModel\
+  \ 中获取客户对象，最简单的方法是使用窗口的`DataContext`。如果一切顺利，`DataContext`是`MainPageViewModel`的一个实例，我们可以将其转换回`MainPageViewModel`类型后调用`MyCustomer`属性。我们添加了一些防御性编程，以便在过程中出现错误时传入一个新的`Customer`实例。\n\
+  \n#### 处理 NavigatedTo 事件\n\n打开`PageTwo.xaml.cs`，并在`OnNavigatedTo`事件处理程序中添加以下重写方法：\n\
+  \n```\nprotected override void OnNavigatedTo(NavigationEventArgs e)\n{\n    this.DataContext\
+  \ = e.Parameter as Customer;\n}\n```\n\n这将窗口的数据上下文设置为从导航到`PageTwo`的页面（在此简单示例中为 MainPage）传入的客户对象。现在，XAML\
+  \ 中的绑定语句将使用传入的客户对象来显示模型上的值，如图 2-13 所示。如果类型转换失败，`DataContext`将被设置为`null`，绑定将静默失败，导致表单空白。\n\
+  \n###### 返回按钮\n\n现在来看返回按钮。打开`PageTwo.xaml`，检查创建返回按钮的 XAML，如下所示：\n\n```\n<Button\
+  \ x:Name=\"backButton\" Click=\"backButton_Click\" />\n```\n\n然后，我们在`PageTwo.xaml.cs`中使用以下代码添加事件处理程序：\n\
+  \n```\nprivate void backButton_Click(object sender, RoutedEventArgs e)\n{\n    Frame\
+  \ rootFrame = Window.Current.Content as Frame;\n    if (rootFrame.CanGoBack)\n \
+  \   {\n        rootFrame.GoBack();\n    }\n}\n```\n\n如你所见，微软提供的导航框架使得将新页面加载到主框架、在页面之间传递值以及确保用户能够在应用中向后导航变得非常简单。\n\
+  \n## 总结\n\n在本章中，我们探讨了 Windows 10 UWP 应用项目的结构以及可供你使用的众多选项。我们简要介绍了 MVVM 模式和数据绑定。最后，我们介绍了\
+  \ Windows 10 UWP 应用的单页面特性，以及如何使用导航框架将不同页面加载到你的应用中。\n\n在下一章中，我们将深入探讨 Windows 10 UWP\
+  \ 应用开发中可用的所有控件。\n\n3. 主题、面板和控件\n\n\n\n"
+- "# Windows 10 UWP 中的主题、面板和控件\n\n主题为应用中的所有页面提供一致的显示效果。控件为用户提供与应用交互的方式。面板则用于承载控件。三者共同帮助你定义用户界面。本章将快速浏览主题选项，然后深入探讨\
+  \ Windows 10 UWP 应用开箱即用的面板和控件。\n\n## 选择主题\n\nWindows 10 UWP 应用默认使用浅色主题。对于基于平板的应用，使用深色主题通常更有利于用户和电池续航。然而，根据你的应用，浅色主题可能会带来更好的用户体验。\n\
+  \n理解主题的最佳方式是实际观察它们的效果。为此，请打开 Visual Studio 并选择“新建项目” ➤ “Windows 通用” ➤ “空白应用（通用 Windows）”。将项目命名为\
+  \ `Controls1`，如图 3-1 所示。\n\n![A305665_2_En_3_Fig1_HTML.jpg](img/A305665_2_En_3_Fig1_HTML.jpg)\n\
+  \n**图 3-1** Visual Studio 中的新建项目\n\n在 Windows 8 中，可以通过在 `App.xaml` 中指定 `RequestedTheme=\"\
+  Light || Dark\"` 来更改应用主题，如下代码所示：\n\n```\nRequestedTheme=\"Light || Dark\"\n```\n\
+  \n在 Windows 10 UWP 应用中，在 `App.xaml` 中设置 `RequestedTheme` 会更改前景主题，但不会更改面板的背景主题。\n\
+  \n要查看深色和浅色主题的实际效果，请在 `MainPage.xaml` 的 `Grid` 中添加一个 `TextBlock`，为 `HeaderTextBlockStyle`\
+  \ 添加样式，并将文本设置为 `\"Hello, World\"`。生成的代码如下所示：\n\n```\n<TextBlock Text=\"Hello, World\"\
+  \ Style=\"{StaticResource HeaderTextBlockStyle}\" />\n```\n\n运行程序时，`\"Hello, World\"\
+  ` 将以浅色文本显示在深色背景上，如图 3-2 所示。\n\n![A305665_2_En_3_Fig2_HTML.jpg](img/A305665_2_En_3_Fig2_HTML.jpg)\n\
+  \n**图 3-2** 使用默认深色主题的文本块\n\n在 `App.xaml` 中，将 `RequestedTheme=\"Light\"` 添加到 `<Application\
+  \ />` 标签以切换到浅色主题：\n\n```\n<Application RequestedTheme=\"Light\" ... />\n```\n\n\
+  再次运行程序时，只会显示一个深色屏幕。这是因为控件被设置为使用浅色主题。在浅色主题中，控件期望使用浅色背景，因此它们被配置为使用深色字体。面板（将在下一节介绍）必须将其背景设置为使用\
+  \ `ApplicationPageBackgroundThemeBrush`，`RequestedTheme` 才能生效。\n\n为此，请更改 `Grid`\
+  \ 以使其使用 `ApplicationPageBackgroundThemeBrush`，如下代码所示：\n\n```\n<Grid Background=\"\
+  {ThemeResource ApplicationPageBackgroundThemeBrush}\">\n```\n\n再次运行应用程序，你将看到浅色背景上的深色文本，如图\
+  \ 3-3 所示。\n\n![A305665_2_En_3_Fig3_HTML.jpg](img/A305665_2_En_3_Fig3_HTML.jpg)\n\
+  \n**图 3-3** 使用浅色主题且网格已配置为使用请求主题的文本块\n\n## 使用面板\n\n在讨论控件之前，必须先讨论面板。面板是一种特殊的 UI 控件，用于“承载”其他控件，提供放置控件的位置，并帮助管理布局。面板对\
+  \ Windows 10 UWP 来说并不新鲜；自 WPF 和 Silverlight 以来，它们就一直存在于 XAML 中。面板的类型决定了所包含控件的行为（下文将描述）。从概念上讲，它们与\
+  \ ASP.NET 占位符控件非常相似，因为它们都包含其他控件，并且都可以在运行时通过代码添加控件。然而，虽然 ASP.NET 占位符控件只是创建 UI 的另一种选择，但\
+  \ XAML 容器是创建 UI 的关键组件。Windows 10 提供了多种开箱即用的面板类型，其中最重要的是：\n\n*   Canvas\n*   Grid\n\
+  *   StackPanel\n*   RelativePanel\n\n##### Canvas 控件\n\n`Canvas` 控件主要用于游戏和其他需要精确（到像素）控制应用中每个对象位置的应用。我们将展示如何使用\
+  \ `Canvas`，但本书后续部分将不再涉及，因为我们的重点不是游戏。\n\n首先，打开 `MainPage.xaml` 并移除 `Grid` 和 `TextBlock`。接下来，添加一个\
+  \ `Canvas`。同样，要添加 `Canvas`（或任何其他控件），你可以从工具箱将其拖到设计图面或 XAML 中，或者通过键入以下内容手动输入（替换原来\
+  \ `Grid` 的位置）：\n\n```\n<Canvas>\n</Canvas>\n```\n\n### 添加控件的方法\n\n根据你向页面添加控件的方式，生成的\
+  \ XAML 可能会有很大不同。如果你通过将控件从工具箱直接拖到 XAML 编辑器中来添加，生成的 XAML 将非常简洁：\n\n```\n<Button Content=\"\
+  Click Me\" />\n```\n\n如果你通过将控件从工具箱拖到 Visual Studio 的设计图面上来添加，控件上会设置更多属性，因为设计图面会解释控件被放置的位置。例如，在我的测试应用中，将一个控件拖到设计图面上会生成以下\
+  \ XAML：\n\n```\n<Button Content=\"Click Me\" HorizontalAlignment=\"Left\" Margin=\"\
+  10,10,0,0\" VerticalAlignment=\"Top\" Width=\"100\"/>\n```\n\n不同的添加控件方法各有利弊。最好的方法是全部尝试一下，然后确定哪种方法最适合你。\n\
+  \n你将把控件放置在 `Canvas` 控件内部（即开始和结束标签之间）。如果你将一个 `Ellipse` 拖到设计图面上，Visual Studio 会为你填充许多属性，以便\
+  \ `Ellipse` 可见：\n\n```\n<Ellipse Fill=\"#FFF4F4F5\" Height=\"100\" Width=\"100\"\
+  \ Canvas.Left=\"205\" Canvas.Top=\"111\"/>\n```\n\n将 `Height` 和 `Width` 设置为相同的值（此处为\
+  \ 100）会使 `Ellipse` 变成一个圆形。`Canvas.Left` 和 `Canvas.Top` 属性设置了 `Ellipse` 相对于 `Canvas`\
+  \ 左边界和上边界的位置。在此例中，`Ellipse` 位于左边距右侧 205 像素，上边界下方 111 像素处。\n\n将 `Fill` 属性更改为 `\"\
+  Red\"` 可以更清晰地看到圆形。\n\n你可以将任意数量的对象放置到 `Canvas` 上。尝试以下 XAML：\n\n```\n<Canvas>\n  \
+  \  <Rectangle Fill=\"Blue\" Height=\"100\" Width=\"100\" Canvas.Left=\"50\" Canvas.Top=\"\
+  50\"/>\n    <Rectangle Fill=\"Green\" Height=\"100\" Width=\"100\" Canvas.Left=\"\
+  100\" Canvas.Top=\"100\"/>\n    <Ellipse Fill=\"Red\" Height=\"100\" Width=\"100\"\
+  \ Canvas.Left=\"75\" Canvas.Top=\"75\" Canvas.ZIndex=\"1\"/>\n</Canvas>\n```\n\n\
+  结果如图 3-4 所示。\n\n![A305665_2_En_3_Fig4_HTML.jpg](img/A305665_2_En_3_Fig4_HTML.jpg)\n\
+  \n**图 3-4** 两个矩形和一个椭圆\n\n通常情况下，这会创建两个矩形和一个椭圆（由于高度和宽度设置为相同值，因此显示为圆形）。第二个矩形会部分覆盖椭圆，因为它在\
+  \ XAML 中是在椭圆之后声明的。然而，在此例中，椭圆遮挡了矩形，因为椭圆的 `ZIndex` 设置得更高（将椭圆“置于”矩形“之上”）。`ZIndex` 决定了图层顺序，就像形状位于三维表面上一样，如图\
+  \ 3-5 所示。\n\n![A305665_2_En_3_Fig5_HTML.jpg](img/A305665_2_En_3_Fig5_HTML.jpg)\n\
+  \n**图 3-5** ZIndex\n\n`Canvas` 控件在处理动画时才能真正发挥其作用，但这超出了本书的讨论范围。\n\n##### Grid 控件\n\
+  \n`Grid` 控件是 Windows 10 UWP 的主力面板。它非常常用，以至于微软将其设为新窗口的默认面板。\n\n#### 定义行和列\n\n可以想见，网格由行和/或列组成。你可以使用各种度量单位来定义它们。最常见的方法是定义实际大小：\n\
+  \n```\n<Grid.RowDefinitions>\n    <RowDefinition Height=\"50\"/>\n    <RowDefinition\
+  \ Height=\"100\"/>\n</Grid.RowDefinitions>\n```\n\n或者定义两行或多行的相对大小：\n\n```\n<Grid.RowDefinitions>\n\
+  \    <RowDefinition Height=\"1*\"/>\n    <RowDefinition Height=\"2*\"/>\n</Grid.RowDefinitions>\n\
+  ```\n\n这段代码表示第二行将是第一行的两倍大（并将占据可用空间的三分之二）。单独的星号表示 `1*`。\n\n最后一种定义方法是声明大小为 `\"Auto\"\
+  `，在这种情况下，它将根据该行或列中最大的对象来调整大小。\n\n为了全面了解其工作原理，创建一个名为 `Controls2` 的新项目，并在提供的 `Grid`\
+  \ 中添加以下代码：\n\n```\n<Grid>\n    <Grid.RowDefinitions>\n        <RowDefinition Height=\"\
+  Auto\"/>\n        <RowDefinition Height=\"1*\"/>\n        <RowDefinition Height=\"\
+  2*\"/>\n    </Grid.RowDefinitions>\n    <Rectangle Fill=\"Red\" Height=\"40\" Grid.Row=\"\
+  0\"/>\n    <Rectangle Fill=\"Green\" Height=\"40\" Grid.Row=\"1\"/>\n    <Rectangle\
+  \ Fill=\"Blue\" Height=\"40\" Grid.Row=\"2\"/>\n</Grid>\n```\n\n请注意，所有矩形的大小相同（`Height=\"\
+  40\"`），但行的大小不同。结果如图 3-6 所示。\n\n![A305665_2_En_3_Fig6_HTML.jpg](img/A305665_2_En_3_Fig6_HTML.jpg)\n\
+  \n**图 3-6** 具有不同高度的 Grid\n\n\n\n在`Figure [3-6]`中需要注意以下几点：第一个矩形位于一个高度为 100 像素的行中，并居中对齐。第二行根据矩形的大小自动调整高度。接下来的两行按\
+  \ 1:2 的比例分配剩余空间，矩形在各行中居中对齐。为了更清晰地展示这些效果，图片已进行了裁剪。\n\n请注意，设计界面边框上显示了相对尺寸（例如`100`、`1*`、`2*`等），以便于查看和调整大小。\n\
+  \n在此示例中，我们将所有内容放置在第一列以节省图片空间。\n\n## 对齐、边距和内边距\n\n在`Grid`的行和列中放置对象时，通常需要更精细地控制其位置。首先可以设置的属性是`horizontalAlignment`和`VerticalAlignment`。这些是枚举常量，如`Figure\
+  \ [3-7]`所示。\n\n![A305665_2_En_3_Fig7_HTML.jpg](img/A305665_2_En_3_Fig7_HTML.jpg)\n\
+  \n**Figure 3-7** 设置`VerticalAlignment`\n\n边距用于进一步微调对象在网格单元格中的位置。您可以设置以下三种类型的边距值：\n\
+  \n*   **单个值**：如果在 XAML 中将边距设置为单个值，则所有四个边距（上、左、下、右）都将设置为该值。\n*   **一对值**：如果将边距设置为一对值，则左右边距将设置为第一个数字，上下边距将设置为第二个数字。\n\
+  *   **四个值**：最后，如果将边距设置为四个数字，则它们将按左、上、右、下的顺序分配。这与 Web 开发中的层叠样式表（CSS）不同，CSS 中的顺序是上、右、下、左。\n\
+  \n因此，如果您设置：\n\n```\nMargin =\"5\"\n```\n\n则会在对象周围创建一个 5 像素的边距。但如果您设置：\n\n```\nMargin\
+  \ = \"10, 20\"\n```\n\n则会在左右两侧创建 10 像素的边距，在上下两侧创建 20 像素的边距。最后，如果您设置：\n\n```\nMargin\
+  \ = \"5, 10, 0, 20\"\n```\n\n则会在左侧创建 5 像素、顶部 10 像素、右侧 0 像素、底部 20 像素的边距。\n\n`Padding`指的是控件内部边框与其内容之间的空间。当您创建一个按钮并设置`Padding`时，可以看到内边距的效果——内容与边缘的距离会增大。在`Controls2a`中，我们创建了三个按钮，第二个按钮的`Padding`设置得非常小，第三个按钮的`Padding`设置得非常大：\n\
+  \n结果如`Figure [3-8]`所示。\n\n![A305665_2_En_3_Fig8_HTML.jpg](img/A305665_2_En_3_Fig8_HTML.jpg)\n\
+  \n**Figure 3-8** `Padding`\n\n从`Figure [3-8]`中可以看出，`Padding`会影响内容周围的间距，但仅限于按钮内部，不会影响按钮之间的间距（按钮间距由`Margin`控制）。\n\
+  \n## `StackPanel`控件\n\n`StackPanel`控件既简单又实用。它允许您将一个对象“堆叠”在另一个对象之上，或者将一个对象放在另一个对象的右侧（水平堆叠）。对象之间默认没有间距，但您可以通过设置`Margin`轻松添加空间。您可以在堆栈中添加任何控件，包括另一个堆栈。\n\
+  \n例如，创建一个新应用程序（`Controls3`）并添加以下代码：\n\n这里有两个`StackPanel`实例——一个外部`StackPanel`和一个内部`StackPanel`。外部`StackPanel`由一个`Rectangle`和一个`Ellipse`上下堆叠组成。内部`StackPanel`的`Orientation`属性设置为`Horizontal`（默认值为`Vertical`），内部`StackPanel`中包含两个稍小的椭圆。\n\
+  \n结果如`Figure [3-9]`所示。\n\n![A305665_2_En_3_Fig9_HTML.jpg](img/A305665_2_En_3_Fig9_HTML.jpg)\n\
+  \n**Figure 3-9** `StackPanel`对象\n\n## `RelativePanel`控件\n\n`RelativePanel`控件允许您相对于彼此排列元素。使用此面板可以精确控制元素的位置。例如，我们可以使用以下\
+  \ XAML 创建一个类似旗帜的图案：\n\n在`Figure [3-10]`中，您会看到一个白色框和交替的蓝色与红色线条，所有这些都位于一个黄色框之上。\n\n\
+  ![A305665_2_En_3_Fig10_HTML.jpg](img/A305665_2_En_3_Fig10_HTML.jpg)\n\n**Figure\
+  \ 3-10** 旗帜设计\n\n## `Border`控件\n\n`Border`控件是一个容器，可以在一个或多个其他对象周围绘制边框、背景，或两者兼有。从技术上讲，`Border`控件（与许多其他控件一样）只能包含一个对象作为其内容，但该对象可以是`StackPanel`之类的控件，而`StackPanel`又可以包含多个对象，这大大提高了`Border`的实用性。创建另一个名为`Controls4`的项目，并将以下\
+  \ XAML 添加到主页：\n\n在`Figure [3-11]`中，两个正方形之间有 10 像素的间距。这是因为每个正方形都声明了 5 像素的边距，并且上方矩形的底部边距与下方矩形的顶部边距相加（5\
+  \ + 5）。\n\n![A305665_2_En_3_Fig11_HTML.jpg](img/A305665_2_En_3_Fig11_HTML.jpg)\n\
+  \n**Figure 3-11** `Border`控件\n\n## 使用控件\n\n除了各种面板之外，Windows 10 UWP 工具箱还包含大量用于收集或显示信息以及与最终用户交互的控件。您可以通过多种方式将控件添加到页面：\n\
+  \n*   打开 Blend 并将控件拖到设计图面上。\n*   打开 Blend 并在 XAML 中手动创建控件。\n*   打开 Visual Studio\
+  \ 并将控件拖到设计图面上。\n*   打开 Visual Studio 并将控件拖到 XAML 中。\n*   打开 Visual Studio 并在 XAML\
+  \ 中手动创建控件。\n\n选择几乎太多了。为简单起见，我们假设您正在使用 Visual Studio。Blend 是用于 XAML 设计工作（如布局控件等）的强大工具，我们强烈建议您了解一下，但设计工作通常最好在\
+  \ Blend 中完成。\n\n将控件从工具箱拖到设计图面或直接拖到 XAML 源代码中，是向页面添加控件的好方法。如果您的控件需要特殊的命名空间，Visual\
+  \ Studio 会在您将控件拖入时自动添加。如果您通过手动输入 XAML 来添加控件，则需要手动添加命名空间。\n\n本章介绍了一些更重要的控件和面板，但并非详尽无遗。一些控件（如`GridView`）将在本书后面详细讨论。\n\
+  \n## `TextBlock`和`TextBox`\n\n有许多简单的控件用于向用户显示数据或从用户处检索数据。例如，文本通常使用`TextBlock`控件显示，并使用`TextBox`控件从用户处检索。在`Controls5`中，我们创建了一个非常简单的数据输入表单，如下所示：\n\
+  \n我们首先为`Grid`设置三行两列，然后用`TextBlock`和`TextBox`控件填充生成的单元格。请注意，控件的默认位置是`Grid.Row=\"\
+  0\"`和`Grid.Cell=\"0\"`，因此我们只需要在需要不同行或单元格时进行指定。虽然最佳编程实践是同时指定默认值，但通常如果未指定，则假定单元格或行为\
+  \ 0，我们在此处也这样展示。\n\n此代码的结果如`Figure [3-12]`所示。\n\n![A305665_2_En_3_Fig12_HTML.jpg](img/A305665_2_En_3_Fig12_HTML.jpg)\n\
+  \n**Figure 3-12** 简单的数据输入表单\n\n数据输入表单中的文本框在用户开始输入后，右侧会显示一个 X，允许用户删除文本并重新开始，如`Figure\
+  \ [3-13]`所示。\n\n![A305665_2_En_3_Fig13_HTML.jpg](img/A305665_2_En_3_Fig13_HTML.jpg)\n\
+  \n**Figure 3-13** 文本框中用于删除的 X\n\n\n\n"
+- "# XAML 控件详解\n\n## 命名控件\n\n另外，请注意在 XAML 中，两个`TextBox`控件通过`x:Name`属性被赋予了名称：\n\n```\n\
+  <TextBox x:Name=\"textBox1\" />\n<TextBox x:Name=\"textBox2\" />\n```\n\n这样我们就可以在程序中对它们进行引用。也就是说，我们可以在代码中（例如事件处理程序中）引用它们，这将在下一节中看到。\n\
+  \n#### 拼写检查\n\nWindows 10 UWP XAML 支持系统驱动的拼写检查和自动完成功能，这些功能都是内置的，开箱即用。图 3-14 展示了拼写检查的工作效果。请注意拼写错误的单词下方的波浪线，以及用于更正、添加到词典或忽略的选项。\n\
+  \n![A305665_2_En_3_Fig14_HTML.jpg](img/A305665_2_En_3_Fig14_HTML.jpg)\n\n**图 3-14**\
+  \ 拼写检查\n\n与 Windows 8.1 不同（在 Windows 8.1 中你必须显式指定要为文本框添加拼写检查），在 UWP 中，所有`TextBox`和`TextBlock`控件默认都启用了拼写检查。你只需在`TextBox`上设置以下属性即可获得自动完成功能：\n\
+  \n```\nIsTextPredictionEnabled=\"True\"\n```\n\n`Job Title`文本框的完整 XAML 如下所示：\n\n\
+  ```\n<TextBox Header=\"Job Title\" IsTextPredictionEnabled=\"True\" />\n```\n\n\
+  需要注意的是，在 Windows 10 UWP 中，文本预测在带有物理键盘的设备上不起作用。在使用移动设备时，文本预测将正常工作，并且会使用设备的内置词典。\n\
+  \n如果希望在带有键盘的设备上使用文本预测，则应使用`AutoSuggestBox`。如果你想在桌面上使用相同的示例，则应使用以下 XAML：\n\n```\n\
+  <AutoSuggestBox Header=\"Job Title\" QueryIcon=\"Find\" />\n```\n\n请注意，这里有一些不同之处。首先，你可以使用查询图标。这不是必需的，但如果你查看图\
+  \ 3-14，会注意到`Job Title`文本框右侧的图标。这个图标有很多选项（如果你愿意，也可以留空），如果你让 Visual Studio 为你使用自动完成功能，就可以看到这些选项。\n\
+  \n另一个区别是，该控件附加了三个不同的事件处理程序。以下代码填充了`Job Title`建议框：\n\n```csharp\npublic sealed partial\
+  \ class MainPage : Page\n{\n    private List<string> jobs;\n    public MainPage()\n\
+  \    {\n        this.InitializeComponent();\n        jobs = new List<string>() {\
+  \ \"Engineer\", \"Software Engineer\" };\n    }\n    private void JobTitle_TextChanged(AutoSuggestBox\
+  \ sender, AutoSuggestBoxTextChangedEventArgs args)\n    {\n        if (args.Reason\
+  \ == AutoSuggestionBoxTextChangeReason.UserInput)\n        {\n            sender.ItemsSource\
+  \ = jobs;\n        }\n    }\n    private void JobTitle_QuerySubmitted(AutoSuggestBox\
+  \ sender, AutoSuggestBoxQuerySubmittedEventArgs args)\n    {\n        if(args.ChosenSuggestion\
+  \ != null)\n        {\n            // Do something with the text\n            if(!jobs.Contains(args.ChosenSuggestion.ToString()))\n\
+  \            {\n                jobs.Add(args.ChosenSuggestion.ToString());\n  \
+  \          }\n        }\n    }\n    private void JobTitle_SuggestionChosen(AutoSuggestBox\
+  \ sender, AutoSuggestBoxSuggestionChosenEventArgs args)\n    {\n        sender.Text\
+  \ = args.SelectedItem.ToString();\n    }\n}\n```\n\n`TextChanged`事件在用户在文本框中输入文本时触发。我们在此处设置自动建议的数据源。`QuerySubmitted`事件在用户实际提交文本框时调用。目前，除了将选中的文本添加到`jobs`列表（如果列表中尚不存在）之外，我们没有对选中的文本做任何其他操作。你还可以做许多其他事情，例如与词典进行比较或添加到自定义词典中。`SuggestionChosen`事件在用户选择下拉选项之一时触发。在此例中，我们将`AutoSuggestBox`上的文本设置为用户选择的内容。\n\
+  \n## 标题和水印控件\n\n在前面的示例中，我们使用了一个两列的`Grid`，并在文本框旁边创建了文本块，以创建一个数据输入表单。与 Windows 8.1\
+  \ 一样，Windows 10 UWP 应用允许我们为许多输入控件（包括`TextBox`、`PasswordBox`和`ComboBox`，所有这些都将在本章后面介绍）创建内联标题。\n\
+  \n为了演示这一点，创建一个名为`Controls5a`的项目，并将以下行定义添加到`Grid`中。这个`Grid`与我们在`Controls5`中创建的`Grid`之间的主要区别在于，高度设置为`\"\
+  Auto\"`，并且不包含列定义。\n\n要为控件创建标题，请将`Header`属性添加到标记中，如下面的示例代码所示：\n\n```\n<TextBox Header=\"\
+  First Name\" />\n```\n\n要添加水印，请使用`PlaceHolderTextAttribute`，如下面的示例代码所示：\n\n```\n\
+  <TextBox PlaceholderText=\"Enter your name\" />\n```\n\n页面的完整代码如下所示：\n\n```\n<Grid>\n\
+  \    <TextBox Header=\"First Name\" PlaceholderText=\"Enter your first name\" />\n\
+  \    <TextBox Header=\"Last Name\" PlaceholderText=\"Enter your last name\" />\n\
+  </Grid>\n```\n\n当你运行该项目时，会得到如图 3-15 所示的结果。\n\n![A305665_2_En_3_Fig15_HTML.jpg](img/A305665_2_En_3_Fig15_HTML.jpg)\n\
+  \n**图 3-15**\n\n## 密码框\n\n#### PasswordBox 控件\n\n`TextBox`控件的一个变体是`PasswordBox`，它允许你收集用户信息，这些信息会被“密码字符”（默认情况下是一个圆点\
+  \ ●）屏蔽。为了演示这一点，创建一个名为`Controls5b`的新项目。将一个`PasswordBox`添加到`MainPage.xaml`中，并将问号替换为密码字符。同时，打开“显示”按钮，该按钮允许用户临时以明文形式查看密码。XAML\
+  \ 如下所示：\n\n```\n<PasswordBox PasswordChar=\"?\" IsPasswordRevealButtonEnabled=\"\
+  True\" />\n```\n\n输入条目前后的结果如图 3-16 所示。\n\n![A305665_2_En_3_Fig16_HTML.jpg](img/A305665_2_En_3_Fig16_HTML.jpg)\n\
+  \n**图 3-16** 等待输入的密码框（上）和已输入的密码框（下）\n\n密码框右侧的“眼睛”是“显示”按钮。它允许用户看到正在输入的实际字符。这不是一个切换开关，因为只有在按下“显示”按钮时才会显示字符。\n\
+  \n## 按钮和事件处理程序控件\n\n创建一个名为`Controls6`的新项目。主页面是一个包含两个`TextBox`实例、一个`Button`和一个事件处理程序（用于响应按钮点击）的表单。在该事件处理程序中，我们可以获取两个`TextBox`实例中的值。结果将显示在一个文本块中。\n\
+  \n有多种方法可以为点击事件添加事件处理程序。最简单的方法是输入`Click=`，然后按空格键，Visual Studio 会为你创建（并命名）一个事件处理程序，如图\
+  \ 3-17 所示。\n\n![A305665_2_En_3_Fig17_HTML.jpg](img/A305665_2_En_3_Fig17_HTML.jpg)\n\
+  \n**图 3-17** 事件处理程序\n\nVisual Studio 为你创建的名称是`<objectName>_Click`，因此如果你的按钮被命名为`ShowName`，那么事件处理程序将是`ShowName_Click`，尽管你可以随意覆盖此名称。\n\
+  \nVisual Studio 不仅为你设置了事件处理程序的名称，还在代码隐藏文件（例如`MainPage.xaml.cs`）中创建了事件处理程序的存根。\n\n\
+  ```csharp\nprivate void ShowName_Click( object sender, RoutedEventArgs e )\n{\n\
+  }\n```\n\n你只需要填充逻辑即可。在此例中，我们将从`FirstName`和`LastName`文本框的`Text`属性中获取字符串值，将它们连接起来，然后放入`TextBlock\
+  \ Output`的`Text`属性中，如下所示：\n\n```csharp\nprivate void ShowName_Click( object sender,\
+  \ RoutedEventArgs e )\n{\n    string fn = FirstName.Text;\n    string ln = LastName.Text;\n\
+  \    Output.Text = fn + \" \" + ln;\n}\n```\n\n当然，你可以通过省略中间字符串变量来缩短代码：\n\n```csharp\n\
+  private void ShowName_Click( object sender, RoutedEventArgs e )\n{\n    Output.Text\
+  \ = FirstName.Text + \" \" + LastName.Text;\n}\n```\n\n我们通常会展示较长的版本，因为它更容易看清正在发生的事情，并且在出现问题时更容易调试。\n\
+  \n## HyperLinkButton 控件\n\n`HyperLinkButton`控件看起来像一个`HyperLink`，但行为像一个按钮。也就是说，你可以为`HyperLinkButton`分配一个点击事件处理程序，该处理程序将在用户导航到`HyperLinkButton`所表示的\
+  \ URL 之前被处理。`HyperLinkButton`通常与文本块内联使用。\n\n\n\n### 创建一个名为 `Controls6a` 的新项目，并添加以下\
+  \ XAML 来展示一个简单的 `HyperLinkButton` 的实际应用：\n\n请注意，`HyperLinkButton` 包含一个事件处理程序。此方法像任何事件处理程序一样，在代码隐藏文件中实现。\n\
+  \n```\nprivate void HyperlinkButton_Click( object sender, RoutedEventArgs e )\n\
+  {\nMessage.Text = \"Hello Hyperlink!\";\n}\n```\n\n该代码将在超链接导航之前被调用，因此在这种情况下，消息 `\"\
+  Hello Hyperlink!\"` 会在我们导航到 URL 之前闪现。虽然你可以编写需要在导航到 URL 之前进行用户交互的代码，但更常见的做法是仅使用 `HyperLinkButton`\
+  \ 来导航到 URL。这让你在 XAML 应用程序中获得普通（HTML）超链接的外观。\n\n## CheckBox、ToggleSwitch 和 RadioButton\
+  \ 控件\n\n有许多控件可以帮助用户进行选择。其中两个最流行的允许用户从多个选项中进行选择的控件是 `CheckBox` 和 `RadioButton`。当用户在两个互斥的选项中进行选择时，`ToggleSwitch`\
+  \ 是 Windows 10 UWP 的首选控件。`Controls7` 展示了一个包含所有这三种控件的小型表单：\n\n关于此表单，首先要注意的是，我们并没有在\
+  \ `Grid` 中使用单元格来创建布局，而是将控件布局在了一个 `StackPanel` 中。两种方式都是有效的。\n\n第一个 `StackPanel` 控件包含三个\
+  \ `RadioButton` 控件。`RadioButton` 控件通过 `GroupName` 进行分组（组内的每个 `RadioButton` 都是互斥的）。我们将第三个按钮的\
+  \ `IsChecked` 属性设置为 `true`——默认值为 `false`，并且在 `RadioButton` 组中，一次只有一个按钮的 `IsChecked`\
+  \ 值会被设置为 `true`。\n\n第二个 `StackPanel` 包含三个 `CheckBox` 控件，它们不是互斥的；用户可以自由选择任意或所有音乐选项。\n\
+  \n接下来，我们有一个 `ToggleSwitch`。你可以看到它有一个标题，并且在开启或关闭位置时显示相应的文本。\n\n最后，我们有一个 `ToggleButton`，它看起来像一个按钮，但在选中和未选中状态之间切换，并且具有与选中或未选中状态相对应的事件。\n\
+  \n运行程序，点击按钮和复选框来观察它们的行为，然后切换开关以查看文本和开关的变化，如图 3-18 所示。\n\n![A305665_2_En_3_Fig18_HTML.jpg](img/A305665_2_En_3_Fig18_HTML.jpg)\n\
+  \n图 3-18\n\n单选按钮、复选框、切换开关和切换按钮\n\n上述所有控件的唯一代码是用于点击切换按钮的事件处理程序，如下所示：\n\n```\nprivate\
+  \ void ToggleButton_Checked( object sender, RoutedEventArgs e )\n{\nMessage.Text\
+  \ = \"Button was toggled on!\";\n}\nprivate void ToggleButton_Unchecked( object\
+  \ sender, RoutedEventArgs e )\n{\nMessage.Text = \"Button was toggled off!\";\n\
+  }\n```\n\n## ListBox、ListView 和 ComboBox 控件\n\nWindows 10 UWP 继续支持 `ListBox` 控件，尽管它在很多方面已被\
+  \ `ListView` 取代。它们的工作方式非常相似，都提供数据的滚动列表。`ListView` 更强大，更适合 Windows 8.1 应用商店应用程序。在最简单的形式中，它们的使用和外观是相同的，如\
+  \ `Controls8` 所示：\n\n```\nListBox Item 1\nListBox Item 2\nListBox Item 3\nListBox\
+  \ Item 4\n\nListView Item 1\nListView Item 2\nListView Item 3\nListView Item 4\n\
+  ```\n\n在这种情况下，输出几乎相同，如图 3-19 所示。\n\n![A305665_2_En_3_Fig19_HTML.jpg](img/A305665_2_En_3_Fig19_HTML.jpg)\n\
+  \n图 3-19\n\n`ListBox` 和 `ListView` 控件\n\n`ComboBox` 与 `ListBox` 非常相似。它提供一个下拉列表，但你还可以分别通过\
+  \ `PlaceHolderText` 和 `Header` 属性提供水印文本和标题，如 `Controls8a` 所示：\n\n```\nComboxBox\
+  \ Item 1\nComboxBox Item 2\nComboxBox Item 3\nComboxBox Item 4\n```\n\n\n\n三个控件共同作用的结果如图\
+  \ 3-20 所示。\n\n![A305665_2_En_3_Fig20_HTML.jpg](img/A305665_2_En_3_Fig20_HTML.jpg)\n\
+  \n**图 3-20** `ListBox` 和 `ListView` 控件与 `ComboBox` 控件\n\n通常，当空间有限且用户每次只需选择一个选项时，你会使用\
+  \ `ComboBox`。当你希望一次性显示所有选项，并允许用户进行多项选择时，则会使用 `ListBox`（如果你确实要用它的话）。\n\n## Image\
+  \ 控件\n\n`Image` 控件用于显示（没错！）图像，通常是 `jpg` 或 `png` 文件。它最重要的属性是 `Source`，即图像本身的 URI。`Controls9`\
+  \ 展示了如何向页面添加两个 `Image` 控件：\n\n结果如图 3-21 所示。\n\n![A305665_2_En_3_Fig21_HTML.jpg](img/A305665_2_En_3_Fig21_HTML.jpg)\n\
+  \n**图 3-21** 使用图像控件呈现的图像\n\n要将图像添加到页面，请将两张图片复制到你的 `Assets` 文件夹中，点击“添加现有项”将其添加到项目，然后更新\
+  \ `Image` 控件的 `Source` 属性中的名称。你可以使用本地系统中的任何图像，也可以使用本书附带的示例代码中的图像。\n\n如果你的图像不适合 `Image`\
+  \ 控件为其描述的矩形区域，可以设置 `Stretch` 属性，该属性是一个枚举常量，如图 3-22 所示。\n\n![A305665_2_En_3_Fig22_HTML.jpg](img/A305665_2_En_3_Fig22_HTML.jpg)\n\
+  \n**图 3-22** `Stretch` 属性\n\n每个常量的效果如图 3-23 所示。\n\n![A305665_2_En_3_Fig23_HTML.jpg](img/A305665_2_En_3_Fig23_HTML.jpg)\n\
+  \n**图 3-23** `Stretch` 设置的实际效果\n\n#### Slider 控件\n\n`Slider` 控件允许用户通过沿轨道滑动滑块控件，从一系列值中进行选择。在移动滑块时，实际值会自动显示在滑块上方，如图\
+  \ 3-24 所示。\n\n![A305665_2_En_3_Fig24_HTML.jpg](img/A305665_2_En_3_Fig24_HTML.jpg)\n\
+  \n**图 3-24** `Slider` 控件\n\n创建滑块的代码如 `Controls10` 所示：\n\n#### ProgressBar 控件\n\n\
+  `ProgressBar` 控件用于指示进度，通常是在等待异步操作完成时使用。如果你知道任意时刻已完成的进度百分比，可以使用标准进度条，在向完成推进时设置其值。否则，你将需要使用不确定进度条。\n\
+  \n`ProgressRing` 的工作方式与不确定的 `ProgressBar` 类似，但通常用于指示等待系统响应，而非程序进度。\n\n创建进度条的代码如\
+  \ `Controls11` 所示：\n\n结果如图 3-25 所示。\n\n![A305665_2_En_3_Fig25_HTML.jpg](img/A305665_2_En_3_Fig25_HTML.jpg)\n\
+  \n**图 3-25** 进度条\n\n## ToolTip 控件\n\n工具提示会弹出并显示与某个元素关联的信息。当用户用鼠标悬停在元素上，或用手指点按并按住元素时，工具提示就会出现。`Controls12`\
+  \ 展示了向按钮添加 `ToolTip` 控件的代码：\n\n工具提示如图 3-26 所示。\n\n![A305665_2_En_3_Fig26_HTML.jpg](img/A305665_2_En_3_Fig26_HTML.jpg)\n\
+  \n**图 3-26** 工具提示\n\n## DatePicker 和 TimePicker 控件\n\nWindows 10 UWP 允许你为基于 XAML\
+  \ 的应用程序添加日期和时间选择器。为此，请创建一个名为 `Controls13` 的新项目，并添加以下 XAML 来演示控件的核心功能：\n\n这些控件如图\
+  \ 3-27 所示。\n\n![A305665_2_En_3_Fig27_HTML.jpg](img/A305665_2_En_3_Fig27_HTML.jpg)\n\
+  \n**图 3-27** `TimePicker` 和 `DatePicker` 控件\n\n你可以在图 3-28 中看到 `TimePicker` 控件的实际运行效果。\n\
+  \n![A305665_2_En_3_Fig28_HTML.jpg](img/A305665_2_En_3_Fig28_HTML.jpg)\n\n**图 3-28**\n\
+  \n\n\n### 使用 `TimePicker` 控件\n\n## 浮出控件\n\n自 Windows 8 起，HTML/JavaScript 开发者便可使用浮出控件。Windows\
+  \ 8.1 为 XAML 开发者新增了浮出控件。浮出控件是一种 UI 元素，它会覆盖在当前 UI 之上，用于向用户提供附加信息或提供确认操作的机制。\n\n浮出控件附加在其他控件上，并在响应操作时显示。例如，附加到按钮上的浮出控件会在点击按钮时显示。浮出控件本身也是容器控件，可以通过面板容纳任意数量的其他控件。\n\
+  \n为了展示不同类型的浮出控件，请创建一个名为 `Controls14` 的新项目。为准备不同的示例，添加以下列定义：\n\n### 基本浮出控件\n\n要了解如何添加浮出控件，请将以下\
+  \ XAML 添加到 `Grid` 中，运行程序，您将看到如图 3-29 所示的结果（点击按钮后）。\n\n![A305665_2_En_3_Fig29_HTML.jpg](img/A305665_2_En_3_Fig29_HTML.jpg)\n\
+  \n**图 3-29** 附加到按钮上的浮出控件\n\n```\n这是一条浮出消息\n这是一个浮出按钮\n```\n\n### 菜单浮出控件\n\n菜单浮出控件允许构建在需要之前保持隐藏的菜单。将以下\
+  \ XAML 添加到 `Controls14` 中并运行程序，即可得到如图 3-30 所示的结果。\n\n![A305665_2_En_3_Fig30_HTML.jpg](img/A305665_2_En_3_Fig30_HTML.jpg)\n\
+  \n**图 3-30** 包含常规菜单项和切换菜单项的菜单浮出控件\n\n## 理解依赖属性\n\n依赖属性就像大城市街道下铺设的电线和管道。你可以忽略它们，甚至对它们的存在浑然不觉，但它们却让一切魔法发生；当出现问题时，你会突然发现自己需要了解它们的工作原理。\n\
+  \n在开始探索依赖属性之前，让我们先回顾一下属性本身。为此，我们回到 C++ 的早期黑暗时代，那时类中可用的只有方法和成员变量（字段）。\n\n### 数据隐藏\n\
+  \n在那个黑暗时代，我们希望在字段中存储值，但又不想让客户端（使用我们值的方法）直接访问这些字段（至少，我们可能以后会改变数据的存储方式）。因此，我们使用了 `accessor`\
+  \ 方法。\n\n`accessor` 方法具有方法语义（使用括号），因此数据隐藏显得明确而丑陋。最终代码看起来像这样：\n\n```\nint theAge\
+  \ = myObject.GetAge();\n```\n\n而当你想要的是以下代码时，这看起来完全不对劲：\n\n```\nint theAge = myObject.age;\n\
+  ```\n\n于是属性应运而生。属性有一个绝妙的特性：对使用者来说它看起来像字段，但对实现者来说它却像方法。现在，你可以更改属性的“后备”方式，而不会破坏使用该属性的代码。\n\
+  \n```\nprivate int _age;\npublic int Age { get { return _age; } set { _age = value;\
+  \ } }\n```\n\n`Age` 是属性；`_age` 是后备变量。使用者现在可以这样写：\n\n```\nint theAge = myObject.Age;\n\
+  ```\n\n`Age` 是一个属性，因此你可以在 getter 中放入任何内容，包括访问数据库或计算年龄。\n\n如果你的属性 getter 和 setter\
+  \ 仅返回和设置值（即没有额外逻辑），你可以使用自动属性来节省输入。我们之前看到的私有字段和公共属性可以用这一行代码编写：\n\n```\npublic int\
+  \ Age { get; set; }\n```\n\n编译器会将这一行语句转换为一个私有后备变量的声明和一个 `public` 属性，其 get 返回该后备变量，set\
+  \ 设置该变量。\n\n#### 依赖属性\n\n依赖属性是对 CLR 和 C# 的扩展，之所以创建它，是因为普通属性无法提供我们所需的功能：支持数据绑定以及情节提要和动画的声明性语法。\n\
+  \nWindows 10 元素公开的大多数属性都是依赖属性，而您一直在使用这些属性却没有意识到。这是可能的，因为依赖属性被设计成看起来和用起来都像传统的 C#\
+  \ 属性。\n\n简而言之，我们需要的是一个能够根据多个来源的输入在运行时确定属性值的系统。依赖属性的值基于以下输入计算：\n\n- 用户偏好\n- 数据绑定\n\
+  - 动画和情节提要\n- 模板和样式\n- 继承\n\n`dependency` 属性系统的一个关键价值在于能够构建这样的属性：每当属性值发生变化时，它会自动通知任何已注册的感兴趣方。这种对观察者模式¹的免费、无痛且自动的实现非常强大，极大地减轻了客户端程序员的负担（事实上，数据绑定系统就依赖于它！）。\n\
+  \n通常，除非您要创建自定义控件（这超出了本书的范围），否则无需创建依赖属性。\n\n首先要知道的是，为了支持依赖属性，定义该属性的对象（您的自定义控件）必须继承自\
+  \ `DependencyObject`。实际上，您在 XAML 和 C# 的 Windows 应用商店应用中使用的几乎所有类型都是 `DependencyObject`\
+  \ 的子类。\n\n然后，您可以像这样声明您的属性：\n\n```\npublic bool Valuable\n{\n    get { return (bool)\
+  \ GetValue( ValuableProperty ); }\n    set { SetValue( ValuableProperty, value );\
+  \ }\n}\n```\n\n这是一个相当标准的 `get` 和 `set`，不同之处在于您使用 `GetValue` 和 `SetValue` 来访问后备变量，以获取和设置名为\
+  \ `ValuableProperty` 的依赖属性的值（这是一种惯用写法：CLR 属性名加上单词 Property 等于依赖属性的名称，因此 `Valuable`\
+  \ 加 `Property` 等于 `ValuableProperty`）。\n\n依赖属性本身的声明则有点奇怪：\n\n```\npublic static\
+  \ readonly DependencyProperty ValuableProperty =\n    DependencyProperty.Register(\n\
+  \        \"Valuable\",\n        typeof( bool ),\n        typeof( MyCustomControl\
+  \ ),\n        new PropertyMetadata( new PropertyChangedCallback(\n            MyCustomControl.OnValuablePropertyChanged\
+  \ ) ) );\n```\n\n让我们分解一下。第一行将对象（实际上是对依赖属性的引用）声明为 `public`。它必须是静态且只读的，其类型为 `DependencyProperty`，名称（标识符）为\
+  \ `ValuableProperty`。\n\n我们将该引用设置为通过调用 `DependencyProperty` 类上的静态 `Register` 方法返回的值。`Register`\
+  \ 接受四个参数：\n\n- 依赖属性包装器的名称\n- 正在注册的依赖 `property` 的类型\n- 注册该属性的对象的类型\n- `Callback`\n\
+  \n`Callback` 的类型为 `PropertyMetaData`。可以想象，`DependencyProperty` 有各种元数据。然而，在 Windows\
+  \ 10 UWP 中，目前只有一个：`Callback`。\n\n`PropertyMetaData` 的构造函数接受一个 `PropertyChangedCallback`\
+  \ 类型的对象，每当依赖属性的有效属性值发生变化时，就会调用该对象。我们向它传递一个对要调用的方法的引用（这相当于一个 `Callback`）。\n\n所有这些的最终结果是，我们向外界呈现一个\
+  \ CLR 属性（`Valuable`），该属性实际上由一个 `DependencyProperty` 支持，每当属性的有效值发生变化时，该属性都会回调到 `OnValuablePropertyChanged`\
+  \ 方法。\n\n`Callback` 方法将接受两个参数：\n\n- 一个 `DependencyObject` 控件（控件）\n- 一个 `DependencyPropertyChangedEventArgs`\
+  \ 类型的对象\n\n\n\n"
+- '# 排版后的文档
+
+
+  通常，你会将第一个参数强制转换为包含该属性的控件类型，并将 `DependencyPropertyChangedEventArgs` 对象的 `NewValue`
+  属性强制转换为发生更改的 `DependencyProperty`。然后，你可以根据依赖项属性值的变化执行所需的任何操作。
+
+
+  ```
+
+  public class MyCustomControl : Control
+
+  {
+
+  public static  readonly DependencyProperty
+
+  ValuableProperty = DependencyProperty.Register(
+
+  "Valuable",
+
+  typeof( bool ),
+
+  typeof( MyCustomControl ),
+
+  new PropertyMetadata( new PropertyChangedCallback(
+
+  MyCustomControl.OnValuablePropertyChanged ) ) );
+
+  public bool Valuable
+
+  {
+
+  get { return (bool) GetValue( ValuableProperty );}
+
+  set { setValue( ValuableProperty, value );}
+
+  }
+
+  private static void OnValuablePropertyChanged(
+
+  DependencyObject d,
+
+  DependencyPropertyChangedEventArgs e )
+
+  {
+
+  MyCustomControl control = d as MyCustomControl;
+
+  bool b = (bool) e.NewValue;
+
+  }
+
+  }
+
+  ```
+
+
+  关键在于，当你绑定到某个属性时（无论是通过数据绑定还是元素绑定），该属性必须是依赖项属性。同样，如果你要使用动画（例如，根据值更改控件的透明度或样式），动画情节提要仅适用于依赖项属性。这通常不是问题，因为你倾向于动画化或绑定的属性（几乎总是）本身就是依赖项属性。通过查看任何
+  UI 元素的属性文档，你可以快速了解这一点。这些都将属于 UI 元素（或从 `UIElement` 派生的 `FrameworkElement`），而 `UIElement`
+  派生自 `DependencyObject`，后者为依赖项属性提供支持。
+
+
+  ## 总结
+
+
+  Visual Studio 附带了大量可用于 Windows 10 UWP 应用的控件，此外，通过丰富的第三方生态系统还可以获得更多控件。每个页面都以一个 `Panel`
+  控件（最常见的是 `Grid`）开始，然后添加其他控件以构建所需的 UI。
+
+
+  使用控件并处理这些控件的事件，与你在其他 XAML 环境（如 WPF 和 Silverlight）中遇到的情况非常相似。本章并未涵盖所有可用的控件类型，但提供了关于核心控件的信息。其余控件都是所述控件的概念性扩展。
+
+
+  ## 脚注
+
+
+  有关更多信息，请参阅 Microsoft Developer Network 上的“探索观察者设计模式”：[`http://msdn.microsoft.com/en-us/library/Ee817669(pandp.10).aspx`](http://msdn.microsoft.com/en-us/library/Ee817669(pandp.10).aspx)。
+
+
+  '
+- "# 4. 绑定\n\n绑定的目标必须是 UI 元素上的 `dependencyproperty`；源可以是任何对象的任何属性。这是一个非常强大的表述；这意味着你无需在源中创建任何特殊内容。一个简单的类，例如\
+  \ POCO（普通旧 CLR 对象），就足够了。表示数据的类通常被称为模型。\n\n在任何有意义的 Windows UWP 应用程序中，核心粘合剂都是在 UI\
+  \ 中显示数据。简单来说，绑定允许你将一个对象的值连接到另一个对象的属性。这种连接被称为绑定。最常见的用途是将数据对象（一个 .NET 类）的属性绑定到 UI\
+  \ 中的控件。例如，客户的信息可能被绑定到一系列文本框。这种用例非常普遍，以至于绑定通常被称为数据绑定。\n\n需要注意的是，控件上的任何 `dependencyproperty`\
+  \ 都可以绑定到数据源上的任何可访问属性。我们将在本章后面看到一个示例。\n\n**注意：** 有关依赖项属性的更多信息，请参见第 3 章。\n\n#####\
+  \ DataContext\n\n如前所述，数据绑定需要一个模型来提供数据，以及一个 `dependencyproperty` 来接收模型某个属性的值。如果绑定语句直接指定了信息，绑定引擎会将数据值从模型发送到控件。然而，当多个控件绑定到同一个模型时，就需要大量的输入工作，因为每个绑定语句都必须提供模型的信息。除了预先绑定\
+  \ UI 所需的额外工作外，如果模型发生任何变化（或者必须将模型替换为另一个模型），你必须使用新信息更新每个控件。\n\n如果绑定语句不包含指定如何查找模型的信息，绑定引擎将使用\
+  \ `DataContext`。如果控件没有指定 `DataContext`，绑定引擎将沿着控件树向上查找，直到找到 `DataContext`。一旦绑定引擎在\
+  \ `UIElement` 树中找到指定了 `DataContext` 的控件，绑定引擎就会在该元素包含的所有控件的绑定语句中使用该定义。\n\n使用 `DataContext`\
+  \ 而不是在每个绑定语句中显式引用模型，可以构建一个更易于维护的 UI。它还极大地增强了在运行时通过单个语句更改数据源的能力。\n\n## 创建简单绑定\n\n\
+  从理论到实践的最佳方式是编写一些简单的代码，如下所示：通过选择“空白应用（通用 Windows）”并命名为 `Binding1` 来创建一个新的 Windows\
+  \ 10 UWP 项目。向项目中添加一个名为 `Person` 的新类。此类将成为保存数据的模型，并将绑定到 UI。`Person` 类如下所示：\n\n```\n\
+  public class Person\n{\npublic string FirstName { get; set; }\npublic string LastName\
+  \ { get; set; }\n}\n```\n\n图 4-1 显示了一个提示，其中包含我们想要显示的输出以及名字和姓氏的值。\n\n![A305665_2_En_4_Fig1_HTML.jpg](img/A305665_2_En_4_Fig1_HTML.jpg)\n\
+  \n**图 4-1** 名字和姓氏\n\n我们当然可以通过添加四个文本块来创建它，如下所示：\n\n然后，我们通过将 `Person` 实例中的值写入文本块的\
+  \ `Text` 属性来填充文本块：\n\n```\nprotected override void OnNavigatedTo(NavigationEventArgs\
+  \ e)\n{\ntxtFirstName.Text = person.FirstName;\ntxtLastName.Text = person.LastName;\n\
+  }\n```\n\n当 XAML 页面加载到视图中时，会引发 `OnNavigated` 事件。本书稍后讨论导航时会介绍它。它用于设置每个页面的状态。\n\n\
+  虽然这可行并且是完全有效的代码，但在处理集合时它缺乏灵活性且极其繁琐。数据绑定更强大、更灵活、更易于维护，并且通常更可取。\n\n要将控件更改为数据绑定到模型，首先按如下方式更改\
+  \ XAML：\n\n数据绑定语句作为包含在花括号内的字符串，并以单词 `binding` 开头。在这些示例中，文本块的 `Text` 属性分别绑定到 `FirstName`\
+  \ 和 `LastName` 属性。这样好多了；至少，我们已经从过程式代码转向了声明式代码，这在 Blend 或 Visual Studio 等工具中更容易操作。我们将在下一节中更深入地研究绑定语法，但目前，这种程度的描述已经足够了。\n\
+  \n只指定了模型上的属性，而不是模型本身。这会导致数据绑定引擎接下来检查 `TextBlock` 的 `DataContext`。如果没有找到，它会接着检查两个\
+  \ `StackPanel`（从内部的 `StackPanel` 开始），最后检查窗口本身。\n\n\n\n`DataContext`可以通过编程方式（在代码中）或声明方式（在\
+  \ XAML 中）设置。在此示例中，我将在页面级别设置`DataContext`，并通过设置类（即页面本身）的`DataContext`以编程方式完成。页面是最高级别的容器，因此页面上的所有元素都将继承`Person`类作为`DataContext`。为此，请将`OnNavigatedTo`事件中文本块的赋值替换为以下代码：\n\
+  \n```\nprotected override void OnNavigatedTo(NavigationEventArgs e)\n{\nDataContext\
+  \ = person;\n}\n```\n\n当应用程序运行时，`DataContext`被设置为`Person`实例，值将填充到文本块中。\n\n#### 数据绑定语句\n\
+  \n如前所述，最简单的声明性绑定语句形式如下：\n\n`{Binding bindingArgs}`\n\n`bindingArgs`是一组名称-值对，用于进一步细化绑定。虽然还有许多选项可供探索，但以下是一些最常用的绑定参数：\n\
+  \n*   `Path`：路径定义了模型中将被数据绑定到`dependencyproperty`的属性。它可以是一个简单属性，也可以是使用点号表示法的复杂属性链，遍历模型的属性，例如`Address.StreetName`。如果只有一个参数且该参数不是`binding`属性，绑定引擎将将其用作路径。例如，以下两个语句是等效的：\n\
+  \    ```\n    {Binding Path=Address.Streetname}\n    {Binding Address.Streetname}\n\
+  \    ```\n\n*   `Source`：`Source`属性指定绑定语句将用于获取数据的模型。当设置了`DataContext`时，此属性不是必需的。\n\
+  \n*   `FallbackValue`：`Binding.FallbackValue`在绑定失败时提供一个值显示在控件中。\n\n*   `TargetNullValue`：`TargetNullValue`在绑定值为`null`时提供一个值显示在控件中。\n\
+  \n*   `ElementName`：XAML 允许一个控件将其某个属性绑定到另一个控件的属性。这通常称为元素绑定。绑定设置为元素的名称，而不是使用数据上下文。\n\
+  \n*   `Mode`：绑定模式指定绑定是`OneWay`、`TwoWay`还是`OneTime`。如果未指定`Mode`，则默认为`OneWay`。\n\n\
+  *   `UpdateSourceTrigger`：`UpdateSourceTrigger`确定在双向绑定情况下何时触发更新。可能的值有`Default`、`Explicit`和`PropertyChanged`。\n\
+  \n*   `Converter`：值转换器允许绑定不同类型，例如根据模型上属性的数值更改元素的颜色。\n\n## 绑定错误\n\n如果您以前没有使用过 XAML，有一个关于数据绑定的非常重要的事实您应该知道：当绑定语句失败时，什么也不会发生。没错，用户不会收到任何通知，也没有任何错误对话框——它只是一个静默失败。\n\
+  \n一方面，这非常好。在 Windows Forms 时代，当出现绑定错误时，用户会看到一个模态对话框。这个对话框来自框架，可能会非常具有破坏性。特别是如果绑定问题出现在网格中，用户会收到源源不断的模态对话框。\n\
+  \nXAML 世界中的数据绑定错误则非常不同。不会向用户显示任何内容（除非您特意添加了该交互），默认行为是错误只会在一个地方显示——Visual Studio\
+  \ 的输出窗口中。为了说明这一点，将`LastName`属性的`Binding`语句更新为：\n\n`{Binding LastName1}`\n\n当您运行应用程序时，查看\
+  \ Visual Studio 中的输出窗口。将会出现类似于以下内容的语句（实际上要长得多，并且在您的机器上可能略有不同）：\n\n```\nError: BindingExpression\
+  \ path error: 'LastName1' property not found on 'Binding1.Person, Binding1,...\n\
+  ```\n\n注意：如果您没有打开输出窗口，可以在“调试”菜单下的“窗口”➤“输出”中找到它。\n\n数据绑定中有两个专门用于处理问题情况的特性：`FallbackValue`在绑定出错时提供了一个安全阀，而`TargetNullValue`在源为`null`时提供了一个要显示的值。\n\
+  \n### FallbackValue\n\n`FallBackValue`使我们能够指定在绑定失败时要显示的值。要指定回退值，请将`Binding`语句更新为以下内容：\n\
+  \n`{Binding LastName, FallbackValue=\"Doe\"}`\n\n现在，当您运行应用程序时，结果将如图 4-2 所示。\n\n\
+  ![A305665_2_En_4_Fig2_HTML.jpg](img/A305665_2_En_4_Fig2_HTML.jpg)\n\n**图 4-2** 使用\
+  \ FallbackValue 的窗口\n\n需要注意的是，该控件并未进行数据绑定。它本质上显示的是一个水印。\n\n### TargetNullValue\n\
+  \n另一个绑定选项允许您指定当绑定属性为`null`时要显示的内容。为了说明这一点，将`Binding`语句更正为再次绑定到`LastName`并添加`TargetNullValue`：\n\
+  \n```\n\"{Binding LastName, FallbackValue=\"Doe\", TargetNullValue=\"Unknown\"}\"\
+  \n```\n\n接下来的更改是修改`Person`类的创建，使其不提供姓氏。\n\n```\npublic Person person = new Person\
+  \ { FirstName = \"Jon\"};\n```\n\n当您运行项目时，您将得到如图 4-3 所示的结果。\n\n![A305665_2_En_4_Fig3_HTML.jpg](img/A305665_2_En_4_Fig3_HTML.jpg)\n\
+  \n**图 4-3** TargetNullValue\n\n与`FallbackValue`一样，UI 中显示的值只是表面装饰。它不会影响模型的值。\n\n\
+  ## 绑定到元素\n\n除了绑定到诸如`Person object`之类的对象外，您还可以自由地绑定到其他控件的值。例如，您可以在页面中添加一个滑块和一个`TextBlock`，并将`TextBlock`的`Text`属性绑定到`Slider`的`Value`属性。\n\
+  \n要查看此效果，请创建一个新项目并将其命名为`Binding2`。添加以下 XAML：\n\n```\n<Slider x:Name=\"MySlider\"\
+  \ Minimum=\"0\" Maximum=\"100\" />\n<TextBlock Text=\"{Binding ElementName=MySlider,\
+  \ Path=Value}\" />\n```\n\n这样就完成了；不需要代码。您已将文本块绑定到滑块。当滑块的值改变时，文本块中的值也会更新，如图 4-4 所示。\n\
+  \n![A305665_2_En_4_Fig4_HTML.jpg](img/A305665_2_En_4_Fig4_HTML.jpg)\n\n**图 4-4**\
+  \ 元素绑定\n\n此时您可能会想：“这很有趣。我为什么要用它？”元素绑定是一种非常强大的技术，可以使您的应用程序用户界面更具交互性。\n\n一个常见的例子是根据其他控件的状态启用或禁用控件。图\
+  \ 4-5 是一个示例，用户必须勾选一个复选框以接受条件（可能是最终用户许可协议）才能继续。选中复选框应启用按钮，以便用户可以继续。\n\n![A305665_2_En_4_Fig5_HTML.jpg](img/A305665_2_En_4_Fig5_HTML.jpg)\n\
+  \n**图 4-5** 控件被禁用后出现的接受/继续按钮\n\n这当然可以通过代码实现，但也可以完全通过利用元素绑定的标记来完成。只需将按钮的`IsEnabled`属性绑定到复选框的`IsChecked`属性，即可将它们链接在一起。`Binding`语句编写如下：\n\
+  \n```\nIsEnabled=\"{Binding ElementName=MyCheckBox,Path=IsChecked}\"\n```\n\n当复选框被选中时，按钮变为启用状态，如图\
+  \ 4-6 所示。\n\n![A305665_2_En_4_Fig6_HTML.jpg](img/A305665_2_En_4_Fig6_HTML.jpg)\n\
+  \n**图 4-6** 复选框被点击后启用的按钮\n\n此示例的完整 XAML 如下所示：\n\n```\n<CheckBox x:Name=\"MyCheckBox\"\
+  \ Content=\"I accept the terms\" />\n<Button Content=\"Continue\" IsEnabled=\"{Binding\
+  \ ElementName=MyCheckBox, Path=IsChecked}\" />\n```\n\n### 绑定模式\n\n绑定模式设置了绑定发生的方向。绑定有三种“模式”：\n\
+  \n*   `OneWay`\n*   `TwoWay`\n*   `OneTime`\n\n\n\n### 绑定模式\n\n在绑定语句中指定模式是可选的。如果未指定，模式将设置为默认值`OneWay`。`OneTime`模式会在窗口首次加载时设置目标的值，然后断开绑定。对源的任何更改都不会更新目标。要查看此效果，请更新文本块上的`Binding`语句，添加`Mode=OneTime`，如下所示：\n\
+  \n```\nText=\"{Binding ElementName=MySlider, Path=Value, Mode=OneTime}\"\n```\n\n\
+  运行项目，文本块中的值将设置为 50（滑块的初始值）。更改滑块不会更改文本块中的值。\n\n`OneWay`绑定模式与`OneTime`一样设置初始值，但会保持连接活动，以便对源的更改可以反映在目标中。将模式更改为`OneWay`（或完全删除`Mode`属性）将使示例恢复为单向，更改滑块将更改文本块中的值。\n\
+  \n需要注意的是，此示例之所以有效，是因为目标绑定到了`Slider`上的`dependencyproperty`。如果您绑定到第一个绑定示例中构建的`Person`类，然后更新源，目标值将不会更改。这是因为该类（按照我们编写的方式）缺少一些必要的基础结构。幸运的是，解决方法是利用`INotifyPropertyChanged`。这非常简单，将在下一节中介绍。\n\
+  \n`TwoWay`绑定允许绑定回源，以便用户输入可以更新数据源。当您的应用程序绑定到应用程序数据时，这是您应该期望的行为。要查看`TwoWay`绑定的工作方式，请将`TextBlock`更改为`TextBox`，并将绑定模式设置为`TwoWay`，如下所示：\n\
+  \n运行应用程序并移动滑块；`TextBox`中的值会更新。现在在`TextBox`中输入一个介于 0 和 100 之间的新值，然后按 Tab 键。滑块的值会更改以反映您输入的值。这就是双向绑定的工作方式。\n\
+  \n## UpdateSourceTrigger\n\n在前面的示例中，`Slider`的值直到`TextBox`失去焦点时才更改，但`TextBox`在`Slider`的值更改时立即更新。为什么行为不同？实际上，框架确定何时发送更新的方式非常巧妙。默认情况下，更新在非文本控件的值更改时发送，而在文本控件失去焦点时发送。如果屏幕在每次按键时都跳转（或者在用户仍在输入时发送大量错误消息），用户不会停留太久。\n\
+  \n`UpdateSourceTrigger`绑定属性有三个选项：\n\n*   `Default`\n*   `Explicit`\n*   `PropertyChanged`\n\
+  \n`Default`保持与之前解释相同的行为。`Explicit`阻止绑定框架更新目标，需要通过调用`UpdateSource`方法以编程方式更新值。`PropertyChanged`会在每次属性更改时触发（失去焦点时除外）。\n\
+  \n通过添加`UpdateSourceTrigger=PropertyChanged`来更改上一个示例中的`Binding`语句，如下所示：\n\n```\n\
+  Text=\"{Binding ElementName=MySlider, Path=Value, Mode=TwoWay,  UpdateSourceTrigger=PropertyChanged}\"\
+  \n```\n\n运行程序并开始在文本框中输入。当您输入时，滑块会更新。\n\n##### INotifyPropertyChanged\n\n在数据显示给用户后，数据中属性的值可能会更改。您希望该值在视图中更新。例如，您可能正在从数据库检索数据，而数据被程序的另一个实例更改。用户界面跟上这些更改可能至关重要。\n\
+  \n想象一下，一位顾客打电话给某家商店，询问温斯顿·丘吉尔的《英语民族史》。员工查看应用程序以了解库存中有多少本书，发现还剩一本。在他与潜在买家协商价格时，另一位员工卖掉了最后一本书。如果第一位员工的屏幕没有更新以显示商店现在已售罄，他就有出售他没有的产品的真正风险。\n\
+  \n为了防止这种情况发生，我们通常让将作为视图模型的类实现`INotifyPropertyChanged`接口。该接口只包含一个事件：`PropertyChanged`。每次属性更改时，您都会引发此事件，并传入一个包含属性名称的`EventArg`。XAML\
+  \ 框架会监听此事件，然后更新绑定到模型上名称与`EventArg`中名称匹配的属性的任何控件。如果`EventArg`为空，则所有属性都将被更新。\n\n为了说明这一点，创建`Binding1`项目的副本，并将其命名为`Binding3`。向`Person`类添加一个名为`NotifyPropertyChanged`的辅助方法，该方法包装事件以减少重复代码。\n\
+  \n```\npublic event PropertyChangedEventHandler PropertyChanged;\nprivate void NotifyPropertyChanged([CallerMemberName]\
+  \ string caller = \"\")\n{\nPropertyChanged?.Invoke(this, new PropertyChangedEventArgs(caller));\n\
+  }\n```\n\n`[CallerMemberName]`是`System.Runtime.CompilerServices`命名空间的一部分（因此请确保将其添加到`Person.cs`中），并提供调用它的调用者的名称。它对于具有`INotifyPropertyChanged`的属性非常有用，这样您就可以调用`NotifyPropertyChanged`方法，而无需显式传递参数名称。要触发此事件，请更改`Person`类的\
+  \ getter 和 setter，以便它们从每个 setter 调用`NotifyPropertyChanged`方法，并传入已更改的属性的名称。这样，每次您出于任何原因设置属性值时，UI\
+  \ 都会收到通知。\n\n```\nprivate string firstName;\nprivate string lastName;\npublic string\
+  \ FirstName\n{\nget\n{\nreturn firstName;\n}\nset\n{\nif (value != firstName)\n\
+  {\nfirstName = value;\nNotifyPropertyChanged();\n}\n}\n}\npublic string LastName\n\
+  {\nget\n{\nreturn lastName;\n}\nset\n{\nif (value != lastName)\n{\nlastName = value;\n\
+  NotifyPropertyChanged();\n}\n}\n}\n```\n\n要测试这一点，请在`MainPage.xaml`中的文本块下方添加一个按钮，如下所示：\n\
+  \n```\n\n当按下按钮时，修改`person`对象的`FirstName`，如下所示：\n\n```\nprivate void cmdChange_Click(\
+  \ object sender, RoutedEventArgs e )\n{\nperson.FirstName = \"Stacey\";\n}\n```\n\
+  \n由于`INotifyPropertyChanged`，当值更改时，UI 会更新，如图 4-7 所示。\n\n![A305665_2_En_4_Fig7_HTML.jpg](img/A305665_2_En_4_Fig7_HTML.jpg)\n\
+  \n**图 4-7** 人员已更改\n\n## 绑定到集合\n\n数据绑定的关键过程之一是显示项目列表。用于显示列表的主要控件是`ListView`。为了展示绑定到集合，我们将创建一个应用程序，该应用程序获取人员列表并将其显示在`ListView`中（如图\
+  \ 4-8 所示）。\n\n![A305665_2_En_4_Fig8_HTML.jpg](img/A305665_2_En_4_Fig8_HTML.jpg)\n\
+  \n**图 4-8** 数据绑定的 ListView\n\n### 创建集合\n\n在我们看到它的工作方式之前，我们需要创建一个列表。首先创建一个名为`Binding4`的新应用程序。我们不会手动创建`Person`对象列表，而是创建一个辅助函数，该函数将为每个`Person`对象生成名称。在`Person`类中，创建一些数组来保存一些名字和姓氏，以及一个城市数组，如下所示：\n\
+  \n\n\n```\nprivate static readonly string[] firstNames = { \"Adam\", \"Bob\", \"\
+  Carl\", \"David\", \"Edgar\", \"Frank\", \"George\", \"Harry\", \"Isaac\", \"Jesse\"\
+  , \"Ken\", \"Larry\" };\nprivate static readonly string[] lastNames = { \"Aaronson\"\
+  , \"Bobson\", \"Carlson\", \"Davidson\", \"Enstwhile\", \"Ferguson\", \"Harrison\"\
+  , \"Isaacson\", \"Jackson\", \"Kennelworth\", \"Levine\" };\nprivate static readonly\
+  \ string[] cities = { \"Boston\", \"New York\", \"LA\", \"San Francisco\", \"Phoenix\"\
+  , \"San Jose\", \"Cincinnati\", \"Bellevue\" };\n```\n\n然后，我们可以通过从每个数组中随机选择来“组装”新的\
+  \ `Person` 对象，根据需要创建任意数量的人员。为简单起见，我们将在静态方法中执行此操作，以便可以从 `MainPage.xaml.cs` 中调用它，而无需实例化对象。`ListView`\
+  \ 与 `IEnumerable` 的绑定效果很好，因此我们将让它返回一个 `IEnumerable<Person>`，如下所示：\n\n```\npublic\
+  \ static IEnumerable CreatePeople( int count )\n{\nvar people = new List();\nvar\
+  \ r = new Random();\nfor ( int i = 0; i < count; i++ )\n{\nvar p = new Person()\n\
+  {\nFirstName = firstNames[r.Next( firstNames.Length )],\nLastName = lastNames[r.Next(\
+  \ lastNames.Length )],\nCity = cities[r.Next( cities.Length )]\n};\npeople.Add(\
+  \ p );\n}\nreturn people;\n}\n```\n\n现在整个 `Person` 类如下所示：\n\n```\npublic class Person\
+  \ : INotifyPropertyChanged\n{\npublic event PropertyChangedEventHandler PropertyChanged;\n\
+  private void NotifyPropertyChanged([CallerMemberName] string caller = \"\")\n{\n\
+  PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(caller));\n}\nprivate\
+  \ string firstName;\nprivate string lastName;\npublic string FirstName\n{\nget\n\
+  {\nreturn firstName;\n}\nset\n{\nif (value != firstName)\n{\nfirstName = value;\n\
+  NotifyPropertyChanged();\n}\n}\n}\npublic string LastName\n{\nget\n{\nreturn lastName;\n\
+  }\nset\n{\nif (value != lastName)\n{\nlastName = value;\nNotifyPropertyChanged();\n\
+  }\n}\n}\nprivate string city;\npublic string City\n{\nget\n{\nreturn city;\n}\n\
+  set\n{\nif (value != city)\n{\ncity = value;\nNotifyPropertyChanged();\n}\n}\n}\n\
+  private static readonly string[] firstNames = { \"Adam\", \"Bob\", \"Carl\", \"\
+  David\", \"Edgar\", \"Frank\", \"George\", \"Harry\", \"Isaac\", \"Jesse\", \"Ken\"\
+  , \"Larry\" };\nprivate static readonly string[] lastNames = { \"Aaronson\", \"\
+  Bobson\", \"Carlson\", \"Davidson\", \"Enstwhile\", \"Ferguson\", \"Harrison\",\
+  \ \"Isaacson\", \"Jackson\", \"Kennelworth\", \"Levine\" };\nprivate static readonly\
+  \ string[] cities = { \"Boston\", \"New York\", \"LA\", \"San Francisco\", \"Phoenix\"\
+  , \"San Jose\", \"Cincinnati\", \"Bellevue\" };\npublic static IEnumerable CreatePeople(int\
+  \ count)\n{\nvar people = new List();\nvar r = new Random();\nfor(int i=0; i <count;\
+  \ i++)\n{\nvar p = new Person()\n{\nFirstName = firstNames[r.Next(firstNames.Length)],\n\
+  LastName = lastNames[r.Next(lastNames.Length)],\nCity = cities[r.Next(cities.Length)]\n\
+  };\npeople.Add(p);\n}\nreturn people;\n}\n}\n```\n\n## 创建数据绑定的 ListView\n\n`ListView`\
+  \ 将数据垂直排列在单列中。当应用程序处于纵向或贴靠模式时，由于视图屏幕宽度减小，`ListView` 最常被使用。`ListView` 垂直滚动，这是纵向和贴靠视图的首选滚动方向。\n\
+  \n要创建新的 `ListView`，请打开 `MainPage.xaml`，然后从工具箱中将 `ListView` 拖到页面上并将其命名为 `MyListView`，或者输入以下\
+  \ XAML：\n\n我们需要将 `ListView` 的 `ItemsSource` 属性设置为调用我们添加到 `Person` 类的静态 `CreatePeople`\
+  \ 函数的结果。在 `MainPage` 中添加以下代码行。我们将在 `MainPage.xaml.cs` 的构造函数中执行此操作，如下所示：\n\n```\n\
+  public MainPage()\n{\nthis.InitializeComponent();\nMyListView.ItemsSource = Person.CreatePeople(25);\n\
+  }\n```\n\n运行此代码时，你不会得到预期的结果，如图 4-9 所示。\n\n![A305665_2_En_4_Fig9_HTML.jpg](img/A305665_2_En_4_Fig9_HTML.jpg)\n\
+  \n图 4-9\n\n没有数据模板的绑定\n\n绑定工作正常；25 个 `Person` 对象各有一个条目。问题在于 `ListView` 不知道如何显示 `Person`\
+  \ 对象，因此它只能回退到仅显示类型的名称。数据绑定的列表控件（如 `ListView`）需要 `ItemTemplate` 来定义列表中每个项目的显示方式。`ItemTemplate`\
+  \ 需要包含一个 `DataTemplate`，其中包含定义每个项目显示方式的标记。将 `ListView` 的 XAML 更新为以下内容：\n\n我们来分解一下\
+  \ `ItemTemplate`。主容器是 `DataTemplate`，其 `DataContext` 是集合中的当前项。只需按照你的喜好格式化数据即可。示例中\
+  \ `TextBlock` 内部是一个 XAML 技巧，允许将更复杂的绑定放入单个 `TextBlock` 中。通过使用 `<Run/>` 标记，你可以添加多个绑定语句来构建单个\
+  \ `TextBlock`。在本例中，我们将 `FirstName`、`LastName` 和 `City` 数据元素与一些标点符号组合在一起。此模式将针对 `ListView`\
+  \ 中的所有 25 个条目重复，如图 4-10 所示。\n\n![A305665_2_En_4_Fig10_HTML.jpg](img/A305665_2_En_4_Fig10_HTML.jpg)\n\
+  \n图 4-10\n\nListView\n\n## INotifyCollectionChanged\n\n正如你希望在属性值更改时更新应用程序一样，你也希望当集合的内容发生更改时（例如，添加、删除项目等）收到通知。与\
+  \ `INotifyPropertyChanged` 类似，有一个专门针对此场景的接口：`INotifyCollectionChanged`。此接口只有一个事件：\n\
+  \n```\npublic event NotifyCollectionChangedEventHandler CollectionChanged;\n```\n\
+  \n每次从集合中添加或删除项目时都需要调用此事件。我们可以继承一个专门的集合并自己编写代码（就像我们在 `Person` 类中为 `INotifyPropertyChanged`\
+  \ 所做的那样），但微软已经为我们完成了这项工作，并提供了一个名为 `ObservableCollection<T>` 的自定义类。你可以像使用其他集合类一样使用\
+  \ `ObservableCollection<T>` 类。\n\n实际上，你可以修改 `Person.cs` 以使用 `ObservableCollection<Person>`，程序将继续像以前一样工作，并增加了当从集合中添加或删除项目时\
+  \ `ListView` 会得到更新的功能。我们只需要将 `CreatePeople` 方法的返回类型更改为返回 `ObservableCollection<Person>`，并将内部变量从\
+  \ `List<Person>` 更改为 `ObservableCollection<Person>`：\n\n```\npublic static ObservableCollection\
+  \ CreatePeople( int count )\n{\nvar people = new ObservableCollection();\n```\n\n\
+  > **注意：** `ObservableCollection` 类仅在添加或删除项目时更新客户端，但如果项目发生更改（例如，集合中项目的属性发生更改），则不会更新。如果你希望收到项目更改的通知，则需要在项目上实现\
+  \ `INotifyPropertyChanged`。\n\n## 数据转换器\n\n有时你会希望将对象绑定到控件，但类型无法正确匹配。例如，你可能希望将复选框绑定到一个值，如果该值不为零，则设置选中标记。为此，你需要将整数值转换为布尔值，因此需要一个\
+  \ `DataConverter`。`DataConverter` 是实现 `IValueConverter` 的任何类，它包含两个方法：`Convert` 和\
+  \ `ConvertBack`。\n\n要查看其工作原理，请创建一个新项目并将其命名为 `Binding5`。在 `MainPage.xaml` 中，我们将有一个\
+  \ `CheckBox`，如果 `Person` 对象的 `Num` 属性不为零，则会选中该复选框。一个文本块将显示 `Num` 属性，并且有一个按钮将随机生成一个新的\
+  \ `Num` 属性。\n\n请注意，`CheckBox` 的 `IsChecked` 绑定调用了在 `Resources` 部分中标识的 `DataConverter`。\n\
+  \n\n\n我们将使用之前迭代中用到的 `Person` 类，并为其添加一个 `Num` 属性，以便能够绑定到该属性（例如，孩子数量等）：\n\n```\npublic\
+  \ class Person : INotifyPropertyChanged\n{\nprivate string firstName;\npublic string\
+  \ FirstName\n{\nget { return firstName; }\nset\n{\nfirstName = value;\nNotifyPropertyChanged();\n\
+  }\n}\nprivate string lastName;\npublic string LastName\n{\nget { return lastName;\
+  \ }\nset\n{\nlastName = value;\nNotifyPropertyChanged();\n}\n}\nprivate int num;\n\
+  public int Num\n{\nget { return num; }\nset\n{\nnum = value;\nNotifyPropertyChanged();\n\
+  }\n}\npublic event PropertyChangedEventHandler PropertyChanged;\nprivate void NotifyPropertyChanged(\
+  \ [CallerMemberName] string caller = \"\" )\n{\nif ( PropertyChanged != null )\n\
+  {\nPropertyChanged( this, new PropertyChangedEventArgs( caller ) );\n}\n}\n}\n```\n\
+  \n当然，实现这一功能的关键在于转换器。创建一个名为 `IntegerToBooleanConverter` 的新类，并让它实现 `IValueConverter`，如下所示：\n\
+  \n```\npublic class IntegerToBooleanConverter : IValueConverter\n{\npublic object\
+  \ Convert( object value, Type targetType, object parameter, string language )\n\
+  {\nint num = int.Parse( value.ToString() );\nif ( num != 0 )\nreturn true;\nelse\n\
+  return false;\n}\npublic object ConvertBack( object value, Type targetType, object\
+  \ parameter, string language )\n{\nthrow new NotImplementedException();\n}\n}\n\
+  ```\n\n绑定机制将负责传入值（此处为 `num`）、`targetType`（此处为 Boolean）、参数（如果有）以及语言。我们的任务是将该值转换为布尔值，我们在\
+  \ `Convert` 方法的主体中完成此操作。最终效果是将任何非零值转换为布尔值 `true`，从而设置复选框，如图 4-11 所示。\n\n![A305665_2_En_4_Fig11_HTML.jpg](img/A305665_2_En_4_Fig11_HTML.jpg)\n\
+  \n图 4-11 布尔转换器\n\n`ConvertBack` 用于 `TwoWay` 绑定场景。例如，如果你需要将模型中的数字格式化为用户本地货币的样式，你可以使用\
+  \ `ConvertMethod` 来实现。为了将该数字保存回模型，需要将其从包含货币符号和逗号的字符串表示形式转换回数字。\n\n## 总结\n\n绑定是 Windows\
+  \ 10 UWP 编程的关键要素。通过数据绑定，你可以将数据源（几乎可以是任何对象）连接到可视化元素的属性（或者你可以将两个可视化元素绑定在一起）。在此过程中，你可以将数据从一种类型转换为另一种类型以方便绑定。`INotifyPropertyChanged`\
+  \ 接口允许你的视图在数据发生变化时进行更新。`TwoWay` 绑定允许你的数据对象根据用户输入进行更改。\n\n# 5. 本地数据\n\n所有重要的 Windows\
+  \ 10 UWP 应用程序都会管理和存储某种数据。这些数据可以大致分为应用程序数据和用户数据。前者，即应用程序数据，指的是应用程序在任何给定时间点的状态，包括：\n\
+  \n*   用户当前所在的页面\n*   哪些表单字段已被填写\n*   已做出的选择和其他选项\n\n另一方面，用户数据是用户专门输入以供应用程序处理和存储的数据。用户数据可以以多种格式存储，并且可以存储在磁盘上的多个位置或云端。\n\
+  \n本章首先向你展示如何存储应用程序数据，然后探讨一些最流行的用户数据存储方式。\n\n##### 应用程序数据\n\n当你的 Windows 10 UWP 应用程序运行时，你希望始终在保存数据。毕竟，你可以随时切换到另一个应用程序，届时你只有五秒钟时间来保存数据。\n\
+  \n虽然确实需要始终保存主要数据点，但某些“状态”值你只想在最后一刻才存储。这可能包括可见信息、已选中的信息、当前已填写的字段等等。\n\n存储这些信息的一个好方法是使用\
+  \ `ApplicationDataContainer` 控件。它可以与你的本地或漫游设置一起存储，并且不需要操作系统的特殊权限；这些文件被认为是安全的。\n\n\
+  ##### 设置容器\n\n有三个可用于本地存储的设置容器：本地、漫游和临时。本地设置存储在设备上，并在应用程序启动之间持续存在。漫游设置也存储在本地，但会根据当前登录的用户在设备之间同步。临时设置，嗯，是临时的。系统可以随时将其删除。\n\
+  \n### 保存、读取和删除本地数据\n\n让我们创建一个用于存储、读取和删除应用程序数据的应用程序。我们的 UI 非常简单——它包含一个用于输入信息的文本框、一个用于显示已检索信息的文本块以及三个按钮，如图\
+  \ 5-1 所示。\n\n![A305665_2_En_5_Fig1_HTML.jpg](img/A305665_2_En_5_Fig1_HTML.jpg)\n\
+  \n图 5-1 用于保存、检索和删除数据的视图\n\n从一个基于“空白应用（通用 Windows）”模板的新项目开始，并将你的应用程序命名为 `AppSettings`。选择你想要支持的\
+  \ Windows 10 版本。在此示例中，我们将选择可用的最早版本的 Windows 10 以及最新版本的 Windows 10，如图 5-2 所示。这不是强制要求，但在定位用户时提供了最大的灵活性。请注意，你的最低版本和目标版本范围越广，你能使用的新功能选项就越少，这些新功能可能是在最新版本的\
+  \ Windows 10 中发布的。\n\n![A305665_2_En_5_Fig2_HTML.jpg](img/A305665_2_En_5_Fig2_HTML.jpg)\n\
+  \n图 5-2 选择 Windows 10 的最低版本和目标版本\n\n现在打开 `MainPage.Xaml.cs` 并在文件顶部添加以下 `using` 语句：\n\
+  \n```\nusing Windows.Storage;\n```\n\n然后，在类的顶部添加以下声明：\n\n```\nprivate ApplicationDataContainer\
+  \ settings =\nApplicationData.Current.LocalSettings;\n```\n\n这将创建一个引用本地数据存储的局部变量。\n\
+  \n接下来，打开 `MainPage.xaml` 并用以下 XAML 替换默认的 `Grid`：\n\n继续打开 `MainPage.xaml.cs` 文件并添加另一个类级变量。此变量将用于消除“魔数”的使用，魔数可能导致拼写错误和运行时错误。\n\
+  \n```\nprivate string settingName = \"UserSetting\";\n```\n\n当用户单击“保存”按钮时，文本框中的内容将被写入设置集合，然后文本框被清空。在\
+  \ `MainPage.xaml.cs` 中为 `SaveSettings` 按钮创建事件处理程序，并输入以下代码：\n\n```\nprivate void\
+  \ SaveSettings_Click(object sender, RoutedEventArgs e)\n{\nstring userValue = txtSettings.Text;\n\
+  settings.Values[settingName] = userValue;\ntxtSettings.Text = string.Empty;\n}\n\
+  ```\n\n如果字典中已存在 `UserSetting`，则当前值将被覆盖。如果不存在，则会创建它。\n\n检索文本同样简单。我们将文本作为对象从设置集合中取出，如果它不为\
+  \ `null`，则将其转换为字符串。如果该设置不存在，它将返回 `null`。仍在 `MainPage.xaml.cs` 中，为 `RetrieveSettings`\
+  \ 按钮创建事件处理程序并添加以下代码：\n\n```\nprivate void RetrieveSettings_Click(object sender,\
+  \ RoutedEventArgs e)\n{\nstring val = settings.Values[settingName]?.ToString();\n\
+  if (!string.IsNullOrEmpty(val))\n{\ntxtSettingOutput.Text = val;\n}\n}\n```\n\n\n\
+  \n最后，删除设置只需调用 `Remove` 方法。我们还需要清空输出文本框。为 `DeleteSettings` 按钮创建事件处理程序，并添加以下代码：\n\n\
+  ```\nprivate void DeleteSettings_Click(object sender, RoutedEventArgs e)\n{\nsettings.Values.Remove(settingName);\n\
+  txtSettingOutput.Text = string.Empty;\n}\n```\n\n管理应用程序状态就是这么简单。小菜一碟，易如反掌。完整代码如下：\n\
+  \n```\npublic sealed partial class MainPage : Page\n{\nprivate ApplicationDataContainer\
+  \ settings = ApplicationData.Current.LocalSettings;\nprivate string settingName\
+  \ = \"UserSetting\";\npublic MainPage()\n{\nthis.InitializeComponent();\n}\nprivate\
+  \ void SaveSettings_Click(object sender, RoutedEventArgs e)\n{\nstring userValue\
+  \ = txtSettings.Text;\nsettings.Values[settingName] = userValue;\ntxtSettings.Text\
+  \ = string.Empty;\n}\nprivate void RetrieveSettings_Click(object sender, RoutedEventArgs\
+  \ e)\n{\nstring val = settings.Values[settingName]?.ToString();\nif (!string.IsNullOrEmpty(val))\n\
+  {\ntxtSettingOutput.Text = val;\n}\n}\nprivate void DeleteSettings_Click(object\
+  \ sender, RoutedEventArgs e)\n{\nsettings.Values.Remove(settingName);\ntxtSettingOutput.Text\
+  \ = string.Empty;\n}\n}\n```\n\n## 创建数据层\n\n依赖数据的应用程序最好将数据相关类分离到独立的层中。在大型应用中，这个数据访问层通常是一个独立项目。为简化示例，我们假设所有类都在同一个项目中。\n\
+  \n首先，使用**空白应用程序**模板创建一个新的 Windows 10 UWP 应用程序，并将其命名为 `LocalFolderSample`。在接下来的章节中，你将为本章其余示例奠定基础。\n\
+  \n###### 创建仓库接口\n\n基本数据操作包括创建、读取、更新和删除，通常称为 CRUD 操作。一种非常常见的模式是仓库模式。虽然本节不打算完全实现该模式，但我们会将这些功能放入仓库类中。首先，为数据访问层中的所有仓库创建一个通用接口。即使本例中只创建一个仓库，这也是一个良好的实践。\n\
+  \n首先，在项目中新建一个名为 `Data` 的文件夹：右键单击项目名称，选择**添加 ➤ 新建文件夹**。接着，右键单击刚创建的文件夹，选择**添加 ➤ 新建项**，然后选择**接口**，添加一个新接口。将接口命名为\
+  \ `IDataRepository`，并输入以下代码：\n\n```\npublic interface IDataRepository\n{\nTask Add(T\
+  \ customer);\nTask> Load();\nTask Remove(T customer);\nTask Update(T customer);\n\
+  }\n```\n\n要使用 `ObservableCollection`，需要添加对 `System.ComponentModel` 的 `using` 引用。在文件顶部添加以下语句：\n\
+  \n```\nusing System.Collections.ObjectModel;\n```\n\n这个接口包含很多内容，在继续之前值得讨论一下。该接口使用泛型创建，以便实现类能够强类型化。`ObservableCollection`\
+  \ 类自 Windows Presentation Foundation (WPF) 以来就已存在，它是一个实现了 `INotifyCollectionChanged`\
+  \ 和 `INotifyPropertyChanged` 的类。每当向集合中添加或删除项，或对集合类进行其他更改时，都会触发这些事件。Windows 10 UWP\
+  \ XAML 应用中的数据绑定引擎会监听这些事件，并自动将绑定元素更新为新值。此外，所有方法都定义为返回 `Task<T>`，以支持异步操作。\n\n### 创建数据模型\n\
+  \n接下来，我们需要创建用于保存和传输数据的类。有时称为数据传输对象 (DTO) 或普通旧 CLR 对象 (POCO)，最常用的术语是 `Model`。右键单击\
+  \ `Data` 文件夹，选择**添加 ➤ 新建项 ➤ 类**，添加一个新类。将类命名为 `Customer.cs`，并添加以下代码：\n\n\n```csharp\n\
+  public class Customer\n{\n    public int Id { get; set; }\n    public string Email\
+  \ { get; set; }\n    public string FirstName { get; set; }\n    public string LastName\
+  \ { get; set; }\n    public string Title { get; set; }\n}\n```\n\n## 创建 ViewModel\n\
+  \n最后要创建的类是视图模型。该类将充当视图的数据上下文。为此，右键单击 `Data` 文件夹，然后选择 **添加 ➤ 新建项 ➤ 类**。将文件命名为 `ViewModel.cs`。`ViewModel`\
+  \ 将使用数据仓库接口的实例来获取必要的数据（以及进行任何更新），因此我们添加一个类级变量来保存该实例。打开 `ViewModel.cs` 并添加一个类型为 `IDataRepository<Customer>`\
+  \ 的成员变量：\n\n```csharp\nprivate IDataRepository data;\n```\n\n为了将仓库实例注入视图模型，我们使用构造函数注入。构造函数接收一个\
+  \ `IDataRepository` 并初始化局部变量，如下所示：\n\n```csharp\npublic ViewModel(IDataRepository\
+  \ data)\n{\n    this.data = data;\n}\n```\n\n##### 实现 INotifyPropertyChanged\n\n\
+  在此示例中，我们希望视图模型实现 `INotifyPropertyChanged` 而不是模型。将接口 `INotifyPropertyChanged` 添加到类中，并创建一个\
+  \ `PropertyChanged` 事件（这是 `INotifyPropertyChanged` 中唯一的成员）。\n\n```csharp\npublic\
+  \ class ViewModel : INotifyPropertyChanged\n{\n    public event PropertyChangedEventHandler\
+  \ PropertyChanged;\n```\n\n你需要添加一个 `using` 指令到 `System.ComponentModel`，如下所示：\n\n\
+  ```csharp\nusing System.ComponentModel;\n```\n\n常见的实现方式是创建一个方法来封装 `PropertyChanged`\
+  \ 事件的触发。为此，创建一个名为 `RaisePropertyChanged()` 的新方法。添加以下代码：\n\n```csharp\nprivate void\
+  \ RaisePropertyChanged([CallerMemberName] string fieldName = \"\")\n{\n    PropertyChanged?.Invoke(this,\
+  \ new PropertyChangedEventArgs(fieldName));\n}\n```\n\n你需要添加一个 `using` 指令到 `System.Runtime.CompilerServices`，如下所示：\n\
+  \n```csharp\nusing System.Runtime.CompilerServices;\n```\n\n此方法检查是否有事件侦听器，然后使用 `fieldname`\
+  \ 作为事件参数触发事件。我们对变量 `fieldname` 使用了 `CallerMemberNameAttribute`。这允许我们在 setter 中调用\
+  \ `RaisePropertyChanged` 而无需传入参数，因为它将使用调用该方法的字段名称。随着我们开发视图模型的其余部分，这一点将变得更加重要。请注意，`CallerMemberName`\
+  \ 要求参数具有默认值。我们还在 `PropertyChanged` 事件后使用了 null 条件运算符 `?`。这将允许我们调用 `Invoke`（实际执行绑定到事件的方法），当且仅当\
+  \ `PropertyChanged` 不为 `null` 时。我们可以像过去一样通过使用 `if` 语句来检查 `null`，但使用 null 条件运算符将减少所需的样板代码。以下代码显示了视图模型的当前状态：\n\
+  \n```csharp\npublic class ViewModel : INotifyPropertyChanged\n{\n    public event\
+  \ PropertyChangedEventHandler PropertyChanged;\n    private IDataRepository data;\n\
+  \n    public ViewModel(IDataRepository data)\n    {\n        this.data = data;\n\
+  \    }\n\n    private void RaisePropertyChanged([CallerMemberName] string fieldName\
+  \ = \"\")\n    {\n        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(fieldName));\n\
+  \    }\n}\n```\n\n## 添加公共属性\n\n`ViewModel` 中有两个公共属性：`SelectedItem` 和 `Customers`。我们不能使用自动属性，因为我们要利用\
+  \ `PropertyChanged` 通知系统。因此，我们必须使用带有支持字段的属性语句。\n\n要创建的第一个属性是 `SelectedItem`。将以下代码添加到\
+  \ `ViewModel.cs`：\n\n```csharp\nprivate Customer selectedItem;\npublic Customer\
+  \ SelectedItem\n{\n    get { return selectedItem; }\n    set\n    {\n        if(value\
+  \ != selectedItem)\n        {\n            selectedItem = value;\n            RaisePropertyChanged();\n\
+  \        }\n    }\n}\n```\n\n在 `Setter` 中，如果值已更改，则调用 `RaisePropertyChanged` 方法。\n\
+  \n下一个属性是 `Customers`，它是一个 `Customer` 类的 `ObservableCollection`。在添加此属性之前，请确保添加了 `System.Collections.ObjectModel`\
+  \ 的 `using` 指令：\n\n```csharp\nusing System.Collections.ObjectModel;\n```\n\n然后，添加属性：\n\
+  \n```csharp\nprivate ObservableCollection customers;\npublic ObservableCollection\
+  \ Customers\n{\n    get {return customers;}\n    set\n    {\n        customers =\
+  \ value;\n        RaisePropertyChanged();\n    }\n}\n```\n\n继续创建一个 `async` 方法来加载数据：\n\
+  \n```csharp\npublic async void Initialize()\n{\n    Customers = await _data.Load();\n\
+  }\n```\n\n最后，你可以实现 CRUD 操作，将工作委托给仓库。操作如下：\n\n```csharp\ninternal void AddCustomer(Customer\
+  \ cust)\n{\n    data.Add(cust);\n}\ninternal void DeleteCustomer(Customer cust)\n\
+  {\n    data.Remove(cust);\n}\n```\n\n`ViewModel` 类就完成了。通过使用仓库，我们使视图模型保持简单、干净，并且可重用于不同的存储方法。\n\
+  \n#### 本地数据\n\n本地数据文件包括应用中的任何数据，包括用户输入且应持久保存的数据。一种选择是将这些数据持久保存在本地或漫游设置中，如上一节所述。这可能不太理想，尤其是在数据量较大的情况下。\n\
+  \n另一种选择是将数据存储在已登录用户名下的文件夹中的文件中。这与使用 `LocalSettings` 不同。`LocalSettings` 是一个存储在注册表中的字典对象，因此其大小有限。本地和漫游文件夹与应用程序一起存储在磁盘上。\n\
+  \n## 使用 JSON 格式化数据\n\n在深入探讨读写数据文件的核心内容之前，我们需要考虑可用的不同存储格式。本地数据文件是文本文件，因此所有存储的数据都将是简单的字符串。曾几何时，XML\
+  \ 是字符串数据的主要格式。然而，XML 由于所有标签而显得臃肿，并且可能难以处理。\n\n当前文本数据的领导者是 JSON——JavaScript 对象表示法。JSON\
+  \ 最初因其轻量级格式以及文本与对象图之间易于转换而受到网络的推崇，它正在赢得格式之战，大多数 Windows 10 UWP 开发人员都使用 JSON 进行本地文本存储。\n\
+  \nC# 开发人员处理 JSON 数据的主要包是 Json.NET。将 Json.NET 添加到项目的一种方法是从 [`http://json.codeplex.com/`](http://json.codeplex.com/)\
+  \ 下载该包，安装它（或根据下载方式解压缩），然后引用正确的程序集。更简单的添加方法是使用 NuGet 快速轻松地将 JSON 添加到项目中。有关更多信息，请参阅侧边栏。\n\
+  \n### 使用 NuGet 安装 Json.NET\n\n无需从 [`http://json.codeplex.com`](http://json.codeplex.com)\
+  \ 下载 Json.NET 包，你可以通过 NuGet 安装它。要通过 NuGet 安装 Json.NET，请选择 **工具 ➤ 库包管理器 ➤ 包管理器控制台**。这将在屏幕底部打开控制台窗口，显示包管理器提示符（`PM>`）。然后，输入命令以加载\
+  \ Json.NET：\n\n```\nPM> Install-Package Newtonsoft.Json\n```\n\n请记住在 `Install` 和\
+  \ `Package` 之间包含连字符。几秒钟后，包将被安装。\n\n正如工具章节中所讨论的，你也可以使用 NuGet 的 GUI，它包含一个不错的搜索功能。无需知道确切的包名称，你可以搜索\
+  \ JSON，然后选择正确的包。\n\n## 本地数据容器\n\n与设置容器一样，有三个可用于本地存储的本地数据容器：本地、漫游和临时。本地数据存储在设备上，并在应用程序启动之间持久存在。漫游数据也存储在本地，但会根据当前登录的用户在设备之间同步。临时数据同样是临时的，系统可以随时删除它。\n\
+  \n## 创建文件仓库\n\n\n文件的实际存储非常简单，但我们将基于之前创建的接口构建一个完全可复用的仓库模型。以接口为基础，使我们日后能够将相同的模式应用于其他存储方式。我们从数据文件本身开始。为保持简单，我将沿用存储和检索客户数据的思路。\n\
+  \n要创建文件仓库，首先在`Data`目录中添加一个新的类文件：右键点击该目录，选择“添加” ➤ “新建项” ➤ “类”。将类命名为`FileRepository`。\n\
+  \n接下来，将`IDataRepository<Customer>`接口添加到该类中，并实现所需的成员。该类将如下所示：\n\n```\npublic class\
+  \ FileRepository : IDataRepository\n{\n    public Task Add(Customer customer)\n\
+  \    {\n        // TODO: 实现此方法\n        throw new NotImplementedException();\n \
+  \   }\n    public Task> Load()\n    {\n        // TODO: 实现此方法\n        throw new\
+  \ NotImplementedException();\n    }\n    public Task Remove(Customer customer)\n\
+  \    {\n        // TODO: 实现此方法\n        throw new NotImplementedException();\n \
+  \   }\n    public Task Update(Customer customer)\n    {\n        // TODO: 实现此方法\n\
+  \        throw new NotImplementedException();\n    }\n}\n```\n\n最后，添加`System.Collections.ObjectModel`和`Windows.Storage`所需的`using`指令：\n\
+  \n```\nusing System.Collections.ObjectModel;\nusing Windows.Storage;\n```\n\n接下来，我们需要添加成员变量：一个用于存储文件名的字符串、一个`Customer`的可观察集合，以及一个引用`LocalFolder`的`StorageFolder`，代码如下：\n\
+  \n```\nprivate string fileName = \"customers.json\";\nObservableCollection customers;\n\
+  StorageFolder folder = ApplicationData.Current.LocalFolder;\n```\n\n构造函数调用`Initialize`方法，在本示例中该方法不执行任何操作。`Initialize`方法将在本章后面介绍\
+  \ SQLite 时使用。\n\n```\npublic FileRepository()\n{\n    Initialize();\n}\nprivate\
+  \ void Initialize()\n{\n}\n```\n\n接下来，在`FileRepository`类中创建两个辅助方法，用于将客户数据集合保存到磁盘以及从磁盘读取。我们首先需要添加以下`using`语句：\n\
+  \n```\nusing Newtonsoft.Json;\n```\n\n第一个辅助方法将客户集合序列化，然后：\n\n```\nprivate Task WriteToFile()\n\
+  {\n    return Task.Run(async () =>\n    {\n        string JSON = JsonConvert.SerializeObject(customers);\n\
+  \        var file = await OpenFileAsync();\n        await FileIO.WriteTextAsync(file,\
+  \ JSON);\n    });\n}\nprivate async Task OpenFileAsync()\n{\n    return await folder.CreateFileAsync(fileName,\
+  \ CreationCollisionOption.OpenIfExists);\n}\n```\n\n请注意，`WriteToFile`将`customers`集合转换为\
+  \ JSON，然后异步打开要写入的文件，最后再次异步写入文件。为了打开文件，我们添加了辅助方法`OpenFileAsync`。请注意，在打开文件时，我们通过指定`CreationCollisionOption.OpenIfExists`来处理文件已存在的情况。\n\
+  \n现在是时候添加处理列表中客户添加、删除和更新的方法了。`Add`方法将客户（作为参数传入）添加到`customers`集合，然后调用`WriteToFile`：\n\
+  \n```\npublic Task Add(Customer customer)\n{\n    customers.Add(customer);\n   \
+  \ return WriteToFile();\n}\n```\n\n`Remove`方法从`customers`集合中移除客户（作为参数传入），然后调用`WriteToFile`，如下所示：\n\
+  \n```\npublic Task Remove(Customer customer)\n{\n    customers.Remove(customer);\n\
+  \    return WriteToFile();\n}\n```\n\n第三个接口方法是`Update`。这里我们需要做的工作稍多一些：必须找到要更新的记录，如果该记录不为`null`，则删除旧版本并保存新版本。\n\
+  \n```\npublic Task Update(Customer customer)\n{\n    var oldCustomer = customers.FirstOrDefault(\n\
+  \        c => c.Id == customer.Id);\n    if (oldCustomer == null)\n    {\n     \
+  \   throw new System.ArgumentException(\"未找到客户。\");\n    }\n    customers.Remove(oldCustomer);\n\
+  \    customers.Add(customer);\n    return WriteToFile();\n}\n```\n\n### 读取和写入整个文件\n\
+  \n那么，为什么要删除旧记录并添加新记录呢？虽然 JSON 是一种非常高效的文本存储和传输机制，但它不是关系型数据库。简单地删除旧记录并用新记录替换，比遍历所有属性并更新记录要高效得多。由于没有自增\
+  \ ID（或其他任何关系型数据库概念）的概念，我们不会丢失任何东西，只会获得速度上的提升。\n\n类似地，有人可能会问，为什么每次有更改时都要保存整个文件，而不是只更新单个记录？答案基本相同：与每次更改时写入整个文件相比，替换/添加/更改单个记录所需的时间和精力使得每次写入文件成为更快、更不易出错的选择。\n\
+  \n如果你的文本文件非常大怎么办？那么我建议考虑更偏向数据库的解决方案，例如本章后面讨论的 SQLite。\n\n最后，我们来看`Load`方法。在这里，我们异步创建文件，如果文件不为`null`，则将文件内容读入字符串。然后，将该字符串反序列化为客户列表，并添加到类的`ObservableCollection<Customer>`中。在完善`Load`方法之前，我们需要添加一个`System.Collections.Generic`的`using`指令，如下所示：\n\
+  \n```\nusing System.Collections.Generic;\n```\n\n如果`Load`方法没有标记为`async`，你现在需要这样做。然后将以下代码添加到`Load`方法中：\n\
+  \n```\npublic async Task> Load()\n{\n    var file = await _folder.CreateFileAsync(\n\
+  \        _fileName, CreationCollisionOption.OpenIfExists);\n    string fileContents\
+  \ = string.Empty;\n    if (file != null)\n    {\n        fileContents = await FileIO.ReadTextAsync(file);\n\
+  \    }\n    IList customersFromJSON =\n        JsonConvert.DeserializeObject>(fileContents)\n\
+  \        ?? new List();\n    _customers = new ObservableCollection(\n        customersFromJSON);\n\
+  \    return customers;\n}\n```\n\n然后，你将 JSON 字符串中的客户反序列化为`IList<Customer>`，并根据该`IList`创建一个`ObservableCollection<Customer>`。现在仓库已经完成，接下来是创建视图。\n\
+  \n### 创建视图\n\n我们将创建的视图非常简单。它由四个带标签的文本框组成，用于添加新记录，数据输入区域下方是当前客户列表。这并非获奖级别的 UI，但足以展示本章的概念。UI\
+  \ 的最后一部分是一个包含“保存”和“删除”命令按钮的命令栏。UI 如图 5-3 所示。\n\n![A305665_2_En_5_Fig3_HTML.jpg](img/A305665_2_En_5_Fig3_HTML.jpg)\n\
+  \n**图 5-3** 本地数据示例的 UI\n\n打开`MainPage.xaml`，并将以下样式添加到`Page.Resources`部分：\n\n接下来，向`BottomAppBar`添加一个`CommandBar`，并添加“保存”和“删除”按钮：\n\
+  \n然后，创建一组用于收集数据的堆栈面板和一个用于显示数据的`ListView`，如下所示：\n\n请注意`ItemsSource`和`SelectedItem`的绑定。\n\
+  \n代码隐藏部分很简单。我们首先实例化一个`IDataRepository`并声明`ViewModel`：\n\n```\npublic sealed partial\
+  \ class MainPage : Page\n{\n    private IDataRepository data;\n    private ViewModel\
+  \ vm;\n```\n\n这需要添加`Data`文件夹的命名空间：\n\n```\nusing LocalFolderSample.Data;\n```\n\n\
+  在构造函数中，我们创建`ViewModel`，传入仓库，然后调用 VM 的`initialize`方法，最后将 VM 设置为页面的`DataContext`：\n\
+  \n```\npublic MainPage()\n{\n    this.InitializeComponent();\n    data = new FileRepository();\n\
+  \    vm = new ViewModel(data);\n    vm.Initialize();\n    DataContext = vm;\n}\n\
+  ```\n\n剩下的就是实现两个事件处理程序，如下所示：\n\n\n```csharp\nprivate void cmdSave_Click(object sender,\
+  \ RoutedEventArgs e)\n{\n    Customer cust = new Customer\n    {\n        Email\
+  \ = Email.Text,\n        FirstName = FirstName.Text,\n        LastName = LastName.Text,\n\
+  \        Title = Title.Text\n    };\n    vm.AddCustomer(cust);\n}\n\nprivate void\
+  \ cmdDelete_Click(object sender, RoutedEventArgs e)\n{\n    vm?.DeleteCustomer(vm.SelectedItem);\n\
+  }\n```\n\n运行应用程序时，你会看到前面图 5-3 所示的视图。填写一个条目，点击右下角的三个点（或从底部向上滑动）调出应用栏，然后点击“保存”。该条目会立即出现在列表框中。\n\
+  \n一旦你保存了至少一条记录，`Customers.json` 文件就会保存在应用程序数据中。你可以在主驱动器（对大多数人来说是 C 盘）的 `AppData`\
+  \ 目录下找到它（见图 5-4）。\n\n![A305665_2_En_5_Fig4_HTML.jpg](img/A305665_2_En_5_Fig4_HTML.jpg)\n\
+  \n图 5-4\n\nAppData 中的数据文件\n\n双击该文件即可查看你保存的 JSON 内容：\n\n```json\n[{\"Id\":0,\"Email\"\
+  :\"john@domain.com\",\"FirstName\":\"John\",\"LastName\":\"Doe\",\"Title\":\"Scientist\"\
+  }]\n```\n\n##### 漫游\n\n要将数据存储从本地存储改为漫游存储，只需修改一行代码。回到 `FileRepository.cs` 文件中，将 `LocalFolder`\
+  \ 改为 `RoamingFolder`（见图 5-5）。\n\n![A305665_2_En_5_Fig5_HTML.jpg](img/A305665_2_En_5_Fig5_HTML.jpg)\n\
+  \n图 5-5\n\n可用的设置选项\n\n瞧！无需任何额外工作，你的应用程序数据现在可以在任何安装了该应用的 Windows 8 计算机上使用。\n\n#####\
+  \ 用户指定位置\n\n本地文件和漫游文件是存储应用程序数据的有效方案，但有时你可能希望将数据写入更常见的位置。在 Windows 10 中，你可以让用户在运行时显式选择一个位置来实现这一点。\n\
+  \n## 创建 FileOperations 类\n\n为了创建 `FileOperations` 类，我们需要对之前编写的程序做一些修改。接口保持不变，但 `DataRepository`\
+  \ 的实现略有变化，并且我们添加了一个新类来封装文件选择器的使用。\n\n首先，在 `DataModel` 文件夹中添加一个名为 `FileOperations`\
+  \ 的新类，并添加三个静态类级变量：\n\n```csharp\npublic static ApplicationDataContainer settings\
+  \ = ApplicationData.Current.LocalSettings;\nprivate static string mruToken; \nprivate\
+  \ static string tokenKey = \"mruToken\";\n```\n\n我们需要添加一个方法，在文件不存在时创建它：\n\n```csharp\n\
+  private static async Task CreateFile(string fileName)\n{\n    FileSavePicker savePicker\
+  \ = new FileSavePicker();\n    savePicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;\n\
+  \    savePicker.FileTypeChoices.Clear();\n    savePicker.FileTypeChoices.Add(\"\
+  JSON\", new List() { \".json\" });\n    var file = await savePicker.PickSaveFileAsync();\n\
+  \    return SaveMRU(file);\n}\n```\n\n你需要添加一个 `using` 指令来包含 `Windows.Storage.Pickers`。用户选择文件后，我们希望将该文件保存到\
+  \ `MostRecentlyUsedList` 中。此列表会记住用户已授予打开该文件的权限，因此列表中存储的文件在后续加载时是可访问的。实现此功能的代码如下：\n\
+  \n```csharp\nprivate static StorageFile SaveMRU(StorageFile file)\n{\n    if(file\
+  \ != null)\n    {\n        mruToken = StorageApplicationPermissions.MostRecentlyUsedList.Add(file);\n\
+  \        settings.Values[\"mruToken\"] = mruToken;\n        return file;\n    }\n\
+  \    else\n    {\n        return null;\n    }\n}\n```\n\n确保已添加 `using: Windows.Storage`。\n\
+  \n我们还使用 `FileOpenPicker` 来支持在 `MRUToken` 不可用时从计算机加载文件：\n\n```csharp\nprivate static\
+  \ async Task GetFile()\n{\n    FileOpenPicker openPicker = new FileOpenPicker();\n\
+  \    openPicker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;\n  \
+  \  openPicker.ViewMode = PickerViewMode.List;\n    // 筛选以包含文件类型的示例子集。\n    openPicker.FileTypeFilter.Clear();\n\
+  \    openPicker.FileTypeFilter.Add(\".json\");\n    // 打开文件选择器。\n    var file =\
+  \ await openPicker.PickSingleFileAsync();\n    return SaveMRU(file);\n}\n```\n\n\
+  如果 `MRUToken` 确实存在，我们可以通过以下方式大大简化获取文件的过程：\n\n```csharp\nprivate static async Task\
+  \ GetFileFromMRU()\n{\n    return\n    await StorageApplicationPermissions\n   \
+  \ .MostRecentlyUsedList.GetFileAsync(_mruToken);\n}\n```\n\n最后，我们创建 `FileOperations`\
+  \ 的入口方法：\n\n```csharp\npublic static async Task OpenFile(string fileName)\n{\n \
+  \   mruToken = settings.Values[tokenKey] != null ? settings.Values[tokenKey].ToString()\
+  \ : null;\n    if(mruToken != null)\n    {\n        return await GetFileFromMRU();\n\
+  \    }\n    var file = await GetFile();\n    if(file != null)\n    {\n        return\
+  \ file;\n    }\n    else\n    {\n        return await CreateFile(fileName);\n  \
+  \  }\n}\n```\n\n构建好 `FileOperations` 类后，只需对 `FileRepository` 类进行少量修改。在 `FileRepository`\
+  \ 类的顶部，我们需要删除 `StorageFolder` 的实例化：\n\n```csharp\nStorageFolder folder = ApplicationData.Current.RoamingFolder;\n\
+  ```\n\n然后，将 `OpenFileAsync` 更新为以下内容：\n\n```csharp\nprivate async Task OpenFileAsync()\n\
+  {\n    return await FileOperations.OpenFile(fileName);\n}\n```\n\n最后，我们更新 `Load`\
+  \ 方法，删除第一行：\n\n```csharp\nvar file = await folder.CreateFileAsync(\n    fileName,\
+  \ CreationCollisionOption.OpenIfExists);\n```\n\n并将其替换为：\n\n```csharp\nvar file\
+  \ = await FileOperations.OpenFile(fileName);\n```\n\n## 为 JSON 文件添加文件关联\n\n要为 JSON\
+  \ 文件添加文件关联，请打开 `Package.appxmanifest` 文件并点击“声明”选项卡。打开可用声明的下拉列表，选择“文件类型关联”，然后点击“添加”，如图\
+  \ 5-6 所示。\n\n![A305665_2_En_5_Fig6_HTML.jpg](img/A305665_2_En_5_Fig6_HTML.jpg)\n\
+  \n图 5-6\n\n声明文件类型关联\n\n添加文件类型关联后，你还需要在右侧面板中填写以下字段：\n\n*   **显示名称**：`json` 文件\n*\
+  \   **名称**：`json`\n*   **内容类型**：`text/plain`\n*   **文件类型**：`.json`\n*   **打开是安全的**：已勾选\n\
+  \n填写完成的表单如图 5-7 所示。\n\n![A305665_2_En_5_Fig7_HTML.jpg](img/A305665_2_En_5_Fig7_HTML.jpg)\n\
+  \n图 5-7\n\n声明\n\n添加文件类型关联声明后，你的应用可以从文件资源管理器加载 `*.json` 文件，如图 5-8 所示。\n\n![A305665_2_En_5_Fig8_HTML.jpg](img/A305665_2_En_5_Fig8_HTML.jpg)\n\
+  \n图 5-8\n\n使用应用打开 .json 文件\n\n#### SQLite\n\n使用存储库的主要好处之一是我们可以将数据存储替换为 SQLite。我们基于\
+  \ `IDataRepository` 接口创建一个新的存储库，其余代码基本保持不变。实际上，视图模型保持不变，而 `Customer.cs` 和 `MainPage.Xaml.cs`\
+  \ 只需进行微小的调整。要查看实际效果，请基于空白应用模板创建一个名为 `SQLiteSample` 的新项目。\n\n我们将使用 Entity Framework\
+  \ Core 来实际与 SQLite 数据库进行通信。因此，我们需要下载两个先决条件：`Microsoft.EntityFrameworkCore.Sqlite`\
+  \ 和 `Microsoft.EntityFrameworkCore.Tool`。安装完成后，你可能需要重启 Visual Studio。如果不重启 Visual\
+  \ Studio，在设置迁移时将会遇到问题。\n\n\n### 创建 SQLite 数据上下文\n\n现在我们已经安装了先决条件，需要创建我们的`DataContext`。这是我们的仓库，它遵循仓库模式。我们仍将继续使用之前示例中创建的`IDataRepository<T>`。我们将创建`CustomerContext`类，它继承自`DbContext`。我们还重写了`OnConfiguring`事件，以便可以使用\
+  \ SQLite，并向其传递数据源。在本示例中，我们使用名为`customer.db`的文件。参见图 5-9。\n\n```csharp\npublic class\
+  \ CustomerContext : DbContext\n{\n    public DbSet<Customer> Customers { get; set;\
+  \ }\n    private static readonly string DataSource = \"customer.db\";\n    protected\
+  \ override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)\n    {\n \
+  \       optionsBuilder.UseSqlite($\"Data Source={DataSource}\");\n    }\n}\n```\n\
+  \n我们有一个类型为`Customer`的`DbSet`，命名为`Customers`。`DbSet`相当于 SQL 中的表。这段代码的意思是，我们有一个名为`Customers`的表。\n\
+  \n然而，在这段代码生效之前，我们需要使用以下命名空间：\n\n![A305665_2_En_5_Fig9_HTML.jpg](img/A305665_2_En_5_Fig9_HTML.jpg)\n\
+  \n**图 5-9** Windows 10 UWP 的 SQLite 引用\n\n```csharp\nusing Microsoft.EntityFrameworkCore;\n\
+  ```\n\n最后，我们需要安装`Microsoft.EntityFrameworkCore.Sqlite`NuGet 包。这次，我们不使用控制台，而是选择“工具”\
+  \ ➤ “库包管理器” ➤ “管理解决方案的 NuGet 包”，这会打开 NuGet GUI。在那里，你可以搜索并安装 SQLite，如图 5-10 所示。\n\
+  \n![A305665_2_En_5_Fig10_HTML.jpg](img/A305665_2_En_5_Fig10_HTML.jpg)\n\n**图 5-10**\
+  \ `Microsoft.EntityFrameworkCore.Sqlite` NuGet 包\n\n与之前的示例一样，创建一个名为`Data`的文件夹，并从`LocalFolder`示例中添加`IDataRepository`、`ViewModel`和`Customer`类。由于我们可以利用\
+  \ SQLite 是一个数据库引擎这一事实，我们需要先通过 NuGet 进行一些设置，以获取依赖项。你需要获取以下包：`Microsoft.EntityFrameworkCore.Sqlite`和`Microsoft.EntityFrameworkCore.Tools`，如图\
+  \ 5-11 所示。\n\n![A305665_2_En_5_Fig11_HTML.jpg](img/A305665_2_En_5_Fig11_HTML.jpg)\n\
+  \n**图 5-11** SQLite 所需的 NuGet 包\n\n安装好依赖项后，你需要创建一个继承自`DbContext`的类。将类命名为`CustomerContext`，并按如下方式实现。\n\
+  \n```csharp\npublic class CustomerContext : DbContext\n{\n    public DbSet<Customer>\
+  \ Customers { get; set; }\n    private static readonly string DataSource = \"customer.db\"\
+  ;\n    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)\n\
+  \    {\n        optionsBuilder.UseSqlite($\"Data Source={DataSource}\");\n    }\n\
+  }\n```\n\n我们继承自`DbContext`，然后创建一个名为`Customers`的公共属性，其类型为`DbSet<Customer>`。`DbSet`类让\
+  \ Entity Framework 知道这是数据库中映射到`Customer`类型的一个表，我们接下来将看到`Customer`的实现。我们添加一个私有字符串成员来提供数据库名称，并重写`OnConfiguring`方法，以确保我们使用\
+  \ SQLite 而不是其他数据库引擎。这个`Customer`类看起来很普通，与之前相比没有实质性的区别。\n\n```csharp\npublic class\
+  \ Customer\n{\n    public int Id { get; set; }\n    public string Email { get; set;\
+  \ }\n    public string FirstName { get; set; }\n    public string LastName { get;\
+  \ set; }\n    public string Title { get; set; }\n}\n```\n\n现在，在`Data`目录中创建一个名为`SQLiteRepository`的新类，并实现`IDataRepository`接口。首先添加对`Windows.Storage`、`System.Collections.ObjectModel`和`System.IO`的`using`指令：\n\
+  \n```csharp\nusing Windows.Storage;\nusing System.Collections.ObjectModel;\nusing\
+  \ System.IO;\n```\n\n接下来，添加一个类级别的变量，用于指定我们想要存储数据库的位置：\n\n```csharp\nprivate static\
+  \ readonly string dbPath = Path.Combine(ApplicationData.Current.LocalFolder.Path,\
+  \ \"app.SQLite\");\n```\n\n我们还声明了一个`ObservableCollection<Customer>`，如下所示：\n\n```csharp\n\
+  private ObservableCollection<Customer> customers;\n```\n\n再次，构造函数调用`Initialize`，但这次`Initialize`有实际的工作要做。\n\
+  \n```csharp\npublic SQLiteRepository()\n{\n    Initialize();\n}\n\npublic async\
+  \ void Initialize()\n{\n    using (var db = new CustomerContext())\n    {\n    \
+  \    if (!db.Customers.Any())\n        {\n            db.Database.Migrate();\n \
+  \           db.Customers.Add(new Customer { FirstName = \"Phil\", LastName = \"\
+  Japikse\" });\n            db.Customers.Add(new Customer() { FirstName = \"Jon\"\
+  , LastName = \"Galloway\" });\n            db.Customers.Add(new Customer() { FirstName\
+  \ = \"Jesse\", LastName = \"Liberty\" });\n            db.Customers.Add(new Customer()\
+  \ { FirstName = \"Jon\", LastName = \"Hartwell\" });\n            db.SaveChanges();\n\
+  \        }\n        else\n        {\n            await Load();\n        }\n    }\n\
+  }\n```\n\n`Initialize`的第一步是实例化`CustomerContext`的一个实例，它是我们 SQLite 数据库的后端。当然，`using`语句确保我们使用完资源后立即释放它。SQLite\
+  \ 是使用 COM 和其他非托管资源构建的，因此确保所有资源都被释放非常重要。然后我们检查数据库中是否已有任何客户。如果没有客户，我们在`CustomerContext`实例的`Database`属性上调用`Migrate()`。这将创建表，然后我们用硬编码的数据填充它。如果\
+  \ SQLite 数据库中已有客户数据，我们就像之前一样调用`Load`。\n\n```csharp\npublic async Task<ObservableCollection<Customer>>\
+  \ Load()\n{\n    using (var db = new CustomerContext())\n    {\n        return new\
+  \ ObservableCollection<Customer>(await db.Customers.ToListAsync());\n    }\n}\n\
+  ```\n\n`Load`将使用`CustomerContext`类连接到 SQLite 实例，然后进行异步调用，将`Customers`表转换为`List<Customer>`。然后我们用它来填充新的`ObservableCollection<Customer>`，该集合绑定到\
+  \ UI。\n\n类似地，`Add`和`Remove`方法分别连接到数据库并插入或删除客户。我们需要确保使用参数`true`调用`SaveChangesAsync`，以确保更改能写回数据库。截至撰写本文时，SQLite\
+  \ 和 Entity Framework 存在一些问题：如果在调用`SaveChangesAsync`时没有为`acceptAllChangesOnSuccess`参数传递`true`，更改将不会持久化到数据库。\n\
+  \n```csharp\npublic Task Add(Customer customer)\n{\n    using (var db = new CustomerContext())\n\
+  \    {\n        db.Customers.Add(customer);\n        return db.SaveChangesAsync(true);\n\
+  \    }\n}\n\npublic Task Remove(Customer customer)\n{\n    using (var db = new CustomerContext())\n\
+  \    {\n        db.Customers.Remove(customer);\n        return db.SaveChangesAsync(true);\n\
+  \    }\n}\n```\n\n接下来，`Update`方法与之前的情况类似，它会找到客户的原始值，移除旧值并用新值替换。然后对数据库中的客户执行更新。\n\
+  \n```csharp\npublic Task Update(Customer customer)\n{\n    using (var db = new CustomerContext())\n\
+  \    {\n        var existingCustomer = db.Customers.Find(customer);\n        existingCustomer\
+  \ = customer;\n        db.Customers.Update(existingCustomer);\n        return db.SaveChangesAsync(true);\n\
+  \    }\n}\n```\n\n最后，我们将上一个示例中`MainPage.xaml`的`Page`指令之后的 XAML 复制到本示例的`MainPage.xaml`中。同样，我们将上一个示例中`MainPage.xaml.cs`中从公共密封分部类开始的所有代码复制并粘贴到本示例的`MainPage.xaml.cs`中。以这种方式复制\
+  \ XAML 和 C# 代码可以保留文件中的命名空间和`using`指令。然后我们只需要更新一行代码，即实例化`IDataRepository`的地方。更新后的代码行应如下所示：\n\
+  \n```csharp\nprivate IDataRepository data = new SQLiteRepository();\n```\n\n\n\n\
+  你可以看到，我们成功地将第一个示例中使用的仓储模式延续到了 SQLite 示例中，这为我们节省了大量的重新思考和重新设计工作。对于在何处以及如何存储用户数据，你有多种选择，但实现起来都不算太难。\n\
+  \n## 总结\n\n当你的应用需要在设备本地存储数据时，有多种选项可供选择。简单的数据可以存储在应用程序设置或设备上的文件中。更复杂的数据可以存储在 SQLite\
+  \ 中。列表中明显缺少的一项是 SQL Server。SQL Server 不能在 ARM 设备上运行，也不支持 WinRT。\n\n如果你的应用需要访问 SQL\
+  \ Server，则必须通过服务来实现。在下一章中，我们将探讨如何访问远程数据。\n\n# 6. 应用程序生命周期\n\n在 Windows 7 中，与所有先前版本的\
+  \ Windows（以及几乎所有其他操作系统）一样，应用程序的生命周期在很大程度上由用户决定。用户启动应用程序，并在完成后关闭它。例外情况是崩溃和其他意外终止。对于\
+  \ Windows 8.1 现代设计应用，其流程与 Windows 7（甚至 Windows 8.1 桌面应用程序）截然不同。用户可以通过点击（或单击）应用磁贴以常规方式启动应用，但他们也可以通过多种新方法启动应用，包括搜索和共享。他们可以在应用之间切换，完成后通常不会关闭应用，而是直接打开另一个应用。\n\
+  \n随着 Windows 8 的发布，操作系统在新版本的每个应用程序的生命周期中扮演了更重要的角色。当一个应用不再拥有焦点时，Windows 8.1 会将其挂起。被挂起的应用不会在后台运行，而是真正处于空闲状态。这意味着完全不占用处理器时间，只有其状态保留在内存中。如果用户随后将该应用带回前台，它将再次获得处理器时间并恢复正常运行。\n\
+  \n被挂起的应用也可能被操作系统终止。终止应用最常见的原因是内存压力，尽管还有其他一些方式可能导致终止。用户除了知道自己的应用不在运行中的应用列表中外，并不知道它们已被终止。\n\
+  \nWindows 10 通用 Windows 平台（UWP）建立在 Windows 8 的开发成果之上。与 Windows 8 一样，Windows 10 UWP\
+  \ 中操作系统扮演着更重要的角色。操作系统可以挂起或终止应用程序，并在需要资源时执行此操作。然而，随着 Windows 10 版本 1607 的发布，微软重新引入了在后台运行应用的概念。应用可能不会直接进入挂起状态，而是转为在后台运行。与普通的\
+  \ Win32 应用程序在后台运行相比，Windows 10 UWP 在后台运行的最大区别在于，Windows 10 会限制 Windows 10 UWP 应用程序在后台运行时可以消耗的资源量。\n\
+  \n## 三种应用程序状态\n\n应用有三种状态：运行中、已挂起和已终止。正如刚才提到的，操作系统（而非用户）在决定应用程序状态方面起着关键作用。实现这一点有多种原因，但其中最重要的两个原因是：匹配用户使用移动设备的方式，以及节省电池电量和其他资源。\n\
+  \n对于移动设备而言，与插电使用的台式机（或笔记本电脑）不同，它们的设计初衷就是移动！电池续航时间是消费者选择移动设备的关键因素。在前台运行多个应用程序会在很短时间内耗尽电池电量。话虽如此，从\
+  \ Windows 10 版本 1607 开始，应用程序不仅可以在前台运行，还可以在后台运行。在后台运行的应用程序比传统应用程序受到更多限制。它们有内存限制，并且如果系统资源不足，仍然可能被关闭。\n\
+  \n平板电脑已经问世足够长的时间，其典型使用模式已广为人知。当用户设备屏幕上有一个应用时，它就是用户关注的焦点。当一个应用被移到后台时，它就被“眼不见，心不烦”了。\n\
+  \n### 运行中\n\n如果你的用户能在其设备上看到你的应用，那么它就在运行中。运行中的应用可以获得处理器时间、内存、访问设备硬件的权限以及所有其他预期资源。\n\
+  \n### 已挂起\n\n当用户将应用移到后台（使其从视图中消失）时，应用将进入已挂起状态。当应用进入后台时，它有五秒钟的时间来保存其状态。一旦应用进入后台，它就与操作系统完全隔离。应用内存中的任何内容都将保留在那里，但它无法访问处理器线程或任何其他资源。因此，作为开发人员，你必须将挂起事件视为你的应用即将被终止。\n\
+  \n缺乏资源利用可以最大限度地减少不在前台的应用的功耗，有助于延长设备的电池寿命。它还有助于保持前台应用更加响应迅速，因为系统资源专用于前台应用（这些应用对用户可见）。\n\
+  \n通过在内存中保留应用的状态，用户可以通过将应用重新调回视图来近乎即时地切换回该应用，这给人一种它一直在后台运行的错觉。\n\n### 已终止\n\n如前所述，当某些条件存在时，操作系统可以终止应用，最常见的是内存压力。由于应用无法访问任何系统资源（除了它进入挂起状态时正在使用的内存），因此终止发生时不会发出任何通知。\n\
+  \n虽然操作系统在决定终止哪些应用时肯定遵循某种算法，但作为开发人员，你无法获得这些信息，并且你必须假设你的应用一旦被挂起就会被终止。如果你没有保存应用的数据和状态（包括会话和导航），这些信息将会丢失。下次用户启动你的应用时，它看起来就像崩溃了一样。实际上，如果你的应用没有在挂起时保存其状态，那么它确实崩溃了。\n\
+  \n## 状态转换\n\n应用状态转换可能由用户或操作系统操作触发。如图 6-1 所示，有六种操作可以影响应用的状态：启动、激活、挂起、恢复、终止和杀死。\n\n\
+  ![A305665_2_En_6_Fig1_HTML.jpg](img/A305665_2_En_6_Fig1_HTML.jpg)\n\n**图 6-1** 状态转换\n\
+  \n### 启动\n\n启动应用是一个用户驱动的操作。它发生在用户点击应用以加载它时。这会将应用置于运行中状态。\n\n##### 激活\n\n应用进入运行中状态的另一种方式是激活。激活通过操作系统发生。激活的一些示例包括搜索和共享超级按钮以及通知。\n\
+  \n在激活期间，传递给 `OnLaunched` 事件的参数提供了有关先前执行状态的信息。这使你能够确定应用是如何转换到未运行状态的。如果先前的执行状态是已终止，你需要恢复在挂起过程中保存的状态。\n\
+  \n### 挂起\n\n当应用不再位于前台时，操作系统将挂起该应用。\n\n### 恢复\n\n\n\n## 应用程序生命周期管理\n\n### 当挂起的应用返回前台时\n\
+  \n当挂起的应用返回前台时，应用会恢复运行。由于挂起的应用会保持状态，因此无需在代码中执行任何操作即可提供预期的用户体验。\n\n### 终止\n\n操作系统可能因多种原因终止你的应用，包括内存压力导致需要关闭你的应用以允许其他应用运行、应用启动时间过长，或应用挂起时间过长。\n\
+  \n### 结束进程\n\n只有当应用被结束时，它才会直接从运行状态变为未运行状态（跳过挂起状态）。应用可能因以下任一情况被结束：\n\n*   用户从屏幕顶部向下滑动（或按下\
+  \ `Alt-F4`）\n*   用户注销、关机或重启计算机\n*   用户在任务管理器中结束进程\n*   应用冻结、挂起时间超过五秒，或启动时间超过 15\
+  \ 秒\n*   调用了应用退出\n\n如果用户执行关闭手势（从屏幕顶部向下滑动），应用会在被结束前挂起 10 秒。这可以在应用被意外关闭时提供更好的用户体验。用户可以立即重新启动应用，并保持相同的状态。\n\
+  \n### 管理生命周期\n\n对于本章的示例代码，我们从空白应用模板开始。首先，通过选择“文件”➤“新建项目”➤“Visual C#”➤“Windows 通用”➤“空白应用\
+  \ (XAML)”，并将项目名称设置为 `LifeCycle`，创建一个新的空白应用项目，如图 6-2 所示。\n\n![A305665_2_En_6_Fig2_HTML.jpg](img/A305665_2_En_6_Fig2_HTML.jpg)\n\
+  \n**图 6-2** 创建 LifeCycle 项目\n\n## 构建示例应用\n\n为了演示保存和恢复数据及状态，我们需要一个包含数据且具有多个页面的简单应用，以证明我们可以恢复数据和导航。主页面（如图\
+  \ 6-3 所示）包含一个需要完成的任务列表。点击“添加”按钮或选择一个项目并点击“编辑”会将用户带到详细信息页面（如图 6-4 所示），该页面允许用户添加或编辑列表值。这个应用故意设计得非常简单，因为主要目标是展示如何保存和恢复状态及应用数据。\n\
+  \n![A305665_2_En_6_Fig4_HTML.jpg](img/A305665_2_En_6_Fig4_HTML.jpg)\n\n**图 6-4**\
+  \ 项目追踪器应用的详细信息页面\n\n![A305665_2_En_6_Fig3_HTML.jpg](img/A305665_2_En_6_Fig3_HTML.jpg)\n\
+  \n**图 6-3** 项目追踪器应用的主页面\n\n### 添加导航参数类\n\n当从一个页面导航到另一个页面时，任何对象都可以作为参数传递给新页面。在我们的示例应用中，需要一个自定义对象来将两个值从详细信息页面传回主页面。\n\
+  \n为此，向项目中添加一个名为 `NavigationParameter.cs` 的新类。在该类中，输入以下代码：\n\n```\npublic class NavigationParameter\n\
+  {\n    public string OriginalItem { get; set; }\n    public string UpdatedItem {\
+  \ get; set; }\n}\n```\n\n### 创建详细信息页面\n\n详细信息页面允许用户添加或编辑任务。右键单击项目，添加一个名为 `Details.xaml`\
+  \ 的空白页面，并完成以下步骤：\n\n1.  打开 `Details.xaml`，在结束的 `</Grid>` 标签之前添加以下标记：\n\n```\n<StackPanel>\n\
+  \    <TextBox x:Name=\"ItemTitle\" Header=\"Item Title\" />\n    <Button x:Name=\"\
+  Submit\" Content=\"Save\" Click=\"Submit_Click\" />\n</StackPanel>\n```\n\n2.  在\
+  \ `Details.xaml.cs` 中添加 `Submit_Click` 方法的存根：\n\n```\npublic void Submit_Click(object\
+  \ sender, RoutedEventArgs e)\n{\n    var param = new NavigationParameter\n    {\n\
+  \        OriginalItem = this.OriginalItem,\n        UpdatedItem = ItemTitle.Text\n\
+  \    };\n    this.Frame.Navigate(typeof(MainPage), param);\n}\n```\n\n3.  添加一个变量来保存用户编辑现有列表项时的原始值。在构造函数之前添加此代码：\n\
+  \n```\nprivate string OriginalItem = string.Empty;\n```\n\n4.  在 `Details.xaml.cs`\
+  \ 中添加以下方法来处理参数数据（如果有的话）：\n\n```\nprotected override void OnNavigatedTo(NavigationEventArgs\
+  \ e)\n{\n    if(e.Parameter != null)\n    {\n        string param = e.Parameter\
+  \ as string;\n        if(!string.IsNullOrEmpty(param))\n        {\n            OriginalItem\
+  \ = param;\n            ItemTitle.Text = param;\n        }\n        else\n     \
+  \   {\n            ItemTitle.Text = \"Add a new item...\";\n        }\n    }\n}\n\
+  ```\n\n### 创建主页面\n\n主页面包含两个按钮和一个 `ListView` 控件，它将作为一个简单的项目追踪器/待办事项应用。打开 `MainPage.xaml`\
+  \ 并完成以下步骤：\n\n1.  从之前创建的项目中打开 `MainPage.xaml`。在结束的 `</Grid>` 标签之前添加以下 XAML：\n\n\
+  ```\n<StackPanel>\n    <ListView x:Name=\"ItemsList\" />\n    <Button x:Name=\"\
+  Add\" Content=\"Add\" Click=\"Add_Click\" />\n    <Button x:Name=\"Edit\" Content=\"\
+  Edit\" Click=\"Edit_Click\" />\n</StackPanel>\n```\n\n2.  打开 `MainPage.xaml.cs`\
+  \ 并添加两个按钮的点击方法处理程序以及以下代码：\n\n```\npublic void Edit_Click(object sender, RoutedEventArgs\
+  \ e)\n{\n    this.Frame.Navigate(typeof(Details), ItemsList.SelectedValue);\n}\n\
+  \npublic void Add_Click(object sender, RoutedEventArgs e)\n{\n    this.Frame.Navigate(typeof(Details),\
+  \ string.Empty);\n}\n```\n\n3.  通过将以下代码复制到类顶部构造函数之前，向 `ListView` 添加初始数据：\n\n```\n\
+  string[] _defaultItems = {\"Go shopping\",\"Motorcycle maintenance\",\"Build underground\
+  \ lair\"};\nstring[] _items;\n```\n\n4.  在文件顶部添加 `Windows.Storage` 的 `using` 指令：\n\
+  \n```\nusing Windows.Storage;\n```\n\n5.  添加一个应用程序数据容器来保存应用程序数据：\n\n```\nprivate\
+  \ ApplicationDataContainer _settings = ApplicationData.Current.RoamingSettings;\n\
+  ```\n\n### 处理添加/编辑列表项\n\n每当导航到某个页面时，都会执行 `OnNavigatedTo` 方法。以下代码首先检查应用程序数据容器的漫游设置中是否有已添加到\
+  \ `OnNavigatedTo` 方法的项目，然后检查是否传入了导航参数。如果是，则相应地更新列表，将应用数据保存在应用程序数据容器中，并将 `ListView`\
+  \ 的 `ItemsSource` 属性设置为项目集合。在 `MainPage.xaml.cs` 文件中，添加此代码：\n\n```\nprotected override\
+  \ void OnNavigatedTo(NavigationEventArgs e)\n{\n    _items = _settings.Values[\"\
+  StoredItems\"] as string[] ?? _defaultItems;\n    var param = e.Parameter as NavigationParameter;\n\
+  \    if(param != null && !string.IsNullOrEmpty(param.UpdatedItem))\n    {\n    \
+  \    List<string> items = new List<string>();\n        if(!string.IsNullOrEmpty(param.OriginalItem))\n\
+  \        {\n            items.Remove(param.OriginalItem);\n        }\n        items.Add(param.UpdatedItem);\n\
+  \        _settings.Values[\"StoredItems\"] = items.ToArray();\n    }\n    ItemsList.ItemsSource\
+  \ = items;\n}\n```\n\n## 响应应用挂起\n\n如前所述，操作系统会在应用挂起时通知应用，但在应用被结束或终止时不会通知。在 Windows\
+  \ 10 版本 1607 发布之前，你会在 `OnSuspending` 事件中处理状态的保存。随着版本 1607 的发布，增加了在后台运行和在前台运行的功能。自\
+  \ Windows 10 版本 1067 起，任何状态保存都应在 `EnteredBackgroundEvent` 中进行。有关将应用数据保存到本地或漫游设置的更多信息，请参阅第\
+  \ 6 章。\n\n### OnSuspending 事件\n\n如果你使用的是提供的模板之一，应用挂起事件在 `App.xaml.cs` 中已经有一个名为 `OnSuspending`\
+  \ 的处理程序。默认版本包含如下所示的三行代码：\n\n```\nprivate void OnSuspending(object sender, SuspendingEventArgs\
+  \ e)\n{\n    var deferral = e.SuspendingOperation.GetDeferral();\n    //TODO: 保存应用程序状态并停止任何后台活动\n\
+  \    deferral.Complete();\n}\n```\n\n\n\n`GetDeferral`的调用返回一个`SuspendingDeferral`类型的对象，它只有一个方法：`Complete`。如果你正在使用异步方法，你需要将你的工作夹在这两个调用之间。如“使用异步方法”部分所述，`SuspensionManager`的调用是异步调用。使用异步时，`OnSuspending`方法会一直运行，直到你调用`Complete`或分配的\
+  \ 5 秒时间耗尽，以先到者为准。如果你运行的是 Windows 10 1067 版本之前的版本，你需要在此处处理保存数据。\n\n## `EnteredBackground`事件\n\
+  \n在 Windows 10 1607 版本中，状态保存应全部在`EnteredBackground`事件中完成。此事件表示应用程序现在在后台运行，而不是在前台。不过，我们还需要经历额外的步骤。当应用程序进入“在后台运行”状态时，该应用程序可用的内存量会减少。因此，我们也需要手动处理内存使用事件。\n\
+  \n为了跟踪我们的应用程序是否在后台运行，我们需要创建一个`bool`成员，如下所示：\n\n```\nprivate bool isInBackground;\n\
+  ```\n\n然后，我们需要附加到以下事件：`EnteredBackground`、`LeavingBackground`、`AppMemoryUsageLimitChanging`和`AppMemoryUsageIncreased`。我们在`App.xaml.cs`中`App`类的构造函数中执行此操作。我们还将`isInBackground`变量初始化为`false`，以指示我们当前不在后台运行。\n\
+  \n```\npublic App()\n{\nthis.InitializeComponent();\nthis.Suspending += OnSuspending;\n\
+  this.EnteredBackground += OnEnteredBackground;\nthis.LeavingBackground += OnLeavingBackground;\n\
+  Windows.System.MemoryManager.AppMemoryUsageLimitChanging += MemoryManager_AppMemoryUsageLimitChanging;\n\
+  Windows.System.MemoryManager.AppMemoryUsageIncreased += MemoryManager_AppMemoryUsageIncreased;\n\
+  isInBackground = false;\n}\n```\n\n由于此示例中没有任何重型对象，`OnEnteredBackground`和`OnLeavingBackground`相当简洁：\n\
+  \n```\nprivate void OnEnteredBackground(object sender, EnteredBackgroundEventArgs\
+  \ e)\n{\nisInBackground = true;\n}\n```\n\n首先，是`OnEnteredBackground`事件处理程序。如前所述，我们的应用程序中没有很多对象，因此没有太多需要保存的内容（我们已经在编辑时进行了保存）。我们只需要通过将`isInBackground`设置为`true`来确保我们的应用程序知道我们正在进入“在后台运行”状态。\n\
+  \n当我们的应用程序在后台运行时，我们必须确保它不会使用超过允许范围的资源。我们通过`AppMemoryUsageLimitChanging`和`AppMemoryUsageIncreased`事件来实现这一点。每当我们的应用程序允许消耗的内存量发生变化时，`AppMemoryUsageLimitChanging`事件就会触发。这通常发生在应用程序首次在后台运行时，以及应用程序再次转换到前台运行时。我们只关心内存限制降低的情况，因为这意味着我们可能需要采取行动。以下代码显示了`App.xaml.cs`中`AppMemoryUsageIncreased`和`AppMemoryUsageLimitChanging`事件的实现。\n\
+  \n```\nprivate void MemoryManager_AppMemoryUsageIncreased(object sender, object\
+  \ e)\n{\nvar memUsage = Windows.System.MemoryManager.AppMemoryUsageLevel;\nif (memUsage\
+  \ == Windows.System.AppMemoryUsageLevel.OverLimit\n|| memUsage == Windows.System.AppMemoryUsageLevel.High)\n\
+  {\nFreeMemory(Windows.System.MemoryManager.AppMemoryUsageLimit);\n}\n}\nprivate\
+  \ void MemoryManager_AppMemoryUsageLimitChanging(object sender, Windows.System.AppMemoryUsageLimitChangingEventArgs\
+  \ e)\n{\nif (Windows.System.MemoryManager.AppMemoryUsage >= e.NewLimit)\n{\nFreeMemory(e.NewLimit);\n\
+  }\n}\n```\n\n当内存使用量增加时，我们想要检查当前的使用级别，然后确定它是否超过限制或处于高位。如果属于这两种情况之一，我们需要采取行动。而当使用限制发生变化时，我们只需要检查我们的使用量是否超过了新的内存限制。如果是，那么我们必须确保尽我们所能释放内存，使用`FreeMemory`方法。\n\
+  \n```\nprivate void FreeMemory(ulong size)\n{\nif (isInBackground && Window.Current.Content\
+  \ != null)\n{\nWindow.Current.Content = null;\n}\nGC.Collect();\n}\n```\n\n`FreeMemory`方法确定我们是否在后台运行以及当前\
+  \ UI 是否为`null`。如果我们在后台运行并且尚未释放 UI，那么我们可以通过释放 UI 元素轻松利用可以获得的额外空间。我们将当前 UI 内容设置为`null`，然后调用垃圾回收器。如果我们有知道不再需要的更大对象，我们也可以在此实例中清理它们。\n\
+  \n当应用程序开始再次在前台运行时，会触发`LeavingBackground`事件。在这里，我们将成员变量`isInBackground`设置为`false`，以指示我们不再在后台运行，然后确定当前\
+  \ UI 是否为`null`。请记住，我们有可能在`FreeMemory`方法中释放了 UI 元素。因此，如果需要确保不引用`null`对象，我们调用`CreateRootFrame`。\n\
+  \n```\nprivate void OnLeavingBackground(object sender, LeavingBackgroundEventArgs\
+  \ e)\n{\nisInBackground = false;\nif (Window.Current.Content == null)\n{\nCreateRootFrame(ApplicationExecutionState.Running,\
+  \ string.Empty);\n}\n}\n```\n\n`CreateRootFrame`方法取自`OnLaunched`方法的一部分，并创建新的 UI，赋予其默认外观。\n\
+  \n```\nprivate void CreateRootFrame(ApplicationExecutionState previousState, object\
+  \ arguments)\n{\nFrame rootFrame = Window.Current.Content as Frame;\n// Do not repeat\
+  \ app initialization when the Window already has content,\n// just ensure that the\
+  \ window is active\nif (rootFrame == null)\n{\n// Create a Frame to act as the navigation\
+  \ context and navigate to the first page\nrootFrame = new Frame();\nrootFrame.NavigationFailed\
+  \ += OnNavigationFailed;\nif (previousState == ApplicationExecutionState.Terminated)\n\
+  {\n//TODO: Load state from previously suspended application\n}\n// Place the frame\
+  \ in the current Window\nWindow.Current.Content = rootFrame;\n}\n}\n```\n\n## 响应应用程序激活\n\
+  \n当应用程序被激活时，会引发`OnLaunched`事件。我们在注册应用程序的根框架时已经使用过它。此方法也是恢复应用程序会话的地方。\n\n### 确定先前的应用程序状态\n\
+  \n`OnLaunched`事件的自定义事件参数（`LaunchActivatedEventArgs`）包含一个`PreviousExecutionState`属性，其类型为`ApplicationExecutionState`。`ApplicationExecutionState`枚举包含代表应用程序在激活之前可能处于的五种状态的值：\n\
+  \n*   `NotRunning`\n*   `Running`\n*   `Suspended`\n*   `Terminated`\n*   `ClosedByUser`\n\
+  \n### 测试恢复导航状态\n\nVisual Studio 使得测试终止和激活变得非常容易。在应用程序运行时，找到“挂起”菜单。它会根据自定义设置而有所不同，但默认位置是第三行工具栏的左侧。（如果未显示，您可以通过选择“视图”➤“工具栏”➤“调试位置”来启用该工具栏。）“挂起”菜单为您提供挂起、恢复或挂起并关闭正在调试的应用程序的选项。此菜单如图\
+  \ 6-5 所示。\n\n![A305665_2_En_6_Fig5_HTML.jpg](img/A305665_2_En_6_Fig5_HTML.jpg)\n\
+  \n图 6-5 Visual Studio 中的挂起选项\n\n按照以下步骤运行测试：\n\n1.  运行应用程序。\n2.  在主页面点击“添加”以导航到详细信息页面。\n\
+  \n\n\n3.  返回 Visual Studio，在 `Suspend` 菜单上，单击 `Suspend and Shutdown`。当应用完成终止后，Visual\
+  \ Studio 的菜单栏将恢复到非运行状态。\n\n4.  再次运行该应用，应用将加载并以 `Details Page` 作为当前页面。\n\n## 测试恢复会话信息\n\
+  \n要测试应用状态信息的恢复，请使用与测试导航信息恢复相同的过程：\n\n1.  运行应用。\n2.  选择列表中的某一项。\n3.  返回 Visual Studio，在\
+  \ `Suspend` 菜单上，单击 `Suspend and Shutdown`。当应用完成终止后，Visual Studio 的菜单栏将恢复到非运行状态。\n\
+  4.  再次运行该应用，应用将加载到 `Main Page`，并且之前选择的项目会再次被选中。\n5.  在 `Main Page` 上单击 `Edit` 以导航到\
+  \ `Details Page`。文本框将填入所选项目。对文本框进行编辑。\n6.  返回 Visual Studio 并重复步骤 4——单击 `Suspend\
+  \ and Shutdown`。当应用完成终止后，Visual Studio 的菜单栏将恢复到非运行状态。\n7.  再次运行该应用，应用将加载到 `Details\
+  \ Page`，并且文本框将恢复到之前的值。\n\n## 总结\n\n由于 Windows 10 UWP 应用可以在许多具有不同硬件配置的设备上运行，因此应用生命周期已得到更新，以确保应用程序仍可在后台运行，但不会过度消耗资源。其中一种机制用于防止后台应用在用户未主动交互时窃取宝贵的资源。当应用在屏幕上不可见时，它可能会进入挂起状态或在后台运行。在挂起期间，您的应用无法访问任何处理器周期。在后台运行时，应用允许消耗的资源量会受到严格限制。如果系统资源变得过低，Windows\
+  \ 将终止您的应用。\n\n您的应用优雅地处理应用终止非常重要。如果您的应用在终止后不恢复会话数据和状态，那么用户会（合理地）认为应用崩溃了并且不稳定。通过在应用挂起时保存会话数据和状态（并在应用终止后重新启动时恢复它们），用户体验将是无缝的，用户不会有任何担忧的理由。\n\
+  \n## 索引\n\n### A\n\n#### 应用程序生命周期\n\n##### 激活\n\n`ApplicationExecutionState`\n\n\
+  恢复导航状态\n\n恢复会话信息\n\n状态转换\n\n激活\n\n终止\n\n启动\n\n恢复\n\n挂起\n\n终止\n\n挂起\n\n`EnteredBackground`\
+  \ 事件\n\n`OnSuspending` 事件\n\n`SuspensionManager`\n\n`Blank App`\n\n`Details Page`\
+  \ 创建\n\n`Item Tracker` 应用\n\n`Main Page` 创建\n\n导航参数类\n\n`OnNavigatedTo` 方法\n\n`Windows\
+  \ 10`\n\n运行\n\n挂起状态\n\n终止应用\n\n### B\n\n#### 绑定\n\n##### 集合\n\n数组\n\n数据绑定的 `ListView`\n\
+  \n`IEnumerable<Person>`\n\n`INotifyCollectionChanged`\n\n`ListView` 创建\n\n`Person`\
+  \ 类\n\n`DataContext`\n\n`DataConverter`\n\n布尔值\n\n`ConvertBack`\n\n`IValueConverter`\n\
+  \n方法\n\n`Num` 属性\n\n`Person` 类\n\n元素\n\n接受/继续按钮\n\n复选框按钮\n\nXAML\n\n错误\n\n`FallbackValue`\n\
+  \n`LastName` 属性\n\n`TargetNullValue`\n\n`INotifyPropertyChanged`\n\n`EventArg`\n\
+  \n`Person` 类\n\n文本块\n\nUI\n\n模式\n\n`OneTime`\n\n`OneWay`\n\n`TwoWay`\n\n`Person`\
+  \ 类创建\n\n语句\n\n文本块属性\n\n`UpdateSourceTrigger`\n\n用户界面\n\nXAML\n\n`Border` 控件\n\n\
+  ### C\n\n#### 控件\n\n`CheckBox`\n\n`ComboBox`\n\n`DatePickers` 和 `TimePickers`\n\n\
+  事件处理程序\n\n浮出控件\n\n基础\n\n定义\n\n菜单\n\n标题和水印\n\n`HyperLinkButton`\n\n`Image` 控件\n\n\
+  `ListBox`\n\n`ListView`\n\n`PasswordBox`\n\n`ProgressBar` 控件\n\n`RadioButton`\n\n\
+  `Slider` 控件\n\n拼写检查\n\n`StackPanel`\n\n`Stretch` 属性\n\n`TextBlock` 和 `TextBox`\n\
+  \n`TextBox` 实例\n\n切换按钮\n\n`ToggleSwitch`\n\n工具提示\n\n`Controls5a`\n\nCRUD 操作\n\n\
+  ### D, E, F\n\n#### 数据绑定语句\n\n数据绑定的 `ListView`\n\n`DataContext`\n\n#### 依赖属性\n\n\
+  `Callback` 方法\n\n数据隐藏\n\n`DependencyObject`\n\n输入\n\n`Register` 方法\n\n分布式版本控制系统\
+  \ (DVCS)\n\n### G\n\n##### Git\n\n提交更改\n\nDVCS\n\n函数\n\n适用于 Windows 的 GitHub\n\n\
+  选择 Microsoft Git 提供程序\n\n\n\n###### 远程仓库\n\n###### 仓库设置\n\n##### 源代码管理系统\n\n######\
+  \ TFS\n\n##### TFVC\n\n##### 图形用户界面（GUI）\n\n### H\n\n#### 页眉和水印控件\n\n### I\n\n####\
+  \ 图像控件\n\n### J, K\n\n#### JavaScript 对象表示法（JSON）\n\n#### Json.NET 包\n\n### L\n\n\
+  #### ListBox 控件\n\n#### ListView 控件\n\n#### 本地数据\n\n##### 应用程序数据\n\n##### 数据文件\n\
+  \n##### 数据存储\n\n# 魔幻字符串\n\n##### MainPage.xaml.cs 文件\n\n###### Remove 方法\n\n#####\
+  \ 设置容器\n\n##### 存储、读取和删除\n\n##### 文件仓库\n\n###### Add 方法\n\n##### 创建\n\n###### FileRepository\
+  \ 类\n\n###### Initialize 方法\n\n###### Load 方法\n\n###### OpenFileAsync 方法\n\n######\
+  \ Remove 方法\n\n###### System.Collections.ObjectModel 和 Windows.Storage\n\n#####\
+  \ Update 方法\n\n###### 实现事件处理程序\n\n##### JSON\n\n##### 层\n\n###### 创建仓库接口\n\n######\
+  \ DataModel\n\n###### ViewModel 创建\n\n###### SeeViewModel\n\n##### 本地、漫游和临时数据容器\n\
+  \n##### 漫游\n\n##### 保存和删除命令按钮\n\n#### SQLite\n\n##### Add 和 Remove 方法\n\n######\
+  \ 优势\n\n##### COM 和非托管资源\n\n##### 数据库引擎\n\n# SqLite NuGet 包\n\n##### Update 方法\n\
+  \n##### Windows.Storage 和 System.Collections.ObjectModel\n\n##### XAML 和 C# 代码\n\
+  \n##### 堆栈面板\n\n##### 用户界面\n\n##### 用户指定位置\n\n###### FileOperations 类\n\n######\
+  \ 文件关联、JSON 文件\n\n#### ViewModel\n\n### M\n\n#### MainPage.xaml 文件\n\n##### Microsoft\
+  \ Store\n\n#### 模型-视图-视图模型（MVVM）\n\n##### 应用测试\n\n##### 创建\n\n##### 客户模型\n\n#####\
+  \ 添加客户属性\n\n##### INotifyPropertyChanged\n\n##### DataContext\n\n##### 指南\n\n#####\
+  \ 模式\n\n##### 视图创建\n\n### N\n\n##### NuGet\n\n###### 命令行安装\n\n###### GUI\n\n######\
+  \ Json.NET 安装\n\n###### 包源\n\n### O\n\n#### OnNavigatedTo 方法\n\n### P, Q\n\n####\
+  \ Package.appxmanifest 文件\n\n##### 应用程序选项卡\n\n##### 功能选项卡\n\n##### 内容 URI 选项卡\n\n\
+  ##### 声明选项卡\n\n##### 打包选项卡\n\n##### 视觉资产选项卡\n\n##### 内边距\n\n#### 面板\n\n##### Border\
+  \ 控件\n\n##### Canvas 控件\n\n##### 打开 MainPage.xaml\n\n##### 矩形和椭圆\n\n##### Visual\
+  \ Studio\n\n##### XAML 代码\n\n#### ZIndex\n\n##### 旗帜设计\n\n##### Grid 控件\n\n#####\
+  \ 四值边距\n\n##### 水平对齐\n\n##### 外边距\n\n##### 内边距\n\n##### 双值边距\n\n##### 行和列\n\n#####\
+  \ 单值边距\n\n##### 垂直对齐\n\n##### RelativePanel 控件\n\n#### StackPanel 控件\n\n#### PasswordBox\
+  \ 控件\n\n#### 普通旧 CLR 对象（POCO）\n\n#### ProgressBar 控件\n\n### R\n\n#### RadioButton\
+  \ 控件\n\n#### RelayCommand 类\n\n### S\n\n#### Slider 控件\n\n#### 源代码管理（SCM）系统\n\n\
+  #### 拼写检查\n\n#### SQLite\n\n##### Add 和 Remove 方法\n\n###### 优势\n\n##### COM 和非托管资源\n\
+  \n##### 数据库引擎\n\n# SqLite NuGet 包\n\n##### Update 方法\n\n##### Windows.Storage 和\
+  \ System.Collections.ObjectModel\n\n##### XAML 和 C# 代码\n\n#### StackPanel 控件\n\n\
+  ### T, U\n\n#### Team Foundation Server (TFS)\n\n#### Team Foundation 版本控制 (TFVC)\n\
+  \n#### TextBlock 和 TextBox 控件\n\n#### 主题\n\n#### TimePicker 和 DatePicker 控件\n\n\
+  #### ToggleSwitch 控件\n\n#### 工具提示控件\n\n### V\n\n#### ViewModel\n\n##### 异步方法\n\n\
+  ##### CRUD 操作\n\n##### customers 属性\n\n##### 实现 INotifyPropertyChanged\n\n#####\
+  \ MainPageViewModel 类\n\n##### SelectedItem 属性\n\n##### System.Collections.ObjectModel\n\
+  \n##### Visual Studio 2017\n\n##### Blend for\n\n###### 资产选项卡\n\n###### 优势\n\n######\
+  \ 数据选项卡\n\n###### MainPage.xaml\n\n###### 对象和时间线\n\n###### 页面设计器、标记和代码\n\n######\
+  \ 项目选项卡\n\n###### 属性选项卡\n\n###### 资源选项卡\n\n###### 状态选项卡\n\n##### 版本\n\n##### Community\
+  \ 版\n\n##### MSDN\n\n##### 模拟器\n\n##### Windows 10 应用创建\n\n###### App.xaml 文件\n\n\
+  ###### 基本页面文件\n\n###### 使用 FrameRateCounter 调试\n\n###### 新建项目\n\n###### 运行工具栏实用工具\n\
+  \n###### 模拟器控件\n\n###### 解决方案资源管理器文件\n\n### W, X, Y\n\n#### Windows 10 应用程序\n\n\
+  ##### 创建\n\n###### App1_TemporaryKey.pfx\n\n###### App.xaml 文件\n\n###### 资产\n\n\
+  ###### MainPage.xaml\n\n###### Package.appxmanifest\n\n###### 参见 Package.appxmanifest\
+  \ 文件\n\n###### 属性\n\n###### 标准引用节点\n\n###### 文件夹和文件\n\n##### Git\n\n###### 提交更改\n\
+  \n###### 函数\n\n###### GitHub for Windows\n\n###### 选择 Microsoft Git 提供程序\n\n######\
+  \ 远程仓库\n\n###### 仓库设置\n\n###### SCM 系统\n\n###### TFS\n\n##### Microsoft 设计\n\n######\
+  \ 云漫游\n\n###### 连接且活跃\n\n###### 契约\n\n###### 快速流畅\n\n###### 完美缩放\n\n###### 磁贴\n\n\
+  ###### UX 指南\n\n##### Microsoft Store\n\n##### MVVM\n\n###### 参见 模型-视图-视图模型 (MVVM)\n\
+  \n##### 导航\n\n###### 返回按钮\n\n###### 框架创建\n\n###### MainPage\n\n###### NavigatedTo\
+  \ 事件处理程序\n\n###### 新建页面创建\n\n###### UI 创建\n\n##### NuGet\n\n###### 命令行安装\n\n######\
+  \ GUI\n\n###### Json.NET 安装\n\n###### 包源\n\n##### 目标和最低版本\n\n##### Visual Studio\
+  \ 2017\n\n###### 参见 Visual Studio 2017\n\n##### Windows Presentation Foundation\
+  \ (WPF)\n\n### Z\n\n#### ZIndex\n"
