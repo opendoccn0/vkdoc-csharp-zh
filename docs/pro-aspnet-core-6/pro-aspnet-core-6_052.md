@@ -1,0 +1,2 @@
+# IResourceFilter 接口
+
