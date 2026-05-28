@@ -62,89 +62,89 @@ The source code for this book is available to readers at http://www.apress.com i
 
 Contents at a Glance
 
-Foreword to the Third Edition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxiii Foreword to the First Two Editions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxv About the Authors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxvii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxix Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxxi Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxxiii **CHAPTER 1**
+Foreword to the Third Edition . xxiii Foreword to the First Two Editions . . xxv About the Authors xxvii About the Technical Reviewer . xxix Acknowledgments xxxi Introduction xxxiii **CHAPTER 1**
 
-Object-Oriented Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Object-Oriented Basics . . . . 1
 
 **CHAPTER 2**
 
-The .NET Runtime Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+The .NET Runtime Environment . . 5
 
 **CHAPTER 3**
 
-C# Quick Start and C# Development . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+C# Quick Start and C# Development . 11
 
 **CHAPTER 4**
 
-Exception Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Exception Handling . . 21
 
 **CHAPTER 5**
 
-Classes 101 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Classes 101 . . . . 31
 
 **CHAPTER 6**
 
-Base Classes and Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Base Classes and Inheritance . . 39
 
 **CHAPTER 7**
 
-Member Accessibility and Overloading . . . . . . . . . . . . . . . . . . . . . . . . 53
+Member Accessibility and Overloading . . . . 53
 
 **CHAPTER 8**
 
-Other Class Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Other Class Details . . 61
 
 **CHAPTER 9**
 
-Structs (Value Types) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+Structs (Value Types) 79
 
 **CHAPTER 10**
 
-Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+Interfaces . 85
 
 **CHAPTER 11**
 
-Versioning and Aliases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+Versioning and Aliases . . . . 99
 
 **CHAPTER 12**
 
-Statements and Flow of Execution . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+Statements and Flow of Execution . . 105
 
 **CHAPTER 13**
 
-Variable Scoping and Definite Assignment . . . . . . . . . . . . . . . . . . . 113
+Variable Scoping and Definite Assignment . . . . 113
 
 **CHAPTER 14**
 
-Operators and Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+Operators and Expressions . . . . 119
 
 **CHAPTER 15**
 
-Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+Conversions . . . 129
 
 **CHAPTER 16**
 
-Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+Arrays . . . 139
 
 **CHAPTER 17**
 
-Generics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 145
+Generics . 145
 
 **CHAPTER 18**
 
-Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Strings . . 157
 
 **CHAPTER 19**
 
-Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 169
+Properties . . . . 169
 
 **CHAPTER 20**
 
-Indexers, Enumerators, and Iterators . . . . . . . . . . . . . . . . . . . . . . . . 179
+Indexers, Enumerators, and Iterators . . . . 179
 
 **CHAPTER 21**
 
-Enumerations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199
+Enumerations . 199
 
 **v**
 
@@ -154,149 +154,149 @@ Enumerations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 **CHAPTER 22**
 
-Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 207
+Attributes 207
 
 **CHAPTER 23**
 
-Delegates and Anonymous Methods . . . . . . . . . . . . . . . . . . . . . . . . . 217
+Delegates and Anonymous Methods 217
 
 **CHAPTER 24**
 
-Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 229
+Events . . . 229
 
 **CHAPTER 25**
 
-User-Defined Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+User-Defined Conversions . . . . 239
 
 **CHAPTER 26**
 
-Operator Overloading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+Operator Overloading . . . . 259
 
 **CHAPTER 27**
 
-Nullable Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 267
+Nullable Types 267
 
 **CHAPTER 28**
 
-Other Language Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 273
+Other Language Details . . 273
 
 **CHAPTER 29**
 
-Making Friends with the .NET Framework . . . . . . . . . . . . . . . . . . . . 283
+Making Friends with the .NET Framework 283
 
 **CHAPTER 30**
 
-System.Array and the Collection Classes . . . . . . . . . . . . . . . . . . . . . 293
+System.Array and the Collection Classes . 293
 
 **CHAPTER 31**
 
-Threading and Asynchronous Operations . . . . . . . . . . . . . . . . . . . . . 315
+Threading and Asynchronous Operations . 315
 
 **CHAPTER 32**
 
-Execution-Time Code Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . 341
+Execution-Time Code Generation . . . 341
 
 **CHAPTER 33**
 
-Interop . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+Interop . . 365
 
 **CHAPTER 34**
 
-.NET Framework Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 375
+.NET Framework Overview . . . . 375
 
 **CHAPTER 35**
 
-Windows Forms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 403
+Windows Forms . . . . 403
 
 **CHAPTER 36**
 
-DiskDiff: More Sophistication . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 417
+DiskDiff: More Sophistication . . 417
 
 **CHAPTER 37**
 
-Practical DiskDiff . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 431
+Practical DiskDiff . . . 431
 
 **CHAPTER 38**
 
-Deeper into C# . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+Deeper into C# 449
 
 **CHAPTER 39**
 
-Defensive Programming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 473
+Defensive Programming . 473
 
 **CHAPTER 40**
 
-Tips for Real-World Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 485
+Tips for Real-World Code 485
 
 **CHAPTER 41**
 
-The Command-Line Compiler . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 493
+The Command-Line Compiler . . 493
 
 **CHAPTER 42**
 
-C# Compared to Other Languages . . . . . . . . . . . . . . . . . . . . . . . . . . . 497
+C# Compared to Other Languages . . 497
 
 **CHAPTER 43**
 
-C# Resources and the Future . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+C# Resources and the Future . . 515
 
-**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 517
+**INDEX** 517
 
 Contents
 
-Foreword to the Third Edition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxiii Foreword to the First Two Editions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxv About the Authors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxvii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxix Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxxi Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxxiii
+Foreword to the Third Edition . xxiii Foreword to the First Two Editions . . xxv About the Authors xxvii About the Technical Reviewer xxix Acknowledgments xxxi Introduction xxxiii
 
 ■**CHAPTER 1**
 
-**Object-Oriented Basics** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+**Object-Oriented Basics** . 1
 
-What’s an Object? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+What’s an Object? . 1
 
-Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Inheritance . . 1
 
-Containment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Containment 2
 
-Polymorphism and Virtual Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Polymorphism and Virtual Functions 2
 
-Encapsulation and Visibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Encapsulation and Visibility . . . 4
 
 ■**CHAPTER 2**
 
-**The .NET Runtime Environment** . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+**The .NET Runtime Environment** . . 5
 
-The Execution Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+The Execution Environment . . . 6
 
-A Simpler Programming Model . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+A Simpler Programming Model . 6
 
-Safety and Security. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Safety and Security. 8
 
-Powerful Tools Support . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Powerful Tools Support . . 8
 
-Deployment, Packaging, and Support . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Deployment, Packaging, and Support 8
 
-Metadata . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Metadata . . . 9
 
-Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Assemblies . 9
 
-Language Interop . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Language Interop 10
 
-Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+Attributes . . 10
 
 ■**CHAPTER 3**
 
-**C# Quick Start and C# Development** . . . . . . . . . . . . . . . . . . . . . 11
+**C# Quick Start and C# Development** . 11
 
-Hello, Universe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Hello, Universe . . 11
 
-Namespaces and using . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Namespaces and using 12
 
-Namespaces and Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Namespaces and Assemblies 13
 
-Basic Data Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Basic Data Types 13
 
-Classes, Structs, and Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Classes, Structs, and Interfaces . . . 15
 
-Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Statements 15
 
 **vii**
 
@@ -304,75 +304,75 @@ Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■CONTENTS
 
-Enums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Enums . . . . 15
 
-Delegates and Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Delegates and Events . . 16
 
-Properties and Indexers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Properties and Indexers 16
 
-Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Attributes . . 17
 
-Developing in C# . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Developing in C# . 17
 
-The Command-Line Compiler . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+The Command-Line Compiler . 17
 
-Visual Studio .NET. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Visual Studio .NET. 17
 
-Other Tools of Note. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Other Tools of Note18
 
 ■**CHAPTER 4**
 
-**Exception Handling** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+**Exception Handling** . . . . 21
 
-What’s Wrong with Return Codes? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+What’s Wrong with Return Codes? . 21
 
-Trying and Catching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Trying and Catching . . . 22
 
-The Exception Hierarchy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+The Exception Hierarchy . . . . 22
 
-Passing Exceptions on to the Caller . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Passing Exceptions on to the Caller 25
 
-Caller Beware . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Caller Beware . . . . 25
 
-Caller Confuse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Caller Confuse . . . . 25
 
-Caller Inform . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Caller Inform 26
 
-User-Defined Exception Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+User-Defined Exception Classes . . . 27
 
-Finally . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Finally 28
 
-Efficiency and Overhead . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Efficiency and Overhead . . . . 30
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Design Guidelines 30
 
 ■**CHAPTER 5**
 
-**Classes 101** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+**Classes 101** . . 31
 
-A Simple Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+A Simple Class . . 31
 
-Member Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Member Functions . . . . 33
 
-ref and out Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+ref and out Parameters 33
 
-Overloading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Overloading 36
 
 ■**CHAPTER 6**
 
-**Base Classes and Inheritance** . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+**Base Classes and Inheritance** . . . 39
 
-The Engineer Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+The Engineer Class . . . . 39
 
-Simple Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Simple Inheritance . . . . 40
 
-Arrays of Engineers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+Arrays of Engineers . . . 42
 
-Virtual Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Virtual Functions . 46
 
-Abstract Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Abstract Classes . 48
 
-Sealed Classes and Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Sealed Classes and Methods . 51
 
 ■CONTENTS
 
@@ -380,927 +380,927 @@ Sealed Classes and Methods . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■**CHAPTER 7**
 
-**Member Accessibility and Overloading** . . . . . . . . . . . . . . . . . . 53
+**Member Accessibility and Overloading** . . . 53
 
-Class Accessibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Class Accessibility . . . . 53
 
-Using internal on Members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Using internal on Members . . 53
 
-internal protected . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+internal protected 55
 
-The Interaction of Class and Member Accessibility . . . . . . . . . . . . . . . . . . . 55
+The Interaction of Class and Member Accessibility . . . . 55
 
-Method Overloading . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Method Overloading . . . 55
 
-Method Hiding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+Method Hiding . . . . 56
 
-Better Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+Better Conversions 57
 
-Variable-Length Parameter Lists . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+Variable-Length Parameter Lists . . . 58
 
 ■**CHAPTER 8**
 
-**Other Class Details** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+**Other Class Details** . . . . 61
 
-Nested Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Nested Classes . . 61
 
-Other Nesting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Other Nesting . . . 62
 
-Creation, Initialization, Destruction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Creation, Initialization, Destruction . 62
 
-Constructors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Constructors 62
 
-Initialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Initialization . 65
 
-Finalizers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Finalizers . . . 65
 
-Managing Nonmemory Resources . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+Managing Nonmemory Resources . . 66
 
-IDisposable and the Using Statement. . . . . . . . . . . . . . . . . . . . . . . . . 68
+IDisposable and the Using Statement68
 
-IDisposable and Longer-Lived Objects. . . . . . . . . . . . . . . . . . . . . . . . 69
+IDisposable and Longer-Lived Objects. . . . 69
 
-Static Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+Static Fields 69
 
-Static Member Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+Static Member Functions . . . . 70
 
-Static Constructors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+Static Constructors . . . . 71
 
-Constants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+Constants . . 72
 
-Read-Only Fields . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+Read-Only Fields . 72
 
-Static Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+Static Classes . . . 75
 
-Partial Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+Partial Classes . . . 76
 
 ■**CHAPTER 9**
 
-**Structs (Value Types)** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+**Structs (Value Types)** . . 79
 
-A Point Struct . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+A Point Struct . . . 79
 
-Boxing and Unboxing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+Boxing and Unboxing . . 80
 
-Structs and Constructors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+Structs and Constructors . . . . 81
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+Design Guidelines 82
 
-Immutable Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 82
+Immutable Classes . . . . 82
 
 **x**
 
 ■CONTENTS
 
-■**CHAPTER 10 Interfaces** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+■**CHAPTER 10 Interfaces** . . . . 85
 
-A Simple Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+A Simple Example 85
 
-Working with Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+Working with Interfaces 86
 
-The as Operator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 88
+The as Operator . 88
 
-Interfaces and Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+Interfaces and Inheritance . . . 89
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+Design Guidelines 90
 
-Multiple Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91
+Multiple Implementation . . . . 91
 
-Explicit Interface Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . 92
+Explicit Interface Implementation . . . 92
 
-Implementation Hiding . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95
+Implementation Hiding . . 95
 
-Interfaces Based on Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95
+Interfaces Based on Interfaces . . . . 95
 
-Interfaces and Structs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+Interfaces and Structs . 96
 
-■**CHAPTER 11 Versioning and Aliases** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+■**CHAPTER 11 Versioning and Aliases** 99
 
-A Versioning Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+A Versioning Example . . 99
 
-Coding for Versioning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+Coding for Versioning . 101
 
-External Assembly Aliases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+External Assembly Aliases . . 101
 
-■**CHAPTER 12 Statements and Flow of Execution** . . . . . . . . . . . . . . . . . . . . . . 105
+■**CHAPTER 12 Statements and Flow of Execution** . . 105
 
-Selection Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+Selection Statements . 105
 
-if . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+if . . . . 105
 
-switch. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+switch105
 
-Iteration Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 107
+Iteration Statements . . 107
 
-while. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 107
+while. 107
 
-do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 108
+do . . . 108
 
-for . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109
+for . . . 109
 
-foreach . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 110
+foreach . . . . 110
 
-Jump Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+Jump Statements . . . . 111
 
-break . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+break 111
 
-continue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+continue . . . 112
 
-goto . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+goto . 112
 
-return . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+return 112
 
-Other Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+Other Statements . . . . 112
 
-lock. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+lock. . 112
 
-using. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+using. 112
 
-try-catch-finally. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+try-catch-finally. . 112
 
-checked/unchecked . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+checked/unchecked . . . 112
 
-yield . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112
+yield . 112
 
 ■CONTENTS
 
 **xi**
 
-■**CHAPTER 13 Variable Scoping and Definite Assignment** . . . . . . . . . . . . . 113
+■**CHAPTER 13 Variable Scoping and Definite Assignment** . . . 113
 
-Definite Assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 114
+Definite Assignment . . 114
 
-Definite Assignment and Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116
+Definite Assignment and Arrays . . 116
 
-■**CHAPTER 14 Operators and Expressions** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+■**CHAPTER 14 Operators and Expressions** 119
 
-Operator Precedence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119
+Operator Precedence . 119
 
-Built-in Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 120
+Built-in Operators . . . . 120
 
-User-Defined Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+User-Defined Operators . . . . 121
 
-Numeric Promotions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Numeric Promotions . . 121
 
-Arithmetic Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Arithmetic Operators . 121
 
-Unary Plus (+) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Unary Plus (+) over . . . . 121
 
-Unary Minus (-) over. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Unary Minus (-) over. . . 121
 
-Bitwise Complement (~) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Bitwise Complement (~) over 121
 
-Addition (+) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Addition (+) over . 121
 
-Subtraction (-) over. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+Subtraction (-) over. . . . 122
 
-Multiplication (*) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+Multiplication (*) over . . 122
 
-Division (/) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+Division (/) over . . 122
 
-Remainder (%) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+Remainder (%) over . . . 122
 
-Shift (<< and >>) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Shift (<< and >>) over 123
 
-Increment and Decrement (++ and --) over . . . . . . . . . . . . . . . . . . 123
+Increment and Decrement (++ and --) over . . . 123
 
-Relational and Logical Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Relational and Logical Operators . 123
 
-Logical Negation (!) over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Logical Negation (!) over . . . . 123
 
-Relational Operators over. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 124
+Relational Operators over. . . . 124
 
-Logical Operators over . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 124
+Logical Operators over . 124
 
-Conditional Operator (?:) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Conditional Operator (?:) . . . . 125
 
-Assignment Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Assignment Operators 125
 
-Simple Assignment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Simple Assignment. . . . 125
 
-Compound Assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Compound Assignment 125
 
-Type Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+Type Operators . 126
 
-typeof . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+typeof 126
 
-is . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+is . . . . 126
 
-as . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
+as . . . 127
 
-checked and unchecked Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . 128
+checked and unchecked Expressions . . 128
 
-■**CHAPTER 15 Conversions** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+■**CHAPTER 15 Conversions** . 129
 
-Numeric Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+Numeric Types . 129
 
-Conversions and Member Lookup . . . . . . . . . . . . . . . . . . . . . . . . . . 130
+Conversions and Member Lookup . 130
 
-Explicit Numeric Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132
+Explicit Numeric Conversions 132
 
-Checked Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132
+Checked Conversions . . 132
 
 **xii**
 
 ■CONTENTS
 
-Conversions of Classes (Reference Types) . . . . . . . . . . . . . . . . . . . . . . . 133
+Conversions of Classes (Reference Types) . . . 133
 
-To the Base Class of an Object . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 134
+To the Base Class of an Object . . . . 134
 
-To an Interface the Object Implements . . . . . . . . . . . . . . . . . . . . . . 135
+To an Interface the Object Implements . . 135
 
-To an Interface the Object Might Implement . . . . . . . . . . . . . . . . . . 135
+To an Interface the Object Might Implement . . . 135
 
-From One Interface Type to Another. . . . . . . . . . . . . . . . . . . . . . . . . 137
+From One Interface Type to Another137
 
-Conversions of Structs (Value Types) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+Conversions of Structs (Value Types) . . . 137
 
-■**CHAPTER 16 Arrays** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+■**CHAPTER 16 Arrays** . . 139
 
-Array Initialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+Array Initialization . . . . 139
 
-Multidimensional and Jagged Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+Multidimensional and Jagged Arrays . . . 139
 
-Multidimensional Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 140
+Multidimensional Arrays . . . . 140
 
-Jagged Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 141
+Jagged Arrays . . . 141
 
-Arrays of Reference Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 142
+Arrays of Reference Types . . 142
 
-Array Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+Array Conversions . . . . 143
 
-The System.Array Type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+The System.Array Type . . . . 144
 
-Sorting and Searching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+Sorting and Searching . 144
 
-Reverse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+Reverse . . . 144
 
-■**CHAPTER 17 Generics** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 145
+■**CHAPTER 17 Generics** 145
 
-An Overview of Generics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 145
+An Overview of Generics . . . 145
 
-Constraints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 148
+Constraints . . . . 148
 
-Generic Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 150
+Generic Methods 150
 
-Inheritance, Overriding, and Overloading . . . . . . . . . . . . . . . . . . . . . . . . . 151
+Inheritance, Overriding, and Overloading 151
 
-Generic Interfaces, Delegates, and Events . . . . . . . . . . . . . . . . . . . . . . . 152
+Generic Interfaces, Delegates, and Events . . . 152
 
-Conclusion and Design Guidance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 155
+Conclusion and Design Guidance . 155
 
-■**CHAPTER 18 Strings** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+■**CHAPTER 18 Strings** . 157
 
-Operations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Operations 157
 
-String Encodings and Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158
+String Encodings and Conversions 158
 
-Converting Objects to Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 159
+Converting Objects to Strings . . . . 159
 
-An Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 159
+An Example . . . . 159
 
-StringBuilder . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160
+StringBuilder . . . 160
 
-Regular Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Regular Expressions . . 161
 
-Regular Expression Options. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 162
+Regular Expression Options. . 162
 
-More Complex Parsing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+More Complex Parsing . 163
 
-Secure String . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 166
+Secure String . . . 166
 
 ■CONTENTS
 
 **xiii**
 
-■**CHAPTER 19 Properties** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 169
+■**CHAPTER 19 Properties** . . . 169
 
-Accessors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 169
+Accessors 169
 
-Properties and Inheritance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 170
+Properties and Inheritance . . 170
 
-Use of Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 170
+Use of Properties 170
 
-Side Effects When Setting Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 172
+Side Effects When Setting Values . 172
 
-Static Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 173
+Static Properties 173
 
-Property Efficiency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 175
+Property Efficiency . . . 175
 
-Property Accessibility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 175
+Property Accessibility . 175
 
-Virtual Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+Virtual Properties . . . . 177
 
-■**CHAPTER 20 Indexers, Enumerators, and Iterators** . . . . . . . . . . . . . . . . . . . 179
+■**CHAPTER 20 Indexers, Enumerators, and Iterators** . . . . 179
 
-Indexing with an Integer Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 179
+Indexing with an Integer Index . . . 179
 
-Indexing with a String Index . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181
+Indexing with a String Index 181
 
-Indexing with Multiple Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 183
+Indexing with Multiple Parameters 183
 
-Enumerators and foreach . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 185
+Enumerators and foreach . . 185
 
-Improving the Enumerator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 189
+Improving the Enumerator . . 189
 
-Disposable Enumerators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
+Disposable Enumerators . . . 191
 
-GetEnumerator() Returns IEnumerator . . . . . . . . . . . . . . . . . . . . . . . 191
+GetEnumerator() Returns IEnumerator . . . 191
 
 GetEnumerator() Returns a Class That Implements
 
-IDisposable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
+IDisposable . . . 191
 
 GetEnumerator() Returns a Class That Doesn’t
 
-Implement IDisposable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192
+Implement IDisposable . . . 192
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192
+Design Guidelines . . . . 192
 
-Iterators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192
+Iterators . . 192
 
-Complex Enumeration Patterns. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+Complex Enumeration Patterns. . . . 195
 
-Generic Enumeration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 196
+Generic Enumeration . . 196
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 198
+Design Guidelines . . . . 198
 
-■**CHAPTER 21 Enumerations** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199
+■**CHAPTER 21 Enumerations** . . . . 199
 
-A Line-Style Enumeration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199
+A Line-Style Enumeration . . 199
 
-Enumeration Base Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 200
+Enumeration Base Types . . . 200
 
-Initialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Initialization . . . . 201
 
-Bit Flag Enums . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 202
+Bit Flag Enums . 202
 
-Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 202
+Conversions . . . . 202
 
-The System.Enum Type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+The System.Enum Type . . . . 203
 
 **xiv**
 
 ■CONTENTS
 
-■**CHAPTER 22 Attributes** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 207
+■**CHAPTER 22 Attributes** . . . 207
 
-Using Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 208
+Using Attributes . 208
 
-A Few More Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 210
+A Few More Details . . . 210
 
-An Attribute of Your Own . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 211
+An Attribute of Your Own . . . 211
 
-Attribute Usage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 211
+Attribute Usage . . 211
 
-Attribute Parameters . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 212
+Attribute Parameters . . 212
 
-Reflecting on Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 213
+Reflecting on Attributes . . . . 213
 
-■**CHAPTER 23 Delegates and Anonymous Methods** . . . . . . . . . . . . . . . . . . . . 217
+■**CHAPTER 23 Delegates and Anonymous Methods** 217
 
-Using Delegates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 217
+Using Delegates 217
 
-Delegates to Instance Members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219
+Delegates to Instance Members . . 219
 
-Multicasting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 220
+Multicasting . . . . 220
 
-Delegates As Static Members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Delegates As Static Members . . . . 222
 
-Delegates As Static Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+Delegates As Static Properties . . . 223
 
-Anonymous Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 225
+Anonymous Methods . 225
 
-■**CHAPTER 24 Events** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 229
+■**CHAPTER 24 Events** . . 229
 
-Add and Remove Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 230
+Add and Remove Functions . 230
 
-Custom Add and Remove . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233
+Custom Add and Remove . . . 233
 
-■**CHAPTER 25 User-Defined Conversions** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+■**CHAPTER 25 User-Defined Conversions** . 239
 
-A Simple Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+A Simple Example . . . . 239
 
-Pre- and Post-Conversions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 241
+Pre- and Post-Conversions . 241
 
-Conversions Between Structs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 242
+Conversions Between Structs . . . . 242
 
-Classes and Pre- and Post-Conversions . . . . . . . . . . . . . . . . . . . . . . . . . 247
+Classes and Pre- and Post-Conversions 247
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 253
+Design Guidelines . . . . 253
 
-Implicit Conversions Are Safe Conversions . . . . . . . . . . . . . . . . . . . 253
+Implicit Conversions Are Safe Conversions . . . . 253
 
-Define the Conversion in the More Complex Type . . . . . . . . . . . . . 254
+Define the Conversion in the More Complex Type . . . 254
 
-One Conversion to and from a Hierarchy . . . . . . . . . . . . . . . . . . . . . 254
+One Conversion to and from a Hierarchy . 254
 
-Add Conversions Only As Needed . . . . . . . . . . . . . . . . . . . . . . . . . . . 254
+Add Conversions Only As Needed . . 254
 
-Conversions That Operate in Other Languages . . . . . . . . . . . . . . . . 254
+Conversions That Operate in Other Languages . 254
 
-How It Works . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 256
+How It Works . . . 256
 
-Conversion Lookup . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 256
+Conversion Lookup . . . . 256
 
 ■CONTENTS
 
 **xv**
 
-■**CHAPTER 26 Operator Overloading** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+■**CHAPTER 26 Operator Overloading** . 259
 
-Unary Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+Unary Operators 259
 
-Binary Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+Binary Operators 259
 
-An Example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260
+An Example . . . . 260
 
-Restrictions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261
+Restrictions . . . . 261
 
-Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261
+Guidelines 261
 
-A Complex Number Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 262
+A Complex Number Class . . 262
 
-■**CHAPTER 27 Nullable Types** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 267
+■**CHAPTER 27 Nullable Types** . . . 267
 
-C# Language Nullable Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 268
+C# Language Nullable Types 268
 
-SQL Language Differences and Similarities. . . . . . . . . . . . . . . . . . . 269
+SQL Language Differences and Similarities. . . . 269
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 270
+Design Guidelines . . . . 270
 
-■**CHAPTER 28 Other Language Details** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 273
+■**CHAPTER 28 Other Language Details** . . . . 273
 
-The Main Function . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 273
+The Main Function . . . 273
 
-Returning an int Status . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 273
+Returning an int Status 273
 
-Command-Line Parameters. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274
+Command-Line Parameters. . 274
 
-Multiple Main() Functions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274
+Multiple Main() Functions. . . . 274
 
-Preprocessing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 275
+Preprocessing . . 275
 
-Preprocessing Directives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 275
+Preprocessing Directives . . . . 275
 
-Other Preprocessor Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 277
+Other Preprocessor Functions 277
 
-Inline Warning Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 278
+Inline Warning Control 278
 
-Lexical Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 279
+Lexical Details . . 279
 
-Identifiers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 279
+Identifiers. . 279
 
-Literals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 280
+Literals . . . . 280
 
-Comments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 282
+Comments . 282
 
-■**CHAPTER 29 Making Friends with the .NET Framework** . . . . . . . . . . . . . . 283
+■**CHAPTER 29 Making Friends with the .NET Framework** . . . . 283
 
-Things All Objects Will Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 283
+Things All Objects Will Do . . 283
 
-Equals() . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 285
+Equals() . . 285
 
-Hashes and GetHashCode() . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 286
+Hashes and GetHashCode() . 286
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+Design Guidelines . . . . 289
 
-Value Type Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+Value Type Guidelines . 289
 
-Reference Type Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+Reference Type Guidelines . . 289
 
 **xvi**
 
 ■CONTENTS
 
-■**CHAPTER 30 System.Array and the Collection Classes** . . . . . . . . . . . . . . . 293
+■**CHAPTER 30 System.Array and the Collection Classes** 293
 
-Sorting and Searching . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 293
+Sorting and Searching 293
 
-Implementing IComparable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 294
+Implementing IComparable . . 294
 
-Using IComparer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 295
+Using IComparer . 295
 
-IComparer As a Property . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 298
+IComparer As a Property . . . . 298
 
-Overloading Relational Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . 301
+Overloading Relational Operators . . 301
 
-Generic Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 302
+Generic Comparison . . . 302
 
-Advanced Use of Hashes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 306
+Advanced Use of Hashes . . . . 306
 
-Synchronized Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 309
+Synchronized Collections . . . 309
 
-Case-Insensitive Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 309
+Case-Insensitive Collections 309
 
-ICloneable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 309
+ICloneable . 309
 
-Other Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 311
+Other Collections 311
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 312
+Design Guidelines . . . . 312
 
-Functions and Interfaces by Framework Class . . . . . . . . . . . . . . . . 313
+Functions and Interfaces by Framework Class . 313
 
-Choosing Generics vs. Nongeneric Collections . . . . . . . . . . . . . . . . 314
+Choosing Generics vs. Nongeneric Collections . 314
 
-■**CHAPTER 31 Threading and Asynchronous Operations** . . . . . . . . . . . . . . . 315
+■**CHAPTER 31 Threading and Asynchronous Operations** 315
 
-Data Protection and Synchronization . . . . . . . . . . . . . . . . . . . . . . . . . . . . 315
+Data Protection and Synchronization . . . 315
 
-A Slightly Broken Example. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 315
+A Slightly Broken Example. . . 315
 
-Protection Techniques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 319
+Protection Techniques . 319
 
-Immutable Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 320
+Immutable Objects . . . . 320
 
-Mutexes and Semaphores . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 322
+Mutexes and Semaphores . . . 322
 
-Access Reordering and Volatile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 324
+Access Reordering and Volatile . . . 324
 
-Using volatile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 327
+Using volatile . . . . 327
 
-Threads . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 328
+Threads . . 328
 
-Joining . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 329
+Joining . . . . 329
 
-Waiting with WaitHandle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 330
+Waiting with WaitHandle . . . . 330
 
-Asynchronous Calls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 331
+Asynchronous Calls . . 331
 
-A Simple Example. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 332
+A Simple Example332
 
-Return Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 334
+Return Values . . . 334
 
-Waiting for Completion. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 336
+Waiting for Completion. 336
 
-Classes That Support Asynchronous Calls Directly . . . . . . . . . . . . . . . . . 340
+Classes That Support Asynchronous Calls Directly . . 340
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 340
+Design Guidelines . . . . 340
 
-■**CHAPTER 32 Execution-Time Code Generation** . . . . . . . . . . . . . . . . . . . . . . . 341
+■**CHAPTER 32 Execution-Time Code Generation** . . . 341
 
-Loading Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 341
+Loading Assemblies . . 341
 
-Making It Dynamic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 343
+Making It Dynamic . . . . 343
 
-Custom Code Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 344
+Custom Code Generation . . . 344
 
 ■CONTENTS
 
 **xvii**
 
-Polynomial Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 344
+Polynomial Evaluation . 344
 
-A Custom C# Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 350
+A Custom C# Class . . . . 350
 
-A Fast Custom C# Class. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 353
+A Fast Custom C# Class353
 
-A CodeDOM Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+A CodeDOM Implementation . 354
 
-A Reflection.Emit Implementation. . . . . . . . . . . . . . . . . . . . . . . . . . . 357
+A Reflection.Emit Implementation. . 357
 
-Lightweight Code Generation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 361
+Lightweight Code Generation 361
 
-■**CHAPTER 33 Interop** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+■**CHAPTER 33 Interop** . 365
 
-Using COM Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+Using COM Objects . . . 365
 
-Being Used by COM Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+Being Used by COM Objects 365
 
-Calling Native DLL Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+Calling Native DLL Functions 365
 
-Pointers and Declarative Pinning . . . . . . . . . . . . . . . . . . . . . . . . . . . 366
+Pointers and Declarative Pinning . . 366
 
-Structure Layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 369
+Structure Layout . 369
 
-Calling a Function with a Structure Parameter . . . . . . . . . . . . . . . . 369
+Calling a Function with a Structure Parameter . 369
 
-Fixed-Size Buffers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 371
+Fixed-Size Buffers . . . . 371
 
-Hooking Up to a Windows Callback . . . . . . . . . . . . . . . . . . . . . . . . . 372
+Hooking Up to a Windows Callback 372
 
-Design Guidelines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 374
+Design Guidelines 374
 
-■**CHAPTER 34 .NET Framework Overview** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 375
+■**CHAPTER 34 .NET Framework Overview** 375
 
-Numeric Formatting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 375
+Numeric Formatting . . 375
 
-Standard Format Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 375
+Standard Format Strings . . . . 375
 
-Custom Format Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 379
+Custom Format Strings 379
 
-Numeric Parsing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 385
+Numeric Parsing . 385
 
-Date and Time Formatting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 385
+Date and Time Formatting . . 385
 
-Custom DateTime Format . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 386
+Custom DateTime Format . . . 386
 
-Custom Object Formatting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 386
+Custom Object Formatting . . 386
 
-Numeric Parsing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 387
+Numeric Parsing 387
 
-Using XML in C# . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 388
+Using XML in C# 388
 
-Input/Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 388
+Input/Output . . . 388
 
-Binary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 389
+Binary 389
 
-Text. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 389
+Text. . 389
 
-XML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 389
+XML . 389
 
-Reading and Writing Files . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 390
+Reading and Writing Files . . . 390
 
-Traversing Directories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 390
+Traversing Directories . 390
 
-Starting Processes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 392
+Starting Processes . . . . 392
 
-Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 393
+Serialization . . . . 393
 
-Custom Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 396
+Custom Serialization . . 396
 
-Reading Web Pages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 398
+Reading Web Pages . . 398
 
-Accessing Environment Settings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 400
+Accessing Environment Settings . . 400
 
 **xviii**
 
 ■CONTENTS
 
-■**CHAPTER 35 Windows Forms** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 403
+■**CHAPTER 35 Windows Forms** . . 403
 
-Creating Your Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 403
+Creating Your Application . . . 403
 
-Getting Started . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 403
+Getting Started . 403
 
-Using the Form Designer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 406
+Using the Form Designer . . . 406
 
-Finding Directory Sizes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 406
+Finding Directory Sizes . . . . 406
 
-Calculating Sizes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 408
+Calculating Sizes. 408
 
-A Debugging Suggestion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 410
+A Debugging Suggestion . . . . 410
 
-Displaying the Directory Tree and Sizes . . . . . . . . . . . . . . . . . . . . . . . . . . 410
+Displaying the Directory Tree and Sizes . 410
 
-Setting the Directory . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 412
+Setting the Directory . . 412
 
-Tracking Your Progress . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 412
+Tracking Your Progress . . . . 412
 
-■**CHAPTER 36 DiskDiff: More Sophistication** . . . . . . . . . . . . . . . . . . . . . . . . . . . 417
+■**CHAPTER 36 DiskDiff: More Sophistication** . . 417
 
-Populating on a Thread . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 417
+Populating on a Thread . . . . 417
 
-Interrupting a Thread . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
+Interrupting a Thread . 419
 
-A Cancel Button . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 420
+A Cancel Button . 420
 
-Decorating the TreeView . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 420
+Decorating the TreeView . . . 420
 
-Expand-o-Matic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 422
+Expand-o-Matic . 422
 
-Populate on Demand . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 423
+Populate on Demand . . 423
 
-Sorting the Files . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 424
+Sorting the Files 424
 
-Saving and Restoring . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 425
+Saving and Restoring . 425
 
-Controlling Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 427
+Controlling Serialization 427
 
-Finer Control of Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 427
+Finer Control of Serialization . 427
 
-■**CHAPTER 37 Practical DiskDiff** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 431
+■**CHAPTER 37 Practical DiskDiff** 431
 
-Comparing Directories . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 431
+Comparing Directories 431
 
-File Manipulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 432
+File Manipulation 432
 
-File and Directory Operations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 434
+File and Directory Operations . . . . 434
 
-Updating the User Interface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 435
+Updating the User Interface . 435
 
-A Bit of Refactoring. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 436
+A Bit of Refactoring. . . . 436
 
-Cleaning Up for the Parents . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 437
+Cleaning Up for the Parents . 437
 
-Keyboard Accelerators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 437
+Keyboard Accelerators . 437
 
-Most Recently Used List. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 437
+Most Recently Used List437
 
-Most Recently Used List: A Configuration File Alternative . . . . . . . 439
+Most Recently Used List: A Configuration File Alternative . . 439
 
-ToolTips . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 441
+ToolTips . . . 441
 
-Increased Accuracy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 441
+Increased Accuracy . . 441
 
-Switching to Use Cluster Size . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 443
+Switching to Use Cluster Size 443
 
-Deploying DiskDiff . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 443
+Deploying DiskDiff . . . 443
 
-ClickOnce in Perspective . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 447
+ClickOnce in Perspective . . . . 447
 
 ■CONTENTS
 
 **xix**
 
-■**CHAPTER 38 Deeper into C#** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+■**CHAPTER 38 Deeper into C#** . . . 449
 
-C# Style . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+C# Style . . 449
 
-Naming. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+Naming. . . . 449
 
-Encapsulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 450
+Encapsulation . . . 450
 
-Guidelines for Library Authors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 450
+Guidelines for Library Authors . . . . 450
 
-CLS Compliance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 450
+CLS Compliance . 450
 
-Class Naming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 451
+Class Naming . . . 451
 
-Unsafe Context . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 451
+Unsafe Context . 451
 
-XML Documentation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 455
+XML Documentation . . 455
 
-Compiler Support Tags. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 455
+Compiler Support Tags. 455
 
-XML Documentation Tags . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 458
+XML Documentation Tags . . . 458
 
-XML Include Files . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 459
+XML Include Files 459
 
-Garbage Collection in the .NET Runtime . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Garbage Collection in the .NET Runtime 460
 
-Allocation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Allocation . . 460
 
-Mark and Compact . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Mark and Compact . . . . 460
 
-Generations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 461
+Generations 461
 
-Finalization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 462
+Finalization 462
 
-Controlling GC Behavior . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 463
+Controlling GC Behavior 463
 
-Deeper Reflection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 465
+Deeper Reflection . . . . 465
 
-Listing All the Types in an Assembly . . . . . . . . . . . . . . . . . . . . . . . . 465
+Listing All the Types in an Assembly . . . . 465
 
-Finding Members . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 466
+Finding Members 466
 
-Invoking Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 467
+Invoking Functions . . . . 467
 
-Dealing with Generics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 471
+Dealing with Generics . 471
 
-Optimizations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 472
+Optimizations . . . 472
 
-■**CHAPTER 39 Defensive Programming** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 473
+■**CHAPTER 39 Defensive Programming** . . . 473
 
-Conditional Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 473
+Conditional Methods . . 473
 
-Debug and Trace Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 474
+Debug and Trace Classes . . 474
 
-Asserts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 474
+Asserts . . . 474
 
-Debug and Trace Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 475
+Debug and Trace Output . . . 475
 
-Using Switches to Control Debug and Trace . . . . . . . . . . . . . . . . . . . . . . 477
+Using Switches to Control Debug and Trace . . 477
 
-BooleanSwitch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 477
+BooleanSwitch . . 477
 
-TraceSwitch. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 478
+TraceSwitch478
 
-User-Defined Switch . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 480
+User-Defined Switch . . 480
 
-Capturing Process Metadata . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 483
+Capturing Process Metadata . 483
 
 **xx**
 
 ■CONTENTS
 
-■**CHAPTER 40 Tips for Real-World Code** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 485
+■**CHAPTER 40 Tips for Real-World Code** . . 485
 
-Naming Conventions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 485
+Naming Conventions . 485
 
-Embrace the IDE . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 486
+Embrace the IDE 486
 
-Exceptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 486
+Exceptions 486
 
-Throw Early, Throw Often . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 486
+Throw Early, Throw Often . . . 486
 
-Catching, Rethrowing, and Ignoring Exceptions . . . . . . . . . . . . . . . 488
+Catching, Rethrowing, and Ignoring Exceptions 488
 
-Use using . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 488
+Use using . . 488
 
-Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 488
+Collections 488
 
-Thread-Safety . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 489
+Thread-Safety . . 489
 
-Understand Processor Memory Models . . . . . . . . . . . . . . . . . . . . . . 489
+Understand Processor Memory Models . . 489
 
-Locking on this and Type. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 489
+Locking on this and Type. . . . 489
 
-Code-Quality Tools . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 490
+Code-Quality Tools . . . 490
 
-NUnit. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 490
+NUnit. 490
 
-FxCop . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 491
+FxCop 491
 
-■**CHAPTER 41 The Command-Line Compiler** . . . . . . . . . . . . . . . . . . . . . . . . . . . 493
+■**CHAPTER 41 The Command-Line Compiler** . . 493
 
-Simple Usage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 493
+Simple Usage . . 493
 
-Response Files . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 493
+Response Files . 493
 
-Default Response File . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 493
+Default Response File . 493
 
-Command-Line Options . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 494
+Command-Line Options . . . . 494
 
-■**CHAPTER 42 C# Compared to Other Languages** . . . . . . . . . . . . . . . . . . . . . . . 497
+■**CHAPTER 42 C# Compared to Other Languages** . . . 497
 
-Differences Between C# and C/C++ . . . . . . . . . . . . . . . . . . . . . . . . . . . . 497
+Differences Between C# and C/C++ . . . 497
 
-A Managed Environment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 497
+A Managed Environment . . . . 497
 
-.NET Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 498
+.NET Objects . . . . 498
 
-C# Statements. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 498
+C# Statements. . . 498
 
-Anonymous Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 498
+Anonymous Methods . . 498
 
-Nullable Types. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 499
+Nullable Types. . . 499
 
-Iterators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 499
+Iterators . . . 499
 
-Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 499
+Attributes . . 499
 
-Versioning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 499
+Versioning . 499
 
-Code Organization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 499
+Code Organization . . . . 499
 
-Missing C# Features. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 499
+Missing C# Features. . . 499
 
-Differences Between C# and Java . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 500
+Differences Between C# and Java 500
 
-Data Types. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 500
+Data Types. 500
 
-Extending the Type System . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 502
+Extending the Type System . . 502
 
-Classes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 502
+Classes. . . . 502
 
-Interfaces. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 505
+Interfaces. . 505
 
 ■CONTENTS
 
 **xxi**
 
-Properties and Indexers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 505
+Properties and Indexers 505
 
-Delegates and Events. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 505
+Delegates and Events. . 505
 
-Attributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 505
+Attributes . . 505
 
-Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 506
+Statements 506
 
-Differences Between C# and Visual Basic 6 . . . . . . . . . . . . . . . . . . . . . . 507
+Differences Between C# and Visual Basic 6 . . 507
 
-Code Appearance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 507
+Code Appearance 507
 
-Data Types and Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 508
+Data Types and Variables . . . 508
 
-Operators and Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 509
+Operators and Expressions . . 509
 
-Classes, Types, Functions, and Interfaces. . . . . . . . . . . . . . . . . . . . 510
+Classes, Types, Functions, and Interfaces510
 
-Control and Program Flow . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 510
+Control and Program Flow . . . 510
 
-Select Case . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 512
+Select Case 512
 
-On Error . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 512
+On Error . . . 512
 
-Missing Statements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 512
+Missing Statements . . . 512
 
-Other .NET Languages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 513
+Other .NET Languages 513
 
-■**CHAPTER 43 C# Resources and the Future** . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+■**CHAPTER 43 C# Resources and the Future** . . . 515
 
-C# Resources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+C# Resources . . 515
 
-MSDN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+MSDN 515
 
-GotDotNet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+GotDotNet . 515
 
-C-Sharp Corner . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+C-Sharp Corner . . 515
 
-CodeGuru . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 515
+CodeGuru . . 515
 
-The Code Project. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 516
+The Code Project. 516
 
-PInvoke.NET . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 516
+PInvoke.NET . . . . 516
 
-DotNet Books . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 516
+DotNet Books . . . 516
 
-The Future of C# . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 516
+The Future of C# 516
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 517
+■**INDEX** . . . 517
 
 Foreword to the Third Edition
 

@@ -213,7 +213,7 @@ IL 汇编器和 IL 反汇编器的第一个版本是由乔纳森·福布斯（Jo
 //----------- 全局项
 .field public static valuetype CharArray8 Format at FormatData
 //----------- 数据声明
-.data FormatData = bytearray(25 64 00 00 00 00 00 00) // % d . . . . . .
+.data FormatData = bytearray(25 64 00 00 00 00 00 00) // % d .
 //----------- 作为占位符的值类型
 .class public explicit CharArray8
               extends [mscorlib]System.ValueType { .size 8 }

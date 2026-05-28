@@ -335,9 +335,9 @@ Network Classes
 Each network classification uses a *subnetwork mask* . This is a bitwise mask that you will be able to immediately tell the classification of your network. If you use the `ipconfig` command in Windows or `ifconfig` in Linux/Mac, you will see output similar to the this:
 
 ```
-IPv4 Address. . . . . . . . . . . : 192.168.1.149
-Subnet Mask . . . . . . . . . . . : 255.255.255.0
-Default Gateway . . . . . . . . . : 192.168.1.1
+IPv4 Address. : 192.168.1.149
+Subnet Mask . : 255.255.255.0
+Default Gateway . . . . : 192.168.1.1
 ```
 
 More on this command later. There are two indications that the IPv4 address is a Class C address. The first is that the first octal is 192. The second is that the subnetwork mask is 255.255.255.0\. This number is bitwise ANDed with the IP address on the local network to obtain the network, which would be 192.168.1.0..255 in this case.
@@ -503,10 +503,10 @@ $ ipconfig
 Windows IP Configuration
 Ethernet adapter Ethernet:
 Connection-specific DNS Suffix  . :
-Link-local IPv6 Address . . . . . : fe80::...:64dc%13
-IPv4 Address. . . . . . . . . . . : 172.18.1.149
-Subnet Mask . . . . . . . . . . . : 255.255.255.0
-Default Gateway . . . . . . . . . : 172.16.1.1
+Link-local IPv6 Address : fe80::...:64dc%13
+IPv4 Address. : 172.18.1.149
+Subnet Mask . : 255.255.255.0
+Default Gateway . . . . : 172.16.1.1
 ```
 
 You can share the IPv4 address with others on your LAN to allow them to connect to your PC. You will see a programmatic way to get this information later.

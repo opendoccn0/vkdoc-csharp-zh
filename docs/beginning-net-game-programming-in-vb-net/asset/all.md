@@ -52,125 +52,125 @@ The source code for this book is available to readers at http://www.apress.com i
 
 4010fm.qxd 8/20/04 2:33 PM Page v **Contents at a Glance**
 
-Foreword *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xi* About the Authors *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xiii* About the Technical Reviewer *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xv* Credits *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xvi* Acknowledgments *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xvii* Preface *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xix* Introduction *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xxi* Chapter 1
+Foreword *. . . . .xi* About the Authors *. . . .xiii* About the Technical Reviewer *. .xv* Credits *. . . . .xvi* Acknowledgments *.xvii* Preface *. . . . .xix* Introduction *. . . . .xxi* Chapter 1
 
-.Nettrix: GDI+ and Collision Detection *. . . . . . .1*
+.Nettrix: GDI+ and Collision Detection *. .1*
 
 ## Chapter 2
 
 .Netterpillars: Artificial Intelligence
 
-and Sprites *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .65*
+and Sprites *.65*
 
 ## Chapter 3
 
 ### Managed DirectX First Steps: Direct3D
 
-Basics and DirectX vs. GDI+ *. . . . . . . . . . . . . . . . .141*
+Basics and DirectX vs. GDI+ *. .141*
 
 ## Chapter 4
 
-Space Donuts: Sprites Revisited *. . . . . . . . . . . .207*
+Space Donuts: Sprites Revisited *. .207*
 
 ## Chapter 5
 
-Spacewar! *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .245*
+Spacewar! *. . .245*
 
 ## Chapter 6
 
 ### Spacewar3D: Meshes and Buffers and
 
-Textures, Oh My! *. . . . . . . . . . . . . . . . . . . . . . . . . . . . .271*
+Textures, Oh My! *. . . .271*
 
 ## Chapter 7
 
-Adding Visual Effects to Spacewar3D *. . . . . . . .327*
+Adding Visual Effects to Spacewar3D *. . .327*
 
 ## Epilogue
 
-Taking Your Next Steps *. . . . . . . . . . . . . . . . . . . . . .343*
+Taking Your Next Steps *. .343*
 
 Bonus Chapter
 
-Porting .Nettrix to Pocket PC *. . . . . . . . . . . . . .351*
+Porting .Nettrix to Pocket PC *. . . .351*
 
 Appendix A
 
-Suggested Reading *. . . . . . . . . . . . . . . . . . . . . . . . . . . . .371*
+Suggested Reading *. . . .371*
 
 Appendix B
 
-Motivations in Games *. . . . . . . . . . . . . . . . . . . . . . . . .375*
+Motivations in Games *. . . . .375*
 
 Appendix C
 
-How Do I Make Games? *. . . . . . . . . . . . . . . . . . . . . . . . .381*
+How Do I Make Games? *. . . . .381*
 
 Appendix D
 
 Guidelines for Developing
 
-Successful Games *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .391*
+Successful Games *. . . . .391*
 
-Index *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .399*
+Index *. .399*
 
 v
 
 4010fm.qxd 8/20/04 2:33 PM Page vii **Contents**
 
-Foreword *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xi* About the Authors *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xiii* About the Technical Reviewer *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xv* Credits *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xvi* Acknowledgments *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xvii* Preface *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xix* Introduction *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .xxi* **Chapter 1**
+Foreword *. . . . .xi* About the Authors *. . . .xiii* About the Technical Reviewer *. .xv* Credits *. . . . .xvi* Acknowledgments *.xvii* Preface *. . . . .xix* Introduction *. . . . .xxi* **Chapter 1**
 
 **.Nettrix: GDI+ and Collision Detection** *. . . . 1*
 
-Basic GDI+ Concepts *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2*
+Basic GDI+ Concepts *. . .2*
 
-Performing Graphic Operations with a Graphics Object *. . . . . . . . . .4*
+Performing Graphic Operations with a Graphics Object *. . . . .4*
 
-Creating Gradients *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .7*
+Creating Gradients *. . . .7*
 
-Collision Detection *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .8*
+Collision Detection *. . .8*
 
-Optimizing the Number of Calculations *. . . . . . . . . . . . . . . . . . . . . . . . . .18*
+Optimizing the Number of Calculations *.18*
 
-Extending the Algorithms to Add a Third Dimension *. . . . . . . . . . . .22*
+Extending the Algorithms to Add a Third Dimension *. .22*
 
-The Game Proposal *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23*
+The Game Proposal *. . . .23*
 
-The Game Project *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .25*
+The Game Project *. . . . .25*
 
-The Coding Phase *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .31*
+The Coding Phase *. . . . .31*
 
 Final Version: Coding the GameField Class and
 
-the Game Engine *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .51*
+the Game Engine *. . . .51*
 
-Adding the Final Touches *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .60*
+Adding the Final Touches *.60*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .64*
+Summary *.64*
 
-Book Reference *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .64*
+Book Reference *. . .64*
 
 ## Chapter 2
 
 **.Netterpillars: Artificial**
 
-**Intelligence and Sprites** *. . . . . . . . . . . . . . . . . . . . . 65*
+**Intelligence and Sprites** *. 65*
 
-Object-Oriented Programming *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .66*
+Object-Oriented Programming *. . .66*
 
-Artificial Intelligence *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .69*
+Artificial Intelligence *. .69*
 
-Sprites and Performance Boosting Tricks *. . . . . . . . . . . . . . . . . . . . . . . .76*
+Sprites and Performance Boosting Tricks *. . . .76*
 
-The Game Proposal *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .84*
+The Game Proposal *. . . .84*
 
-The Game Project *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .86*
+The Game Project *. . . . .86*
 
-The Coding Phase *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .99*
+The Coding Phase *. . . . .99*
 
-Adding the Final Touches *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .135*
+Adding the Final Touches *. . . . .135*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .139*
+Summary *. . . . .139*
 
 vii
 
@@ -180,75 +180,75 @@ vii
 
 ### **Managed DirectX First Steps: Direct3D**
 
-**Basics and DirectX vs. GDI+** *. . . . . . . . . . . . . . . . 141*
+**Basics and DirectX vs. GDI+** *. 141*
 
-DirectX Overview *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .142*
+DirectX Overview *. . . .142*
 
-3-D Coordinate Systems and Projections *. . . . . . . . . . . . . . . . . . . . . . . .153*
+3-D Coordinate Systems and Projections *. . . .153*
 
-Drawing Primitives and Texture *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .160*
+Drawing Primitives and Texture *. . .160*
 
-The Application Proposal *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .168*
+The Application Proposal *. . . . .168*
 
-The Application Project *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .169*
+The Application Project *.169*
 
-The Coding Phase *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .170*
+The Coding Phase *. . . .170*
 
-Adding the Final Touches *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .203*
+Adding the Final Touches *. . . . .203*
 
-More About DirectX and GDI+ *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .205*
+More About DirectX and GDI+ *.205*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .206*
+Summary *. . . . .206*
 
-Acknowledgments *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .206*
+Acknowledgments *. . . . .206*
 
 ## Chapter 4
 
-**Space Donuts: Sprites Revisited** *. . . . . . . . . . . 207*
+**Space Donuts: Sprites Revisited** *. 207*
 
-Sprites *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .208*
+Sprites *. . . . .208*
 
-Space Donuts *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .223*
+Space Donuts *. . . .223*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .243*
+Summary *. . . . .243*
 
-Acknowledgments *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .243*
+Acknowledgments *. . . . .243*
 
 ## Chapter 5
 
-**Spacewar!** *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 245*
+**Spacewar!** *. 245*
 
-About Spacewar *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .246*
+About Spacewar *.246*
 
 Methodology: Challenges of Working with
 
-Someone Else’s Code *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .248*
+Someone Else’s Code *. . .248*
 
-Using the Application Wizard *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .248*
+Using the Application Wizard *. . . . .248*
 
-Direct Play *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .261*
+Direct Play *. . . . .261*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .269*
+Summary *. . . . .269*
 
-Acknowledgments *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .269*
+Acknowledgments *. . . . .269*
 
 ## Chapter 6
 
 ### **Spacewar3D: Meshes and Buffers**
 
-**and Textures, Oh My!** *. . . . . . . . . . . . . . . . . . . . . . . . . . 271*
+**and Textures, Oh My!** *. 271*
 
-DirectX Basics: The Application Wizard Revisited *. . . . . . . . . . . . .272*
+DirectX Basics: The Application Wizard Revisited *. . .272*
 
-Spacewar3D *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .284*
+Spacewar3D *.284*
 
-The Game Proposal *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .285*
+The Game Proposal *. . .285*
 
-The Game Project *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .285*
+The Game Project *. . . .285*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .326*
+Summary *. . . . .326*
 
-Acknowledgments *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .326*
+Acknowledgments *. . . . .326*
 
 viii
 
@@ -256,63 +256,63 @@ viii
 
 ## Chapter 7
 
-**Adding Visual Effects to Spacewar3D** *. . . . . 327*
+**Adding Visual Effects to Spacewar3D** *327*
 
-Point Sprites *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .327*
+Point Sprites *. . .327*
 
-Step 10: Adding Thrust Effects to Spacewar3D *. . . . . . . . . . . . . . . . .329*
+Step 10: Adding Thrust Effects to Spacewar3D *. .329*
 
-Step 11: Adding Explosion Effects to Spacewar3D *. . . . . . . . . . . . . .337*
+Step 11: Adding Explosion Effects to Spacewar3D *. . . .337*
 
-Step 12: Adding a Shockwave Effect to Spacewar3D *. . . . . . . . . . . .339*
+Step 12: Adding a Shockwave Effect to Spacewar3D *. .339*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .341*
+Summary *. . . . .341*
 
 ## Epilogue
 
-**Taking Your Next Steps** *. . . . . . . . . . . . . . . . . . . . . . . . 343*
+**Taking Your Next Steps** *. . . . 343*
 
-Moving On *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .343*
+Moving On *. .343*
 
-Habits to Build *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .344*
+Habits to Build *. . . . .344*
 
-Things We Neglected to Tell You *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .348*
+Things We Neglected to Tell You *. .348*
 
-Happy Trails *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .350*
+Happy Trails *. . . .350*
 
-**Bonus Chapter Porting .Nettrix to Pocket PC** *. . . . . . . . 351*
+**Bonus Chapter Porting .Nettrix to Pocket PC** *. . . 351*
 
-Programming for Mobile Devices *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .352*
+Programming for Mobile Devices *. . .352*
 
-The Game Proposal *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .356*
+The Game Proposal *. . .356*
 
-The Game Project *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .357*
+The Game Project *. . . .357*
 
-The Coding Phase *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .358*
+The Coding Phase *. . . .358*
 
-Adding the Final Touches *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .368*
+Adding the Final Touches *. . . . .368*
 
-Summary *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .369*
+Summary *. . . . .369*
 
 **Appendix A**
 
-**Suggested Reading** *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 371*
+**Suggested Reading** *. . . . 371*
 
 **Appendix B**
 
-**Motivations in Games** *. . . . . . . . . . . . . . . . . . . . . . . . . 375*
+**Motivations in Games** *375*
 
 **Appendix C**
 
-**How Do I Make Games?** *. . . . . . . . . . . . . . . . . . . . . . . . 381*
+**How Do I Make Games?** *. . . . 381*
 
 **Appendix D**
 
 **Guidelines for Developing**
 
-**Successful Games** *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 391*
+**Successful Games** *391*
 
-**Index** *. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 399*
+**Index** *. 399*
 
 ix
 

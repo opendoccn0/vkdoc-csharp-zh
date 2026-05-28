@@ -72,127 +72,127 @@ The source code for this book is available to readers at http://www.apress.com i
 
 Contents at a Glance
 
-About the Lead Author. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii About the Technical Reviewer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii **CHAPTER 1**
+About the Lead Author. xiii About the Technical Reviewerxv Introduction . . . . xvii **CHAPTER 1**
 
-Control Development . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Control Development . . . 1
 
 ## CHAPTER 2
 
-Spinner Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Spinner Control. . . 13
 
 ## CHAPTER 3
 
-Bindable Bullet List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Bindable Bullet List . . . . 33
 
 ## CHAPTER 4
 
-Data Navigator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Data Navigator . . . 51
 
 ## CHAPTER 5
 
-File Uploader . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+File Uploader 67
 
 ## CHAPTER 6
 
-Globalizable Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+Globalizable Page 87
 
 ## CHAPTER 7
 
-Validation Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+Validation Control101
 
 ## CHAPTER 8
 
-Image Magnifier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+Image Magnifier . 147
 
 ## CHAPTER 9
 
-Chart . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Chart . . 161
 
 ## CHAPTER 10
 
-Image Map Generator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 179
+Image Map Generator. 179
 
 ## CHAPTER 11
 
-Reviewing Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Reviewing Controls . . 201
 
 ## CHAPTER 12
 
-Straw Poll . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+Straw Poll . . 221
 
 ## CHAPTER 13
 
-RSS Reader . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 245
+RSS Reader 245
 
 ## CHAPTER 14
 
-Search Engine . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261
+Search Engine . . . 261
 
-**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 299
+**INDEX** . . . 299
 
 **v**
 
 Contents
 
-About the Lead Author. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii About the Technical Reviewer. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xv Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii
+About the Lead Author. xiii About the Technical Reviewerxv Introduction . . . . xvii
 
 ■**CHAPTER 1**
 
-**Control Development** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+**Control Development** 1
 
-User Controls vs. Custom Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+User Controls vs. Custom Controls . . . . 1
 
-Design-time Support. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Design-time Support. 2
 
-Viewstate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Viewstate 5
 
-Setting and Getting Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Setting and Getting Values . 5
 
-The Serializer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+The Serializer . . 5
 
-Composite Controls. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Composite Controls. . 6
 
-Naming Your Children . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Naming Your Children 6
 
-Where Children Are Born . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Where Children Are Born . . 7
 
-Getting at the Children . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Getting at the Children . . . . 8
 
-What IDE to Use . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+What IDE to Use 8
 
-Embedding Resource Files . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Embedding Resource Files . 9
 
-Adding Items to the Toolbox . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Adding Items to the Toolbox 9
 
 ■**CHAPTER 2**
 
-**Spinner Control** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+**Spinner Control** 13
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Scenario 13
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Technology . . . 14
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Design . . 15
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Implementation . . . . 17
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Demonstration 29
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Limitations . . . 31
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Extensions . . . 31
 
 ■**CHAPTER 3**
 
-**Bindable Bullet List** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+**Bindable Bullet List** . 33
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Scenario 33
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Technology . . . 34
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Design . . 34
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Implementation . . . . 37
 
 **vii**
 
@@ -200,275 +200,275 @@ Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■CONTENTS
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Demonstration 46
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Limitations . . . 48
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Extensions . . . 49
 
 ■**CHAPTER 4**
 
-**Data Navigator** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+**Data Navigator** . 51
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Scenario 51
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Technology . . . 52
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Design . . 52
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Implementation . . . . 52
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Demonstration 62
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Limitations . . . 65
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Extensions . . . 65
 
 ■**CHAPTER 5**
 
-**File Uploader** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+**File Uploader** . . . 67
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Scenario 67
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Technology . . . 67
 
-SMTP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+SMTP . . . 68
 
-ADO.NET . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+ADO.NET 68
 
-File Streams . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+File Streams . . 69
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+Design . . 69
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+Implementation . . . . 69
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 84
+Demonstration 84
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+Limitations . . . 86
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86
+Extensions . . . 86
 
 ■**CHAPTER 6**
 
-**Globalizable Page** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+**Globalizable Page** . . . 87
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+Scenario 87
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 88
+Technology . . . 88
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+Design . . 89
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 89
+Implementation . . . . 89
 
-Handling Localizable Resources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+Handling Localizable Resources 93
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96
+Demonstration 96
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99
+Limitations . . . 99
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 100
+Extensions . . 100
 
 ■**CHAPTER 7**
 
-**Validation Control** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+**Validation Control** . . 101
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 102
+Scenario . . . . 102
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 102
+Technology . . 102
 
 ■CONTENTS
 
 **ix**
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+Design . 103
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+Implementation . . . 105
 
-JavaScript Library . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+JavaScript Library . 126
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 136
+Demonstration . . . . 136
 
-Building a Test Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 142
+Building a Test Form . . . . 142
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+Limitations . . 144
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+Extensions . . 144
 
 ■**CHAPTER 8**
 
-**Image Magnifier** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+**Image Magnifier** . . . 147
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+Scenario . . . . 147
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 148
+Technology . . 148
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 148
+Design . 148
 
-Control Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 149
+Control Selection . . 149
 
-Temporary Image Files . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 149
+Temporary Image Files . . 149
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 149
+Implementation . . . 149
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 159
+Demonstration . . . . 159
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 159
+Limitations . . 159
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160
+Extensions . . 160
 
 ■**CHAPTER 9**
 
-**Chart** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+**Chart** . 161
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Scenario . . . . 161
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Technology . . 161
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 162
+Design . 162
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+Implementation . . . 163
 
-The Chart Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163
+The Chart Class . . . 163
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 172
+Demonstration . . . . 172
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 176
+Limitations . . 176
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+Extensions . . 177
 
-■**CHAPTER 10 Image Map Generator**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 179
+■**CHAPTER 10 Image Map Generator**. . . 179
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 179
+Scenario . . . . 179
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 180
+Technology . . 180
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181
+Design . 181
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 182
+Implementation . . . 182
 
-The ImageMap Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 183
+The ImageMap Control . . 183
 
-Rectangles and Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 187
+Rectangles and Strings . 187
 
-Our Custom Type Editor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 189
+Our Custom Type Editor . 189
 
-Coding the Editor Form . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
+Coding the Editor Form . . 191
 
 **x**
 
 ■CONTENTS
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 196
+Demonstration . . . . 196
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 198
+Limitations . . 198
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199
+Extensions . . 199
 
-■**CHAPTER 11 Reviewing Controls** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+■**CHAPTER 11 Reviewing Controls** . . . . 201
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Scenario . . . . 201
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Technology . . 201
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 202
+Design . 202
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+Implementation . . . 203
 
-The LastReview Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 208
+The LastReview Control . 208
 
-The Average Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 213
+The Average Control . . . . 213
 
-The ReviewerForm User Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 215
+The ReviewerForm User Control . . . . 215
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 216
+Demonstration . . . . 216
 
-Setting Up the ReviewsDB Database . . . . . . . . . . . . . . . . . . . . . . . . . 216
+Setting Up the ReviewsDB Database 216
 
-Testing Our Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 217
+Testing Our Controls . . . . 217
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219
+Limitations . . 219
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219
+Extensions . . 219
 
-■**CHAPTER 12 Straw Poll** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+■**CHAPTER 12 Straw Poll** 221
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+Scenario . . . . 221
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+Technology . . 221
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Design . 222
 
-Control Separation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Control Separation . 222
 
-Data Source Selection. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Data Source Selection. . . 222
 
-Abuse Prevention . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 222
+Abuse Prevention . . 222
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+Implementation . . . 223
 
-Poll Schema . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+Poll Schema . 223
 
-XmlPoll and XmlPollResult Controls . . . . . . . . . . . . . . . . . . . . . . . . . . 225
+XmlPoll and XmlPollResult Controls . 225
 
-The XmlPoll Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 230
+The XmlPoll Control 230
 
-Displaying Poll Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 237
+Displaying Poll Results . . 237
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 240
+Demonstration . . . . 240
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 242
+Limitations . . 242
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 243
+Extensions . . 243
 
-■**CHAPTER 13 RSS Reader** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 245
+■**CHAPTER 13 RSS Reader** . . . . 245
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 245
+Scenario . . . . 245
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 246
+Technology . . 246
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 248
+Design . 248
 
 ■CONTENTS
 
 **xi**
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 249
+Implementation . . . 249
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 255
+Demonstration . . . . 255
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 258
+Limitations . . 258
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 259
+Extensions . . 259
 
-■**CHAPTER 14 Search Engine**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261
+■**CHAPTER 14 Search Engine**. 261
 
-Scenario . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263
+Scenario . . . . 263
 
-Technology . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263
+Technology . . 263
 
-Indexing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 264
+Indexing 264
 
-Query Parsing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 264
+Query Parsing 264
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 265
+Design . 265
 
-Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 266
+Implementation . . . 266
 
-Indexer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 266
+Indexer . 266
 
-Searcher . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 276
+Searcher . . . . 276
 
-Demonstration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+Demonstration . . . . 289
 
-The Index Page. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+The Index Page. . . . 289
 
-The Search Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 292
+The Search Page . . 292
 
-Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 295
+Limitations . . 295
 
-Extensions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 296
+Extensions . . 296
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 299
+■**INDEX** . 299
 
 ![Image 2](index-11_1.png)
 

@@ -2,7 +2,7 @@
 +   [Pro ADO.NET Data Services：使用 RESTful 数据](pro-adonet-data-services_01.md)
 +   [第一部分 — ADO.NET 数据服务基础](pro-adonet-data-services_02.md)
 +   [**第 2 章**](pro-adonet-data-services_03.md)
-+   [**寻址 RESTful ADO.NET 数据服务** . . . . . . . . . . . . . . . . . . . . . . . . . . 25](pro-adonet-data-services_04.md)
++   [**寻址 RESTful ADO.NET 数据服务** . 25](pro-adonet-data-services_04.md)
 +   [第一部分](pro-adonet-data-services_05.md)
 +   [第七章](pro-adonet-data-services_06.md)
 +   [ADO.NET 数据服务基础](pro-adonet-data-services_07.md)

@@ -60,123 +60,123 @@ You will need to answer questions pertaining to this book in order to successful
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxiii
+About the Author xvii About the Technical Reviewer . . . . xix Acknowledgments . . . . xxi Introduction . . . . xxiii
 
 ■**CHAPTER 1**
 
-.NET Graphics Programming . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+.NET Graphics Programming . 1
 
 ■**CHAPTER 2**
 
-Drawing Surfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Drawing Surfaces 11
 
 ■**CHAPTER 3**
 
-Pens and Brushes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Pens and Brushes 39
 
 ■**CHAPTER 4**
 
-Text and Fonts. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Text and Fonts. . . . 65
 
 ■**CHAPTER 5**
 
-Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+Images 101
 
 ■**CHAPTER 6**
 
-GraphicsPaths and Regions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+GraphicsPaths and Regions 139
 
 ■**CHAPTER 7**
 
-Clipping and Invalidation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Clipping and Invalidation . . . 157
 
 ■**CHAPTER 8**
 
-Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 183
+Transformations . 183
 
 ■**CHAPTER 9**
 
-Printing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+Printing . . . . 203
 
-■**CHAPTER 10** An Alternative Coordinate System . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233
+■**CHAPTER 10** An Alternative Coordinate System . . . . 233
 
-■**CHAPTER 11** Architecture and Design of Windows Forms CustomControls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 249
+■**CHAPTER 11** Architecture and Design of Windows Forms CustomControls . 249
 
-■**CHAPTER 12** Design-Time Support . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 303
+■**CHAPTER 12** Design-Time Support . 303
 
-■**CHAPTER 13** Scrolling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 347
+■**CHAPTER 13** Scrolling . . . 347
 
-■**CHAPTER 14** Mouse Events and Cursors. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+■**CHAPTER 14** Mouse Events and Cursors. 365
 
-■**APPENDIX A** Using Namespaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 407
+■**APPENDIX A** Using Namespaces . . . 407
 
-■**APPENDIX B** Using the Console in Windows Applications. . . . . . . . . . . . . . . . . . . . 411
+■**APPENDIX B** Using the Console in Windows Applications411
 
-■**APPENDIX C** Using the Dispose Method with Classes That Implement IDisposable . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 415
+■**APPENDIX C** Using the Dispose Method with Classes That Implement IDisposable . . . . 415
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
+■**INDEX** . 419
 
 **v**
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxiii
+About the Author xvii About the Technical Reviewer . . . . xix Acknowledgments . . . . xxi Introduction . . . . xxiii
 
 ■**CHAPTER 1**
 
-**.NET Graphics Programming** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+**.NET Graphics Programming** . . 1
 
-GDI+ and .NET . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+GDI+ and .NET . 1
 
-Client Application Development with Windows Forms . . . . . . . . . . . . 2
+Client Application Development with Windows Forms . . 2
 
-Web Application Development with Web Forms . . . . . . . . . . . . . . . . . . 2
+Web Application Development with Web Forms . . . 2
 
-.NET Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+.NET Features . . 2
 
-What Is GDI+? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+What Is GDI+? . 3
 
-GDI and GDI+ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+GDI and GDI+ . . 3
 
-The GDI+ Namespaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+The GDI+ Namespaces . . . . 5
 
-Custom Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Custom Controls . . . . 6
 
-Benefits of Custom Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Benefits of Custom Controls . . . . 6
 
-Types of Windows Forms Custom Controls . . . . . . . . . . . . . . . . . . . . . . 7
+Types of Windows Forms Custom Controls . . 7
 
-.NET Facilities for Building Windows Forms Custom Controls . . . . . . 7
+.NET Facilities for Building Windows Forms Custom Controls . 7
 
-Visual Studio .NET Support for Custom Controls . . . . . . . . . . . . . . . . . 7
+Visual Studio .NET Support for Custom Controls . . 7
 
-What You Need to Know . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+What You Need to Know . . . 8
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+Summary 9
 
 ■**CHAPTER 2**
 
-**Drawing Surfaces** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+**Drawing Surfaces** . . . 11
 
-Raster-Based vs. Vector-Based Systems. . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Raster-Based vs. Vector-Based Systems. . . 11
 
-Characteristics of a Drawing Surface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+Characteristics of a Drawing Surface 13
 
-The Size of a Drawing Surface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+The Size of a Drawing Surface . 13
 
-The Resolution of a Drawing Surface . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+The Resolution of a Drawing Surface . 13
 
-The Color Depth of a Drawing Surface. . . . . . . . . . . . . . . . . . . . . . . . . 14
+The Color Depth of a Drawing Surface14
 
-The Color Structure . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+The Color Structure . 15
 
-RGB Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+RGB Values . . . 15
 
-Predefined Colors. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Predefined Colors. . . 16
 
-HSB Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+HSB Values . . . 16
 
-The Alpha Component. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+The Alpha Component. . . . 16
 
 **vii**
 
@@ -184,85 +184,85 @@ The Alpha Component. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■CONTENTS
 
-Drawing Surfaces in Different Environments . . . . . . . . . . . . . . . . . . . . . . . . 18
+Drawing Surfaces in Different Environments . . . . 18
 
-Drawing Windows Forms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Drawing Windows Forms . 18
 
-Drawing Pages for a Printer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Drawing Pages for a Printer . . . . 20
 
-Drawing into Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Drawing into Images 21
 
-Summary of Drawing Surfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Summary of Drawing Surfaces . 21
 
-The Graphics Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+The Graphics Class . 22
 
-Creating a Graphics Object for a Form. . . . . . . . . . . . . . . . . . . . . . . . . 22
+Creating a Graphics Object for a Form22
 
-Creating a Graphics Object for a Printer or Image . . . . . . . . . . . . . . . 23
+Creating a Graphics Object for a Printer or Image 23
 
-Drawing onto a Drawing Surface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Drawing onto a Drawing Surface . . . . 23
 
-Using Other Functionality of the Graphics Class. . . . . . . . . . . . . . . . . 24
+Using Other Functionality of the Graphics Class. . 24
 
-The GDI+ Coordinate System . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+The GDI+ Coordinate System . . 25
 
-Drawing Lines. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Drawing Lines. 26
 
-Drawing Rectangles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Drawing Rectangles 27
 
-Filling a Rectangle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Filling a Rectangle . . 28
 
-Aliasing and Anti-Aliasing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Aliasing and Anti-Aliasing. 30
 
-Limitations of the Coordinate System . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Limitations of the Coordinate System 32
 
-Units of Measurement. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Units of Measurement. . . . 33
 
-Coordinate Data Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Coordinate Data Types . . . 33
 
-Floating-Point Coordinates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Floating-Point Coordinates 36
 
-The Coordinate System Origin. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+The Coordinate System Origin. . 37
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Summary . . . . 37
 
 ■**CHAPTER 3**
 
-**Pens and Brushes** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+**Pens and Brushes** . . . 39
 
-Drawing with the Pen Object . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Drawing with the Pen Object . . . 39
 
-The Pen Class. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+The Pen Class. 39
 
-The Width of the Pen . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+The Width of the Pen 41
 
-Dashed Lines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Dashed Lines . 43
 
-Arrowheads and Other Line Caps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Arrowheads and Other Line Caps . . . . 46
 
-Joined Lines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Joined Lines . . 47
 
-Predefined Pens . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Predefined Pens . . . . 48
 
-Filling with the Brush Object . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Filling with the Brush Object . . . 49
 
-The SolidBrush Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+The SolidBrush Class . . . . 49
 
-The TextureBrush Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+The TextureBrush Class . . 49
 
-The LinearGradientBrush Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+The LinearGradientBrush Class . 56
 
-The PathGradientBrush Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+The PathGradientBrush Class . . 58
 
-The HatchBrush Class. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+The HatchBrush Class. . . . 61
 
-Predefined Brushes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Predefined Brushes . 61
 
-Creating a Pen from a Brush . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Creating a Pen from a Brush . . . 62
 
-A Note About Performance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+A Note About Performance63
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+Summary . . . . 63
 
 ■CONTENTS
 
@@ -270,487 +270,487 @@ Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■**CHAPTER 4**
 
-**Text and Fonts**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+**Text and Fonts**. . 65
 
-An Overview of Text and Fonts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+An Overview of Text and Fonts . 65
 
-Working with Fonts in GDI+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Working with Fonts in GDI+. . . . 67
 
-The FontFamily Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+The FontFamily Class . . . . 67
 
-The Font Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+The Font Class 68
 
-Drawing Basic Text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+Drawing Basic Text . 71
 
-Drawing Text in a Bounding Rectangle . . . . . . . . . . . . . . . . . . . . . . . . 71
+Drawing Text in a Bounding Rectangle . . . . 71
 
-Measuring Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 72
+Measuring Strings . . 72
 
-Drawing Text That Runs from Right to Left . . . . . . . . . . . . . . . . . . . . . 73
+Drawing Text That Runs from Right to Left . 73
 
-Formatting Text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+Formatting Text . . . . 73
 
-Setting Font Styles. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+Setting Font Styles. . 74
 
-Drawing Multiline Text. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 75
+Drawing Multiline Text. . . . 75
 
-Centering Text Horizontally and Vertically . . . . . . . . . . . . . . . . . . . . . . 78
+Centering Text Horizontally and Vertically . . 78
 
-Setting Tab Stops . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+Setting Tab Stops . . . 81
 
-Displaying Text Using a Brush . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 84
+Displaying Text Using a Brush . . 84
 
-Finding Available Fonts. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+Finding Available Fonts. . . 85
 
-Using Font Metrics for Precise Text Placement . . . . . . . . . . . . . . . . . . . . . . 86
+Using Font Metrics for Precise Text Placement . . 86
 
-Understanding Font Metric Components . . . . . . . . . . . . . . . . . . . . . . . 86
+Understanding Font Metric Components . . . 86
 
-Getting the Font Metrics of a Font Family . . . . . . . . . . . . . . . . . . . . . . 88
+Getting the Font Metrics of a Font Family . . 88
 
-Converting Font Metrics into Physical Measurements . . . . . . . . . . . 89
+Converting Font Metrics into Physical Measurements . 89
 
-Using Metrics for Alignment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 90
+Using Metrics for Alignment. . . . 90
 
-Controlling the Quality of Text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+Controlling the Quality of Text . . 93
 
-Adjusting Stem Widths . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93
+Adjusting Stem Widths . . . 93
 
-Setting the Anti-Aliasing Method. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 94
+Setting the Anti-Aliasing Method94
 
-Drawing Device-Independent Graphics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 98
+Drawing Device-Independent Graphics . . . . 98
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 100
+Summary . . . 100
 
 ■**CHAPTER 5**
 
-**Images** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 101
+**Images** . . . . 101
 
-An Overview of Image Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 102
+An Overview of Image Handling . . . . 102
 
-The Image, Bitmap, and Metafile Classes . . . . . . . . . . . . . . . . . . . . . 102
+The Image, Bitmap, and Metafile Classes . 102
 
-Types of Bitmaps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 104
+Types of Bitmaps . . 104
 
-Encoders and Decoders . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106
+Encoders and Decoders . 106
 
-Pixel Format . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 108
+Pixel Format . 108
 
-Displaying Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+Displaying Images . 111
 
-Checking the Size and Resolution. . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+Checking the Size and Resolution. . . 111
 
-Controlling the Scaling of an Image . . . . . . . . . . . . . . . . . . . . . . . . . . 113
+Controlling the Scaling of an Image . 113
 
-Changing the Resolution of a Bitmap . . . . . . . . . . . . . . . . . . . . . . . . . 114
+Changing the Resolution of a Bitmap 114
 
-Resizing and Interpolation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 115
+Resizing and Interpolation . . . . 115
 
 **x**
 
 ■CONTENTS
 
-Manipulating Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+Manipulating Images . . . 117
 
-Cropping an Image . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 117
+Cropping an Image 117
 
-Skewing, Reflecting, and Rotating an Image . . . . . . . . . . . . . . . . . . 118
+Skewing, Reflecting, and Rotating an Image . . . 118
 
-Cloning an Image . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 120
+Cloning an Image . . 120
 
-Getting a Thumbnail of an Image . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121
+Getting a Thumbnail of an Image . . . 121
 
-Creating and Drawing into an Image . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Creating and Drawing into an Image 123
 
-Creating a New Bitmap. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+Creating a New Bitmap. . 123
 
-Double-Buffering . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Double-Buffering . . 125
 
-Working with Alpha in Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+Working with Alpha in Images . 126
 
-Getting and Setting Pixels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+Getting and Setting Pixels . . . . 129
 
 Creating Semitransparent Images by Applying
 
-ColorTransformations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 131
+ColorTransformations. 131
 
-Playing an Animation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 134
+Playing an Animation . . . 134
 
-Converting a BMP to a JPEG . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 136
+Converting a BMP to a JPEG . . 136
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 138
+Summary . . . 138
 
 ■**CHAPTER 6**
 
-**GraphicsPaths and Regions** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+**GraphicsPaths and Regions** . 139
 
-An Overview of the GraphicsPath and Region Classes . . . . . . . . . . . . . . . 139
+An Overview of the GraphicsPath and Region Classes 139
 
-Using the GraphicsPath Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 140
+Using the GraphicsPath Class . 140
 
-Composing a GraphicsPath . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 140
+Composing a GraphicsPath . . . 140
 
-Filling the Area Bounded by a GraphicsPath . . . . . . . . . . . . . . . . . . . 146
+Filling the Area Bounded by a GraphicsPath . . . . 146
 
-Specifying GraphicsPath Properties and Methods . . . . . . . . . . . . . . 147
+Specifying GraphicsPath Properties and Methods . . . . 147
 
-Using the Region Class. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 148
+Using the Region Class. . 148
 
-Creating a Region from a GraphicsPath. . . . . . . . . . . . . . . . . . . . . . . 149
+Creating a Region from a GraphicsPath. . . 149
 
-Creating a Region from a Rectangle. . . . . . . . . . . . . . . . . . . . . . . . . . 151
+Creating a Region from a Rectangle. 151
 
-Creating a Region from Another Region. . . . . . . . . . . . . . . . . . . . . . . 151
+Creating a Region from Another Region. . . 151
 
-Performing Union and Intersection Operations on Regions . . . . . . 152
+Performing Union and Intersection Operations on Regions . 152
 
-Using Other Region Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+Using Other Region Methods . . 153
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+Summary . . . 156
 
 ■**CHAPTER 7**
 
-**Clipping and Invalidation** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+**Clipping and Invalidation** . . . . 157
 
-Uses of Clipping Regions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158
+Uses of Clipping Regions 158
 
-Cropping with the Clipping Region . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158
+Cropping with the Clipping Region . . 158
 
-Setting the Clipping Region . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158
+Setting the Clipping Region . . . 158
 
-Using Other Clipping Region Methods and Properties. . . . . . . . . . . 163
+Using Other Clipping Region Methods and Properties. 163
 
-Selective Repainting with the Clipping Region . . . . . . . . . . . . . . . . . . . . . . 164
+Selective Repainting with the Clipping Region . . 164
 
-Watching the ClipRectangle . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 165
+Watching the ClipRectangle . . . 165
 
-Using the ClipRectangle to Minimize Drawing Work . . . . . . . . . . . . 170
+Using the ClipRectangle to Minimize Drawing Work . . 170
 
-Forcing a Repaint of the Entire Window . . . . . . . . . . . . . . . . . . . . . . . 172
+Forcing a Repaint of the Entire Window . . . 172
 
 ■CONTENTS
 
 **xi**
 
-Clipping at the Pixel Level . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 173
+Clipping at the Pixel Level . . . . 173
 
-Using Invalidation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 174
+Using Invalidation . 174
 
-Using State in Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 175
+Using State in Controls . . 175
 
-How Invalidation Works. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 176
+How Invalidation Works. . 176
 
-Changing a Control’s State. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+Changing a Control’s State. . . . 177
 
-A Few Clipping Tips. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 180
+A Few Clipping Tips180
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181
+Summary . . . 181
 
 ■**CHAPTER 8**
 
-**Transformations**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 183
+**Transformations**. . . . 183
 
-Types of Transformations in GDI+ . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 183
+Types of Transformations in GDI+ . . 183
 
-Coordinate Systems and Transformations. . . . . . . . . . . . . . . . . . . . . . . . . . 185
+Coordinate Systems and Transformations. 185
 
-World Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 186
+World Transformations . . 186
 
-Scaling Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 187
+Scaling Transformations . 187
 
-Translation Transformations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 188
+Translation Transformations. . . 188
 
 Cumulative Transformations and Noncumulative
 
-Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 189
+Transformations 189
 
-Rotation Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
+Rotation Transformations 191
 
-Composite Transformations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192
+Composite Transformations . . . 192
 
-Transformations and Matrices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+Transformations and Matrices . 195
 
-Reflection Transformations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 197
+Reflection Transformations. . . . 197
 
-Shearing Transformations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 198
+Shearing Transformations198
 
-Transformations and Custom Controls. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Transformations and Custom Controls. . . . 201
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 201
+Summary . . . 201
 
 ■**CHAPTER 9**
 
-**Printing** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203
+**Printing** . . . 203
 
-The Printing Process . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 204
+The Printing Process . . . . 204
 
-The Printing-Related Classes in GDI+ . . . . . . . . . . . . . . . . . . . . . . . . 204
+The Printing-Related Classes in GDI+ . . . . 204
 
-How a Document Is Printed or Print-Previewed . . . . . . . . . . . . . . . . 205
+How a Document Is Printed or Print-Previewed . 205
 
-How the Printing Classes Are Used. . . . . . . . . . . . . . . . . . . . . . . . . . . 207
+How the Printing Classes Are Used. . 207
 
-A Simple Printing Example. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 208
+A Simple Printing Example. . . . 208
 
-Setting Up the Windows Application. . . . . . . . . . . . . . . . . . . . . . . . . . 208
+Setting Up the Windows Application. 208
 
-Adding Printing Event and Menu Handlers . . . . . . . . . . . . . . . . . . . . 209
+Adding Printing Event and Menu Handlers 209
 
-Printing to More Than One Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 215
+Printing to More Than One Page . . . . 215
 
-Units of Measurement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 218
+Units of Measurement . . 218
 
-Painting vs. Printing Measurements . . . . . . . . . . . . . . . . . . . . . . . . . . 219
+Painting vs. Printing Measurements . 219
 
-Setting the PageUnit Property of the Graphics Object . . . . . . . . . . . 219
+Setting the PageUnit Property of the Graphics Object . 219
 
-Drawing Using Inches . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+Drawing Using Inches . . . 221
 
 **xii**
 
 ■CONTENTS
 
-Printing Metrics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+Printing Metrics . . . 223
 
-Displaying Printing Metrics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 224
+Displaying Printing Metrics . . . 224
 
-Controlling the Printer Drawing Surface . . . . . . . . . . . . . . . . . . . . . . 226
+Controlling the Printer Drawing Surface . . 226
 
-Changing Metrics for the Entire Print Job . . . . . . . . . . . . . . . . . . . . . 230
+Changing Metrics for the Entire Print Job . 230
 
-Where the User Changes the Metrics Settings . . . . . . . . . . . . . . . . . 231
+Where the User Changes the Metrics Settings . . 231
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 231
+Summary . . . 231
 
-■**CHAPTER 10 An Alternative Coordinate System** . . . . . . . . . . . . . . . . . . . . . . . . 233
+■**CHAPTER 10 An Alternative Coordinate System** . . . . 233
 
-Defining the Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 234
+Defining the Problem . . . 234
 
-Introducing the Outline Model Coordinate System . . . . . . . . . . . . . . . . . . 236
+Introducing the Outline Model Coordinate System . . . 236
 
-Building the GraphicsOM DLL . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 238
+Building the GraphicsOM DLL . 238
 
-Using the GraphicsOM Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 238
+Using the GraphicsOM Class . . 238
 
-Creating a 3D Effect . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 243
+Creating a 3D Effect . . . . 243
 
-Using System Colors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 244
+Using System Colors . . . . 244
 
-Drawing 3D Lines and Rectangles . . . . . . . . . . . . . . . . . . . . . . . . . . . 245
+Drawing 3D Lines and Rectangles . . 245
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 247
+Summary . . . 247
 
 ■**CHAPTER 11 Architecture and Design of Windows Forms**
 
-**Custom Controls** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 249
+**Custom Controls** . . . 249
 
-Basics of .NET Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 250
+Basics of .NET Controls . 250
 
-What Is a Component? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 250
+What Is a Component? . . 250
 
-What Is a Custom Control?. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 253
+What Is a Custom Control?. . . . 253
 
-Building Windows Forms Custom Controls . . . . . . . . . . . . . . . . . . . . . . . . . 254
+Building Windows Forms Custom Controls 254
 
-Creating a Simple Custom Control . . . . . . . . . . . . . . . . . . . . . . . . . . . 255
+Creating a Simple Custom Control . . 255
 
-Testing the Simple Custom Control. . . . . . . . . . . . . . . . . . . . . . . . . . . 257
+Testing the Simple Custom Control. . 257
 
-Customizing the Toolbox. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 258
+Customizing the Toolbox. 258
 
-Adding Properties to Custom Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 260
+Adding Properties to Custom Controls . . . . 260
 
-Creating a Custom Control with Properties . . . . . . . . . . . . . . . . . . . . 261
+Creating a Custom Control with Properties 261
 
-Testing the Custom Control with Properties . . . . . . . . . . . . . . . . . . . 264
+Testing the Custom Control with Properties . . . . 264
 
-Building Custom Controls with Default Property Values . . . . . . . . . . . . . . 265
+Building Custom Controls with Default Property Values . . . . 265
 
-Creating a Custom Control with Default Property Values . . . . . . . . 266
+Creating a Custom Control with Default Property Values . . . 266
 
-Testing the Custom Control with Default Property Values. . . . . . . . 268
+Testing the Custom Control with Default Property Values. . . 268
 
 Examining the Code Generated by Changed Property Values . . . . 269
 
-Building Focusable Controls . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 270
+Building Focusable Controls . . 270
 
-Understanding Focus Cues. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 270
+Understanding Focus Cues. . . . 270
 
-Implementing Focusable Controls. . . . . . . . . . . . . . . . . . . . . . . . . . . . 271
+Implementing Focusable Controls. . . 271
 
-Creating a Focusable Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 272
+Creating a Focusable Control. . 272
 
-Testing the Focusable Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 280
+Testing the Focusable Control . 280
 
 ■CONTENTS
 
 **xiii**
 
-Generating Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 282
+Generating Events . 282
 
-Reviewing Delegates. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 282
+Reviewing Delegates. . . . 282
 
-Adding a Custom Event to a Control . . . . . . . . . . . . . . . . . . . . . . . . . . 283
+Adding a Custom Event to a Control . 283
 
-Testing the Control with a Custom Event. . . . . . . . . . . . . . . . . . . . . . 286
+Testing the Control with a Custom Event. . 286
 
-Deriving from an Existing Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 287
+Deriving from an Existing Control . . . 287
 
-Creating a Custom Control Derived from a TextBox Control . . . . . . 287
+Creating a Custom Control Derived from a TextBox Control . 287
 
-Testing the Derived Custom Control . . . . . . . . . . . . . . . . . . . . . . . . . . 292
+Testing the Derived Custom Control . 292
 
-Building Composite Custom Controls. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 294
+Building Composite Custom Controls294
 
-Creating a Composite Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 294
+Creating a Composite Control . 294
 
-Testing the Composite Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 297
+Testing the Composite Control. 297
 
-Designing Components and Custom Controls . . . . . . . . . . . . . . . . . . . . . . 298
+Designing Components and Custom Controls . . 298
 
-Using Nonprocedural Constructs. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 298
+Using Nonprocedural Constructs. . . . 298
 
 Implementing Nonprocedural Constructs in Component
 
-Design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 300
+Design . . . 300
 
-Designing Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 301
+Designing Events . . 301
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 301
+Summary . . . 301
 
-■**CHAPTER 12 Design-Time Support** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 303
+■**CHAPTER 12 Design-Time Support** . . . 303
 
-Enhancing Design-Time Support . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 303
+Enhancing Design-Time Support . . . 303
 
-Editing Properties in the Properties Window . . . . . . . . . . . . . . . . . . . 304
+Editing Properties in the Properties Window . . . . 304
 
-Editing the Control in the Design View . . . . . . . . . . . . . . . . . . . . . . . . 306
+Editing the Control in the Design View . . . . 306
 
-Categorizing Properties and Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 307
+Categorizing Properties and Events . 307
 
-Improving Editing in the Properties Window . . . . . . . . . . . . . . . . . . . . . . . . 308
+Improving Editing in the Properties Window . . . . 308
 
-Defining the NumberRange Struct . . . . . . . . . . . . . . . . . . . . . . . . . . . 310
+Defining the NumberRange Struct . . 310
 
-Creating the TypeConverter-Derived Class . . . . . . . . . . . . . . . . . . . . 312
+Creating the TypeConverter-Derived Class 312
 
-Creating the NumberTextBoxA Control. . . . . . . . . . . . . . . . . . . . . . . . 316
+Creating the NumberTextBoxA Control. . . . 316
 
-Debugging Design-Time Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 319
+Debugging Design-Time Code 319
 
-Creating a Modal Dialog Box Property Editor . . . . . . . . . . . . . . . . . . . . . . . 321
+Creating a Modal Dialog Box Property Editor . . . 321
 
-Creating the NumberTextBoxB Control. . . . . . . . . . . . . . . . . . . . . . . . 321
+Creating the NumberTextBoxB Control. . . . 321
 
-Adding the NumberRangeDialog . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 322
+Adding the NumberRangeDialog . . . . 322
 
-Coding the NumberRangeEditor for NumberTextBoxB . . . . . . . . . . 325
+Coding the NumberRangeEditor for NumberTextBoxB 325
 
-Testing the NumberTextBoxB Control . . . . . . . . . . . . . . . . . . . . . . . . . 328
+Testing the NumberTextBoxB Control 328
 
-Creating a Drop-Down Property Editor . . . . . . . . . . . . . . . . . . . . . . . . . . . . 328
+Creating a Drop-Down Property Editor . . . 328
 
-Creating the NumberRangeDropDown Control . . . . . . . . . . . . . . . . . 329
+Creating the NumberRangeDropDown Control . . 329
 
-Coding the NumberRangeEditor for NumberTextBoxC . . . . . . . . . . 332
+Coding the NumberRangeEditor for NumberTextBoxC 332
 
-Testing the NumberTextBoxC Control . . . . . . . . . . . . . . . . . . . . . . . . . 334
+Testing the NumberTextBoxC Control 334
 
-Implementing a Custom Designer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 335
+Implementing a Custom Designer . . 335
 
-Creating the SimpleBlankControl . . . . . . . . . . . . . . . . . . . . . . . . . . . . 336
+Creating the SimpleBlankControl . . . 336
 
-Creating the SimpleLineControl. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 338
+Creating the SimpleLineControl338
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 344
+Summary . . . 344
 
 **xiv**
 
 ■CONTENTS
 
-■**CHAPTER 13 Scrolling** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 347
+■**CHAPTER 13 Scrolling** . . 347
 
-Simple Scrolling. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 347
+Simple Scrolling. . . 347
 
-Adding Scroll Bars . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 348
+Adding Scroll Bars . 348
 
-Setting the Scroll Bar Position . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 349
+Setting the Scroll Bar Position . 349
 
-Drawing in a Viewport. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 350
+Drawing in a Viewport. . . 350
 
-Choosing Scrolling Techniques . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 352
+Choosing Scrolling Techniques 352
 
-Why Use Alternative Scrolling Techniques?. . . . . . . . . . . . . . . . . . . . 352
+Why Use Alternative Scrolling Techniques?352
 
-Which Approach Should You Use?. . . . . . . . . . . . . . . . . . . . . . . . . . . . 353
+Which Approach Should You Use?. . . 353
 
-Using a Panel to Scroll Another Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+Using a Panel to Scroll Another Control . . . 354
 
-Smooth Scrolling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 355
+Smooth Scrolling . . 355
 
-Creating the Smooth Scrollable Control. . . . . . . . . . . . . . . . . . . . . . . 355
+Creating the Smooth Scrollable Control. . . 355
 
-Writing the Paint Event Handler. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 358
+Writing the Paint Event Handler358
 
-Testing the Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 363
+Testing the Control. 363
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 363
+Summary . . . 363
 
-■**CHAPTER 14 Mouse Events and Cursors** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+■**CHAPTER 14 Mouse Events and Cursors** . . 365
 
-Mouse Events. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 365
+Mouse Events365
 
-Mouse Cursors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 366
+Mouse Cursors . . . . 366
 
-Using Standard Mouse Cursors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 367
+Using Standard Mouse Cursors 367
 
-Creating Custom Mouse Cursors . . . . . . . . . . . . . . . . . . . . . . . . . . . . 370
+Creating Custom Mouse Cursors . . . 370
 
-Hit Testing and Drawing During Mouse Events . . . . . . . . . . . . . . . . . . . . . 371
+Hit Testing and Drawing During Mouse Events . 371
 
-Hit Testing in Areas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 372
+Hit Testing in Areas 372
 
-Drawing During Mouse Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 376
+Drawing During Mouse Events 376
 
-Mouse Event Routing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 376
+Mouse Event Routing . . . 376
 
-Capturing the Mouse. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 376
+Capturing the Mouse. . . . 376
 
-Handling the CaptureChanged Event . . . . . . . . . . . . . . . . . . . . . . . . . 381
+Handling the CaptureChanged Event 381
 
-GDI and BitBlt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 383
+GDI and BitBlt 383
 
-Introducing BitBlt . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 384
+Introducing BitBlt . . 384
 
-Using BitBlt() . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 385
+Using BitBlt() . 385
 
-Drawing While Dragging. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 387
+Drawing While Dragging. 387
 
-Compiling with Unsafe Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 387
+Compiling with Unsafe Code . . 387
 
-Coding Drawing While Dragging . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 388
+Coding Drawing While Dragging . . . . 388
 
-Improving Drawing Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . . 394
+Improving Drawing Performance . . . 394
 
-Drag-Scrolling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 395
+Drag-Scrolling . . . . 395
 
-Understanding the Wiggle-the-Mouse Bug . . . . . . . . . . . . . . . . . . . . 395
+Understanding the Wiggle-the-Mouse Bug 395
 
-Removing the Wiggle-the-Mouse Bug . . . . . . . . . . . . . . . . . . . . . . . . 403
+Removing the Wiggle-the-Mouse Bug . . . . 403
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 405
+Summary . . . 405
 
 ■CONTENTS
 
 **xv**
 
-■**APPENDIX A Using Namespaces**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 407
+■**APPENDIX A Using Namespaces**. 407
 
-■**APPENDIX B Using the Console in Windows Applications** . . . . . . . . . . . . . 411
+■**APPENDIX B Using the Console in Windows Applications** . . . 411
 
-■**APPENDIX C Using the Dispose Method with Classes That** **Implement IDisposable** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 415
+■**APPENDIX C Using the Dispose Method with Classes That** **Implement IDisposable** . 415
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
+■**INDEX** . 419
 
 About the Author
 

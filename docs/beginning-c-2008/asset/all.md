@@ -72,123 +72,123 @@ The source code for this book is available to readers at http://www.apress.com.
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi
+About the Author . . xvii About the Technical Reviewer . xix Introduction xxi
 
 ■**CHAPTER 1**
 
-**Ready, Steady, Go!** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+**Ready, Steady, Go!** . 1
 
 ■**CHAPTER 2**
 
-**.NET Number and Value Types** . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+**.NET Number and Value Types** . . . 27
 
 ■**CHAPTER 3**
 
-**String Manipulations** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+**String Manipulations** . . 51
 
 ■**CHAPTER 4**
 
-**Data Structures, Decisions, and Loops** . . . . . . . . . . . . . . . . . . . 75
+**Data Structures, Decisions, and Loops** . . . . 75
 
 ■**CHAPTER 5**
 
-**C# Exception Handling** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 113
+**C# Exception Handling** 113
 
 ■**CHAPTER 6**
 
-**Object-Oriented Programming Basics** . . . . . . . . . . . . . . . . . . . 131
+**Object-Oriented Programming Basics** . . . . 131
 
 ■**CHAPTER 7**
 
-**Components and Object Hierarchies** . . . . . . . . . . . . . . . . . . . . . 159
+**Components and Object Hierarchies** . 159
 
 ■**CHAPTER 8**
 
-**Component-Oriented Architecture** . . . . . . . . . . . . . . . . . . . . . . . 193
+**Component-Oriented Architecture** . . . 193
 
 ■**CHAPTER 9**
 
-**Lists, Delegates, and Lambda Expressions** . . . . . . . . . . . . . 225
+**Lists, Delegates, and Lambda Expressions** . . . 225
 
-■**CHAPTER 10 All About Persistence** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 251
+■**CHAPTER 10 All About Persistence** . 251
 
-■**CHAPTER 11 Exploring .NET Generics**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+■**CHAPTER 11 Exploring .NET Generics**. . . . 289
 
-■**CHAPTER 12 Application Configuration and Dynamic Loading**. . . . . . . . 323
+■**CHAPTER 12 Application Configuration and Dynamic Loading**. . . 323
 
-■**CHAPTER 13 All About Multithreading** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 353
+■**CHAPTER 13 All About Multithreading** . . . 353
 
-■**CHAPTER 14 Using Relational Databases** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 383
+■**CHAPTER 14 Using Relational Databases** . . . . 383
 
-■**CHAPTER 15 Larning About LINQ**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 409
+■**CHAPTER 15 Larning About LINQ**. . . . 409
 
-■**CHAPTER 16 Writing Functional Code in C#** . . . . . . . . . . . . . . . . . . . . . . . . . . . 433
+■**CHAPTER 16 Writing Functional Code in C#** . . 433
 
-■**CHAPTER 17 C# Odds and Ends** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+■**CHAPTER 17 C# Odds and Ends** 449
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 465
+■**INDEX** . . . . 465
 
 **v**
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xxi
+About the Author . . xvii About the Technical Reviewer . . xix Introduction . . xxi
 
 ■**CHAPTER 1**
 
-**Ready, Steady, Go!** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+**Ready, Steady, Go!** . 1
 
-Downloading and Installing the Tools . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Downloading and Installing the Tools 1
 
-Downloading Visual C# Express . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Downloading Visual C# Express 2
 
-Choosing the Application Type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Choosing the Application Type . 4
 
-Creating Projects and Solutions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Creating Projects and Solutions 4
 
-Creating the Windows Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Creating the Windows Application . . . 5
 
-Viewing the Source Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Viewing the Source Code . 6
 
-Renaming the Solution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Renaming the Solution . . . 6
 
-Saving the Solution. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Saving the Solution. 7
 
-Running the Windows Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Running the Windows Application . . . 7
 
-Making the Windows Application Say Hello. . . . . . . . . . . . . . . . . . . . . 9
+Making the Windows Application Say Hello. 9
 
-Adding Comments to the Application . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Adding Comments to the Application 11
 
-Navigating the User Controls of the Solution . . . . . . . . . . . . . . . . . . . . . . . 13
+Navigating the User Controls of the Solution . . . 13
 
-Creating the Console Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Creating the Console Application . . . 15
 
-Adding a Console Application Project to the Solution . . . . . . . . . . . 16
+Adding a Console Application Project to the Solution . 16
 
-Making the Console Application Say Hello. . . . . . . . . . . . . . . . . . . . . 16
+Making the Console Application Say Hello. 16
 
-Setting the Startup Project. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Setting the Startup Project. . . . 16
 
-Running the Console Project . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Running the Console Project . . 17
 
-Creating the Class Library. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Creating the Class Library. . . . 17
 
-Adding a Class Library Project to the Solution . . . . . . . . . . . . . . . . . 17
+Adding a Class Library Project to the Solution . . 17
 
-Moving Functionality . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Moving Functionality . . . 18
 
-Defining References . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Defining References . . . . 19
 
-Calling Class Library Functionality . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Calling Class Library Functionality . . 19
 
-Using Variables and Constants . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+Using Variables and Constants 21
 
-Understanding How the .NET Framework Works . . . . . . . . . . . . . . . . . . . . 23
+Understanding How the .NET Framework Works 23
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+The Important Stuff to Remember . . 25
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Some Things for You to Do . . . 26
 
 **vii**
 
@@ -198,571 +198,571 @@ Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■**CHAPTER 2**
 
-**.NET Number and Value Types** . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+**.NET Number and Value Types** . . 27
 
-Focusing and Organizing Your Development . . . . . . . . . . . . . . . . . . . . . . . 27
+Focusing and Organizing Your Development . . . 27
 
-Organizing the Calculator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Organizing the Calculator28
 
-Focusing the Calculator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+Focusing the Calculator . 29
 
-Implementing the Class Library . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+Implementing the Class Library . . . . 32
 
-Writing the Add() Method . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Writing the Add() Method 34
 
-Writing Code to Test the Add() Method . . . . . . . . . . . . . . . . . . . . . . . 36
+Writing Code to Test the Add() Method . . . 36
 
-Understanding Problems with Numeric Values and Types . . . . . . . 41
+Understanding Problems with Numeric Values and Types . . 41
 
-Understanding Numeric and Value Data Types . . . . . . . . . . . . . . . . . . . . . 43
+Understanding Numeric and Value Data Types . 43
 
-Understanding Value and Reference Types . . . . . . . . . . . . . . . . . . . . 43
+Understanding Value and Reference Types 43
 
-Understanding the CLR Numeric Types . . . . . . . . . . . . . . . . . . . . . . . 44
+Understanding the CLR Numeric Types . . . 44
 
-Finishing the Calculator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Finishing the Calculator. 48
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+The Important Stuff to Remember . . 49
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Some Things for You to Do . . . 49
 
 ■**CHAPTER 3**
 
-**String Manipulations** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+**String Manipulations** . . 51
 
-Organizing the Translation Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Organizing the Translation Application . . . 51
 
-Building the Translator Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Building the Translator Application . 52
 
-Creating the Translator Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Creating the Translator Class . 53
 
-Translating Hello . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Translating Hello . . 53
 
-Creating the Test Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Creating the Test Application . 54
 
-Answering the Question of Responsibility . . . . . . . . . . . . . . . . . . . . . 55
+Answering the Question of Responsibility . 55
 
-Investigating the String Type. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Investigating the String Type. . 55
 
-Solving the Extra Whitespace Problem. . . . . . . . . . . . . . . . . . . . . . . . 61
+Solving the Extra Whitespace Problem. . . . 61
 
-Quoting Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Quoting Strings . . . 65
 
-Character Mapping . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 66
+Character Mapping 66
 
-Dealing with Languages and Cultures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67
+Dealing with Languages and Cultures . . . . 67
 
-Setting Culture and Language in Windows . . . . . . . . . . . . . . . . . . . . 67
+Setting Culture and Language in Windows 67
 
-Parsing and Processing Numbers. . . . . . . . . . . . . . . . . . . . . . . . . . . . 68
+Parsing and Processing Numbers. . . 68
 
-Working with Cultures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+Working with Cultures . . 71
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+The Important Stuff to Remember . . 73
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74
+Some Things for You to Do . . . 74
 
 ■**CHAPTER 4**
 
-**Data Structures, Decisions, and Loops** . . . . . . . . . . . . . . . . . . . 75
+**Data Structures, Decisions, and Loops** . . . . 75
 
-Understanding the Depth-First Search Algorithm . . . . . . . . . . . . . . . . . . . 75
+Understanding the Depth-First Search Algorithm . . . . 75
 
-Implementing User-Defined Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+Implementing User-Defined Types . 78
 
-Declaring Structs and Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78
+Declaring Structs and Classes 78
 
-Value Type Constraints. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 79
+Value Type Constraints. . 79
 
 ■CONTENTS
 
 **ix**
 
-Organizing the Search Algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85
+Organizing the Search Algorithm . . . 85
 
-Writing the Depth-First Search Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+Writing the Depth-First Search Code 87
 
-Defining and Implementing the Data Structure . . . . . . . . . . . . . . . . . 87
+Defining and Implementing the Data Structure . . 87
 
-Defining the Algorithm Test . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 97
+Defining the Algorithm Test . . . 97
 
-Implementing the Depth-First Search Algorithm. . . . . . . . . . . . . . . 101
+Implementing the Depth-First Search Algorithm101
 
-Running the Depth-First Search Algorithm . . . . . . . . . . . . . . . . . . . 109
+Running the Depth-First Search Algorithm . . . . 109
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 110
+The Important Stuff to Remember . 110
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111
+Some Things for You to Do . . 111
 
 ■**CHAPTER 5**
 
-**C# Exception Handling** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 113
+**C# Exception Handling** 113
 
-Understanding Errors, Exceptions, and Exception Handling . . . . . . . . . . 113
+Understanding Errors, Exceptions, and Exception Handling 113
 
-Running the Debugger . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 114
+Running the Debugger 114
 
-Handling Exceptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 115
+Handling Exceptions . . 115
 
-Catching Exceptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 115
+Catching Exceptions . . . 115
 
-Implementing Exception Handlers . . . . . . . . . . . . . . . . . . . . . . . . . . 118
+Implementing Exception Handlers . 118
 
-Safeguarding Against Stack Unwinding . . . . . . . . . . . . . . . . . . . . . . 121
+Safeguarding Against Stack Unwinding . . 121
 
-Filtering Exceptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122
+Filtering Exceptions . . . 122
 
-Writing Exception-Safe Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Writing Exception-Safe Code 125
 
-Writing Defensive Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 125
+Writing Defensive Code 125
 
-Using Default State . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
+Using Default State . . . . 127
 
-Processing Errors That Are Warnings . . . . . . . . . . . . . . . . . . . . . . . . 128
+Processing Errors That Are Warnings . . . . 128
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129
+The Important Stuff to Remember . 129
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 130
+Some Things for You to Do . . 130
 
 ■**CHAPTER 6**
 
-**Object-Oriented Programming Basics** . . . . . . . . . . . . . . . . . . . 131
+**Object-Oriented Programming Basics** . . . . 131
 
-Understanding Currency Spreads . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132
+Understanding Currency Spreads . 132
 
-Organizing the Currency Exchange Application . . . . . . . . . . . . . . . . . . . . 133
+Organizing the Currency Exchange Application 133
 
-Writing Tests for the Currency Exchange Application . . . . . . . . . . . . . . . 133
+Writing Tests for the Currency Exchange Application 133
 
-Getting Started with Structural Code . . . . . . . . . . . . . . . . . . . . . . . . 133
+Getting Started with Structural Code . . . . 133
 
-Understanding Base Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 134
+Understanding Base Classes . 134
 
-Understanding Inheritance. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135
+Understanding Inheritance. . . 135
 
-Using C# Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+Using C# Properties . . . 137
 
-Understanding Inheritance and Scope Modifiers . . . . . . . . . . . . . . 140
+Understanding Inheritance and Scope Modifiers . . . . 140
 
-Handling Verification. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143
+Handling Verification. . . 143
 
-Finishing the Base Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 146
+Finishing the Base Class . . . . 146
 
-Writing the Active Trader and Hotel Trader Currency Converters. . . . . . 147
+Writing the Active Trader and Hotel Trader Currency Converters. 147
 
-Implementing ActiveCurrencyTrader . . . . . . . . . . . . . . . . . . . . . . . . 147
+Implementing ActiveCurrencyTrader . . . . 147
 
-Implementing HotelCurrencyTrader . . . . . . . . . . . . . . . . . . . . . . . . . 150
+Implementing HotelCurrencyTrader 150
 
 **x**
 
 ■CONTENTS
 
-Learning More About Preprocessor Directives, Properties, and Abstract Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 152
+Learning More About Preprocessor Directives, Properties, and Abstract Methods . . 152
 
-More Preprocessor Directive Details . . . . . . . . . . . . . . . . . . . . . . . . 152
+More Preprocessor Directive Details . . . . 152
 
-More Property Scope Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 154
+More Property Scope Details . 154
 
-More abstract Keyword Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 154
+More abstract Keyword Details . . . . 154
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+The Important Stuff to Remember . 156
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157
+Some Things for You to Do . . 157
 
 ■**CHAPTER 7**
 
-**Components and Object Hierarchies** . . . . . . . . . . . . . . . . . . . . . 159
+**Components and Object Hierarchies** . 159
 
-Understanding Some Basic Tax Concepts . . . . . . . . . . . . . . . . . . . . . . . . 159
+Understanding Some Basic Tax Concepts . . . . 159
 
-Organizing the Tax Application. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 160
+Organizing the Tax Application. . . . 160
 
-Programming Using Ideas. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161
+Programming Using Ideas. . . 161
 
-Representing Ideas Using C# Interfaces . . . . . . . . . . . . . . . . . . . . . 162
+Representing Ideas Using C# Interfaces . 162
 
-Understanding How Inheritance and Components Work . . . . . . . . 164
+Understanding How Inheritance and Components Work . . . 164
 
-Implementing a Tax Calculation Engine . . . . . . . . . . . . . . . . . . . . . . . . . . 170
+Implementing a Tax Calculation Engine . 170
 
-Defining the Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 170
+Defining the Interfaces . 170
 
-Implementing a Base Class Tax Calculation Engine . . . . . . . . . . . . 171
+Implementing a Base Class Tax Calculation Engine . . 171
 
-Using Default Implementations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 176
+Using Default Implementations . . . . 176
 
-Implementing a Base Tax Account . . . . . . . . . . . . . . . . . . . . . . . . . . 177
+Implementing a Base Tax Account . 177
 
-Using the Base Functionality of the Tax Calculation Engine . . . . . . . . . . 179
+Using the Base Functionality of the Tax Calculation Engine 179
 
-Implementing a Tax Calculation Engine and Tax Account . . . . . . . 179
+Implementing a Tax Calculation Engine and Tax Account . . 179
 
-Using the Tax Calculation Engine . . . . . . . . . . . . . . . . . . . . . . . . . . . 184
+Using the Tax Calculation Engine . . 184
 
-More About Inheritance and Type Casting . . . . . . . . . . . . . . . . . . . . . . . . 184
+More About Inheritance and Type Casting . . . . 184
 
-More Inheritance Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 184
+More Inheritance Details . . . . 184
 
-More Type-Casting Details . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 190
+More Type-Casting Details . . 190
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 191
+The Important Stuff to Remember . 191
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192
+Some Things for You to Do . . 192
 
 ■**CHAPTER 8**
 
-**Component-Oriented Architecture** . . . . . . . . . . . . . . . . . . . . . . . 193
+**Component-Oriented Architecture** . . . 193
 
-Understanding Kernels . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 193
+Understanding Kernels 193
 
-Organizing the Lighting Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 194
+Organizing the Lighting Application 194
 
-Building the Kernel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195
+Building the Kernel . . . 195
 
-Defining the Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 196
+Defining the Interfaces . 196
 
-Implementing the Kernel . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 200
+Implementing the Kernel . . . . 200
 
-Defining the Kernel As an Interface Instead of a Class. . . . . . . . . . 216
+Defining the Kernel As an Interface Instead of a Class216
 
-Building a Complete Application . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 218
+Building a Complete Application . . 218
 
-Defining Some Rooms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 218
+Defining Some Rooms . 218
 
-Instantiating PublicRoom and PrivateRoom . . . . . . . . . . . . . . . . . . . 219
+Instantiating PublicRoom and PrivateRoom . . . . 219
 
 ■CONTENTS
 
 **xi**
 
-Learning More About Private Classes and Object Initialization. . . . . . . . 221
+Learning More About Private Classes and Object Initialization. . . 221
 
-Private Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221
+Private Classes . . 221
 
-Object Initialization with Nested Data Types . . . . . . . . . . . . . . . . . . 221
+Object Initialization with Nested Data Types . . . 221
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+The Important Stuff to Remember . 223
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223
+Some Things for You to Do . . 223
 
 ■**CHAPTER 9**
 
-**Lists, Delegates, and Lambda Expressions** . . . . . . . . . . . . . 225
+**Lists, Delegates, and Lambda Expressions** . . . 225
 
-Managing Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 225
+Managing Collections . 225
 
-Managing a Collection Before C# 2.0 . . . . . . . . . . . . . . . . . . . . . . . . 226
+Managing a Collection Before C# 2.0 . . . . 226
 
-Managing a Collection After C# 2.0 . . . . . . . . . . . . . . . . . . . . . . . . . 230
+Managing a Collection After C# 2.0 230
 
-The Case of the Code That Feels Wrong . . . . . . . . . . . . . . . . . . . . . . . . . . 231
+The Case of the Code That Feels Wrong . 231
 
-Using Delegates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 235
+Using Delegates . 235
 
-Using Anonymous Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 239
+Using Anonymous Methods . . 239
 
-Multicasting with Delegates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 240
+Multicasting with Delegates . 240
 
-Using Lambda Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 241
+Using Lambda Expressions . . 241
 
-Understanding Lambda Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 243
+Understanding Lambda Expressions . . . . 243
 
-Creating the Algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 244
+Creating the Algorithm . 244
 
-Implementing the Algorithm Using Lambda Expressions. . . . . . . . 245
+Implementing the Algorithm Using Lambda Expressions. . . 245
 
-More About Collection Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 246
+More About Collection Types 246
 
-Using a Plain-Vanilla List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 246
+Using a Plain-Vanilla List . . . . 246
 
-Using a Key/Value Pair List . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 247
+Using a Key/Value Pair List . . 247
 
-Using a Stack . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 248
+Using a Stack . . . 248
 
-Using a Queue . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 248
+Using a Queue . . . 248
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 249
+The Important Stuff to Remember . 249
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 249
+Some Things for You to Do . . 249
 
-■**CHAPTER 10 All About Persistence** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 251
+■**CHAPTER 10 All About Persistence** . 251
 
-Organizing the Lottery-Prediction System . . . . . . . . . . . . . . . . . . . . . . . . 251
+Organizing the Lottery-Prediction System . . . . 251
 
-Piping Data Using a Console. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 252
+Piping Data Using a Console. 252
 
-Reading Data from the Console . . . . . . . . . . . . . . . . . . . . . . . . . . . . 252
+Reading Data from the Console . . . 252
 
-Building a Shell . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 254
+Building a Shell . . 254
 
-Implementing the TextProcessor Application . . . . . . . . . . . . . . . . . 263
+Implementing the TextProcessor Application . . 263
 
-Piping Binary Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 272
+Piping Binary Data . . . . 272
 
-Defining the Interfaces and Implementing the Shell. . . . . . . . . . . . 273
+Defining the Interfaces and Implementing the Shell. . 273
 
-Defining the Type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 276
+Defining the Type 276
 
-Converting a Text Stream to a Binary Stream . . . . . . . . . . . . . . . . . 278
+Converting a Text Stream to a Binary Stream . . 278
 
-Converting a Binary Stream to a Text Stream . . . . . . . . . . . . . . . . . 279
+Converting a Binary Stream to a Text Stream . . 279
 
 **xii**
 
 ■CONTENTS
 
-Tweaking Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 280
+Tweaking Serialization 280
 
-Performing Custom Serialization. . . . . . . . . . . . . . . . . . . . . . . . . . . . 281
+Performing Custom Serialization. . . 281
 
-Declaring a Data Member As Nonserializable . . . . . . . . . . . . . . . . . 282
+Declaring a Data Member As Nonserializable . . 282
 
-Separating Data Objects from Action Objects . . . . . . . . . . . . . . . . . 282
+Separating Data Objects from Action Objects . . 282
 
-Completing Custom Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 283
+Completing Custom Types . . 283
 
-Implementing GetHashCode() . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 283
+Implementing GetHashCode() 283
 
-Implementing Equals() . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 286
+Implementing Equals() . 286
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 287
+The Important Stuff to Remember . 287
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 288
+Some Things for You to Do . . 288
 
-■**CHAPTER 11 Exploring .NET Generics**. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+■**CHAPTER 11 Exploring .NET Generics**. . . . 289
 
-Why Use .NET Generics?. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289
+Why Use .NET Generics?. . . . 289
 
-The Theory of a Server-Side Spreadsheet . . . . . . . . . . . . . . . . . . . . . . . . 292
+The Theory of a Server-Side Spreadsheet . . . . 292
 
-Architecting a Server-Side Spreadsheet . . . . . . . . . . . . . . . . . . . . . . . . . 295
+Architecting a Server-Side Spreadsheet 295
 
-Designing the Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 295
+Designing the Architecture . . 295
 
-Defining the Server Spreadsheet Interfaces . . . . . . . . . . . . . . . . . . 296
+Defining the Server Spreadsheet Interfaces . . . 296
 
-Implementing the Server Spreadsheet . . . . . . . . . . . . . . . . . . . . . . . . . . . 305
+Implementing the Server Spreadsheet . . 305
 
-Using Lambda Expressions in the Spreadsheet . . . . . . . . . . . . . . . 310
+Using Lambda Expressions in the Spreadsheet 310
 
-Assigning State Without Knowing the Type . . . . . . . . . . . . . . . . . . . 314
+Assigning State Without Knowing the Type . . . . 314
 
-Overriding the ToString() Functionality . . . . . . . . . . . . . . . . . . . . . . . 316
+Overriding the ToString() Functionality . . . 316
 
-Iterating Data Using Enumerators . . . . . . . . . . . . . . . . . . . . . . . . . . . 317
+Iterating Data Using Enumerators . . 317
 
-Using the Spreadsheet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 318
+Using the Spreadsheet 318
 
-Calculating an Average . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 318
+Calculating an Average 318
 
-Understanding Why the Calculations Work . . . . . . . . . . . . . . . . . . . 320
+Understanding Why the Calculations Work . . . . 320
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 321
+The Important Stuff to Remember . 321
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 322
+Some Things for You to Do . . 322
 
-■**CHAPTER 12 Application Configuration and Dynamic Loading**. . . . . . . . 323
+■**CHAPTER 12 Application Configuration and Dynamic Loading**. . . 323
 
-Convention over Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 323
+Convention over Configuration . . . . 323
 
-Decoupling Using a Configuration Architecture. . . . . . . . . . . . . . . . 325
+Decoupling Using a Configuration Architecture. 325
 
-Decoupling Using a Convention Architecture. . . . . . . . . . . . . . . . . . 325
+Decoupling Using a Convention Architecture. . . 325
 
-Setting Up the Dynamic Loading Projects . . . . . . . . . . . . . . . . . . . . . . . . . 326
+Setting Up the Dynamic Loading Projects 326
 
-Signing an Assembly . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 327
+Signing an Assembly . . 327
 
-Setting the Output Path . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 328
+Setting the Output Path 328
 
-Defining and Processing a Configuration File . . . . . . . . . . . . . . . . . . . . . . 329
+Defining and Processing a Configuration File . . 329
 
-Creating an XML-Based Configuration File . . . . . . . . . . . . . . . . . . . 330
+Creating an XML-Based Configuration File . . . . 330
 
-Adding the Dynamic Loading Configuration Items . . . . . . . . . . . . . 332
+Adding the Dynamic Loading Configuration Items . . . 332
 
-Reading a Configuration File . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 332
+Reading a Configuration File . 332
 
 ■CONTENTS
 
 **xiii**
 
-Dynamically Loading an Assembly . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 333
+Dynamically Loading an Assembly 333
 
-Dynamically Instantiating a Type . . . . . . . . . . . . . . . . . . . . . . . . . . . 333
+Dynamically Instantiating a Type . . 333
 
-Enhancing the Configuration File . . . . . . . . . . . . . . . . . . . . . . . . . . . 337
+Enhancing the Configuration File . . 337
 
-Loading a Strongly Named Assembly . . . . . . . . . . . . . . . . . . . . . . . . . . . . 342
+Loading a Strongly Named Assembly . . . 342
 
-Relocating a Strongly Named Assembly to the GAC . . . . . . . . . . . . 343
+Relocating a Strongly Named Assembly to the GAC . . 343
 
-Using Version Numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 345
+Using Version Numbers 345
 
-Implementing a Convention-Based Architecture . . . . . . . . . . . . . . . . . . . 348
+Implementing a Convention-Based Architecture . . . . 348
 
-Dynamically Loading Base Class or Interface Types . . . . . . . . . . . . . . . . 350
+Dynamically Loading Base Class or Interface Types . 350
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 350
+The Important Stuff to Remember . 350
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 351
+Some Things for You to Do . . 351
 
-■**CHAPTER 13 All About Multithreading** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 353
+■**CHAPTER 13 All About Multithreading** . . . 353
 
-Understanding Multitasking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 353
+Understanding Multitasking . 353
 
-Preemptive Multitasking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+Preemptive Multitasking . . . . 354
 
-Understanding Time Slicing. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 354
+Understanding Time Slicing. . 354
 
-Using Threads . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 357
+Using Threads . . 357
 
-Creating a New Thread . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 357
+Creating a New Thread 357
 
-Waiting for the Thread to End . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 358
+Waiting for the Thread to End 358
 
-Creating a Thread with State. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 359
+Creating a Thread with State. 359
 
-Synchronizing Between Threads. . . . . . . . . . . . . . . . . . . . . . . . . . . . 361
+Synchronizing Between Threads. . . 361
 
-How to Prevent Your Code from Deadlocking . . . . . . . . . . . . . . . . . 366
+How to Prevent Your Code from Deadlocking . . 366
 
-Implementing a Reader/Writer Threaded Architecture . . . . . . . . . . . . . . 370
+Implementing a Reader/Writer Threaded Architecture . . . . 370
 
-Implementing a Producer/Consumer Architecture . . . . . . . . . . . . . . . . . . 374
+Implementing a Producer/Consumer Architecture . . . 374
 
-Using a Hidden Producer/Consumer Implementation. . . . . . . . . . . 374
+Using a Hidden Producer/Consumer Implementation. 374
 
-Implementing a Generic Producer/Consumer Architecture . . . . . . 376
+Implementing a Generic Producer/Consumer Architecture . 376
 
-Using an Asynchronous Approach . . . . . . . . . . . . . . . . . . . . . . . . . . 378
+Using an Asynchronous Approach . 378
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 380
+The Important Stuff to Remember . 380
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 381
+Some Things for You to Do . . 381
 
-■**CHAPTER 14 Using Relational Databases** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 383
+■**CHAPTER 14 Using Relational Databases** . . . . 383
 
-Understanding Relational Databases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 383
+Understanding Relational Databases . . . . 383
 
-Relational Database Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 384
+Relational Database Tables . . 384
 
-Database Relations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 385
+Database Relations. . . . 385
 
-Accessing Relational Databases . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 388
+Accessing Relational Databases . . 388
 
-Designing a Database Using Visual C# Express . . . . . . . . . . . . . . . . . . . . 389
+Designing a Database Using Visual C# Express 389
 
-Configuring the Data Source . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 390
+Configuring the Data Source . 390
 
-Adding the Tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 393
+Adding the Tables 393
 
 **xiv**
 
 ■CONTENTS
 
-Accessing the Database Using ADO.NET . . . . . . . . . . . . . . . . . . . . . . . . . 396
+Accessing the Database Using ADO.NET 396
 
-Connecting to a Database . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 397
+Connecting to a Database . . . 397
 
-Adding Table Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 397
+Adding Table Data . . . . 397
 
-Selecting Data from a Table . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 399
+Selecting Data from a Table . 399
 
-Deleting Data from the Database . . . . . . . . . . . . . . . . . . . . . . . . . . . 400
+Deleting Data from the Database . . 400
 
-Closing a Database Connection . . . . . . . . . . . . . . . . . . . . . . . . . . . . 401
+Closing a Database Connection . . . 401
 
-Recapping ADO.NET Usage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 401
+Recapping ADO.NET Usage . . 401
 
-Using the Dataset Designer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 401
+Using the Dataset Designer . 401
 
-Building Relations Between Tables. . . . . . . . . . . . . . . . . . . . . . . . . . 402
+Building Relations Between Tables. 402
 
-Using the Generated Code . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 406
+Using the Generated Code . . . 406
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 407
+The Important Stuff to Remember . 407
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 408
+Some Things for You to Do . . 408
 
-■**CHAPTER 15 Learning About LINQ** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 409
+■**CHAPTER 15 Learning About LINQ** . . 409
 
-Finding the Frequency of Winning Numbers. . . . . . . . . . . . . . . . . . . . . . . 409
+Finding the Frequency of Winning Numbers. . . 409
 
-Extending the Lottery-Prediction System. . . . . . . . . . . . . . . . . . . . . 410
+Extending the Lottery-Prediction System. 410
 
-Implementing a Frequency Solution . . . . . . . . . . . . . . . . . . . . . . . . . 413
+Implementing a Frequency Solution 413
 
-Learning More LINQ Tricks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 419
+Learning More LINQ Tricks . . 419
 
-Selecting and Altering Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 423
+Selecting and Altering Data . . 423
 
-Selecting with Anonymous Types . . . . . . . . . . . . . . . . . . . . . . . . . . . 424
+Selecting with Anonymous Types . . 424
 
-Processing Multiple Streams. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 425
+Processing Multiple Streams. 425
 
-Sorting the Results . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 426
+Sorting the Results . . . . 426
 
-Splitting Results into Groups . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 427
+Splitting Results into Groups . 427
 
-Performing Set Operations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 428
+Performing Set Operations. . . 428
 
-Using LINQ in Other Contexts . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 430
+Using LINQ in Other Contexts 430
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 432
+The Important Stuff to Remember . 432
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 432
+Some Things for You to Do . . 432
 
-■**CHAPTER 16 Writing Functional Code in C#** . . . . . . . . . . . . . . . . . . . . . . . . . . . 433
+■**CHAPTER 16 Writing Functional Code in C#** . . 433
 
-Why Functional Programming? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 433
+Why Functional Programming? . . . 433
 
-The Essence of Functional Programming . . . . . . . . . . . . . . . . . . . . . . . . . 435
+The Essence of Functional Programming 435
 
-Higher-Order Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 436
+Higher-Order Functions 436
 
-Pure Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 439
+Pure Functions . . 439
 
-Function Evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 444
+Function Evaluation . . . 444
 
-Recursion. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 446
+Recursion. . 446
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 447
+The Important Stuff to Remember . 447
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 448
+Some Things for You to Do . . 448
 
 ■CONTENTS
 
 **xv**
 
-■**CHAPTER 17 C# Odds and Ends** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+■**CHAPTER 17 C# Odds and Ends** 449
 
-Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+Operators . 449
 
-Using Arithmetic Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 449
+Using Arithmetic Operators . . 449
 
-Overloading the Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 454
+Overloading the Operators . . . 454
 
-The goto Statement . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 456
+The goto Statement . . . 456
 
-Understanding .NET Generics Constraints . . . . . . . . . . . . . . . . . . . . . . . . 457
+Understanding .NET Generics Constraints . . . . 457
 
-Using the type Constraint. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 457
+Using the type Constraint. . . . 457
 
-Using the new Constraint. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 459
+Using the new Constraint. . . . 459
 
-Using the class Constraint . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Using the class Constraint . . . 460
 
-Nullable Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 460
+Nullable Types . . 460
 
-Partial Classes and Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 462
+Partial Classes and Methods 462
 
-The Important Stuff to Remember . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 464
+The Important Stuff to Remember . 464
 
-Some Things for You to Do . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 464
+Some Things for You to Do . . 464
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 465
+■**INDEX** . . . . 465
 
 ![Image 1](index-14_1.png)
 

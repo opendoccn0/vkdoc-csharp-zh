@@ -54,75 +54,75 @@ Download section.
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ix Acknowledgments. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xi Introduction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xiii
+About the Author . ix Acknowledgmentsxi Introductionxiii
 
 ■**CHAPTER 1**
 
-LINQ to Objects . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+LINQ to Objects . . . . 1
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+Introduction . . . 1
 
-A Simple C# 3.0 LINQ to Objects Program . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+A Simple C# 3.0 LINQ to Objects Program . . 1
 
-Extension Methods . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+Extension Methods . . 3
 
-Lambda Expressions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Lambda Expressions. 4
 
-Expression Trees . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Expression Trees . . . . 5
 
-Object Initialization Expressions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Object Initialization Expressions . 6
 
-Anonymous Types . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Anonymous Types . . . 7
 
-Implicitly Typed Local Variables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Implicitly Typed Local Variables . 8
 
-Query Evaluation Time . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+Query Evaluation Time . . . . 8
 
-Standard Query Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Standard Query Operators 12
 
-Restriction Operator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Restriction Operator 18
 
-Where. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+Where. . . 18
 
-Projection Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Projection Operators 20
 
-Select. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Select. . . 20
 
-SelectMany . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+SelectMany . . . 21
 
-Join Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Join Operators 23
 
-Join. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Join23
 
-GroupJoin . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+GroupJoin . . . . 24
 
-Grouping Operator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Grouping Operator. . 26
 
-GroupBy. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+GroupBy. 26
 
-Ordering Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Ordering Operators . 30
 
-OrderBy and OrderByDescending . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+OrderBy and OrderByDescending . . . . 30
 
-ThenBy and ThenByDescending . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+ThenBy and ThenByDescending 31
 
-Reverse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Reverse . 34
 
-Aggregate Operators. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Aggregate Operators34
 
-Count and LongCount . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Count and LongCount . . . . 34
 
-Sum . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Sum . . . . 35
 
-Min and Max. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Min and Max. . 37
 
-Average . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Average . 38
 
-Aggregate . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Aggregate . . . . 40
 
-Partitioning Operators. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Partitioning Operators. . . . 41
 
-Take . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Take . . . . 41
 
 Skip
 
@@ -132,91 +132,91 @@ Skip
 
 ■CONTENTS
 
-TakeWhile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+TakeWhile . . . . 42
 
-SkipWhile . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+SkipWhile . . . . 43
 
-Concatenation Operator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Concatenation Operator . . 44
 
-Concat . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Concat . . 44
 
-Element Operators. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+Element Operators. . 45
 
-First, Last, FirstOrDefault, and LastOrDefault . . . . . . . . . . . . . . . . . . . 45
+First, Last, FirstOrDefault, and LastOrDefault . . . . 45
 
-Single and SingleOrDefault . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Single and SingleOrDefault . . . . 47
 
-ElementAt and ElementAtOrDefault . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+ElementAt and ElementAtOrDefault . . 48
 
-DefaultIfEmpty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+DefaultIfEmpty 49
 
-Generation Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Generation Operators . . . . 49
 
-Empty. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Empty. . . 49
 
-Range. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+Range. . . 50
 
-Repeat . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+Repeat . . 50
 
-Quantifier Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Quantifier Operators 51
 
-All . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+All . 51
 
-Any . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Any 51
 
-Contains. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Contains. 52
 
-Equality Operator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+Equality Operator. . . 53
 
-EqualAll . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+EqualAll . 53
 
-Set Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Set Operators . 54
 
-Distinct. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Distinct. . 54
 
-Intersect. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 54
+Intersect. 54
 
-Union . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Union . . . 55
 
-Except . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55
+Except . . 55
 
-Conversion Operators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+Conversion Operators . . . . 56
 
-OfType . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+OfType . . 56
 
-Cast . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 56
+Cast . . . . 56
 
-ToSequence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+ToSequence . . 57
 
-ToArray. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57
+ToArray. . 57
 
-ToList . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+ToList . . . 58
 
-ToDictionary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 58
+ToDictionary . . 58
 
-ToLookup. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+ToLookup59
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Summary . . . . 61
 
 ■**CHAPTER 2**
 
-LINQ to ADO.NET . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+LINQ to ADO.NET . . 63
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63
+Introduction . . 63
 
-Database Interaction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64
+Database Interaction64
 
-Mapping a Class to a Database Table . . . . . . . . . . . . . . . . . . . . . . . . . 65
+Mapping a Class to a Database Table 65
 
-Mapping Fields and Properties to Table Columns . . . . . . . . . . . . . . . 65
+Mapping Fields and Properties to Table Columns 65
 
-Creating a Data Context . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+Creating a Data Context . . 70
 
-Querying a Database with LINQ to SQL . . . . . . . . . . . . . . . . . . . . . . . . 71
+Querying a Database with LINQ to SQL . . . . 71
 
-Adding, Modifying, and Deleting Rows. . . . . . . . . . . . . . . . . . . . . . . . . 74
+Adding, Modifying, and Deleting Rows74
 
-DataContext: Advanced Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+DataContext: Advanced Features . . . . 76
 
 Defining Relationships Between Entities
 
@@ -224,83 +224,83 @@ Defining Relationships Between Entities
 
 **vii**
 
-Using Two Related Entity Classes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 84
+Using Two Related Entity Classes . . . . 84
 
-Other LINQ to SQL Features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+Other LINQ to SQL Features . . . . 87
 
-SQLMetal . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 87
+SQLMetal . . . . 87
 
-The INotifyPropertyChanging Interface. . . . . . . . . . . . . . . . . . . . . . . . . 89
+The INotifyPropertyChanging Interface89
 
-Optimistic Concurrency and Database Transactions . . . . . . . . . . . . . 90
+Optimistic Concurrency and Database Transactions . . . 90
 
-Stored Procedures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95
+Stored Procedures . . 95
 
-User-Defined Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 103
+User-Defined Functions . 103
 
-Database Creation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 105
+Database Creation . 105
 
-LINQ to SQL in Visual Studio 2005 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 107
+LINQ to SQL in Visual Studio 2005 . . 107
 
-A DLinq Designer Example. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 107
+A DLinq Designer Example. . . . 107
 
-Debugging LINQ Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 118
+Debugging LINQ Applications . 118
 
-LINQ to DataSet . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 123
+LINQ to DataSet . . . 123
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 126
+Summary . . . 126
 
 ■**CHAPTER 3**
 
-LINQ to XML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
+LINQ to XML 127
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
+Introduction . 127
 
-Querying XML. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 127
+Querying XML127
 
-Searching for Attribute Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 130
+Searching for Attribute Values . 130
 
-The Descendants and Ancestors Methods . . . . . . . . . . . . . . . . . . . . . . . . . 131
+The Descendants and Ancestors Methods 131
 
-Querying XML for Content Type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132
+Querying XML for Content Type . . . . 132
 
-Querying an XML Document That Uses Schemas . . . . . . . . . . . . . . . . . . . 133
+Querying an XML Document That Uses Schemas . . . . 133
 
-The ElementsBeforeThis and ElementsAfterThis Methods. . . . . . . . . . . . 136
+The ElementsBeforeThis and ElementsAfterThis Methods. . 136
 
-Miscellaneous Functionalities . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+Miscellaneous Functionalities . 137
 
-Parent. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 137
+Parent. . 137
 
-HasElements and HasAttributes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 138
+HasElements and HasAttributes . . . . 138
 
-IsEmpty . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+IsEmpty 139
 
-Declaration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139
+Declaration . . 139
 
-Creating and Modifying XML Documents . . . . . . . . . . . . . . . . . . . . . . . . . . 140
+Creating and Modifying XML Documents . 140
 
-Creating an XML Document from Scratch. . . . . . . . . . . . . . . . . . . . . . . . . . 140
+Creating an XML Document from Scratch. 140
 
-Using the XDeclaration Class. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 142
+Using the XDeclaration Class. . 142
 
-Using the XNamespace Class to Create an XML Document. . . . . . 143
+Using the XNamespace Class to Create an XML Document. 143
 
-Transforming XML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144
+Transforming XML . 144
 
-Loading and Saving XML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 145
+Loading and Saving XML 145
 
-Modifying XML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 147
+Modifying XML . . . . 147
 
-Inserting Elements in an XML Document. . . . . . . . . . . . . . . . . . . . . . 147
+Inserting Elements in an XML Document. . 147
 
-Updating Elements in an XML Document . . . . . . . . . . . . . . . . . . . . . 149
+Updating Elements in an XML Document . 149
 
-Deleting Elements from an XML Document . . . . . . . . . . . . . . . . . . . 151
+Deleting Elements from an XML Document . . . . 151
 
-LINQ to XML and LINQ to SQL . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153
+LINQ to XML and LINQ to SQL . 153
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156
+Summary . . . 156
 
 **viii**
 

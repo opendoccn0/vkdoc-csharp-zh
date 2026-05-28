@@ -48,73 +48,73 @@ Download section.
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . v Understanding Silverlight . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1
+About the Author . . v Understanding Silverlight . 1
 
-Silverlight vs. Flash . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+Silverlight vs. Flash . 2
 
-Silverlight Adoption . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Silverlight Adoption . 4
 
-Silverlight and WPF . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+Silverlight and WPF . 4
 
-Installing Silverlight and the Visual Studio Extensions. . . . . . . . . . . 5
+Installing Silverlight and the Visual Studio Extensions. 5
 
-Creating a Silverlight Project . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Creating a Silverlight Project . . . 6
 
-The HTML Entry Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+The HTML Entry Page . . . . 7
 
-The Silverlight Initialization Script . . . . . . . . . . . . . . . . . . . . . . . . . 8
+The Silverlight Initialization Script 8
 
-The XAML Page . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+The XAML Page . . . 10
 
-Understanding XAML. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Understanding XAML. . 11
 
-Silverlight Elements. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Silverlight Elements. . . 11
 
-XAML Namespaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+XAML Namespaces . . . 11
 
-The XAML Code-Behind . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+The XAML Code-Behind . . 13
 
-Properties and Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Properties and Events . . . 14
 
-Silverlight Compilation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Silverlight Compilation . . . 15
 
-Silverlight Essentials . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Silverlight Essentials . . . 16
 
-.NET Framework Classes in Silverlight . . . . . . . . . . . . . . . . . . . . . 17
+.NET Framework Classes in Silverlight . 17
 
-The Canvas . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+The Canvas . 18
 
-Positioning Elements in a Canvas . . . . . . . . . . . . . . . . . . . . . . 19
+Positioning Elements in a Canvas . . 19
 
-Layering Elements in a Canvas . . . . . . . . . . . . . . . . . . . . . . . . 19
+Layering Elements in a Canvas . . . . 19
 
-Dragging Circles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+Dragging Circles 20
 
-Text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Text . . 23
 
-Interacting with HTML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Interacting with HTML . . . 24
 
-Isolated Storage. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+Isolated Storage. . . 28
 
-Silverlight and ASP.NET . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+Silverlight and ASP.NET . 30
 
-ASP.NET Futures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 30
+ASP.NET Futures . . 30
 
-The Xaml Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+The Xaml Control31
 
-The Media Control. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 32
+The Media Control. . . . 32
 
-Communicating Between Silverlight and ASP.NET . . . . . . . . . . . . 34
+Communicating Between Silverlight and ASP.NET . . 34
 
-Drawing in 2D . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Drawing in 2D . . . 34
 
-Simple Shapes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Simple Shapes . . . 35
 
-Rectangle and Ellipse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Rectangle and Ellipse . 36
 
-Line . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Line . . . . 36
 
-Polyline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+Polyline . . 37
 
 **iii**
 
@@ -122,55 +122,55 @@ Polyline . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■CONTENTS
 
-Polygon. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Polygon. . 38
 
-Paths and Geometries . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+Paths and Geometries . . . 39
 
-Line, Rectangle, and Ellipse Geometries . . . . . . . . . . . . . . . . . 40
+Line, Rectangle, and Ellipse Geometries . . 40
 
-Combining Shapes with GeometryGroup . . . . . . . . . . . . . . . . . 41
+Combining Shapes with GeometryGroup . . 41
 
-Curves and Lines with PathGeometry . . . . . . . . . . . . . . . . . . . 42
+Curves and Lines with PathGeometry . . . . 42
 
-Straight Lines . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Straight Lines . . 43
 
-Arcs . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Arcs . . . . 43
 
-Bézier Curves . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Bézier Curves . . 46
 
-Brushes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+Brushes . . . . 47
 
-Gradient Brushes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+Gradient Brushes . . . . 48
 
-Using Brushes to Fill Text . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Using Brushes to Fill Text . . . 49
 
-Transparency . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Transparency 49
 
-Animation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51
+Animation . 51
 
-Animation Basics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Animation Basics . . 52
 
-Defining an Animation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+Defining an Animation . . . 52
 
-The Animation Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52
+The Animation Class . . 52
 
-The Storyboard Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+The Storyboard Class . 53
 
-The Event Trigger . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 53
+The Event Trigger . . . . 53
 
-Starting an Animation with Code . . . . . . . . . . . . . . . . . . . . . . . 54
+Starting an Animation with Code . . . 54
 
-Configuring Animation Properties . . . . . . . . . . . . . . . . . . . . . . 55
+Configuring Animation Properties . . 55
 
-An Interactive Animation Example . . . . . . . . . . . . . . . . . . . . . . . . 86
+An Interactive Animation Example . . . . 86
 
-Transforms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 59
+Transforms . 59
 
-Using a Transform . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60
+Using a Transform . . . . 60
 
-Animating a Transform . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61
+Animating a Transform 61
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62
+Summary . . 62
 
 About the Author
 

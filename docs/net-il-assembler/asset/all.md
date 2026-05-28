@@ -1102,7 +1102,7 @@ The sample, shown in [Listing 1-1](#9781430267614_Ch01.xhtml#list1), uses manage
 //----------- Global items
 .field public static valuetype CharArray8 Format at FormatData
 //----------- Data declaration
-.data FormatData = bytearray(25 64 00 00 00 00 00 00)// % d . . . . . .
+.data FormatData = bytearray(25 64 00 00 00 00 00 00)// % d .
 //----------- Value type as placeholder
 . class public explicit CharArray8
               extends[mscorlib]System.ValueType { .size8  }

@@ -214,67 +214,67 @@ Kuhner_973-XFRONT.fm Page v Thursday, March 27, 2008 4:06 PM
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xv](#index_split_000.html#p16)
+About the Author . . . [xv](#index_split_000.html#p16)
 
-About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xvii](#index_split_000.html#p18)
+About the Technical Reviewer . [xvii](#index_split_000.html#p18)
 
-Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xix](#index_split_000.html#p20)
+Acknowledgments . [xix](#index_split_000.html#p20)
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xxi](#index_split_000.html#p22)
+Introduction . . [xxi](#index_split_000.html#p22)
 
 ■**CHAPTER 1**
 
-Introducing the .NET Micro Framework . . . . . . . . . . . . . . . . . . . . . [. . . 1](#index_split_000.html#p25)
+Introducing the .NET Micro Framework . [. . . 1](#index_split_000.html#p25)
 
 ■**CHAPTER 2**
 
-Devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [15](#index_split_000.html#p39)
+Devices . . . [15](#index_split_000.html#p39)
 
 ■**CHAPTER 3**
 
-Getting Started . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [35](#index_split_000.html#p59)
+Getting Started . [35](#index_split_000.html#p59)
 
 ■**CHAPTER 4**
 
-Introducing the .NET Micro Framework Base Class Library . . . . . [47](#index_split_000.html#p71)
+Introducing the .NET Micro Framework Base Class Library [47](#index_split_000.html#p71)
 
 ■**CHAPTER 5**
 
-Accessing Hardware . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [73](#index_split_001.html#p97)
+Accessing Hardware . [73](#index_split_001.html#p97)
 
 ■**CHAPTER 6**
 
-Networking . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [117](#index_split_002.html#p141)
+Networking . . . [117](#index_split_002.html#p141)
 
 ■**CHAPTER 7**
 
-Wireless Communication . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [173](#index_split_003.html#p197)
+Wireless Communication . [173](#index_split_003.html#p197)
 
 ■**CHAPTER 8**
 
-Cryptography . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [179](#index_split_003.html#p203)
+Cryptography . [179](#index_split_003.html#p203)
 
 ■**CHAPTER 9**
 
-Advanced .NET Micro Framework Programming . . . . . . . . . . . . . . [189](#index_split_003.html#p213)
+Advanced .NET Micro Framework Programming . . . . [189](#index_split_003.html#p213)
 
 ■**CHAPTER 10**
 
-Globalization and Localization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [213](#index_split_003.html#p237)
+Globalization and Localization . [213](#index_split_003.html#p237)
 
 ■**CHAPTER 11**
 
-Graphics and Graphical User Interfaces . . . . . . . . . . . . . . . . . . . . . . [235](#index_split_003.html#p259)
+Graphics and Graphical User Interfaces . . [235](#index_split_003.html#p259)
 
 ■**CHAPTER 12**
 
-Hardware Emulation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [317](#index_split_005.html#p341)
+Hardware Emulation [317](#index_split_005.html#p341)
 
 ■**CHAPTER 13**
 
-Emulator Components . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [361](#index_split_006.html#p385)
+Emulator Components . . . [361](#index_split_006.html#p385)
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [409](#index_split_007.html#p433)
+■**INDEX** . . . [409](#index_split_007.html#p433)
 
 [**v**](#index_split_000.html#p6)
 
@@ -288,73 +288,73 @@ Kuhner_973-XFRONT.fm Page vii Thursday, March 27, 2008 4:06 PM
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xv](#index_split_000.html#p16)
+About the Author . . . [xv](#index_split_000.html#p16)
 
-About the Technical Reviewer . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xvii](#index_split_000.html#p18)
+About the Technical Reviewer . [xvii](#index_split_000.html#p18)
 
-Acknowledgments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xix](#index_split_000.html#p20)
+Acknowledgments . [xix](#index_split_000.html#p20)
 
-Introduction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [xxi](#index_split_000.html#p22)
+Introduction . . [xxi](#index_split_000.html#p22)
 
 ■**CHAPTER 1**
 
-**Introducing the .NET Micro Framework** . . . . . . . . . . . . . . . . . . . [1](#index_split_000.html#p25)
+**Introducing the .NET Micro Framework** . . . . [1](#index_split_000.html#p25)
 
-What Is the .NET Micro Framework? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [1](#index_split_000.html#p25)
+What Is the .NET Micro Framework? [1](#index_split_000.html#p25)
 
-.NET Micro Framework History . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [1](#index_split_000.html#p25)
+.NET Micro Framework History [1](#index_split_000.html#p25)
 
-Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [3](#index_split_000.html#p27)
+Motivation . . [3](#index_split_000.html#p27)
 
-Embedded Development in the Past. . . . . . . . . . . . . . . . . . . . . . . . . . . [3](#index_split_000.html#p27)
+Embedded Development in the Past. . [3](#index_split_000.html#p27)
 
-A Different Approach . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [4](#index_split_000.html#p28)
+A Different Approach . . . . [4](#index_split_000.html#p28)
 
-Benefits of Managed Code. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [4](#index_split_000.html#p28)
+Benefits of Managed Code[4](#index_split_000.html#p28)
 
-Where the .NET Micro Framework Fits. . . . . . . . . . . . . . . . . . . . . . . . . [5](#index_split_000.html#p29)
+Where the .NET Micro Framework Fits[5](#index_split_000.html#p29)
 
-What the Framework Is Not . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [6](#index_split_000.html#p30)
+What the Framework Is Not . . . . [6](#index_split_000.html#p30)
 
-Licensing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [6](#index_split_000.html#p30)
+Licensing . . . . [6](#index_split_000.html#p30)
 
-Benefits of the .NET Micro Framework . . . . . . . . . . . . . . . . . . . . . . . . [6](#index_split_000.html#p30)
+Benefits of the .NET Micro Framework . . . . [6](#index_split_000.html#p30)
 
-The .NET Micro Framework and Windows SideShow. . . . . . . . . . . . . [7](#index_split_000.html#p31)
+The .NET Micro Framework and Windows SideShow. . . [7](#index_split_000.html#p31)
 
-Technical Overview . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [9](#index_split_000.html#p33)
+Technical Overview . . . . [9](#index_split_000.html#p33)
 
-Introducing the Bootable Runtime Environment . . . . . . . . . . . . . . . . . [9](#index_split_000.html#p33)
+Introducing the Bootable Runtime Environment . . [9](#index_split_000.html#p33)
 
-Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [10](#index_split_000.html#p34)
+Architecture . [10](#index_split_000.html#p34)
 
-Compiling for the .NET Micro Framework . . . . . . . . . . . . . . . . . . . . . [11](#index_split_000.html#p35)
+Compiling for the .NET Micro Framework . [11](#index_split_000.html#p35)
 
-Target platforms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [12](#index_split_000.html#p36)
+Target platforms . . [12](#index_split_000.html#p36)
 
-Platform Porting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [12](#index_split_000.html#p36)
+Platform Porting . . [12](#index_split_000.html#p36)
 
-Links for Further Information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [13](#index_split_000.html#p37)
+Links for Further Information . [13](#index_split_000.html#p37)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [13](#index_split_000.html#p37)
+Summary . . [13](#index_split_000.html#p37)
 
 ■**CHAPTER 2**
 
-**Devices** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [15](#index_split_000.html#p39)
+**Devices** . . [15](#index_split_000.html#p39)
 
-Freescale i.MXS Development Kit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [15](#index_split_000.html#p39)
+Freescale i.MXS Development Kit . . [15](#index_split_000.html#p39)
 
-Device Solutions Meridian and Tahoe . . . . . . . . . . . . . . . . . . . . . . . . . . . . [17](#index_split_000.html#p41)
+Device Solutions Meridian and Tahoe . . . [17](#index_split_000.html#p41)
 
-Meridian CPU. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [17](#index_split_000.html#p41)
+Meridian CPU[17](#index_split_000.html#p41)
 
-Tahoe Development Kit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [19](#index_split_000.html#p43)
+Tahoe Development Kit . [19](#index_split_000.html#p43)
 
-Digi International’s Embedded Development Products . . . . . . . . . . . . . . [19](#index_split_000.html#p43)
+Digi International’s Embedded Development Products . . . . [19](#index_split_000.html#p43)
 
-Digi Connect ME . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [19](#index_split_000.html#p43)
+Digi Connect ME . . [19](#index_split_000.html#p43)
 
-Digi ConnectCore 9P 9215 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [22](#index_split_000.html#p46)
+Digi ConnectCore 9P 9215 . . . [22](#index_split_000.html#p46)
 
 [**vii**](#index_split_000.html#p8)
 
@@ -366,83 +366,83 @@ Kuhner_973-XFRONT.fm Page viii Thursday, March 27, 2008 4:06 PM
 
 ■C O N T E N T S
 
-SJJ Embedded Micro Solutions Embedded Development Kit . . . . . . . . . [23](#index_split_000.html#p47)
+SJJ Embedded Micro Solutions Embedded Development Kit . . . . [23](#index_split_000.html#p47)
 
-Crossbow Imote2.NET Edition . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [24](#index_split_000.html#p48)
+Crossbow Imote2.NET Edition [24](#index_split_000.html#p48)
 
-Module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [25](#index_split_000.html#p49)
+Module [25](#index_split_000.html#p49)
 
-Multisensor Board. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [26](#index_split_000.html#p50)
+Multisensor Board. [26](#index_split_000.html#p50)
 
-Development Kit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [26](#index_split_000.html#p50)
+Development Kit . . [26](#index_split_000.html#p50)
 
-Adeneo Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [27](#index_split_000.html#p51)
+Adeneo Ports . . . . [27](#index_split_000.html#p51)
 
-PHYTEC phyCORE-LPC3180 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [27](#index_split_000.html#p51)
+PHYTEC phyCORE-LPC3180 . . [27](#index_split_000.html#p51)
 
-Atmel AT91SAM9261 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [28](#index_split_000.html#p52)
+Atmel AT91SAM9261 . . . [28](#index_split_000.html#p52)
 
-GHI Electronics Embedded Master . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [30](#index_split_000.html#p54)
+GHI Electronics Embedded Master . [30](#index_split_000.html#p54)
 
-The Embedded Master Module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [30](#index_split_000.html#p54)
+The Embedded Master Module [30](#index_split_000.html#p54)
 
-Development Kit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [32](#index_split_000.html#p56)
+Development Kit . . [32](#index_split_000.html#p56)
 
-emtrion HiCO.ARM9 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [33](#index_split_000.html#p57)
+emtrion HiCO.ARM9 . . . [33](#index_split_000.html#p57)
 
-The HiCO.ARM9-Core Module . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [33](#index_split_000.html#p57)
+The HiCO.ARM9-Core Module . [33](#index_split_000.html#p57)
 
-Development Kit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [33](#index_split_000.html#p57)
+Development Kit . . [33](#index_split_000.html#p57)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [34](#index_split_000.html#p58)
+Summary . . [34](#index_split_000.html#p58)
 
 ■**CHAPTER 3**
 
-**Getting Started** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [35](#index_split_000.html#p59)
+**Getting Started** . . . . [35](#index_split_000.html#p59)
 
-Getting Your System Ready . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [35](#index_split_000.html#p59)
+Getting Your System Ready . . [35](#index_split_000.html#p59)
 
-System Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [35](#index_split_000.html#p59)
+System Requirements . . [35](#index_split_000.html#p59)
 
-Installing the .NET Micro Framework SDK . . . . . . . . . . . . . . . . . . . . . [36](#index_split_000.html#p60)
+Installing the .NET Micro Framework SDK . [36](#index_split_000.html#p60)
 
-Using Visual Studio and the .NET Micro Framework . . . . . . . . . . . . . . . . [36](#index_split_000.html#p60)
+Using Visual Studio and the .NET Micro Framework . [36](#index_split_000.html#p60)
 
-Creating a New Project . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [36](#index_split_000.html#p60)
+Creating a New Project . [36](#index_split_000.html#p60)
 
-Your First .NET Micro Framework Application . . . . . . . . . . . . . . . . . . [37](#index_split_000.html#p61)
+Your First .NET Micro Framework Application . . . [37](#index_split_000.html#p61)
 
-The Visual Studio Workspace . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [38](#index_split_000.html#p62)
+The Visual Studio Workspace . [38](#index_split_000.html#p62)
 
-Setting Project Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [39](#index_split_000.html#p63)
+Setting Project Properties . . . . [39](#index_split_000.html#p63)
 
-Building, Deploying, Executing, and Debugging . . . . . . . . . . . . . . . . [40](#index_split_000.html#p64)
+Building, Deploying, Executing, and Debugging . [40](#index_split_000.html#p64)
 
-The .NET Micro Framework SDK . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [40](#index_split_000.html#p64)
+The .NET Micro Framework SDK . . . [40](#index_split_000.html#p64)
 
-File Structure. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [40](#index_split_000.html#p64)
+File Structure[40](#index_split_000.html#p64)
 
-The Base Class Library Runtime Assemblies . . . . . . . . . . . . . . . . . . [41](#index_split_000.html#p65)
+The Base Class Library Runtime Assemblies . . . [41](#index_split_000.html#p65)
 
-The MFDeploy Tool . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [41](#index_split_000.html#p65)
+The MFDeploy Tool [41](#index_split_000.html#p65)
 
-The TFConvert Tool. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [45](#index_split_000.html#p69)
+The TFConvert Tool[45](#index_split_000.html#p69)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [46](#index_split_000.html#p70)
+Summary . . [46](#index_split_000.html#p70)
 
 ■**CHAPTER 4**
 
 **Introducing the .NET Micro Framework**
 
-**Base Class Library** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [47](#index_split_000.html#p71)
+**Base Class Library** [47](#index_split_000.html#p71)
 
-Text Output for Diagnostics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [47](#index_split_000.html#p71)
+Text Output for Diagnostics . . [47](#index_split_000.html#p71)
 
-Pausing Program Execution . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [49](#index_split_000.html#p73)
+Pausing Program Execution . . [49](#index_split_000.html#p73)
 
-Setting and Getting the System Time and Time Zone . . . . . . . . . . . . . . . [50](#index_split_000.html#p74)
+Setting and Getting the System Time and Time Zone [50](#index_split_000.html#p74)
 
-Using Timers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [51](#index_split_000.html#p75)
+Using Timers . . . . [51](#index_split_000.html#p75)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -452,85 +452,85 @@ Kuhner_973-XFRONT.fm Page ix Thursday, March 27, 2008 4:06 PM
 
 [**ix**](#index_split_000.html#p10)
 
-Using Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [54](#index_split_000.html#p78)
+Using Strings . . . . [54](#index_split_000.html#p78)
 
-The System.String Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [54](#index_split_000.html#p78)
+The System.String Class [54](#index_split_000.html#p78)
 
-Concatenating Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [56](#index_split_000.html#p80)
+Concatenating Strings . . [56](#index_split_000.html#p80)
 
-Encoding Strings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [57](#index_split_000.html#p81)
+Encoding Strings . . [57](#index_split_000.html#p81)
 
-Using Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [58](#index_split_001.html#p82)
+Using Arrays . . . . [58](#index_split_001.html#p82)
 
-Multidimensional Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [58](#index_split_001.html#p82)
+Multidimensional Arrays [58](#index_split_001.html#p82)
 
-Combining Byte Arrays. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [58](#index_split_001.html#p82)
+Combining Byte Arrays. . [58](#index_split_001.html#p82)
 
-Extracting Ranges from Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [59](#index_split_001.html#p83)
+Extracting Ranges from Arrays [59](#index_split_001.html#p83)
 
-Combining and Copying Nonbyte Arrays . . . . . . . . . . . . . . . . . . . . . . [59](#index_split_001.html#p83)
+Combining and Copying Nonbyte Arrays . . [59](#index_split_001.html#p83)
 
-Integer and Byte Arrays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [60](#index_split_001.html#p84)
+Integer and Byte Arrays . [60](#index_split_001.html#p84)
 
-Using Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [61](#index_split_001.html#p85)
+Using Collections [61](#index_split_001.html#p85)
 
-Understanding the ArrayList Class . . . . . . . . . . . . . . . . . . . . . . . . . . . [61](#index_split_001.html#p85)
+Understanding the ArrayList Class . . [61](#index_split_001.html#p85)
 
-Using the ArrayList Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [62](#index_split_001.html#p86)
+Using the ArrayList Class [62](#index_split_001.html#p86)
 
-Working with Numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [63](#index_split_001.html#p87)
+Working with Numbers . [63](#index_split_001.html#p87)
 
-Real Decimal Numbers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [63](#index_split_001.html#p87)
+Real Decimal Numbers. . [63](#index_split_001.html#p87)
 
-Hexadecimal Number Output . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [63](#index_split_001.html#p87)
+Hexadecimal Number Output . [63](#index_split_001.html#p87)
 
-Parsing Numbers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [64](#index_split_001.html#p88)
+Parsing Numbers . [64](#index_split_001.html#p88)
 
-Mathematical Functions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [66](#index_split_001.html#p90)
+Mathematical Functions [66](#index_split_001.html#p90)
 
-Exception Handling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [67](#index_split_001.html#p91)
+Exception Handling . . . . [67](#index_split_001.html#p91)
 
-Throwing Exceptions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [68](#index_split_001.html#p92)
+Throwing Exceptions . . . [68](#index_split_001.html#p92)
 
-Catching an Exception . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [69](#index_split_001.html#p93)
+Catching an Exception . . [69](#index_split_001.html#p93)
 
-The finally Block . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [70](#index_split_001.html#p94)
+The finally Block . . [70](#index_split_001.html#p94)
 
-Handling Multiple Exception Types . . . . . . . . . . . . . . . . . . . . . . . . . . . [70](#index_split_001.html#p94)
+Handling Multiple Exception Types . . [70](#index_split_001.html#p94)
 
-Getting Information from an Exception. . . . . . . . . . . . . . . . . . . . . . . . [71](#index_split_001.html#p95)
+Getting Information from an Exception. . . . [71](#index_split_001.html#p95)
 
-Rethrowing Exceptions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [71](#index_split_001.html#p95)
+Rethrowing Exceptions. . [71](#index_split_001.html#p95)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [72](#index_split_001.html#p96)
+Summary . . [72](#index_split_001.html#p96)
 
 ■**CHAPTER 5**
 
-**Accessing Hardware** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [73](#index_split_001.html#p97)
+**Accessing Hardware** . . . [73](#index_split_001.html#p97)
 
-What Are GPIO Ports? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [73](#index_split_001.html#p97)
+What Are GPIO Ports? . . [73](#index_split_001.html#p97)
 
-Output Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [74](#index_split_001.html#p98)
+Output Ports [74](#index_split_001.html#p98)
 
-Input Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [77](#index_split_001.html#p101)
+Input Ports . . [77](#index_split_001.html#p101)
 
-Interrupt Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [79](#index_split_001.html#p103)
+Interrupt Ports . . . . [79](#index_split_001.html#p103)
 
-Triggering an Edge . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [80](#index_split_001.html#p104)
+Triggering an Edge [80](#index_split_001.html#p104)
 
-Triggering to a Level. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [81](#index_split_001.html#p105)
+Triggering to a Level. . . . [81](#index_split_001.html#p105)
 
-Tristate Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [82](#index_split_001.html#p106)
+Tristate Ports [82](#index_split_001.html#p106)
 
-The RS232 Serial Port . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [83](#index_split_001.html#p107)
+The RS232 Serial Port . [83](#index_split_001.html#p107)
 
-The SerialPort Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [83](#index_split_001.html#p107)
+The SerialPort Class . . . . [83](#index_split_001.html#p107)
 
-Sending Data. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [85](#index_split_001.html#p109)
+Sending Data[85](#index_split_001.html#p109)
 
-Receiving Data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [86](#index_split_001.html#p110)
+Receiving Data . . . [86](#index_split_001.html#p110)
 
-The Request-Response Approach. . . . . . . . . . . . . . . . . . . . . . . . . . . . [87](#index_split_001.html#p111)
+The Request-Response Approach. . . [87](#index_split_001.html#p111)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -540,79 +540,79 @@ Kuhner_973-XFRONT.fm Page x Thursday, March 27, 2008 4:06 PM
 
 ■C O N T E N T S
 
-Pin Usage and Reservation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [88](#index_split_001.html#p112)
+Pin Usage and Reservation . . [88](#index_split_001.html#p112)
 
-Why Reserve Pins? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [88](#index_split_001.html#p112)
+Why Reserve Pins? [88](#index_split_001.html#p112)
 
-The HardwareProvider Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [88](#index_split_001.html#p112)
+The HardwareProvider Class . . [88](#index_split_001.html#p112)
 
-Custom Hardware Providers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [89](#index_split_001.html#p113)
+Custom Hardware Providers . . [89](#index_split_001.html#p113)
 
-The I²C Bus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [91](#index_split_001.html#p115)
+The I²C Bus [91](#index_split_001.html#p115)
 
-Accessing I²C Devices with the .NET Micro Framework . . . . . . . . . [93](#index_split_001.html#p117)
+Accessing I²C Devices with the .NET Micro Framework . . . . [93](#index_split_001.html#p117)
 
-10-Bit Addressing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [95](#index_split_001.html#p119)
+10-Bit Addressing . [95](#index_split_001.html#p119)
 
-A Managed Driver for the TI TMP100 Temperature Sensor . . . . . . [96](#index_split_001.html#p120)
+A Managed Driver for the TI TMP100 Temperature Sensor . [96](#index_split_001.html#p120)
 
-Hardware Providers for I²C . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [101](#index_split_001.html#p125)
+Hardware Providers for I²C . . [101](#index_split_001.html#p125)
 
-The SPI Bus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [101](#index_split_001.html#p125)
+The SPI Bus . . . . [101](#index_split_001.html#p125)
 
-Accessing SPI Devices with the .NET Micro Framework . . . . . . . . [102](#index_split_001.html#p126)
+Accessing SPI Devices with the .NET Micro Framework . . . [102](#index_split_001.html#p126)
 
-A Managed Driver for the AD124S101 AD Converter . . . . . . . . . . [104](#index_split_001.html#p128)
+A Managed Driver for the AD124S101 AD Converter [104](#index_split_001.html#p128)
 
-Hardware Providers for SPI . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [108](#index_split_001.html#p132)
+Hardware Providers for SPI . . [108](#index_split_001.html#p132)
 
-Other Hardware . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [108](#index_split_001.html#p132)
+Other Hardware . [108](#index_split_001.html#p132)
 
-PWM . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [108](#index_split_001.html#p132)
+PWM . [108](#index_split_001.html#p132)
 
-Mass Storage Devices with a File System . . . . . . . . . . . . . . . . . . . . [109](#index_split_001.html#p133)
+Mass Storage Devices with a File System [109](#index_split_001.html#p133)
 
-USB. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [109](#index_split_001.html#p133)
+USB. . [109](#index_split_001.html#p133)
 
-Obtaining Power Supply and Charging State Information . . . . . . . . . . . [109](#index_split_001.html#p133)
+Obtaining Power Supply and Charging State Information . [109](#index_split_001.html#p133)
 
-Obtaining Processor Speed Information . . . . . . . . . . . . . . . . . . . . . . . . . . [113](#index_split_001.html#p137)
+Obtaining Processor Speed Information . [113](#index_split_001.html#p137)
 
-System Identification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [115](#index_split_002.html#p139)
+System Identification . [115](#index_split_002.html#p139)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [116](#index_split_002.html#p140)
+Summary . [116](#index_split_002.html#p140)
 
 ■**CHAPTER 6**
 
-**Networking** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [117](#index_split_002.html#p141)
+**Networking** . [117](#index_split_002.html#p141)
 
-Sockets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [118](#index_split_002.html#p142)
+Sockets . . [118](#index_split_002.html#p142)
 
-The Socket Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [118](#index_split_002.html#p142)
+The Socket Class [118](#index_split_002.html#p142)
 
-TCP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [120](#index_split_002.html#p144)
+TCP . . [120](#index_split_002.html#p144)
 
-UDP. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [125](#index_split_002.html#p149)
+UDP. . [125](#index_split_002.html#p149)
 
-Network Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [127](#index_split_002.html#p151)
+Network Configuration . [127](#index_split_002.html#p151)
 
-Learning More About Sockets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [129](#index_split_002.html#p153)
+Learning More About Sockets [129](#index_split_002.html#p153)
 
-Web Services for Devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [130](#index_split_002.html#p154)
+Web Services for Devices . . [130](#index_split_002.html#p154)
 
-DPWS Architecture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [130](#index_split_002.html#p154)
+DPWS Architecture . . . . [130](#index_split_002.html#p154)
 
-Discovery . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [131](#index_split_002.html#p155)
+Discovery . . [131](#index_split_002.html#p155)
 
-Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [146](#index_split_002.html#p170)
+Description [146](#index_split_002.html#p170)
 
-Control . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [153](#index_split_002.html#p177)
+Control . . . . [153](#index_split_002.html#p177)
 
-Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [167](#index_split_002.html#p191)
+Events . . . . [167](#index_split_002.html#p191)
 
-Learning More About DPWS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [170](#index_split_003.html#p194)
+Learning More About DPWS . [170](#index_split_003.html#p194)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [170](#index_split_003.html#p194)
+Summary . [170](#index_split_003.html#p194)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -624,75 +624,75 @@ Kuhner_973-XFRONT.fm Page xi Thursday, March 27, 2008 4:06 PM
 
 ■**CHAPTER 7**
 
-**Wireless Communication** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [173](#index_split_003.html#p197)
+**Wireless Communication** . . [173](#index_split_003.html#p197)
 
-Wireless LAN . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [173](#index_split_003.html#p197)
+Wireless LAN . . . [173](#index_split_003.html#p197)
 
-Bluetooth . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [174](#index_split_003.html#p198)
+Bluetooth . [174](#index_split_003.html#p198)
 
-ZigBee . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [175](#index_split_003.html#p199)
+ZigBee . . . [175](#index_split_003.html#p199)
 
-Z-Wave . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [176](#index_split_003.html#p200)
+Z-Wave . . . [176](#index_split_003.html#p200)
 
-Comparing Wireless Technologies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [177](#index_split_003.html#p201)
+Comparing Wireless Technologies [177](#index_split_003.html#p201)
 
-Links to Bluetooth, ZigBee, and Z-Wave OEM Modules . . . . . . . . . . . . . [178](#index_split_003.html#p202)
+Links to Bluetooth, ZigBee, and Z-Wave OEM Modules . . . [178](#index_split_003.html#p202)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [178](#index_split_003.html#p202)
+Summary . [178](#index_split_003.html#p202)
 
 ■**CHAPTER 8**
 
-**Cryptography** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [179](#index_split_003.html#p203)
+**Cryptography** . . . . [179](#index_split_003.html#p203)
 
-XTEA: A Symmetric Algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [179](#index_split_003.html#p203)
+XTEA: A Symmetric Algorithm . . . . [179](#index_split_003.html#p203)
 
-Using XTEA . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [180](#index_split_003.html#p204)
+Using XTEA [180](#index_split_003.html#p204)
 
-XTEA for the Full .NET and .NET Compact Frameworks. . . . . . . . . [181](#index_split_003.html#p205)
+XTEA for the Full .NET and .NET Compact Frameworks. . . . [181](#index_split_003.html#p205)
 
-RSA: An Asymmetric Algorithm . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [181](#index_split_003.html#p205)
+RSA: An Asymmetric Algorithm . . . [181](#index_split_003.html#p205)
 
-Common Key Pair Scenarios . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [181](#index_split_003.html#p205)
+Common Key Pair Scenarios . [181](#index_split_003.html#p205)
 
-Creating Private and Public Keys . . . . . . . . . . . . . . . . . . . . . . . . . . . [183](#index_split_003.html#p207)
+Creating Private and Public Keys . . [183](#index_split_003.html#p207)
 
-Encryption and Decryption with RSA . . . . . . . . . . . . . . . . . . . . . . . . [186](#index_split_003.html#p210)
+Encryption and Decryption with RSA . . . . [186](#index_split_003.html#p210)
 
-Creating and Verifying Signatures . . . . . . . . . . . . . . . . . . . . . . . . . . [186](#index_split_003.html#p210)
+Creating and Verifying Signatures . [186](#index_split_003.html#p210)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [187](#index_split_003.html#p211)
+Summary . [187](#index_split_003.html#p211)
 
 ■**CHAPTER 9**
 
-**Advanced .NET Micro Framework Programming** . . . . . . . [189](#index_split_003.html#p213)
+**Advanced .NET Micro Framework Programming** . . [189](#index_split_003.html#p213)
 
-Multithreading and Synchronization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [189](#index_split_003.html#p213)
+Multithreading and Synchronization . . . . [189](#index_split_003.html#p213)
 
-Using Threads . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [190](#index_split_003.html#p214)
+Using Threads . . . [190](#index_split_003.html#p214)
 
-Synchronization. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [191](#index_split_003.html#p215)
+Synchronization. . [191](#index_split_003.html#p215)
 
-Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [193](#index_split_003.html#p217)
+Events . . . . [193](#index_split_003.html#p217)
 
-Weak Delegates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [194](#index_split_003.html#p218)
+Weak Delegates [194](#index_split_003.html#p218)
 
-Execution Constraints . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [195](#index_split_003.html#p219)
+Execution Constraints . [195](#index_split_003.html#p219)
 
-Binary Serialization . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [197](#index_split_003.html#p221)
+Binary Serialization . . . [197](#index_split_003.html#p221)
 
-Usage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [197](#index_split_003.html#p221)
+Usage [197](#index_split_003.html#p221)
 
-Storage Format and Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . [200](#index_split_003.html#p224)
+Storage Format and Configuration . [200](#index_split_003.html#p224)
 
-Configuring Serialization with Attributes . . . . . . . . . . . . . . . . . . . . . [202](#index_split_003.html#p226)
+Configuring Serialization with Attributes . [202](#index_split_003.html#p226)
 
-Notes, Hints, and Lessons Learned . . . . . . . . . . . . . . . . . . . . . . . . . [206](#index_split_003.html#p230)
+Notes, Hints, and Lessons Learned [206](#index_split_003.html#p230)
 
-Exchanging Data with Other Devices . . . . . . . . . . . . . . . . . . . . . . . . [206](#index_split_003.html#p230)
+Exchanging Data with Other Devices . . . . [206](#index_split_003.html#p230)
 
-Storing Data Permanently in Flash Memory . . . . . . . . . . . . . . . . . . . . . . [207](#index_split_003.html#p231)
+Storing Data Permanently in Flash Memory . . [207](#index_split_003.html#p231)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [211](#index_split_003.html#p235)
+Summary . [211](#index_split_003.html#p235)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -702,81 +702,81 @@ Kuhner_973-XFRONT.fm Page xii Thursday, March 27, 2008 4:06 PM
 
 ■C O N T E N T S
 
-■**CHAPTER 10 Globalization and Localization** . . . . . . . . . . . . . . . . . . . . . . . . . . [213](#index_split_003.html#p237)
+■**CHAPTER 10 Globalization and Localization** . [213](#index_split_003.html#p237)
 
-Resources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [213](#index_split_003.html#p237)
+Resources [213](#index_split_003.html#p237)
 
-Creating and Editing Resources . . . . . . . . . . . . . . . . . . . . . . . . . . . . [214](#index_split_003.html#p238)
+Creating and Editing Resources . . . [214](#index_split_003.html#p238)
 
-Working with Resources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [219](#index_split_003.html#p243)
+Working with Resources . . . . [219](#index_split_003.html#p243)
 
-Cultures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [219](#index_split_003.html#p243)
+Cultures . . [219](#index_split_003.html#p243)
 
-Creating and Installing Custom Cultures . . . . . . . . . . . . . . . . . . . . . [220](#index_split_003.html#p244)
+Creating and Installing Custom Cultures . [220](#index_split_003.html#p244)
 
-Formatting Dates, Times, and Numbers . . . . . . . . . . . . . . . . . . . . . [225](#index_split_003.html#p249)
+Formatting Dates, Times, and Numbers . [225](#index_split_003.html#p249)
 
-Persisting the Current Culture . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [228](#index_split_003.html#p252)
+Persisting the Current Culture [228](#index_split_003.html#p252)
 
-Multilingual Applications . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [228](#index_split_003.html#p252)
+Multilingual Applications . . . [228](#index_split_003.html#p252)
 
-Satellite Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [228](#index_split_003.html#p252)
+Satellite Assemblies . . . [228](#index_split_003.html#p252)
 
-Creating Satellite Assemblies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [229](#index_split_003.html#p253)
+Creating Satellite Assemblies [229](#index_split_003.html#p253)
 
-Changing the Language at Runtime . . . . . . . . . . . . . . . . . . . . . . . . . [231](#index_split_003.html#p255)
+Changing the Language at Runtime [231](#index_split_003.html#p255)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [233](#index_split_003.html#p257)
+Summary . [233](#index_split_003.html#p257)
 
-■**CHAPTER 11 Graphics and Graphical User Interfaces** . . . . . . . . . . . . . . . . [235](#index_split_003.html#p259)
+■**CHAPTER 11 Graphics and Graphical User Interfaces** . [235](#index_split_003.html#p259)
 
-Drawing on the Display Using the Bitmap class . . . . . . . . . . . . . . . . . . . [235](#index_split_003.html#p259)
+Drawing on the Display Using the Bitmap class . . . . [235](#index_split_003.html#p259)
 
-Using Bitmaps . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [238](#index_split_004.html#p262)
+Using Bitmaps . . . [238](#index_split_004.html#p262)
 
-Flushing Bitmaps onto the Display . . . . . . . . . . . . . . . . . . . . . . . . . . [239](#index_split_004.html#p263)
+Flushing Bitmaps onto the Display . [239](#index_split_004.html#p263)
 
-Using Colors . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [240](#index_split_004.html#p264)
+Using Colors . . . . [240](#index_split_004.html#p264)
 
-Drawing Rectangles . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [245](#index_split_004.html#p269)
+Drawing Rectangles . . . [245](#index_split_004.html#p269)
 
-Drawing Ellipses . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [250](#index_split_004.html#p274)
+Drawing Ellipses . [250](#index_split_004.html#p274)
 
-Drawing Images . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [250](#index_split_004.html#p274)
+Drawing Images . [250](#index_split_004.html#p274)
 
-Drawing Text . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [255](#index_split_004.html#p279)
+Drawing Text . . . . [255](#index_split_004.html#p279)
 
-Creating Complex User Interfaces with Interaction . . . . . . . . . . . . . . . . . . . [261](#index_split_004.html#p285)
+Creating Complex User Interfaces with Interaction . . . . [261](#index_split_004.html#p285)
 
-WPF . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [261](#index_split_004.html#p285)
+WPF . [261](#index_split_004.html#p285)
 
-Your First WPF Application. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [261](#index_split_004.html#p285)
+Your First WPF Application. . . [261](#index_split_004.html#p285)
 
-The Application Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [264](#index_split_004.html#p288)
+The Application Class . . [264](#index_split_004.html#p288)
 
-Display Element Hierarchy. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [265](#index_split_004.html#p289)
+Display Element Hierarchy. . . [265](#index_split_004.html#p289)
 
-Laying Out Elements with a Panel Container. . . . . . . . . . . . . . . . . . [268](#index_split_004.html#p292)
+Laying Out Elements with a Panel Container. . . [268](#index_split_004.html#p292)
 
-Backgrounds for Controls Using Brushes. . . . . . . . . . . . . . . . . . . . . [275](#index_split_004.html#p299)
+Backgrounds for Controls Using Brushes. [275](#index_split_004.html#p299)
 
-Drawing Borders Around Elements. . . . . . . . . . . . . . . . . . . . . . . . . . [278](#index_split_004.html#p302)
+Drawing Borders Around Elements. [278](#index_split_004.html#p302)
 
-Displaying Shapes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [282](#index_split_004.html#p306)
+Displaying Shapes . . . . [282](#index_split_004.html#p306)
 
-The Text Element . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [283](#index_split_005.html#p307)
+The Text Element [283](#index_split_005.html#p307)
 
-The TextFlow Element . . . . . . . . . . . . . . . . . . . . . . . . .. . . . . . . [284](#index_split_005.html#p308)
+The TextFlow Element . . . . .. . [284](#index_split_005.html#p308)
 
-The ScrollViewer Element . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [287](#index_split_005.html#p311)
+The ScrollViewer Element . . . [287](#index_split_005.html#p311)
 
-List Box Menus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [291](#index_split_005.html#p315)
+List Box Menus . . [291](#index_split_005.html#p315)
 
-Handling User Input and Events . . . . . . . . . . . . . . . . . . . . . . . . . . . . [307](#index_split_005.html#p331)
+Handling User Input and Events . . . [307](#index_split_005.html#p331)
 
-Creating Custom UI Elements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [311](#index_split_005.html#p335)
+Creating Custom UI Elements [311](#index_split_005.html#p335)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [314](#index_split_005.html#p338)
+Summary . [314](#index_split_005.html#p338)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -786,81 +786,81 @@ Kuhner_973-XFRONT.fm Page xiii Thursday, March 27, 2008 4:06 PM
 
 [**xiii**](#index_split_000.html#p14)
 
-■**CHAPTER 12 Hardware Emulation** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [317](#index_split_005.html#p341)
+■**CHAPTER 12 Hardware Emulation** . . [317](#index_split_005.html#p341)
 
-Why Use Hardware Emulation? . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [317](#index_split_005.html#p341)
+Why Use Hardware Emulation? . . . [317](#index_split_005.html#p341)
 
-Which Hardware Can Be Emulated? . . . . . . . . . . . . . . . . . . . . . . . . . [317](#index_split_005.html#p341)
+Which Hardware Can Be Emulated? [317](#index_split_005.html#p341)
 
-User Interfaces for Emulators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [317](#index_split_005.html#p341)
+User Interfaces for Emulators [317](#index_split_005.html#p341)
 
-The Extensible Emulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [318](#index_split_005.html#p342)
+The Extensible Emulator . . . . [318](#index_split_005.html#p342)
 
-Getting Started with the Emulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [318](#index_split_005.html#p342)
+Getting Started with the Emulator . [318](#index_split_005.html#p342)
 
-Emulator Project Templates . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [319](#index_split_005.html#p343)
+Emulator Project Templates . [319](#index_split_005.html#p343)
 
-Emulator Components . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [322](#index_split_005.html#p346)
+Emulator Components [322](#index_split_005.html#p346)
 
-The EmulatorComponent Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [323](#index_split_005.html#p347)
+The EmulatorComponent Class . . . . [323](#index_split_005.html#p347)
 
-Sharing Reusable Emulator Components. . . . . . . . . . . . . . . . . . . . . [324](#index_split_005.html#p348)
+Sharing Reusable Emulator Components. [324](#index_split_005.html#p348)
 
-Creating a New Library Project for Emulator Components. . . . . . . [325](#index_split_005.html#p349)
+Creating a New Library Project for Emulator Components. . [325](#index_split_005.html#p349)
 
-XML Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [326](#index_split_005.html#p350)
+XML Configuration . . . [326](#index_split_005.html#p350)
 
-Programmatic vs. XML Configuration . . . . . . . . . . . . . . . . . . . . . . . . [326](#index_split_005.html#p350)
+Programmatic vs. XML Configuration . . . . [326](#index_split_005.html#p350)
 
-Registering Components . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [328](#index_split_005.html#p352)
+Registering Components . . . . [328](#index_split_005.html#p352)
 
-Deleting or Updating Existing Components . . . . . . . . . . . . . . . . . . . [333](#index_split_005.html#p357)
+Deleting or Updating Existing Components . . . . [333](#index_split_005.html#p357)
 
-Component Properties with Simple Types . . . . . . . . . . . . . . . . . . . . [335](#index_split_005.html#p359)
+Component Properties with Simple Types [335](#index_split_005.html#p359)
 
-Parsing Property Values . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [337](#index_split_005.html#p361)
+Parsing Property Values . . . . [337](#index_split_005.html#p361)
 
-The format Specifier . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [339](#index_split_005.html#p363)
+The format Specifier . . . [339](#index_split_005.html#p363)
 
-Complex Data Types. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [339](#index_split_005.html#p363)
+Complex Data Types. . . [339](#index_split_005.html#p363)
 
-The type Specifier. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [341](#index_split_005.html#p365)
+The type Specifier[341](#index_split_005.html#p365)
 
-Array Properties . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [343](#index_split_006.html#p367)
+Array Properties . [343](#index_split_006.html#p367)
 
-Component Collections . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [346](#index_split_006.html#p370)
+Component Collections [346](#index_split_006.html#p370)
 
-More About the Emulator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [348](#index_split_006.html#p372)
+More About the Emulator . . . [348](#index_split_006.html#p372)
 
-Members of the Emulator Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . [348](#index_split_006.html#p372)
+Members of the Emulator Class . . . [348](#index_split_006.html#p372)
 
-The Emulator Start-up Process . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [350](#index_split_006.html#p374)
+The Emulator Start-up Process . . . . [350](#index_split_006.html#p374)
 
-Linked Components . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [350](#index_split_006.html#p374)
+Linked Components . . . [350](#index_split_006.html#p374)
 
-Addressing Registered Components. . . . . . . . . . . . . . . . . . . . . . . . . [351](#index_split_006.html#p375)
+Addressing Registered Components[351](#index_split_006.html#p375)
 
-Debugging Emulators . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [351](#index_split_006.html#p375)
+Debugging Emulators . . [351](#index_split_006.html#p375)
 
-Command-Line Options . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [355](#index_split_006.html#p379)
+Command-Line Options [355](#index_split_006.html#p379)
 
-The Emulator and the Registry . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [356](#index_split_006.html#p380)
+The Emulator and the Registry . . . . [356](#index_split_006.html#p380)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [359](#index_split_006.html#p383)
+Summary . [359](#index_split_006.html#p383)
 
-■**CHAPTER 13 Emulator Components** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [361](#index_split_006.html#p385)
+■**CHAPTER 13 Emulator Components** [361](#index_split_006.html#p385)
 
-GPIO Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [361](#index_split_006.html#p385)
+GPIO Ports [361](#index_split_006.html#p385)
 
-XML Configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [361](#index_split_006.html#p385)
+XML Configuration . . . . [361](#index_split_006.html#p385)
 
-Input Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [362](#index_split_006.html#p386)
+Input Ports . [362](#index_split_006.html#p386)
 
-Output Ports . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [363](#index_split_006.html#p387)
+Output Ports . . . . [363](#index_split_006.html#p387)
 
-Synchronizing the Emulator and GUI Thread . . . . . . . . . . . . . . . . . . [365](#index_split_006.html#p389)
+Synchronizing the Emulator and GUI Thread . . . [365](#index_split_006.html#p389)
 
-The MaxPorts Property of GpioCollection. . . . . . . . . . . . . . . . . . . . . [366](#index_split_006.html#p390)
+The MaxPorts Property of GpioCollection. [366](#index_split_006.html#p390)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
@@ -870,59 +870,59 @@ Kuhner_973-XFRONT.fm Page xiv Thursday, March 27, 2008 4:06 PM
 
 ■C O N T E N T S
 
-The Serial Port . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [368](#index_split_006.html#p392)
+The Serial Port . . [368](#index_split_006.html#p392)
 
-Communication Between Emulator and Application . . . . . . . . . . . . [369](#index_split_006.html#p393)
+Communication Between Emulator and Application . . [369](#index_split_006.html#p393)
 
-Routing Data to and from Another Windows Application . . . . . . . . [372](#index_split_006.html#p396)
+Routing Data to and from Another Windows Application . . . [372](#index_split_006.html#p396)
 
-Exchanging Serial Data with a Real Hardware Component . . . . . [375](#index_split_006.html#p399)
+Exchanging Serial Data with a Real Hardware Component [375](#index_split_006.html#p399)
 
-Exchanging Serial Data with HyperTerminal . . . . . . . . . . . . . . . . . . [378](#index_split_006.html#p402)
+Exchanging Serial Data with HyperTerminal . . . [378](#index_split_006.html#p402)
 
-Exchanging Data with Sockets Acting As a Client. . . . . . . . . . . . . . [381](#index_split_006.html#p405)
+Exchanging Data with Sockets Acting As a Client. . . . [381](#index_split_006.html#p405)
 
-The I2C bus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [383](#index_split_006.html#p407)
+The I2C bus . . . . [383](#index_split_006.html#p407)
 
-The I2cDevice Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [383](#index_split_006.html#p407)
+The I2cDevice Component . . . [383](#index_split_006.html#p407)
 
-The I2cBus Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [385](#index_split_006.html#p409)
+The I2cBus Component [385](#index_split_006.html#p409)
 
 An Emulator Component for the TI TMP100
 
-Temperature Sensor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [385](#index_split_006.html#p409)
+Temperature Sensor [385](#index_split_006.html#p409)
 
-The SPI Bus . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [388](#index_split_006.html#p412)
+The SPI Bus . . . . [388](#index_split_006.html#p412)
 
-The SpiDevice Component. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [389](#index_split_006.html#p413)
+The SpiDevice Component. . . [389](#index_split_006.html#p413)
 
-The SpiBus Class . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [390](#index_split_006.html#p414)
+The SpiBus Class [390](#index_split_006.html#p414)
 
 An Emulator Component for the ADC124S101 AD Converter . . . . [391](#index_split_006.html#p415)
 
-Emulator Timing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [393](#index_split_006.html#p417)
+Emulator Timing [393](#index_split_006.html#p417)
 
-Simulating the Processor Speed . . . . . . . . . . . . . . . . . . . . . . . . . . . . [393](#index_split_006.html#p417)
+Simulating the Processor Speed . . . [393](#index_split_006.html#p417)
 
-Continuations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [394](#index_split_006.html#p418)
+Continuations . . . [394](#index_split_006.html#p418)
 
-Completions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [394](#index_split_006.html#p418)
+Completions[394](#index_split_006.html#p418)
 
-Timers . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [394](#index_split_006.html#p418)
+Timers . . . . [394](#index_split_006.html#p418)
 
-An Oscillator Component . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [395](#index_split_006.html#p419)
+An Oscillator Component . . . . [395](#index_split_006.html#p419)
 
-Memory Management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [398](#index_split_006.html#p422)
+Memory Management . [398](#index_split_006.html#p422)
 
-Emulating Persistent Flash Memory . . . . . . . . . . . . . . . . . . . . . . . . . [403](#index_split_007.html#p427)
+Emulating Persistent Flash Memory [403](#index_split_007.html#p427)
 
-Simulating a Battery Cell . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [405](#index_split_007.html#p429)
+Simulating a Battery Cell . . . . [405](#index_split_007.html#p429)
 
-LCD Displays . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [406](#index_split_007.html#p430)
+LCD Displays . . . . [406](#index_split_007.html#p430)
 
-Summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [408](#index_split_007.html#p432)
+Summary . [408](#index_split_007.html#p432)
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [409](#index_split_007.html#p433)
+■**INDEX** . . . [409](#index_split_007.html#p433)
 
 [www.it-ebooks.info](http://www.it-ebooks.info/)
 
