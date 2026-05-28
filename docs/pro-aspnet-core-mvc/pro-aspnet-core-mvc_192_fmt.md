@@ -1,0 +1,1 @@
+# `ViewComponent` 基类
