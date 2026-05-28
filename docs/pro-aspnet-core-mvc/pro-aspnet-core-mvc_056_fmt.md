@@ -1,0 +1,1 @@
+# required 特性
