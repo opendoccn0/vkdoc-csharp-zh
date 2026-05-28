@@ -1,0 +1,1 @@
+# IResultFilter 接口
