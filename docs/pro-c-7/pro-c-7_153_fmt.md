@@ -1,0 +1,1 @@
+# CIL `newobj` 指令
