@@ -1,0 +1,1 @@
+# `ProcessIntData()` 方法
