@@ -1,0 +1,549 @@
+# 来自 [MyServer].[MyDataBase].dbo.[MyColumn1]
+
+```sql
+SET IDENTITY_INSERT dbo.[MyTable] OFF
+```
+
+（如适用）
+
+```sql
+ALTER TABLE [dbo].MyTable CHECK CONSTRAINT PK_MyConstraint
+```
+
+由于此存储过程完全由数据驱动，因此它适用于任何 SQL Server 数据库。唯一需要自定义的是更改源服务器和数据库的名称，并枚举您希望排除的表。
+
+## 代码生成
+
+当今市场上最常用的数据驱动应用程序可能就是代码生成器。大量的软件开发工作涉及创建类包装器、SQL 语句、数据访问方法、变量初始化和属性访问器。编写这些代码是一项重复性任务，您可以轻松地将其自动化，因为代码是现有数据结构的反映。
+
+代码生成工具连接到数据表，并利用关系数据库管理系统（RDBMS）的元数据，使用数据驱动技术根据模板输出源代码。然后，您可以将此代码粘贴到您的应用程序中，并根据需要进行修改。一个调优得当的代码生成模板可以生成典型 CRUD 屏幕所需代码的大约 80%。您只需要添加数据验证和业务规则。最流行的商业代码生成器是 CodeSmith（[www.codesmithtools.com](http://www.codesmithtools.com)），但如果您的需求很简单，您也可以非常轻松地编写自己的代码生成器。
+
+[www.it-ebooks.info](http://www.it-ebooks.info)
+
+## 第 1 章 ■ 数据驱动编程简介
+
+### 自定义代码生成器
+
+我曾经需要为一个 SQL Server 应用程序生成类包装器，该应用程序有超过 200 个用户表，总共包含数千个字段。每个表都需要自己的类，该类包含各个列的属性包装器。最终的代码如清单 1-7 所示。
+
+**清单 1-7.** 从 SQL Server 元数据生成的代码
+
+```csharp
+public class CustomerDemographics
+{
+    private string _szCustomerTypeID;
+    public string CustomerTypeID
+    {
+        get { return _szCustomerTypeID; }
+        set { _szCustomerTypeID = value; }
+    }
+
+    private string _szCustomerDesc;
+    public string CustomerDesc
+    {
+        get { return _szCustomerDesc; }
+        set { _szCustomerDesc = value; }
+    }
+}
+```
+
+为了实现这一点，我从 `INFORMATION_SCHEMA.COLUMNS` 视图中提取数据，并迭代结果，将源代码生成到一个 ASCII 文件中。清单 1-8 展示了实现此功能的代码。
+
+> **注意** 我在这里使用了 Microsoft Enterprise Library，主要是为了节省篇幅，避免使用那些只会妨碍示例的常规数据库代码。您应该使用自己喜欢的数据访问技术从数据库中检索数据。另请注意 `CSharpDataType()` 方法。此方法可在代码下载中找到；其功能相当明显，我不想在此占用篇幅。
+
+**清单 1-8.** 代码生成器
+
+```csharp
+SqlDatabase oDatabase;
+DbCommand oDbCommand;
+DataTable oDT;
+string szTableName = string.Empty;
+string szColumnName = string.Empty;
+string szDataType = string.Empty;
+string szSQL = @"SELECT TABLE_NAME, COLUMN_NAME,
+                 DATA_TYPE, CHARACTER_MAXIMUM_LENGTH
+                 FROM INFORMATION_SCHEMA.COLUMNS
+                 ORDER BY TABLE_NAME, ORDINAL_POSITION";
+
+oDatabase = new SqlDatabase("Data Source=(local);Initial catalog=OASIS; Integrated security=SSPI");
+oDbCommand = oDatabase.GetSqlStringCommand(szSQL);
+oDT = oDatabase.ExecuteDataSet(oDbCommand).Tables[0];
+
+using (StreamWriter oStreamWriter = new StreamWriter(@"c:\temp\source.cs"))
+{
+    foreach (DataRow oDR in oDT.Rows)
+    {
+        //如果是新表，则开始一个类声明
+        if (szTableName != oDR["TABLE_NAME"].ToString())
+        {
+            //添加右括号以关闭前一个类，但第一个类除外
+            if (szTableName != string.Empty)
+            {
+                oStreamWriter.WriteLine("}");
+                oStreamWriter.WriteLine(string.Empty);
+            }
+            szTableName = oDR["TABLE_NAME"].ToString();
+            //声明类
+            oStreamWriter.WriteLine("public class " + szTableName);
+            oStreamWriter.WriteLine("{");
+        }
+
+        szColumnName = oDR["COLUMN_NAME"].ToString();
+        szDataType = oDR["DATA_TYPE"].ToString();
+
+        //声明内部类变量
+        oStreamWriter.WriteLine("\tprivate " + CSharpDataType(szDataType) + " _" +
+                                CSharpPrefix(szDataType) + szColumnName + ";");
+        //声明属性
+        oStreamWriter.WriteLine("\tpublic " + CSharpDataType(szDataType) + " " +
+                                szColumnName);
+        oStreamWriter.WriteLine("\t{");
+        oStreamWriter.WriteLine("\t\tget { return _" + CSharpPrefix(szDataType) +
+                                szColumnName + "; }");
+        oStreamWriter.WriteLine("\t\tset { _" + CSharpPrefix(szDataType) +
+                                szColumnName + " = value; }");
+        oStreamWriter.WriteLine("\t}");
+    }
+    //关闭最后一个表类
+    oStreamWriter.WriteLine("}");
+    oStreamWriter.Flush();
+    oStreamWriter.Close();
+}
+```
+
+只需不到 100 行代码，您就可以毫不费力地生成无限行的源代码指令，且没有标准偏差，也没有错误。
+
+商业代码生成器的工作方式类似。它们的优势在于基于模板驱动，因此输出代码稍微容易一些。图 1-7 中的屏幕显示了使用 CodeSmith 生成相同代码的模板。
+
+**图 1-7.** CodeSmith 模板
+
+[www.it-ebooks.info](http://www.it-ebooks.info)
+
+虽然您可以通过编写自己的代码生成器来生成大量代码，但 CodeSmith 附带了一个对象模型，可以指示主键和外键等信息。有了这些信息，您可以实现额外的效率，使代码生成更加有价值。例如，如果您知道表的主键，就可以创建完美的 `UPDATE` 语句，因为您确切地知道 `WHERE` 子句需要什么。诚然，您可以在没有 CodeSmith 的情况下从元数据表中提取主键信息，但使用代码生成工具可以使您免于处理实现此目的所需的所有底层细节。当然，当您开始生成自己的代码时，您很可能希望自动化其他任务，例如生成 `SELECT`、`INSERT` 和 `UPDATE` SQL 语句、中间层类和用户界面。如果使用得当，代码生成可以为您节省无数的开发时间，并大幅削减成本。
+
+## 使用 CodeDOM
+
+`System.CodeDom`（DOM = 文档对象模型）和 `System.CodeDom.Compiler` 命名空间包含一系列类，允许您根据与语言无关的模板生成源代码。以这种方式进行的关键优势在于，您可以轻松地将代码输出为 C#、VB、C++ 或任何其他您拥有支持语言程序集的语言。这些程序集向编译器描述您希望输出的语言的具体语法。
+
+假设您希望为用户提供一个与语言无关的代码生成器，该生成器根据他们在规则屏幕中选择的一系列选项输出代码。您无需为每种可能的 .NET 语言的语法编写定制的输出生成器，而是可以使用 CodeDOM 构建一个与语法无关的模板，该模板根据您选择的语言生成代码。您可能还希望使用 CodeDOM 生成将参数绑定到存储过程的代理方法，或者为类中的所有公共方法生成 Web 服务方法。
+
+> **注意** 理解 CodeDOM 允许您创建代码框架这一点很重要。由于其语言无关性，设置此框架的代码可能很复杂。虽然设置重复模式（如属性、方法声明、构造函数声明和变量赋值）的代码很简单，但更复杂的编码结构（如 `if…else` 和 `for…next` 逻辑）可能会变得非常棘手，正如您在本章后面看到的那样。
+
+## 命名空间、类和字段
+
+假设你想生成一个名为 `MyClass` 的简单抽象类，它包含在名为 `CodeDOM` 的命名空间中，并拥有一个名为 `_szCustomerName` 的私有字段。目标是生成一个包含一个字段的简单类声明，如清单 1-9 所示。
+
+### 清单 1-9. 生成的代码
+
+```
+//------------------------------------------------------------------------------
+// <auto-generated>
+// This code was generated by a tool.
+// Runtime Version:2.0.50727.1433
+//
+// Changes to this file may cause incorrect behavior and will be lost if
+// the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+namespace CodeDOM
+{
+    using System.Data;
+
+    public abstract class MyClass
+    {
+        // 客户名称
+        private string _szCustomerName;
+    }
+}
+```
+
+要输出这段代码，你需要使用清单 1-10 中的类。这个 `CodeCreate` 类允许你命名一个类、添加任意数量的字段，并以你选择的受支持语言输出代码。头部注释会随代码自动生成——你无需手动编写它们。
+
+### 清单 1-10. `CodeCreate` 类
+
+```
+class CodeCreate
+{
+    CodeCompileUnit oCodeCompileUnit;
+    CodeTypeDeclaration oCodeTypeDeclaration;
+
+    public CodeCreate()
+    {
+        oCodeCompileUnit = new CodeCompileUnit();
+    }
+
+    public void CreateNamespaceAndClass(string szNamespace,
+        string szClassName,
+        TypeAttributes sTypeAttributes)
+    {
+        // 创建 CodeNamespace 对象的新实例
+        CodeNamespace oCodeNamespace = new CodeNamespace(szNamespace);
+
+        // 使命名空间对代码可用，相当于 "using" 语句
+        oCodeNamespace.Imports.Add(new CodeNamespaceImport("System.Data"));
+
+        // 声明一个 CodeTypeDeclaration 来创建类模板，为其分配名称，
+        // 指明它确实是一个类，并将属性设置为 public 和 abstract。
+        // 这将被添加到 CodeNamespace 对象中，而该对象又会被添加到 CodeCompileUnit 对象中
+        oCodeTypeDeclaration = new CodeTypeDeclaration();
+        oCodeTypeDeclaration.Name = szClassName;
+        oCodeTypeDeclaration.IsClass = true;
+        oCodeTypeDeclaration.TypeAttributes = sTypeAttributes;
+        oCodeNamespace.Types.Add(oCodeTypeDeclaration);
+        oCodeCompileUnit.Namespaces.Add(oCodeNamespace);
+    }
+
+    public void AddField(MemberAttributes sMemberAttributes,
+        string szName,
+        string szComments,
+        string szType)
+    {
+        // 声明字段。
+        CodeMemberField oCodeMemberField = new CodeMemberField();
+        oCodeMemberField.Attributes = sMemberAttributes;
+        oCodeMemberField.Name = szName;
+        oCodeMemberField.Type = new CodeTypeReference(szType);
+        oCodeMemberField.Comments.Add(new CodeCommentStatement(szComments));
+        oCodeTypeDeclaration.Members.Add(oCodeMemberField);
+    }
+
+    public void GenerateCode(string szFileName, string szLanguage)
+    {
+        CodeDomProvider oCodeDomProvider =
+            CodeDomProvider.CreateProvider(szLanguage);
+        CodeGeneratorOptions oCodeGeneratorOptions = new CodeGeneratorOptions();
+        oCodeGeneratorOptions.BracingStyle = "C";
+
+        using (StreamWriter oStreamWriter = new StreamWriter(szFileName))
+        {
+            oCodeDomProvider.GenerateCodeFromCompileUnit(oCodeCompileUnit,
+                oStreamWriter, oCodeGeneratorOptions);
+        }
+    }
+}
+```
+
+主要对象 `CodeCompileUnit` 代表一个代码图。代码图是一种结构，包含类、方法、属性、字段、赋值、迭代器、数组、语句以及你能想象到的任何其他代码构造的轮廓。在 `CodeCreate` 类中，`CodeCompileUnit` 对象在构造函数中被实例化。
+
+此后生成的所有代码最终都会被添加到 `CodeCompileUnit` 对象中。要创建命名空间，请实例化 `CodeNamespace` 对象，并通过其构造函数传递命名空间名称。
+
+然后，实例化一个 `CodeTypeDeclaration` 对象，将 `IsClass` 属性设置为 `true`，并设置名称。
+
+将 `property` 添加到 `MyClass`，然后将其添加到 `CodeNamespace` 对象的 `Types` 集合中。而 `CodeNamespace` 对象本身又被添加到 `CodeCompileUnit` 对象的 `NameSpaces` 集合中。
+
+因此，最终你会得到一个代码层次结构：`CodeCompileUnit` ➤ `CodeNamespace` ➤ `CodeTypeDeclaration`。`CodeTypeDeclaration` 又包含了类的所有组成部分，例如字段、属性、构造函数和方法。
+
+接下来，要创建单个字段，请调用 `AddFields()` 方法，该方法接受属性（`public`、`private` 等）、字段名称、数据类型以及任何内联代码注释作为参数。
+
+最后，`GenerateCode()` 方法会以你选择的语言输出代码。请注意，在设置代码图时，没有使用任何特定于语言的语法。这是由 `CodeDomProvider` 对象处理的。通过使用通过构造函数传入的你选择的语言来实例化 `CodeDomProvider`，`GenerateCodeFromCompileUnit()` 方法就知道如何编写适当的语法。
+
+`BracingStyle` 属性决定了花括号（`{ }`）在代码中的对齐方式。将该值设置为 `"C"` 会将花括号放在其关联声明之后的行首。将此值保留为默认值会将左花括号放在其关联语句的同一行上，如下所示：
+
+```
+public abstract class MyClass {
+
+// Name of the customer
+
+private string _szCustomerName;
+
+}
+```
+
+如果 `CodeCreate` 类看起来像是为了生成这么少量的输出而编写的大量代码，请放心，这只是个开始。要生成此代码，你需要调用清单 1-11 中所示的类。
+
+**清单 1-11. 调用 `CodeCreate`**
+
+```
+CodeCreate oCodeCreate = new CodeCreate();
+
+oCodeCreate.CreateNamespaceAndClass("CodeDOM",
+
+"MyClass",
+
+TypeAttributes.Public | TypeAttributes.Abstract);
+
+oCodeCreate.AddFields(MemberAttributes.Private,
+
+"_szCustomerName",
+
+"Name of the customer",
+
+"System.String");
+
+oCodeCreate.GenerateCode(@"c:\temp\SampleCode.cs", "CSharp");
+```
+
+由于 `CodeCompileUnit` 对象创建了一个图（或代码模板），它保持了语法中立性；可以生成任何受支持的语言——即，你拥有其程序集的任何语言。无需使用特定于语言的语法来生成（例如）VB 代码，你可以将传递给 `GenerateCode()` 的 `"CSharp"` 参数更改为 `"VB"`。这样做会创建清单 1-12 中的代码（省略了标准头部注释）。
+
+**清单 1-12. Visual Basic .NET 输出**
+
+```
+Option Strict Off
+Option Explicit On
+
+Imports System.Data
+
+Namespace CodeDOM
+    Public MustInherit Class [MyClass]
+        'Name of the customer
+        Private _szCustomerName As String
+    End Class
+End Namespace
+```
+
+如果你传入 `"C++"`，则会得到清单 1-13 中的代码。
+
+**清单 1-13. C++ 输出**
+
+```
+#pragma once
+#using <mscorlib.dll>
+using namespace System::Security::Permissions;
+[assembly:SecurityPermissionAttribute(SecurityAction::RequestMinimum,
+SkipVerification=false)];
+namespace CodeDOM {
+    using namespace System::Data;
+    using namespace System;
+    ref class MyClass;
+    public ref class MyClass abstract {
+        // Name of the customer
+    private: System::String^ _szCustomerName;
+    };
+}
+```
+
+## 支持方法
+
+`CodeDomCompiler` 提供了几个支持方法来简化运行时编译过程。要确定你的 .NET 安装支持哪些语言，请执行清单 1-14 中的代码。
+
+**清单 1-14. 确定支持的语言**
+
+```
+CompilerInfo[] aCompilerInfo = CodeDomProvider.GetAllCompilerInfo();
+foreach (CompilerInfo oCompilerInfo in aCompilerInfo)
+{
+    foreach (string szLanguage in oCompilerInfo.GetLanguages())
+    {
+        Console.WriteLine(szLanguage );
+    }
+}
+```
+
+此代码应为你提供类似于图 1-8 所示的输出。
+
+**图 1-8. 支持的 .NET 语言**
+
+`GetAllCompilerInfo()` 方法返回各种支持的编译器；对于每个编译器，`GetLanguages()` 方法枚举所支持语言的不同描述符。例如，C# 可以传递为 `C#`、`CS` 或 `CSharp`。VB 可以传递为 `vb`、`vbs`、`visualbasic` 或 `vbscript`。
+
+要确定指定语言是否受支持，请像这样检查 `CodeDomProvider` 的 `IsDefinedLanguage()` 方法：
+
+```
+if (!CodeDomProvider.IsDefinedLanguage("GW-BASIC"))
+    Console.WriteLine("GW-BASIC Not supported");
+
+if (!CodeDomProvider.IsDefinedLanguage("CSharp"))
+    Console.WriteLine("CSharp Not supported");
+```
+
+你也可以通过结合使用 `IsDefinedExtension()` 和 `GetLanguageFromExtension()` 方法来执行类似的语言支持检查：
+
+```
+string szExtension = "cs";
+if (CodeDomProvider.IsDefinedExtension(szExtension))
+    MessageBox.Show(CodeDomProvider.GetLanguageFromExtension(szExtension));
+else
+    Console.WriteLine("Extension not recognized");
+```
+
+如果你通过传递无效扩展名来调用 `GetLanguageFromExtension()` 方法，则会触发 `ConfigurationErrorsException`。
+
+除了检查特定语言是否受支持外，你还可以确定给定语言是否支持特定语言功能。`CodeDomProvider` 的 `Supports` 属性接受一个 `GeneratorSupport` 枚举器，并返回一个布尔值以指示该功能是否被识别。表 1-1 列出了 `GeneratorSupport` 枚举器的成员。
+
+**表 1-1. `GeneratorSupport` 枚举器成员**
+
+| 成员 | 支持… |
+|------|--------|
+| `ArraysOfArrays` | 数组的数组。 |
+| `AssemblyAttributes` | 程序集属性。 |
+| `ChainedConstructorArguments` | 链式构造函数参数。 |
+| `ComplexExpressions` | 复杂表达式。 |
+| `DeclareDelegates` | 委托声明。 |
+| `DeclareEnums` | 枚举声明。 |
+| `DeclareEvents` | 事件声明。 |
+| `DeclareIndexerProperties` | 索引器属性声明。 |
+| `DeclareInterfaces` | 接口声明。 |
+
+| `DeclareValueTypes` | 值类型声明。 |
+| `EntryPointMethod` | 程序入口点方法指定。 |
+| `GenericTypeDeclaration` | 泛型类型声明。 |
+| `GenericTypeReference` | 泛型类型引用。 |
+| `GotoStatements` | `Goto`语句。 |
+| `MultidimensionalArrays` | 多维数组引用。目前，`CodeDOM`不能用于实例化多维数组。 |
+| `MultipleInterfaceMembers` | 实现多个接口的成员的声明。 |
+| `NestedTypes` | 嵌套类型声明。 |
+| `ParameterAttributes` | 参数属性。 |
+| `PartialTypes` | 分部类型声明。 |
+| `PublicStaticMembers` | 公共静态成员。 |
+| `ReferenceParameters` | 引用参数和输出参数。 |
+| `Resources` | 使用.NET 框架资源进行编译。这些资源可以是直接编译到程序集中的默认资源，也可以是卫星程序集中引用的资源。 |
+| `ReturnTypeAttributes` | 返回类型属性声明。 |
+| `StaticConstructors` | 静态构造函数。 |
+| `TryCatchStatements` | `try...catch`语句。 |
+| `Win32Resources` | 使用 Win32 资源进行编译。 |
+
+例如，在清单 1-15 中，使用`Supports`属性来确定是否支持枚举。如果不支持，则改为输出常量。
+
+### 清单 1-15. `Supports`属性实战
+
+```
+if (oCodeDomProvider.Supports(GeneratorSupport.DeclareEnums))
+{
+    //output enums
+}
+else
+{
+    //output constants
+}
+```
+
+可以使用`CodeSnippetExpression`对象硬编码特定语法；但如果这样做，你会得到硬编码的、因此是特定于语言的语法。例如，如果你使用以下指令创建一个方法：
+
+```
+oCodeMemberMethod.Statements.Add(new CodeSnippetExpression("Dim szSQL AS String"));
+```
+
+那么无论你选择什么输出语言，都会得到这行 VB 代码：`Dim szSQL As String`
+
+**注意**：我将在“方法”部分介绍`CodeMemberMethod`。
+
+## 常量
+
+### 添加常量
+
+你可以通过向表示类的`CodeTypeDeclaration`对象添加`CodeMemberField`对象来声明常量值。这些是类级别的常量。不必逐个添加，你可以将一个泛型`List<string>`传递给`AddConstant()`方法并迭代成员。清单 1-16 展示了如何实现。
+
+### 清单 1-16 添加常量
+
+```
+List<string> oList = new List<string>();
+oList.Add("Car");
+oList.Add("Bus");
+oList.Add("Limo");
+oList.Add("Tank");
+
+public void AddConstants(List<string> oConstant)
+{
+    int iCnt = 0;
+    // 遍历泛型列表。为每个常量值实例化一个 CodeMemberField 对象。
+    // 分配一个顺序数字作为值，并指示这是我们想要的公共常量
+    foreach (string szConstant in oConstant)
+    {
+        CodeMemberField oCodeMemberField =
+            new CodeMemberField(typeof(int), szConstant);
+        oCodeMemberField.InitExpression =
+            new CodePrimitiveExpression(iCnt++);
+        oCodeMemberField.Attributes =
+            MemberAttributes.Public | MemberAttributes.Const;
+        oCodeTypeDeclaration.Members.Add(oCodeMemberField);
+    }
+}
+```
+
+这将输出以下代码：
+
+```
+public const int Car = 0;
+public const int Bus = 1;
+public const int Limo = 2;
+public const int Tank = 3;
+```
+
+### 枚举
+
+你可以以类似于常量的方式添加枚举。不是声明一系列独立的`CodeMemberField`，而是首先实例化并命名一个`CodeTypeDeclaration`对象，并将`IsEnum`设置为`true`。然后，将各个枚举成员作为`CodeMemberField`添加到此对象，如清单 1-17 所示。
+
+### 清单 1-17 添加枚举
+
+```
+public void AddEnum(string szName, List<string> oEnums)
+{
+    // 实例化一个 CodeTypeDeclaration 并指示它用于创建枚举器
+    CodeTypeDeclaration oCodeTypeDeclarationEnum =
+        new CodeTypeDeclaration(szName);
+    oCodeTypeDeclarationEnum.IsEnum = true;
+
+    int iCnt = 0;
+    // 遍历泛型列表。为每个枚举值实例化一个 CodeMemberField 对象。
+    // 分配一个顺序数字作为值，并将新的枚举值添加到 CodeTypeDeclaration 的 Members 集合中
+    foreach (string szEnum in oEnums)
+    {
+        CodeMemberField oCodeMemberField = new CodeMemberField();
+        oCodeMemberField.Name = szEnum;
+        oCodeMemberField.InitExpression =
+            new CodePrimitiveExpression(iCnt++);
+        oCodeTypeDeclarationEnum.Members.Add(oCodeMemberField);
+    }
+
+    oCodeNamespace.Types.Add(oCodeTypeDeclarationEnum);
+}
+```
+
+请注意，在此示例中，`CodeTypeDeclaration`被添加到`CodeNamespace`对象中。这样做会将枚举声明放置在命名空间内但在类定义之前，如清单 1-18 所示。
+
+### 清单 1-18 生成的枚举
+
+```
+namespace CodeDOM
+{
+    using System.Data;
+
+    public enum Vehicle
+    {
+        Car = 0,
+        Bus = 1,
+        Limo = 2,
+        Tank = 3,
+    }
+    ...
+```
+
+## 属性
+
+了解了如何创建类存根和单个字段后，现在来看如何创建属性。清单 1-19 中显示的代码展示了在创建属性包装器时可以设置的不同选项。
+
+### 清单 1-19 创建属性
+
+```
+public void `AddProperty`(`MemberAttributes` `sMemberAttributes`,
+    string `szName`,
+    string `szComments`,
+    string `szType`,
+    bool `bHasGet`,
+    bool `bHasSet`,
+    string `szReturnField`)
+{
+    // 实例化一个 `CodeMemberProperty` 对象，指示这是一个公共方法，
+    // 分配名称并指示它具有 get 和 set 访问器。接下来，指示与这些访问器关联的代码
+    `CodeMemberProperty` `oCodeMemberProperty` = new `CodeMemberProperty`();
+    `oCodeMemberProperty`.Attributes = `sMemberAttributes`;
+    `oCodeMemberProperty`.Name = `szName`;
+    `oCodeMemberProperty`.HasGet = `bHasGet`;
+    `oCodeMemberProperty`.HasSet = `bHasSet`;
+    `oCodeMemberProperty`.Type = new `CodeTypeReference`(`szType`);
+    `oCodeMemberProperty`.Comments.Add(new `CodeCommentStatement`(`szComments`));
+    `oCodeMemberProperty`.GetStatements.Add(new `CodeMethodReturnStatement`(
+        new `CodeFieldReferenceExpression`(
+            new `CodeThisReferenceExpression`(), `szReturnField`)));
+}
+```
+
+```csharp
+`oCodeMemberProperty`.SetStatements.Add(new `CodeAssignStatement`(
+    new `CodeFieldReferenceExpression`(
+        new `CodeThisReferenceExpression`(), `szReturnField`),
+    new `CodePropertySetValueReferenceExpression`()));
+`oCodeTypeDeclaration`.Members.Add(`oCodeMemberProperty`);
+```
+
+[www.it-ebooks.info](http://www.it-ebooks.info)
