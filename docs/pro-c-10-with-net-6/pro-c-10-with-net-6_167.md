@@ -83,9 +83,6 @@ Index 页面有两个可用视图。一个显示所有汽车的库存，另一�
 
 
 
-```markdown
-##### 排版后的文档
-
 查看名为`_CarListPartial.cshtml`的视图，并清除现有代码。将`IEnumerable<Car>`设置为类型，并添加一个 Razor 块以确定是否应显示`Makes`。当此分部视图用于整个库存列表时，应显示`Makes`。当它仅显示单个`Make`时，`Make`字段应隐藏，因为它将位于页面标题中。
 
 ```razor
@@ -454,6 +451,7 @@ else
 </div>
 
 </form>
+```
 
 最后的更新是在 `Scripts` 部分中添加 `_ValidationScriptsPartial` 分部视图。回想一下，在布局中，该部分位于加载 jQuery *之后*。这种分区模式有助于确保在加载该部分内容之前，已加载了正确的依赖项：
 
@@ -1030,7 +1028,6 @@ public class ValidationModel : PageModel
 HTTP GET 处理程序方法创建了一个新的 `AddToCartViewModel` 实例，并将其分配给 `BindProperty`。当方法执行完毕后，页面会自动渲染。
 
 HTTP POST 处理程序方法检查 `ModelState` 错误，如果存在错误，则将错误数据返回给视图。如果验证成功，则按照 Post-Redirect-Get (PRG) 模式重定向到 HTTP GET 页面处理程序。
-```
 
 
 此处展示的是 Validation 页面视图，其代码与 MVC 版本相同，唯一区别在于使用了 `asp-page` 标签帮助程序替代了 `asp-action` 标签帮助程序：
