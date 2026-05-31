@@ -1,2 +1,0 @@
-# `ViewResult` 类
-

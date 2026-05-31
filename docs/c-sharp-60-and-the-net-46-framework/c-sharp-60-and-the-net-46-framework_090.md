@@ -1,2 +1,0 @@
-# System.Type 类
-

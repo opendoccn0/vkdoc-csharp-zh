@@ -1,2 +1,0 @@
-# `System.AppDomain` 类
-

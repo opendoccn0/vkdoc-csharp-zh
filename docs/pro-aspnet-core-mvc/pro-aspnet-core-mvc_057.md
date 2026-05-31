@@ -1,2 +1,0 @@
-# StringLength 特性
-

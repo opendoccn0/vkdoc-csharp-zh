@@ -1,2 +1,0 @@
-# Javascript 文件
-

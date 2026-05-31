@@ -1,2 +1,0 @@
-# System.Activator 类
-

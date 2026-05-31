@@ -1,2 +1,0 @@
-# IPageFilter 接口
-
